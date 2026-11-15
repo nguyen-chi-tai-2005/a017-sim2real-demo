@@ -1,106 +1,29 @@
 # Problem backlog
 
-Những chỗ gặp trong lúc gán nhãn mà **guideline chưa trả lời được**, cộng các pain point về công cụ.
-
-Ghi ngay khi gặp, kể cả lúc chưa biết xử lý thế nào. Một edge case không được ghi lại thì
-mỗi người sẽ tự xử lý theo một kiểu — và đó là nguồn lớn nhất của nhãn không nhất quán.
-
-> Các mục bên dưới là **ví dụ**, tên và link CVAT đều giả. Mẫu trống để copy nằm cuối file.
+Đội AI Phượng Hoàng · Tuần 01, 09–15/11/2026. File ghi nhận vấn đề thực tế do đội cung cấp; các tình huống giả trong template đã được thay bằng nội dung tuần này.
 
 ## Danh sách
 
 | Mã | Tóm tắt | Loại | Mục guideline | Trạng thái | Kết quả |
 |---|---|---|---|---|---|
-| [P-001](#p-001) | Người ngồi sau xe máy: box riêng hay gộp với người lái | Guideline mơ hồ | §3.2 | ✅ Đã chốt | [QĐ-001](so-quyet-dinh.md#qđ-001) |
-| [P-002](#p-002) | Xe bị che khuất hơn một nửa | Guideline chưa nói tới | §3.4 | ↗️ Hỏi BTC | — |
-| [P-003](#p-003) | Phải vẽ lại box y hệt qua nhiều frame liên tiếp | Pain point công cụ | — | 🗣️ Đang bàn | — |
-
-**Loại**
-
-| Loại | Nghĩa là |
-|---|---|
-| Guideline chưa nói tới | Tình huống không có trong guideline |
-| Guideline mơ hồ | Đọc guideline ra được hai cách hiểu trở lên |
-| Guideline mâu thuẫn | Hai mục trong guideline nói ngược nhau |
-| Pain point công cụ | Guideline rõ, nhưng làm trên CVAT chậm hoặc dễ sai |
-
-**Trạng thái:** 🔴 Mở · 🗣️ Đang bàn · ↗️ Hỏi BTC · ✅ Đã chốt (trỏ sang QĐ) · 🛠️ Làm tool (trỏ sang `source-tool/`) · ⚪ Bỏ (ghi lý do)
-
----
+| [P-001](#p-001) | Vạch kẻ đường chồng nhau trong bài BBox: các line có được chồng lên nhau? | Guideline chưa nói rõ trường hợp cụ thể | BBox/Polygon/Polyline — Quy tắc Polygon và Polyline, tiểu mục Polyline – Lane Marking | Đã chốt phương án | [QĐ-001](so-quyet-dinh.md#qđ-001) |
 
 ## P-001
 
-**Người ngồi sau xe máy: box riêng hay gộp chung với người lái**
+**Vạch kẻ đường chồng nhau trong bài BBox**
 
-- **Loại:** Guideline mơ hồ
-- **Mục guideline:** §3.2 — "mỗi người một bounding box"
-- **Người phát hiện:** @thanh-vien-b · dd/mm/yyyy
-- **Link CVAT:**
-  - https://cvat.example.com/tasks/12/jobs/101?frame=37 — hai người, gần như chồng khít
-  - https://cvat.example.com/tasks/12/jobs/101?frame=112 — người ngồi sau chỉ lộ đầu
-- **Mô tả:** §3.2 nói mỗi người một box, nhưng hình minh hoạ trong guideline lại vẽ một box
-  cho cả xe máy lẫn người trên xe.
-- **Các cách hiểu:**
-  1. Theo câu chữ: người ngồi sau có box `nguoi` riêng.
-  2. Theo hình minh hoạ: không vẽ box `nguoi` cho ai đang ngồi trên xe.
-- **Xử lý tạm trong lúc chờ:** vẽ box riêng và gắn tag `can_xem_lai` để dễ lọc ra sửa.
-- **Kết quả:** ✅ [QĐ-001](so-quyet-dinh.md#qđ-001)
+- **Loại:** Guideline chưa nói rõ trường hợp cụ thể.
+- **Mục guideline:** `BBox_Polygon_Polyline_Annotation_Guideline_V1.docx`, phần “Quy tắc Polygon và Polyline”, tiểu mục “Polyline – Lane Marking”. Guideline yêu cầu vẽ đúng tim vạch, không nối qua vùng không có bằng chứng thị giác; nội dung này không ghi riêng quy tắc cho trường hợp các line chồng nhau mà đội gặp.
+- **Người phát hiện:** đội AI Phượng Hoàng; chưa xác định thành viên và ngày phát hiện cụ thể.
+- **Phạm vi:** Task 56, W1-BBOX-G2-T1. Tên bài là BBox nhưng vạch kẻ đường được biểu diễn bằng **Polyline**, không phải Bounding Box.
+- **Link CVAT:** chưa có job/frame minh họa được cung cấp. Không gán một trong các job hoặc frame bất kỳ làm bằng chứng.
+- **Mô tả:** đội gặp vạch kẻ đường chồng nhau và cần thống nhất có cho phép vẽ các line đè lên nhau hay không.
+- **Cách xử lý được đội cung cấp:** giữ các line riêng và cho phép chúng chồng lên nhau tại vị trí cần thiết theo trường hợp đã trao đổi với mentor.
+- **Trao đổi:** theo đại diện đội, cả nhóm đã trao đổi với mentor và thống nhất phương án ngày **12/11/2026**; chưa có tên mentor hoặc bản ghi trao đổi kèm theo.
+- **Xử lý tạm trước khi chốt:** chưa có thông tin, không suy diễn.
+- **Kết quả:** [QĐ-001](so-quyet-dinh.md#qđ-001). Không mở rộng quy tắc này sang semantic segmentation.
+- **Bổ sung khi có:** link đúng job/frame và bằng chứng trao đổi mentor để truy vết.
 
-## P-002
+## Quy ước cho mục mới
 
-**Xe bị che khuất hơn một nửa**
-
-- **Loại:** Guideline chưa nói tới
-- **Mục guideline:** §3.4 — chỉ nói về vật thể bị cắt ở mép ảnh, không nói về bị che
-- **Người phát hiện:** @thanh-vien-c · dd/mm/yyyy
-- **Link CVAT:**
-  - https://cvat.example.com/tasks/12/jobs/103?frame=8 — ô tô sau xe buýt, lộ khoảng 30%
-  - https://cvat.example.com/tasks/12/jobs/103?frame=64 — xe máy sau cột điện, lộ khoảng 50%
-- **Mô tả:** Không rõ có gán nhãn vật thể bị che không, và nếu có thì box ôm phần nhìn thấy
-  hay ôm cả phần ước lượng bị che.
-- **Các cách hiểu:**
-  1. Bỏ qua khi lộ dưới 50%.
-  2. Luôn gán, box chỉ ôm phần nhìn thấy.
-  3. Luôn gán, box ôm cả phần ước lượng.
-- **Xử lý tạm trong lúc chờ:** dừng job 103, chuyển sang job khác ít ca che khuất.
-- **Kết quả:** ↗️ Đã hỏi BTC ngày dd/mm/yyyy, chờ trả lời.
-
-## P-003
-
-**Phải vẽ lại box y hệt qua nhiều frame liên tiếp**
-
-- **Loại:** Pain point công cụ
-- **Mục guideline:** —
-- **Người phát hiện:** @thanh-vien-d · dd/mm/yyyy
-- **Link CVAT:** https://cvat.example.com/tasks/12/jobs/105?frame=200 — frame 200–260, xe đỗ không di chuyển
-- **Mô tả:** Ảnh chụp liên tiếp từ camera cố định. Xe đỗ bên đường xuất hiện y nguyên ở hàng chục
-  frame, annotator phải vẽ lại ở từng frame. Ước tính chiếm ~40% thời gian job 105.
-- **Hướng đang cân nhắc:**
-  1. Dùng chế độ *Track* sẵn có của CVAT — cần thử xem có hợp với dữ liệu dạng ảnh rời không.
-  2. Viết script đọc file export của CVAT, nhân box sang các frame kế tiếp, rồi import lại.
-- **Kết quả:** 🗣️ Đang bàn. Nếu chọn hướng 2 thì đổi trạng thái sang 🛠️ và làm trong
-  [`source-tool/`](source-tool/).
-
----
-
-## Mẫu để copy
-
-```markdown
-## P-NNN
-
-**Tóm tắt một dòng**
-
-- **Loại:** Guideline chưa nói tới | Guideline mơ hồ | Guideline mâu thuẫn | Pain point công cụ
-- **Mục guideline:** §
-- **Người phát hiện:** @ · dd/mm/yyyy
-- **Link CVAT:** (bỏ trống nếu không có)
-  - https://…/tasks/<id>/jobs/<id>?frame=<n> — frame này có gì
-- **Mô tả:**
-- **Các cách hiểu:** (với pain point công cụ thì ghi **Hướng đang cân nhắc:**)
-  1.
-  2.
-- **Xử lý tạm trong lúc chờ:**
-- **Kết quả:** 🔴 Mở
-```
-
-Nhớ thêm một dòng vào bảng **Danh sách** ở đầu file.
+Dùng mã `P-NNN` tăng dần, ghi người phát hiện, guideline liên quan, job/frame thực tế, mô tả và trạng thái xử lý. Chốt cách làm thì liên kết sang `QĐ-NNN`; vấn đề công cụ chỉ chuyển sang làm tool sau khi xác nhận nhu cầu lặp lại và lợi ích.

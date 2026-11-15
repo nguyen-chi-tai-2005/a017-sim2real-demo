@@ -1,69 +1,11 @@
-# source-tool
+# Công cụ hỗ trợ của đội
 
-Chỗ để source code **công cụ đội tự viết** nhằm gỡ những pain point gặp phải trong lúc gán nhãn.
+## Kết quả tuần 01
 
-Lúc đầu thư mục này chỉ có README. Đó là cố ý: **tool được viết sau khi đã xác định được pain
-point**, không viết trước. Tool làm từ tưởng tượng thường giải một vấn đề không ai gặp.
+Đội AI Phượng Hoàng **không viết script hoặc tool riêng** trong tuần 09–15/11/2026. Việc gán nhãn và review được đội báo cáo thực hiện trên CVAT. Không có mã nguồn, lệnh cài đặt/chạy hoặc số liệu tiết kiệm thời gian của tool để nộp.
 
-## Khi nào thì nên làm tool
+[P-001](../problem-backlog.md#p-001) là vấn đề thống nhất cách gán nhãn, đã có [QĐ-001](../so-quyet-dinh.md#qđ-001); đội chưa ghi nhận pain point công cụ cần phát triển tool. Thư mục này được giữ lại để minh bạch phạm vi công việc.
 
-Làm khi đủ cả bốn điều:
+## Nếu phát triển tool ở tuần sau
 
-1. Pain point đã được ghi trong [`problem-backlog.md`](../problem-backlog.md) với loại **Pain point công cụ**.
-2. Nó lặp lại — nhiều người gặp, ở nhiều job — chứ không phải một lần.
-3. Ước được lợi ích: tiết kiệm bao nhiêu thời gian, hoặc bớt được kiểu lỗi nào.
-4. CVAT chưa có sẵn cách làm được. Kiểm tra trước: phím tắt, chế độ Track, auto-annotation,
-   import/export.
-
-Khi bắt đầu làm, đổi trạng thái mục P-xxx trong backlog sang 🛠️ và trỏ về đây.
-
-## Cấu trúc khi đã có tool
-
-Mỗi tool một thư mục con, có README riêng:
-
-```
-source-tool/
-├── README.md              ← file này, giữ bảng danh sách tool
-└── nhan-box-qua-frame/    ← ví dụ
-    ├── README.md
-    └── …source code…
-```
-
-Thêm tool thì thêm một dòng vào bảng:
-
-| Tool | Giải quyết | Người viết | Trạng thái |
-|---|---|---|---|
-| *(chưa có)* |  |  |  |
-
-## Mẫu README cho từng tool
-
-````markdown
-# <tên tool>
-
-**Giải quyết:** [P-NNN](../../problem-backlog.md#p-nnn) — tóm tắt pain point
-
-## Pain point
-Trước khi có tool: làm thế nào, mất bao lâu, hay sai kiểu gì. Link CVAT tới ca điển hình.
-
-## Tool làm gì
-Một đoạn ngắn.
-
-## Cài đặt và chạy
-```bash
-# lệnh cài
-# lệnh chạy, kèm ví dụ tham số
-```
-
-## Đầu vào / đầu ra
-- Vào: ví dụ file export của CVAT, định dạng nào
-- Ra: file gì, import lại vào CVAT thế nào
-
-## Đã thử trên
-Job nào, bao nhiêu ảnh, kết quả đo được (thời gian trước / sau, số lỗi trước / sau).
-
-## Giới hạn
-Những ca tool chưa xử lý đúng — annotator vẫn phải tự kiểm.
-
-## Người viết
-@
-````
+Chỉ làm sau khi có pain point trong backlog, vấn đề lặp lại, ước lượng được lợi ích và đã kiểm tra CVAT chưa có chức năng đáp ứng. Mỗi tool đặt trong thư mục riêng, có README ghi vấn đề liên quan, cách chạy, đầu vào/đầu ra, kết quả thử và giới hạn. Không dùng tool để upload nhãn có sẵn trái quy định của BTC.

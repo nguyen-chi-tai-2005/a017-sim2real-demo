@@ -1,46 +1,40 @@
-# Repo đội
+# AI Phượng Hoàng — Báo cáo tuần 01
 
-Repo làm việc của một đội gán nhãn. Mỗi đội nhận một bản sao của template này.
+Repo A-017 của đội **AI Phượng Hoàng**, ghi nhận công việc gán nhãn ảnh giao thông trong tuần **09–15/11/2026** trên CVAT. Hạn nộp: **23:59 ngày 15/11/2026, giờ Việt Nam (UTC+7)**.
 
-> Tên người, handle GitHub, số liệu và link CVAT trong các file mẫu đều là **giả**,
-> chỉ để minh hoạ cách ghi. Thay bằng dữ liệu của đội khi bắt đầu.
+## Kết quả cuối tuần
 
-## Có gì trong repo
+Theo xác nhận của đại diện đội ngày 15/11/2026, đội đã gán nhãn và review **200/200 ảnh**: 100 ảnh SEG và 100 ảnh BBox/Polygon/Polyline, chia thành 10 job. Không có ảnh bị trả lại hoặc cần sửa được báo cáo; không có công việc gán nhãn đang bị chặn. Đội không viết tool hỗ trợ.
 
-| Đường dẫn | Dùng để | Cập nhật khi nào |
+Kết quả trên do đội cung cấp, chưa đối chiếu trực tiếp tài khoản CVAT hoặc file export. Có ngoại lệ về tính độc lập của review, nêu trong [nhật ký tuần 01](nhat-ky-tuan/tuan-01.md#ngoai-le-quy-trinh-review). Chưa có xác nhận riêng về Stage `acceptance` và State `completed` của từng job; vì vậy báo cáo không khẳng định đã nghiệm thu trên hệ thống.
+
+## Thành viên
+
+| Thành viên | GitHub | Vai trò được đội cung cấp |
 |---|---|---|
-| [`nhat-ky-tuan/`](nhat-ky-tuan/) | Ai giữ vị trí nào, được phân công gì, xong tới đâu | Đầu tuần phân công, cuối tuần chốt |
-| [`problem-backlog.md`](problem-backlog.md) | Edge case gặp khi gán nhãn mà guideline chưa trả lời được, kèm link CVAT | **Ngay khi gặp** |
-| [`so-quyet-dinh.md`](so-quyet-dinh.md) | Những gì đội đã chốt, và vì sao | Mỗi lần chốt một vấn đề |
-| [`source-tool/`](source-tool/) | Source code công cụ đội tự viết để gỡ pain point khi gán nhãn | Khi đã xác định được pain point đáng làm tool |
+| Nguyễn Chí Tài | @nguyen-chi-tai-2005 | Nhóm trưởng; gán nhãn cả hai task |
+| Đặng Anh Tuyền | @tuyenda2011 | Thành viên; gán nhãn cả hai task |
+| Phạm Thị Lương | Chưa cung cấp, bổ sung sau | Lead SEG; review SEG; gán nhãn cả hai task |
+| Nguyễn Cao Ngọc Đức | @ducnguyen-ai | Lead BBox; review BBox; gán nhãn cả hai task |
+| Phạm Anh Tuấn | @AnhTuan2003ml | Thành viên; gán nhãn cả hai task |
 
-## Các file nối với nhau thế nào
+## Phạm vi bài làm
 
-```mermaid
-flowchart LR
-    A[Gán nhãn trên CVAT] -->|gặp edge case| B[problem-backlog.md<br/>P-xxx + link CVAT]
-    B -->|đội bàn và chốt| C[so-quyet-dinh.md<br/>QĐ-xxx]
-    C -->|áp dụng lại| A
-    B -->|pain point công cụ lặp lại| D[source-tool/]
-    D -->|tool dùng khi gán| A
-    B -.-> E[nhat-ky-tuan/<br/>tổng kết tuần]
-    C -.-> E
-```
+- **SEG:** [W1-SEG-G2-T1 — Task 196](https://cvat.edufun.ai/tasks/196), 100 ảnh, 5 job; mỗi thành viên 20 ảnh.
+- **BBox:** [W1-BBOX-G2-T1 — Task 56](https://cvat.edufun.ai/tasks/56), 100 ảnh, 5 job; mỗi thành viên 20 ảnh. Theo guideline, bài này gồm Bounding Box cho object, Polygon cho drivable area và Polyline cho lane marking.
+- Mỗi người được giao tổng cộng 40 ảnh thuộc hai task. Mục tiêu là hoàn thành gán nhãn đúng taxonomy, hình học và quy trình được BTC hướng dẫn.
 
-## Vị trí trong đội
+## Nội dung báo cáo
 
-| Vị trí | Việc chính |
-|---|---|
-| **Lead** | Chia job, điều phối, đưa edge case ra bàn và chốt, giữ sổ quyết định |
-| **Annotator** | Gán nhãn theo guideline; gặp chỗ guideline không trả lời được thì ghi vào backlog thay vì tự đoán |
-| **Reviewer** | Kiểm job đã gán, trả lại chỗ sai kèm lý do |
+- [Nhật ký tuần 01](nhat-ky-tuan/tuan-01.md): phân công 10 job, kết quả, ngoại lệ review và thông tin cần bổ sung.
+- [Problem backlog](problem-backlog.md): vấn đề vạch kẻ đường chồng nhau trong bài BBox.
+- [Sổ quyết định](so-quyet-dinh.md): phương án đội thống nhất với mentor ngày 12/11/2026.
+- [Hướng dẫn áp dụng](tai-lieu/huong-dan-ap-dung.md): taxonomy, tiêu chí kiểm tra và nguồn guideline.
+- [Source tool](source-tool/README.md): xác nhận không phát triển công cụ trong tuần này.
+- [Mẫu nhật ký tuần sau](nhat-ky-tuan/_mau-tuan.md).
 
-Một người có thể giữ nhiều vị trí, nhưng **không review job do chính mình gán**.
+## Cách ghi nhận và cập nhật
 
-## Quy ước
+Gặp trường hợp guideline chưa rõ thì ghi `P-NNN`, kèm job/frame nếu có; khi thống nhất cách xử lý thì ghi `QĐ-NNN` và liên kết hai mục. Quyết định đã ban hành được giữ nguyên nội dung; nếu đổi cách xử lý thì tạo quyết định mới thay thế. Tuần này chưa có frame minh họa cho P-001; không dùng link hoặc số liệu giả để thay thế.
 
-- **Mã**: `P-001`, `QĐ-001`, đánh số tăng dần. Không dùng lại số của mục đã bỏ.
-- **Nhắc người**: bằng handle GitHub, ví dụ `@thanh-vien-a`.
-- **Link CVAT**: trỏ tới đúng job và frame (`.../jobs/<id>?frame=<n>`), không trỏ tới cả task —
-  người đọc phải mở ra là thấy ngay chỗ có vấn đề.
-- **Mục guideline**: ghi số mục (`§3.2`) để ai cũng tra lại được.
+Repo gốc: https://github.com/AI20K-Build-Phase-Cohort-5/A-017

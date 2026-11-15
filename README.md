@@ -6,7 +6,7 @@ Repo A-017 của đội **AI Phượng Hoàng**, ghi nhận công việc gán nh
 
 Theo xác nhận của đại diện đội ngày 15/11/2026, đội đã gán nhãn và review **200/200 ảnh**: 100 ảnh SEG và 100 ảnh BBox/Polygon/Polyline, chia thành 10 job. Không có ảnh bị trả lại hoặc cần sửa được báo cáo; không có công việc gán nhãn đang bị chặn. Đội không viết tool hỗ trợ.
 
-Kết quả trên do đội cung cấp, chưa đối chiếu trực tiếp tài khoản CVAT hoặc file export. Có ngoại lệ về tính độc lập của review, nêu trong [nhật ký tuần 01](nhat-ky-tuan/tuan-01.md#ngoai-le-quy-trinh-review). Chưa có xác nhận riêng về Stage `acceptance` và State `completed` của từng job; vì vậy báo cáo không khẳng định đã nghiệm thu trên hệ thống.
+Kết quả trên do đội cung cấp, chưa đối chiếu trực tiếp tài khoản CVAT hoặc file export. Hai lead kiểm tra chéo các job do người còn lại gán nhãn; bảng reviewer và lưu ý về vai trò lead được ghi tại [nhật ký tuần 01](nhat-ky-tuan/tuan-01.md#to-chuc-kiem-tra-cheo). Chưa có xác nhận riêng về Stage `acceptance` và State `completed` của từng job; vì vậy báo cáo không khẳng định đã nghiệm thu trên hệ thống.
 
 ## Thành viên
 
@@ -14,8 +14,8 @@ Kết quả trên do đội cung cấp, chưa đối chiếu trực tiếp tài 
 |---|---|---|
 | Nguyễn Chí Tài | @nguyen-chi-tai-2005 | Nhóm trưởng; gán nhãn cả hai task |
 | Đặng Anh Tuyền | @tuyenda2011 | Thành viên; gán nhãn cả hai task |
-| Phạm Thị Lương | Chưa cung cấp, bổ sung sau | Lead SEG; review SEG; gán nhãn cả hai task |
-| Nguyễn Cao Ngọc Đức | @ducnguyen-ai | Lead BBox; review BBox; gán nhãn cả hai task |
+| Phạm Thị Lương | @luw369 | Lead SEG; review SEG và job BBox #127 của Đức; gán nhãn cả hai task |
+| Nguyễn Cao Ngọc Đức | @ducnguyen-ai | Lead BBox; review BBox và job SEG #830 của Lương; gán nhãn cả hai task |
 | Phạm Anh Tuấn | @AnhTuan2003ml | Thành viên; gán nhãn cả hai task |
 
 ## Phạm vi bài làm
@@ -26,7 +26,7 @@ Kết quả trên do đội cung cấp, chưa đối chiếu trực tiếp tài 
 
 ## Nội dung báo cáo
 
-- [Nhật ký tuần 01](nhat-ky-tuan/tuan-01.md): phân công 10 job, kết quả, ngoại lệ review và thông tin cần bổ sung.
+- [Nhật ký tuần 01](nhat-ky-tuan/tuan-01.md): phân công 10 job, kết quả hoàn thành, tổ chức kiểm tra chéo và thông tin cần đối chiếu.
 - [Problem backlog](problem-backlog.md): vấn đề vạch kẻ đường chồng nhau trong bài BBox.
 - [Sổ quyết định](so-quyet-dinh.md): phương án đội thống nhất với mentor ngày 12/11/2026.
 - [Hướng dẫn áp dụng](tai-lieu/huong-dan-ap-dung.md): taxonomy, tiêu chí kiểm tra và nguồn guideline.

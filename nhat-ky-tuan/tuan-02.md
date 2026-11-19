@@ -35,24 +35,24 @@
 | HumanPose | [#1469](https://cvat.edufun.ai/tasks/371/jobs/1469) | Phạm Anh Tuấn | — | 30 | 28 | 9 |
 | HumanPose | [#1470](https://cvat.edufun.ai/tasks/371/jobs/1470) | Nguyễn Chí Tài | — | 30 | 30 | 9 |
 | **Tổng HumanPose** | **5 job** | | Đặng Anh Tuyền | **150** | **142** | **45** |
-| HumanFace | [#1818](https://cvat.edufun.ai/tasks/442/jobs/1818) | Nguyễn Cao Ngọc Đức | — | 30 | 0 | 10 |
+| HumanFace | [#1818](https://cvat.edufun.ai/tasks/442/jobs/1818) | Nguyễn Cao Ngọc Đức | — | 30 | 0 | 0 |
 | HumanFace | [#1819](https://cvat.edufun.ai/tasks/442/jobs/1819) | Phạm Thị Lương | — | 30 | 24 | 10 |
 | HumanFace | [#1820](https://cvat.edufun.ai/tasks/442/jobs/1820) | Đặng Anh Tuyền | — | 30 | 17 | 10 |
-| HumanFace | [#1821](https://cvat.edufun.ai/tasks/371/jobs/1821) | Phạm Anh Tuấn | — | 30 | 0 | 10 |
-| HumanFace | [#1822](https://cvat.edufun.ai/tasks/442/jobs/1822) | Nguyễn Chí Tài | — | 30 | 7 | 10 |
-| **Tổng HumanFace** | **5 job** | | Phạm Anh Tuấn | **150** | **48** | **50** |
-| **Tổng** | **10 job** | **5 thành viên** | | **300** | **190** | **95** |
+| HumanFace | [#1821](https://cvat.edufun.ai/tasks/371/jobs/1821) | Phạm Anh Tuấn | — | 30 | 0 | 0 |
+| HumanFace | [#1822](https://cvat.edufun.ai/tasks/442/jobs/1822) | Nguyễn Chí Tài | — | 30 | 7 | 7 |
+| **Tổng HumanFace** | **5 job** | | Phạm Anh Tuấn | **150** | **48** | **27** |
+| **Tổng** | **10 job** | **5 thành viên** | | **300** | **190** | **72** |
 
 
 
 ## Báo cáo tiến độ giữa tuần 02
 
-Tính đến thời điểm cập nhật giữa tuần, đội đã gán nhãn **190/300 ảnh** và ghi nhận **95 ảnh đã review**. Trong **110 ảnh** còn cần gán nhãn, có 102 ảnh HumanFace và 8 ảnh HumanPose.
+Tính đến thời điểm cập nhật giữa tuần, đội đã gán nhãn **190/300 ảnh** và ghi nhận **72 ảnh đã review**. Trong **110 ảnh** còn cần gán nhãn, có 102 ảnh HumanFace và 8 ảnh HumanPose.
 
 | Task | Đã gán nhãn | Chưa gán nhãn | Đã review |
 |---|---:|---:|---:|
 | HumanPose | 142/150 | 8 | 45 |
-| HumanFace | 48/150 | 102 | 50 |
+| HumanFace | 48/150 | 102 | 27 |
 
 
 

@@ -39,12 +39,12 @@ Kết quả trên do đội cung cấp, chưa đối chiếu trực tiếp tài 
 
 ### Kết quả giữa tuần
 
-Đội đã gán nhãn **190/300 ảnh** và ghi nhận **95 ảnh đã review**. Trong **110 ảnh** còn cần gán nhãn, có 102 ảnh HumanFace và 8 ảnh HumanPose.
+Đội đã gán nhãn **190/300 ảnh** và ghi nhận **72 ảnh đã review**. Trong **110 ảnh** còn cần gán nhãn, có 102 ảnh HumanFace và 8 ảnh HumanPose.
 
 | Task | Đã gán nhãn | Chưa gán nhãn | Đã review |
 |---|---:|---:|---:|
 | HumanPose | 142/150 | 8 | 45 |
-| HumanFace | 48/150 | 102 | 50 |
+| HumanFace | 48/150 | 102 | 27 |
 
 ### Thành viên
 

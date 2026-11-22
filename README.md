@@ -66,6 +66,22 @@ Kết quả trên do đội cung cấp, chưa đối chiếu trực tiếp tài 
 
 [Nhật ký tuần 02](nhat-ky-tuan/tuan-02.md) ghi phân công, số ảnh đã gán nhãn và số ảnh đã review của từng job.
 
+## Báo cáo tiến độ cuối tuần 02 · 22/11/2026
+
+### Kết quả cuối tuần
+
+Theo cập nhật của đội ngày **22/11/2026**, toàn bộ **10/10 job** đã hoàn thành. Đội đã gán nhãn và review **300/300 ảnh (100%)** thuộc hai task HumanPose và HumanFace.
+
+| Task | Job hoàn thành | Đã gán nhãn | Chưa gán nhãn | Đã review |
+|---|---:|---:|---:|---:|
+| HumanPose | 5/5 | 150/150 | 0 | 150/150 |
+| HumanFace | 5/5 | 150/150 | 0 | 150/150 |
+| **Tổng** | **10/10** | **300/300** | **0** | **300/300** |
+
+### Nội dung báo cáo
+
+[Nhật ký tuần 02](nhat-ky-tuan/tuan-02.md#báo-cáo-tiến-độ-cuối-tuần-02--22112026) ghi kết quả cuối tuần của từng job và số liệu giữa tuần để đối chiếu.
+
 ## Cách ghi nhận và cập nhật
 
 Gặp trường hợp guideline chưa rõ thì ghi `P-NNN`, kèm job/frame nếu có; khi thống nhất cách xử lý thì ghi `QĐ-NNN` và liên kết hai mục. Quyết định đã ban hành được giữ nguyên nội dung; nếu đổi cách xử lý thì tạo quyết định mới thay thế. Tuần này chưa có frame minh họa cho P-001; không dùng link hoặc số liệu giả để thay thế.

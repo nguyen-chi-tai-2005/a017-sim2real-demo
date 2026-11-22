@@ -25,7 +25,7 @@
 | Nguyễn Chí Tài | @nguyen-chi-tai-2005 | Nhóm trưởng, Annotator | [#1470](https://cvat.edufun.ai/tasks/371/jobs/1470) | [#1822](https://cvat.edufun.ai/tasks/442/jobs/1822) |
 
 
-## Công việc
+## Tiến độ từng job giữa tuần
 
 | Task | Job | Annotator | Người review được đội xác nhận | Được giao | Đã gán | Đã review |
 |---|---|---|---|---|---|---|
@@ -54,12 +54,30 @@ Tính đến thời điểm cập nhật giữa tuần, đội đã gán nhãn *
 | HumanPose | 142/150 | 8 | 45 |
 | HumanFace | 48/150 | 102 | 27 |
 
+## Báo cáo tiến độ cuối tuần 02 · 22/11/2026
 
+Theo cập nhật của đội ngày **22/11/2026**, cả hai task đã hoàn thành toàn bộ **10/10 job**. Mỗi job có **30/30 ảnh đã gán nhãn và 30/30 ảnh đã review**.
+
+| Task | Job | Đã gán nhãn | Đã review |
+|---|---|---:|---:|
+| HumanPose | #1466 | 30/30 | 30/30 |
+| HumanPose | #1467 | 30/30 | 30/30 |
+| HumanPose | #1468 | 30/30 | 30/30 |
+| HumanPose | #1469 | 30/30 | 30/30 |
+| HumanPose | #1470 | 30/30 | 30/30 |
+| **Tổng HumanPose** | **5/5 job** | **150/150** | **150/150** |
+| HumanFace | #1818 | 30/30 | 30/30 |
+| HumanFace | #1819 | 30/30 | 30/30 |
+| HumanFace | #1820 | 30/30 | 30/30 |
+| HumanFace | #1821 | 30/30 | 30/30 |
+| HumanFace | #1822 | 30/30 | 30/30 |
+| **Tổng HumanFace** | **5/5 job** | **150/150** | **150/150** |
+| **Tổng tuần 02** | **10/10 job** | **300/300** | **300/300** |
 
 ## Vướng mắc
 
-Hiện tại không cóc vướng mắc gì 
+Đội không ghi nhận vướng mắc trong tuần 02.
 
 ## Kế hoạch tuần sau
 
-- Chưa có job cho tuần 3 vậy nên chưa có kế hoạch cụ thể cho tuần sau 
+- Tuần 03 chưa có job được giao nên đội chưa lập kế hoạch cụ thể.

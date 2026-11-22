@@ -4,7 +4,7 @@
 
 **Nhóm trưởng:** Nguyễn Chí Tài (@nguyen-chi-tai-2005)
 
-**Lead HumanPose:** Đặng Anh Tuyền (@luw369)
+**Lead HumanPose:** Đặng Anh Tuyền (@tuyenda2011)
 
 **Lead Humanface:** Phạm Anh Tuấn (@AnhTuan2003m)
 

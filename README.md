@@ -82,6 +82,18 @@ Theo cập nhật của đội ngày **22/11/2026**, toàn bộ **10/10 job** đ
 
 [Nhật ký tuần 02](nhat-ky-tuan/tuan-02.md#báo-cáo-tiến-độ-cuối-tuần-02--22112026) ghi kết quả cuối tuần của từng job và số liệu giữa tuần để đối chiếu.
 
+## Báo cáo tiến độ giữa tuần 03 · 23–29/11/2026
+
+Theo cập nhật của đội ngày **26/11/2026**, đội đã gán nhãn **37/200 frame (18,5%)**, còn **163 frame** đang làm và **0 frame đã review**.
+
+| Task | Số job | Đã gán nhãn | Đang làm / còn lại | Đã review |
+|---|---:|---:|---:|---:|
+| [CUBOID3D — Task 620](https://cvat.edufun.ai/tasks/620) | 5 | 37/200 frame | 163 frame | 0/200 frame |
+
+**Lead:** Nguyễn Chí Tài. **Người nộp báo cáo:** Đặng Anh Tuyền. Mỗi thành viên được giao 40 frame gồm 2 đoạn 20 frame liền mạch, gán nhãn cuboid theo track ID. Hạn nghiệm thu: **23:59 ngày 29/11/2026, giờ Việt Nam (UTC+7)**.
+
+Đội hiện không có vướng mắc và chưa có câu hỏi cần trao đổi với mentor. [Nhật ký tuần 03](nhat-ky-tuan/tuan-03.md) ghi chi tiết phân công, tiến độ từng job và kế hoạch đề xuất cho phần còn lại của tuần.
+
 ## Cách ghi nhận và cập nhật
 
 Gặp trường hợp guideline chưa rõ thì ghi `P-NNN`, kèm job/frame nếu có; khi thống nhất cách xử lý thì ghi `QĐ-NNN` và liên kết hai mục. Quyết định đã ban hành được giữ nguyên nội dung; nếu đổi cách xử lý thì tạo quyết định mới thay thế. Tuần này chưa có frame minh họa cho P-001; không dùng link hoặc số liệu giả để thay thế.

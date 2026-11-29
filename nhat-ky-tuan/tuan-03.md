@@ -2,9 +2,9 @@
 
 **Đội:** AI Phượng Hoàng · **Mã repo:** A-017
 
-**Báo cáo:** Tiến độ giữa tuần 03 · cập nhật ngày 26/11/2026
+**Báo cáo:** Tiến độ giữa tuần (26/11/2026) & Báo cáo cuối tuần 03 (28–29/11/2026)
 
-**Người nộp:** Đặng Anh Tuyền (T017-03039)
+**Người nộp giữa tuần:** Đặng Anh Tuyền (T017-03039) · **Cập nhật cuối tuần:** Nguyễn Chí Tài (@nguyen-chi-tai-2005)
 
 **Nhóm trưởng / Lead CUBOID3D:** Nguyễn Chí Tài (@nguyen-chi-tai-2005)
 
@@ -52,14 +52,51 @@ Theo cập nhật giữa tuần do đội cung cấp, tính đến ngày **26/11
 |---|---:|---:|---:|
 | CUBOID3D | 37/200 frame | 163 frame | 0/200 frame |
 
-## Vướng mắc
+## Vướng mắc giữa tuần
 
-Theo báo cáo của đội, hiện tại nhóm **không có vướng mắc** và **chưa có câu hỏi cần trao đổi với mentor**.
+Theo báo cáo giữa tuần ngày 26/11/2026, thời điểm đó nhóm chưa ghi nhận vướng mắc và chưa có câu hỏi cần trao đổi với mentor.
 
-## Kế hoạch đề xuất cho phần còn lại của tuần
+---
 
-- Tiếp tục hoàn thành **163 frame** còn lại, bảo đảm cuboid được gán theo track ID trong từng đoạn.
-- Xác nhận người review từng job; kiểm tra kết quả và xử lý các lỗi được phát hiện trước hạn nghiệm thu.
-- Tổng hợp các trường hợp chưa rõ để trao đổi với lead hoặc mentor; cập nhật kết quả cuối tuần trước 23:59 ngày 29/11/2026.
+## Báo cáo tiến độ cuối tuần 03 · 28–29/11/2026
+
+Theo đợt rà soát và cập nhật của đội trong hai ngày **28–29/11/2026**, nhóm đã gán nhãn ước tính **165–170/200 frame (82,5%–85,0%)**, còn **30–35 frame** đang hoàn thiện nốt trước hạn nghiệm thu **23:59 ngày 29/11/2026**.
+
+Trong 5 job của [Task 620 — CUBOID3D](https://cvat.edufun.ai/tasks/620):
+- **2/5 job (80/200 frame)** đã hoàn thiện tốt, hoàn tất kiểm tra và chuyển sang Stage **`acceptance`** trên CVAT ([#2594](https://cvat.edufun.ai/tasks/620/jobs/2594) của Đặng Anh Tuyền và [#2596](https://cvat.edufun.ai/tasks/620/jobs/2596) của Nguyễn Chí Tài).
+- **1/5 job (40 frame)** đã gán xong toàn bộ frame, đã qua rà soát lỗi và đang khắc phục theo phản hồi ([#2595](https://cvat.edufun.ai/tasks/620/jobs/2595) của Phạm Anh Tuấn).
+- **2/5 job** đang vừa hoàn thiện số frame còn lại vừa chỉnh sửa theo góp ý rà soát ([#2592](https://cvat.edufun.ai/tasks/620/jobs/2592) của Nguyễn Cao Ngọc Đức và [#2593](https://cvat.edufun.ai/tasks/620/jobs/2593) của Phạm Thị Lương).
+
+### Kết quả và nhận xét rà soát từng job (28–29/11/2026)
+
+| Job | Annotator | Được giao | Đã gán (frame) | Còn lại (frame) | Trạng thái CVAT / Review | Ghi chú rà soát & khắc phục |
+|---|---|---:|---:|---:|---|---|
+| [#2592](https://cvat.edufun.ai/tasks/620/jobs/2592) | Nguyễn Cao Ngọc Đức | 40 | 25–30 | 10–15 | 🟡 Đang hoàn thiện & chỉnh sửa | Gần xong; còn thiếu một số vật thể, cần điều chỉnh lại quỹ đạo (track) và tránh lệch cuboid. |
+| [#2593](https://cvat.edufun.ai/tasks/620/jobs/2593) | Phạm Thị Lương | 40 | 20 | 20 | 🟡 Đang làm & chỉnh sửa | Đã xong một nửa (50%); cần điều chỉnh lại hướng cuboid, gán lại `Barrier` và kiểm tra bổ sung vật thể còn sót. |
+| [#2594](https://cvat.edufun.ai/tasks/620/jobs/2594) | Đặng Anh Tuyền | 40 | 40 | 0 | ✅ Đã review (`acceptance`) | Đã xong, chất lượng hoàn thiện tốt; đã chuyển `acceptance` trên CVAT. |
+| [#2595](https://cvat.edufun.ai/tasks/620/jobs/2595) | Phạm Anh Tuấn | 40 | 40 | 0 | 🟡 Đã gán xong · Đang sửa sau review | Thừa khá nhiều cuboid; cần kiểm tra lại thuộc tính (attributes), xử lý một số cuboid bị lệch và đè lên nhau. Đã nêu lỗi và đang khắc phục. |
+| [#2596](https://cvat.edufun.ai/tasks/620/jobs/2596) | Nguyễn Chí Tài | 40 | 40 | 0 | ✅ Đã review (`acceptance`) | Đã xong, chất lượng hoàn thiện tốt; đã chuyển `acceptance` trên CVAT. |
+| **Tổng** | **5 thành viên** | **200** | **165–170** | **30–35** | **2/5 job `acceptance` (80 frame)** | **3/5 job đang hoàn thiện & khắc phục lỗi** |
+
+*Lưu ý đối chiếu quy trình:* Nhận xét chất lượng trên được tổng hợp từ đợt kiểm tra của đội ngày 28–29/11/2026; danh sách tài khoản Reviewer gán riêng cho từng job trên CVAT và trạng thái `State: completed` cuối cùng chưa được tách riêng trong bản cập nhật này. Đội tiếp tục đối chiếu quy định reviewer khác annotator và khác lead task trên CVAT khi nghiệm thu các job còn lại.
+
+### Tổng kết cuối tuần 03
+
+- **Khối lượng đã gán:** **165–170/200 frame (82,5%–85,0%)**; đã hoàn tất gán 100% frame ở 3/5 job (`#2594`, `#2595`, `#2596`).
+- **Đã nghiệm thu (`acceptance`):** **2/5 job (80/200 frame)** — `#2594` (Đặng Anh Tuyền) và `#2596` (Nguyễn Chí Tài).
+- **Đang sửa lỗi / hoàn thiện nốt:** **3/5 job** — `#2595` đang xóa cuboid thừa, rà lại thuộc tính và sửa lỗi lệch/chồng đè; `#2592` và `#2593` đang gán nốt frame còn thiếu, bổ sung vật thể bị sót, chỉnh quỹ đạo track và hướng `Barrier`.
+- **Edge case / câu hỏi cần hỏi mentor:** **1 vấn đề mới** — [P-002](../problem-backlog.md#p-002) về quy ước hướng của cuboid lớp `Barrier` (rào chắn).
+- **Công cụ hỗ trợ:** **Không viết tool/script riêng** trong tuần 03; thực hiện hoàn toàn trên CVAT.
+
+## Vướng mắc và câu hỏi cần trao đổi mentor (Cuối tuần 03)
+
+- **[P-002](../problem-backlog.md#p-002) — Hướng của cuboid rào chắn (`Barrier`):** Rào chắn có phương vuông góc với đường rào, nhưng nhóm cần xác nhận với mentor chiều hướng chuẩn là **hướng ra phía lòng đường** hay **hướng vào phía trong**, do một số trường hợp thực tế trên frame chưa rõ hướng (liên quan trực tiếp đến việc rà soát và gán lại `Barrier`, đặc biệt ở job `#2593`).
+
+## Kế hoạch tuần 04
+
+Để đảm bảo tiến độ đồng đều và có đủ thời gian kiểm tra chất lượng trước hạn nộp, đội thống nhất lịch làm việc cho tuần 04:
+
+- **5 ngày đầu tuần (Thứ Hai – Thứ Sáu):** Tập trung thực hiện và hoàn thành toàn bộ phần gán nhãn (annotation) cho các job được giao.
+- **2 ngày cuối tuần (Thứ Bảy & Chủ Nhật):** Thực hiện kiểm tra chéo (review), rà soát thuộc tính/hình học, sửa dứt điểm các lỗi phát sinh và hoàn tất chuyển trạng thái nghiệm thu (`acceptance` / `completed`) trên CVAT.
 
 

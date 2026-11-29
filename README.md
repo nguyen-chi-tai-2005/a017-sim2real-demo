@@ -92,10 +92,31 @@ Theo cập nhật của đội ngày **26/11/2026**, đội đã gán nhãn **37
 
 **Lead:** Nguyễn Chí Tài. **Người nộp báo cáo:** Đặng Anh Tuyền. Mỗi thành viên được giao 40 frame gồm 2 đoạn 20 frame liền mạch, gán nhãn cuboid theo track ID. Hạn nghiệm thu: **23:59 ngày 29/11/2026, giờ Việt Nam (UTC+7)**.
 
-Đội hiện không có vướng mắc và chưa có câu hỏi cần trao đổi với mentor. [Nhật ký tuần 03](nhat-ky-tuan/tuan-03.md) ghi chi tiết phân công, tiến độ từng job và kế hoạch đề xuất cho phần còn lại của tuần.
+Đội hiện không có vướng mắc và chưa có câu hỏi cần trao đổi với mentor tại thời điểm giữa tuần. [Nhật ký tuần 03](nhat-ky-tuan/tuan-03.md) ghi chi tiết phân công và tiến độ từng job.
+
+## Báo cáo tiến độ cuối tuần 03 · 28–29/11/2026
+
+### Kết quả rà soát cuối tuần
+
+Theo đợt rà soát và cập nhật của đội ngày **28–29/11/2026**, đội đã gán nhãn ước tính **165–170/200 frame (82,5%–85,0%)**, còn **30–35 frame** đang hoàn thiện nốt trước hạn nghiệm thu (**23:59 ngày 29/11/2026**). Toàn bộ 5 job đều đã được kiểm tra tiến độ và chất lượng: **2/5 job (80 frame)** đã đạt yêu cầu và chuyển sang trạng thái **`acceptance`** trên CVAT; **3/5 job** đã có nhận xét cụ thể và đang hoàn thiện/khắc phục lỗi. Đội không phát triển tool riêng trong tuần 03.
+
+| Job | Annotator | Đã gán | Còn lại | Trạng thái CVAT / Review | Tóm tắt nhận xét & xử lý |
+|---|---|---:|---:|---|---|
+| [#2592](https://cvat.edufun.ai/tasks/620/jobs/2592) | Nguyễn Cao Ngọc Đức | 25–30/40 | 10–15 | Đang hoàn thiện & sửa | Bổ sung vật thể thiếu; chỉnh quỹ đạo track và tránh lệch cuboid |
+| [#2593](https://cvat.edufun.ai/tasks/620/jobs/2593) | Phạm Thị Lương | 20/40 | 20 | Đang làm & sửa | Đã xong một nửa; chỉnh lại hướng, gán lại `Barrier` và rà vật thể sót |
+| [#2594](https://cvat.edufun.ai/tasks/620/jobs/2594) | Đặng Anh Tuyền | 40/40 | 0 | Đã `acceptance` | Hoàn thiện tốt |
+| [#2595](https://cvat.edufun.ai/tasks/620/jobs/2595) | Phạm Anh Tuấn | 40/40 | 0 | Đang sửa sau review | Đã gán xong; đang lọc cuboid thừa, rà thuộc tính và sửa cuboid lệch/đè nhau |
+| [#2596](https://cvat.edufun.ai/tasks/620/jobs/2596) | Nguyễn Chí Tài | 40/40 | 0 | Đã `acceptance` | Hoàn thiện tốt |
+| **Tổng** | **5 thành viên** | **165–170/200** | **30–35** | **2/5 job `acceptance`** | **80/200 frame đã `acceptance`; 3 job đang hoàn tất & sửa lỗi** |
+
+### Vướng mắc & Kế hoạch tuần 04
+
+- **Câu hỏi cần trao đổi mentor ([P-002](problem-backlog.md#p-002)):** Đối với rào chắn (`Barrier`), cuboid có phương vuông góc với đường rào nhưng cần xác nhận chiều hướng chuẩn là **hướng ra lòng đường** hay **hướng vào phía trong** (một số trường hợp thực tế chưa rõ hướng).
+- **Kế hoạch tuần 04:** Dành **5 ngày đầu tuần (Thứ Hai – Thứ Sáu)** hoàn thành gán nhãn và **2 ngày cuối tuần (Thứ Bảy & Chủ Nhật)** tập trung review, sửa lỗi trước hạn nộp.
+- Chi tiết xem tại [Nhật ký tuần 03](nhat-ky-tuan/tuan-03.md#báo-cáo-tiến-độ-cuối-tuần-03--2829112026) và [Problem backlog](problem-backlog.md#p-002).
 
 ## Cách ghi nhận và cập nhật
 
-Gặp trường hợp guideline chưa rõ thì ghi `P-NNN`, kèm job/frame nếu có; khi thống nhất cách xử lý thì ghi `QĐ-NNN` và liên kết hai mục. Quyết định đã ban hành được giữ nguyên nội dung; nếu đổi cách xử lý thì tạo quyết định mới thay thế. Tuần này chưa có frame minh họa cho P-001; không dùng link hoặc số liệu giả để thay thế.
+Gặp trường hợp guideline chưa rõ thì ghi `P-NNN`, kèm job/frame nếu có; khi thống nhất cách xử lý thì ghi `QĐ-NNN` và liên kết hai mục. Quyết định đã ban hành được giữ nguyên nội dung; nếu đổi cách xử lý thì tạo quyết định mới thay thế. Các mục chưa có frame minh họa cụ thể (`P-001`, `P-002`) được ghi đúng theo thông tin đội cung cấp; không dùng link hoặc số liệu giả để thay thế.
 
 Repo gốc: https://github.com/AI20K-Build-Phase-Cohort-5/A-017

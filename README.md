@@ -112,8 +112,20 @@ Theo đợt rà soát và cập nhật của đội ngày **28–29/11/2026**, �
 ### Vướng mắc & Kế hoạch tuần 04
 
 - **Câu hỏi cần trao đổi mentor ([P-002](problem-backlog.md#p-002)):** Đối với rào chắn (`Barrier`), cuboid có phương vuông góc với đường rào nhưng cần xác nhận chiều hướng chuẩn là **hướng ra lòng đường** hay **hướng vào phía trong** (một số trường hợp thực tế chưa rõ hướng).
-- **Kế hoạch tuần 04:** Dành **5 ngày đầu tuần (Thứ Hai – Thứ Sáu)** hoàn thành gán nhãn và **2 ngày cuối tuần (Thứ Bảy & Chủ Nhật)** tập trung review, sửa lỗi trước hạn nộp.
+- **Kế hoạch dự kiến tại cuối tuần 03:** Dành 5 ngày đầu tuần hoàn thành gán nhãn và 2 ngày cuối tuần review, sửa lỗi. Theo cập nhật giữa tuần 04 bên dưới, nhóm chuyển trọng tâm sang tìm hiểu đề tài Sim2Real và bàn giao kế hoạch triển khai.
 - Chi tiết xem tại [Nhật ký tuần 03](nhat-ky-tuan/tuan-03.md#báo-cáo-tiến-độ-cuối-tuần-03--2829112026) và [Problem backlog](problem-backlog.md#p-002).
+
+## Báo cáo tiến độ giữa tuần 04 · 30/11–06/12/2026
+
+Theo cập nhật ngày **04/12/2026**, nhóm tập trung **tìm hiểu đề tài Sim2Real Style Transfer & Pre-label Quality Evaluation** và **bàn giao kế hoạch triển khai cho từng thành viên**.
+
+- **Tìm hiểu đề tài:** Nghiên cứu bài toán chuyển phong cách ảnh mô phỏng sang ảnh thực, dữ liệu Virtual KITTI 2 / SHIFT và BDD100K, các hướng FDA, CycleGAN/CUT, ControlNet + Diffusion img2img và cách đánh giá chất lượng pre-label trước/sau.
+- **Chuẩn bị kế hoạch:** Xây dựng kế hoạch 3 tuần, chia các phần việc dữ liệu, chuyển phong cách, FDA và tích hợp, pre-label và đánh giá, demo và kiểm định.
+- **Bàn giao cho 5 thành viên:** Nguyễn Chí Tài, Đặng Anh Tuyền, Phạm Thị Lương, Nguyễn Cao Ngọc Đức và Phạm Anh Tuấn nhận tài liệu, tìm hiểu yêu cầu đầu ra và chuẩn bị phần việc được giao.
+
+Tiến độ giữa tuần ở giai đoạn nghiên cứu và chuẩn bị triển khai. Phần còn lại của tuần tập trung làm rõ từng đầu việc, thống nhất dữ liệu, mô hình và môi trường chạy.
+
+Chi tiết tại [Nhật ký tuần 04](nhat-ky-tuan/tuan-04.md) và [kế hoạch triển khai Sim2Real](N3-10B-sim2real-style-transfer/docs/02_week1_team_plan.md).
 
 ## Cách ghi nhận và cập nhật
 

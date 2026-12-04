@@ -1,0 +1,12 @@
+[
+  { "name": "pedestrian", "color": "#BFEF45", "type": "rectangle", "attributes": [] },
+  { "name": "rider", "color": "#911EB4", "type": "rectangle", "attributes": [] },
+  { "name": "car", "color": "#E6194B", "type": "rectangle", "attributes": [] },
+  { "name": "truck", "color": "#FFE119", "type": "rectangle", "attributes": [] },
+  { "name": "bus", "color": "#3CB44B", "type": "rectangle", "attributes": [] },
+  { "name": "train", "color": "#4363D8", "type": "rectangle", "attributes": [] },
+  { "name": "motorcycle", "color": "#F58231", "type": "rectangle", "attributes": [] },
+  { "name": "bicycle", "color": "#42D4F4", "type": "rectangle", "attributes": [] },
+  { "name": "traffic light", "color": "#469990", "type": "rectangle", "attributes": [] },
+  { "name": "traffic sign", "color": "#FABED4", "type": "rectangle", "attributes": [] }
+]

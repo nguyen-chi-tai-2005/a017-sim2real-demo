@@ -1,0 +1,11 @@
+category_id,class,train,val,test,demo40_total,integration2_total
+1,pedestrian,0,0,0,0,0
+2,rider,0,0,0,0,0
+3,car,205,34,185,424,74
+4,truck,22,1,21,44,5
+5,bus,0,0,0,0,0
+6,train,0,0,0,0,0
+7,motorcycle,0,0,0,0,0
+8,bicycle,0,0,0,0,0
+9,traffic light,0,0,0,0,0
+10,traffic sign,0,0,0,0,0

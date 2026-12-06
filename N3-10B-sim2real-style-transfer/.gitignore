@@ -14,9 +14,6 @@ build/
 venv/
 env/
 
-# Local tests
-/tests/
-
 # Datasets & large generated imagery (keep .gitkeep & small split manifests)
 data/raw/*
 !data/raw/.gitkeep
@@ -34,11 +31,7 @@ weights/*
 *.safetensors
 *.onnx
 
-# Experiment outputs & logs
-outputs/prelabels/*
-!outputs/prelabels/.gitkeep
-outputs/metrics/*
-!outputs/metrics/.gitkeep
+# Experiment outputs & logs (keep committed baseline JSON/MD deliverables; ignore ad-hoc visuals/runs)
 outputs/visualizations/*
 !outputs/visualizations/.gitkeep
 outputs/cvat/*

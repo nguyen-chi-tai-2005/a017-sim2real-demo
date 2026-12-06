@@ -1,0 +1,43 @@
+{
+  "model": {
+    "repo_id": "SG161222/Realistic_Vision_V5.1_noVAE",
+    "revision": "1e9f017a7b1eaefb63a1900ea6c5953d2739fd21",
+    "unet_sha256": "4e0868e8fcae7d4ea8f8cdd3051704b3b47d741dc8e8629552d1a07f6efb8e32",
+    "unet_bytes": 3438167536
+  },
+  "vae_model_id": "stabilityai/sd-vae-ft-mse",
+  "vae_revision": "31f26fdeee1355a5c34592e401dd41e45d25a493",
+  "completed": 2,
+  "size": [
+    1242,
+    375
+  ],
+  "same_as_baseline": [
+    "prompt",
+    "negative_prompt",
+    "seed",
+    "steps",
+    "strength",
+    "controlnet_scale",
+    "protect_small"
+  ],
+  "peak_allocated_vram_mib": 2814.0,
+  "image_seconds": [
+    11.083,
+    7.413
+  ],
+  "hashes": [
+    {
+      "file_name": "Scene01_clone_Camera_0_rgb_00008.jpg",
+      "input_sha256": "46d7f358cbb765681959be00bb1327b84b5eb2b878ec547be64448514027bf9f",
+      "output_sha256": "489b09a8049f7031ec4fedb9a5073223358a83b827355e1f10cdb16a8125e88c"
+    },
+    {
+      "file_name": "Scene01_clone_Camera_0_rgb_00013.jpg",
+      "input_sha256": "1ad92c7d74a7d116e905a6986639d3d9317e9546cf135453ee5260a3941121a2",
+      "output_sha256": "c5b30b1195ba291464d2815f3ae349886a72baea90b4b9e33888874fbc1255c0"
+    }
+  ],
+  "visual_observation": "Changes to vehicle and surface details; shadows remain dark. No clear superiority established on these two images.",
+  "limitation": "No mAP or semantic label-preservation validation. Model and VAE both differ from baseline."
+}

@@ -1,0 +1,426 @@
+{
+  "sd_model_id": "runwayml/stable-diffusion-v1-5",
+  "controlnet_id": "lllyasviel/sd-controlnet-canny",
+  "lora_weights": null,
+  "prompt": "dashcam photograph of urban street driving scene, realistic asphalt texture, natural daylight, automotive camera sensor, sharp vehicles and traffic signs, BDD100K style",
+  "negative_prompt": "cartoon, CGI, video game, 3d render, blurry, deformed cars, distorted traffic signs, artifacts",
+  "seed": 42,
+  "strength": 0.4,
+  "controlnet_scale": 0.85,
+  "steps": 20,
+  "protect_small": false,
+  "low_vram": true,
+  "torch_version": "2.15.0+cu132",
+  "device": "cuda",
+  "library_versions": {
+    "diffusers": "0.39.0",
+    "transformers": "4.57.6",
+    "accelerate": "1.16.0",
+    "Pillow": "12.3.0"
+  },
+  "sd_variant": "fp16",
+  "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU",
+  "gpu_total_vram_mib": 6140.5,
+  "images": [
+    {
+      "file_name": "Scene01_clone_Camera_0_rgb_00008.jpg",
+      "size": [
+        1242,
+        375
+      ],
+      "seed": 42,
+      "seconds": 18.366,
+      "peak_allocated_vram_mib": 2814.0
+    },
+    {
+      "file_name": "Scene01_clone_Camera_0_rgb_00013.jpg",
+      "size": [
+        1242,
+        375
+      ],
+      "seed": 42,
+      "seconds": 7.099,
+      "peak_allocated_vram_mib": 2805.0
+    },
+    {
+      "file_name": "Scene01_clone_Camera_0_rgb_00119.jpg",
+      "size": [
+        1242,
+        375
+      ],
+      "seed": 42,
+      "seconds": 7.753,
+      "peak_allocated_vram_mib": 2806.0
+    },
+    {
+      "file_name": "Scene01_clone_Camera_0_rgb_00122.jpg",
+      "size": [
+        1242,
+        375
+      ],
+      "seed": 42,
+      "seconds": 6.766,
+      "peak_allocated_vram_mib": 2805.0
+    },
+    {
+      "file_name": "Scene01_clone_Camera_0_rgb_00178.jpg",
+      "size": [
+        1242,
+        375
+      ],
+      "seed": 42,
+      "seconds": 6.3,
+      "peak_allocated_vram_mib": 2806.0
+    },
+    {
+      "file_name": "Scene01_clone_Camera_0_rgb_00259.jpg",
+      "size": [
+        1242,
+        375
+      ],
+      "seed": 42,
+      "seconds": 5.095,
+      "peak_allocated_vram_mib": 2805.0
+    },
+    {
+      "file_name": "Scene01_clone_Camera_0_rgb_00285.jpg",
+      "size": [
+        1242,
+        375
+      ],
+      "seed": 42,
+      "seconds": 5.113,
+      "peak_allocated_vram_mib": 2806.0
+    },
+    {
+      "file_name": "Scene01_clone_Camera_0_rgb_00331.jpg",
+      "size": [
+        1242,
+        375
+      ],
+      "seed": 42,
+      "seconds": 4.902,
+      "peak_allocated_vram_mib": 2805.0
+    },
+    {
+      "file_name": "Scene02_clone_Camera_0_rgb_00008.jpg",
+      "size": [
+        1242,
+        375
+      ],
+      "seed": 42,
+      "seconds": 4.98,
+      "peak_allocated_vram_mib": 2806.0
+    },
+    {
+      "file_name": "Scene02_clone_Camera_0_rgb_00029.jpg",
+      "size": [
+        1242,
+        375
+      ],
+      "seed": 42,
+      "seconds": 4.896,
+      "peak_allocated_vram_mib": 2805.0
+    },
+    {
+      "file_name": "Scene02_clone_Camera_0_rgb_00117.jpg",
+      "size": [
+        1242,
+        375
+      ],
+      "seed": 42,
+      "seconds": 4.906,
+      "peak_allocated_vram_mib": 2806.0
+    },
+    {
+      "file_name": "Scene02_clone_Camera_0_rgb_00119.jpg",
+      "size": [
+        1242,
+        375
+      ],
+      "seed": 42,
+      "seconds": 4.904,
+      "peak_allocated_vram_mib": 2805.0
+    },
+    {
+      "file_name": "Scene02_clone_Camera_0_rgb_00122.jpg",
+      "size": [
+        1242,
+        375
+      ],
+      "seed": 42,
+      "seconds": 4.927,
+      "peak_allocated_vram_mib": 2806.0
+    },
+    {
+      "file_name": "Scene02_clone_Camera_0_rgb_00132.jpg",
+      "size": [
+        1242,
+        375
+      ],
+      "seed": 42,
+      "seconds": 4.882,
+      "peak_allocated_vram_mib": 2805.0
+    },
+    {
+      "file_name": "Scene02_clone_Camera_0_rgb_00178.jpg",
+      "size": [
+        1242,
+        375
+      ],
+      "seed": 42,
+      "seconds": 5.015,
+      "peak_allocated_vram_mib": 2806.0
+    },
+    {
+      "file_name": "Scene02_clone_Camera_0_rgb_00218.jpg",
+      "size": [
+        1242,
+        375
+      ],
+      "seed": 42,
+      "seconds": 5.203,
+      "peak_allocated_vram_mib": 2805.0
+    },
+    {
+      "file_name": "Scene06_clone_Camera_0_rgb_00008.jpg",
+      "size": [
+        1242,
+        375
+      ],
+      "seed": 42,
+      "seconds": 5.111,
+      "peak_allocated_vram_mib": 2806.0
+    },
+    {
+      "file_name": "Scene06_clone_Camera_0_rgb_00013.jpg",
+      "size": [
+        1242,
+        375
+      ],
+      "seed": 42,
+      "seconds": 4.945,
+      "peak_allocated_vram_mib": 2805.0
+    },
+    {
+      "file_name": "Scene06_clone_Camera_0_rgb_00029.jpg",
+      "size": [
+        1242,
+        375
+      ],
+      "seed": 42,
+      "seconds": 4.82,
+      "peak_allocated_vram_mib": 2806.0
+    },
+    {
+      "file_name": "Scene06_clone_Camera_0_rgb_00119.jpg",
+      "size": [
+        1242,
+        375
+      ],
+      "seed": 42,
+      "seconds": 4.827,
+      "peak_allocated_vram_mib": 2805.0
+    },
+    {
+      "file_name": "Scene06_clone_Camera_0_rgb_00122.jpg",
+      "size": [
+        1242,
+        375
+      ],
+      "seed": 42,
+      "seconds": 5.074,
+      "peak_allocated_vram_mib": 2806.0
+    },
+    {
+      "file_name": "Scene06_clone_Camera_0_rgb_00178.jpg",
+      "size": [
+        1242,
+        375
+      ],
+      "seed": 42,
+      "seconds": 4.888,
+      "peak_allocated_vram_mib": 2805.0
+    },
+    {
+      "file_name": "Scene06_clone_Camera_0_rgb_00239.jpg",
+      "size": [
+        1242,
+        375
+      ],
+      "seed": 42,
+      "seconds": 4.881,
+      "peak_allocated_vram_mib": 2806.0
+    },
+    {
+      "file_name": "Scene06_clone_Camera_0_rgb_00259.jpg",
+      "size": [
+        1242,
+        375
+      ],
+      "seed": 42,
+      "seconds": 4.977,
+      "peak_allocated_vram_mib": 2805.0
+    },
+    {
+      "file_name": "Scene18_clone_Camera_0_rgb_00008.jpg",
+      "size": [
+        1242,
+        375
+      ],
+      "seed": 42,
+      "seconds": 4.901,
+      "peak_allocated_vram_mib": 2806.0
+    },
+    {
+      "file_name": "Scene18_clone_Camera_0_rgb_00119.jpg",
+      "size": [
+        1242,
+        375
+      ],
+      "seed": 42,
+      "seconds": 4.816,
+      "peak_allocated_vram_mib": 2805.0
+    },
+    {
+      "file_name": "Scene18_clone_Camera_0_rgb_00122.jpg",
+      "size": [
+        1242,
+        375
+      ],
+      "seed": 42,
+      "seconds": 4.925,
+      "peak_allocated_vram_mib": 2806.0
+    },
+    {
+      "file_name": "Scene18_clone_Camera_0_rgb_00178.jpg",
+      "size": [
+        1242,
+        375
+      ],
+      "seed": 42,
+      "seconds": 4.909,
+      "peak_allocated_vram_mib": 2805.0
+    },
+    {
+      "file_name": "Scene18_clone_Camera_0_rgb_00239.jpg",
+      "size": [
+        1242,
+        375
+      ],
+      "seed": 42,
+      "seconds": 4.866,
+      "peak_allocated_vram_mib": 2806.0
+    },
+    {
+      "file_name": "Scene18_clone_Camera_0_rgb_00259.jpg",
+      "size": [
+        1242,
+        375
+      ],
+      "seed": 42,
+      "seconds": 4.909,
+      "peak_allocated_vram_mib": 2805.0
+    },
+    {
+      "file_name": "Scene18_clone_Camera_0_rgb_00285.jpg",
+      "size": [
+        1242,
+        375
+      ],
+      "seed": 42,
+      "seconds": 4.903,
+      "peak_allocated_vram_mib": 2806.0
+    },
+    {
+      "file_name": "Scene18_clone_Camera_0_rgb_00331.jpg",
+      "size": [
+        1242,
+        375
+      ],
+      "seed": 42,
+      "seconds": 4.917,
+      "peak_allocated_vram_mib": 2805.0
+    },
+    {
+      "file_name": "Scene20_clone_Camera_0_rgb_00008.jpg",
+      "size": [
+        1242,
+        375
+      ],
+      "seed": 42,
+      "seconds": 4.889,
+      "peak_allocated_vram_mib": 2806.0
+    },
+    {
+      "file_name": "Scene20_clone_Camera_0_rgb_00119.jpg",
+      "size": [
+        1242,
+        375
+      ],
+      "seed": 42,
+      "seconds": 5.004,
+      "peak_allocated_vram_mib": 2805.0
+    },
+    {
+      "file_name": "Scene20_clone_Camera_0_rgb_00122.jpg",
+      "size": [
+        1242,
+        375
+      ],
+      "seed": 42,
+      "seconds": 4.971,
+      "peak_allocated_vram_mib": 2806.0
+    },
+    {
+      "file_name": "Scene20_clone_Camera_0_rgb_00178.jpg",
+      "size": [
+        1242,
+        375
+      ],
+      "seed": 42,
+      "seconds": 4.952,
+      "peak_allocated_vram_mib": 2805.0
+    },
+    {
+      "file_name": "Scene20_clone_Camera_0_rgb_00259.jpg",
+      "size": [
+        1242,
+        375
+      ],
+      "seed": 42,
+      "seconds": 5.015,
+      "peak_allocated_vram_mib": 2806.0
+    },
+    {
+      "file_name": "Scene20_clone_Camera_0_rgb_00331.jpg",
+      "size": [
+        1242,
+        375
+      ],
+      "seed": 42,
+      "seconds": 4.936,
+      "peak_allocated_vram_mib": 2805.0
+    },
+    {
+      "file_name": "Scene20_clone_Camera_0_rgb_00711.jpg",
+      "size": [
+        1242,
+        375
+      ],
+      "seed": 42,
+      "seconds": 4.947,
+      "peak_allocated_vram_mib": 2806.0
+    },
+    {
+      "file_name": "Scene20_clone_Camera_0_rgb_00790.jpg",
+      "size": [
+        1242,
+        375
+      ],
+      "seed": 42,
+      "seconds": 4.976,
+      "peak_allocated_vram_mib": 2805.0
+    }
+  ]
+}

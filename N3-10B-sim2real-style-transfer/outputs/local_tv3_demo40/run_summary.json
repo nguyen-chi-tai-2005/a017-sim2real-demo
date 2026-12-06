@@ -1,0 +1,16 @@
+{
+  "expected": 40,
+  "completed": 40,
+  "missing": [],
+  "all_images_decodable": true,
+  "names_and_dimensions_match": true,
+  "input_hashes_match_tv3": true,
+  "total_image_processing_seconds": 219.466,
+  "mean_seconds": 5.487,
+  "median_seconds": 4.941,
+  "peak_allocated_vram_mib": 2814.0,
+  "timing_note": "Includes per-image processing and save; excludes imports/model load. First image includes warmup.",
+  "method": "SD1.5 + ControlNet Canny pretrained; no fine-tuning or BBox blending",
+  "evaluation_note": "No mAP or semantic label-preservation evaluation performed.",
+  "output_layout": "Images directly in this directory; COCO source file_name images/foo maps to foo here."
+}

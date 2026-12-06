@@ -1,0 +1,91 @@
+{
+  "source_image": "Scene01_clone_Camera_0_rgb_00008.jpg",
+  "split": "train",
+  "baseline_settings": {
+    "prompt": "dashcam photograph of urban street driving scene, realistic asphalt texture, natural daylight, automotive camera sensor, sharp vehicles and traffic signs, BDD100K style",
+    "negative_prompt": "cartoon, CGI, video game, 3d render, blurry, deformed cars, distorted traffic signs, artifacts",
+    "strength": 0.4,
+    "controlnet_scale": 0.85,
+    "seed": 42,
+    "steps": 20,
+    "protect_small": false
+  },
+  "variants": [
+    {
+      "variant": "prompt_only",
+      "changed": [
+        "prompt"
+      ],
+      "settings": {
+        "prompt": "RAW dashcam photograph of a real street in daylight, natural camera exposure, weathered asphalt with fine grain, realistic concrete walls, subtle tire wear, natural reflections on car windows and painted metal, documentary photography",
+        "negative_prompt": "cartoon, CGI, video game, 3d render, blurry, deformed cars, distorted traffic signs, artifacts",
+        "strength": 0.4,
+        "controlnet_scale": 0.85,
+        "seed": 42,
+        "steps": 20,
+        "protect_small": false
+      },
+      "measurement": {
+        "file_name": "Scene01_clone_Camera_0_rgb_00008.jpg",
+        "size": [
+          1242,
+          375
+        ],
+        "seed": 42,
+        "seconds": 14.738,
+        "peak_allocated_vram_mib": 2814.0
+      }
+    },
+    {
+      "variant": "strength_055",
+      "changed": [
+        "strength"
+      ],
+      "settings": {
+        "prompt": "dashcam photograph of urban street driving scene, realistic asphalt texture, natural daylight, automotive camera sensor, sharp vehicles and traffic signs, BDD100K style",
+        "negative_prompt": "cartoon, CGI, video game, 3d render, blurry, deformed cars, distorted traffic signs, artifacts",
+        "strength": 0.55,
+        "controlnet_scale": 0.85,
+        "seed": 42,
+        "steps": 20,
+        "protect_small": false
+      },
+      "measurement": {
+        "file_name": "Scene01_clone_Camera_0_rgb_00008.jpg",
+        "size": [
+          1242,
+          375
+        ],
+        "seed": 42,
+        "seconds": 14.767,
+        "peak_allocated_vram_mib": 2814.0
+      }
+    },
+    {
+      "variant": "controlnet_065",
+      "changed": [
+        "controlnet_scale"
+      ],
+      "settings": {
+        "prompt": "dashcam photograph of urban street driving scene, realistic asphalt texture, natural daylight, automotive camera sensor, sharp vehicles and traffic signs, BDD100K style",
+        "negative_prompt": "cartoon, CGI, video game, 3d render, blurry, deformed cars, distorted traffic signs, artifacts",
+        "strength": 0.4,
+        "controlnet_scale": 0.65,
+        "seed": 42,
+        "steps": 20,
+        "protect_small": false
+      },
+      "measurement": {
+        "file_name": "Scene01_clone_Camera_0_rgb_00008.jpg",
+        "size": [
+          1242,
+          375
+        ],
+        "seed": 42,
+        "seconds": 10.071,
+        "peak_allocated_vram_mib": 2814.0
+      }
+    }
+  ],
+  "note": "Single training image; subjective inspection only, no mAP or label-preservation validation."
+}

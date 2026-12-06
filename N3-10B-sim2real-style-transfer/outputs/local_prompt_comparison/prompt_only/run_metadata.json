@@ -1,0 +1,36 @@
+{
+  "sd_model_id": "runwayml/stable-diffusion-v1-5",
+  "controlnet_id": "lllyasviel/sd-controlnet-canny",
+  "lora_weights": null,
+  "prompt": "RAW dashcam photograph of a real street in daylight, natural camera exposure, weathered asphalt with fine grain, realistic concrete walls, subtle tire wear, natural reflections on car windows and painted metal, documentary photography",
+  "negative_prompt": "cartoon, CGI, video game, 3d render, blurry, deformed cars, distorted traffic signs, artifacts",
+  "seed": 42,
+  "strength": 0.4,
+  "controlnet_scale": 0.85,
+  "steps": 20,
+  "protect_small": false,
+  "low_vram": true,
+  "torch_version": "2.15.0+cu132",
+  "device": "cuda",
+  "library_versions": {
+    "diffusers": "0.39.0",
+    "transformers": "4.57.6",
+    "accelerate": "1.16.0",
+    "Pillow": "12.3.0"
+  },
+  "sd_variant": "fp16",
+  "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU",
+  "gpu_total_vram_mib": 6140.5,
+  "images": [
+    {
+      "file_name": "Scene01_clone_Camera_0_rgb_00008.jpg",
+      "size": [
+        1242,
+        375
+      ],
+      "seed": 42,
+      "seconds": 14.738,
+      "peak_allocated_vram_mib": 2814.0
+    }
+  ]
+}

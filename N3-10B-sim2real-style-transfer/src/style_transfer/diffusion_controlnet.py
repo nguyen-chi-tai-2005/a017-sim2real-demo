@@ -8,6 +8,8 @@ from __future__ import annotations
 
 import argparse
 import json
+import time
+from importlib.metadata import version
 from pathlib import Path
 from typing import Any
 
@@ -42,24 +44,65 @@ def run_controlnet_img2img_batch(
     strength: float = 0.40,
     controlnet_scale: float = 0.85,
     steps: int = 20,
-    protect_small: bool = True,
+    protect_small: bool = False,
     device: str = "cuda",
+    seed: int = 42,
+    low_vram: bool = False,
+    max_images: int | None = None,
+    prompt: str = DEFAULT_PROMPT,
+    negative_prompt: str = DEFAULT_NEG_PROMPT,
+    sd_variant: str | None = "fp16",
+    vae_model_id: str | None = None,
+    sd_revision: str | None = None,
+    vae_revision: str | None = None,
 ) -> None:
     import torch
-    from diffusers import ControlNetModel, StableDiffusionControlNetImg2ImgPipeline, UniPCMultistepScheduler
+    from diffusers import (
+        AutoencoderKL,
+        ControlNetModel,
+        StableDiffusionControlNetImg2ImgPipeline,
+        UniPCMultistepScheduler,
+    )
 
-    dtype = torch.float16 if device == "cuda" else torch.float32
+    sim_files = sorted(
+        p for p in Path(sim_dir).iterdir() if p.suffix.lower() in {".jpg", ".jpeg", ".png"}
+    )
+    if max_images is not None:
+        if max_images < 1:
+            raise ValueError("max_images must be positive")
+        sim_files = sim_files[:max_images]
+    if not sim_files:
+        raise ValueError(f"No input images in {sim_dir}")
+    if protect_small and not coco_gt_path:
+        raise ValueError("--protect-small requires --coco-gt")
+    is_cuda = torch.device(device).type == "cuda"
+    if is_cuda and not torch.cuda.is_available():
+        raise RuntimeError("CUDA is unavailable in this Python environment")
+    dtype = torch.float16 if is_cuda else torch.float32
     controlnet = ControlNetModel.from_pretrained(controlnet_id, torch_dtype=dtype)
+    extra_components = {}
+    if vae_model_id:
+        extra_components["vae"] = AutoencoderKL.from_pretrained(
+            vae_model_id, revision=vae_revision, torch_dtype=dtype, use_safetensors=True
+        )
     pipe = StableDiffusionControlNetImg2ImgPipeline.from_pretrained(
         sd_model_id,
+        revision=sd_revision,
         controlnet=controlnet,
         torch_dtype=dtype,
+        variant=sd_variant if is_cuda else None,
         safety_checker=None,
-    ).to(device)
+        **extra_components,
+    )
     pipe.scheduler = UniPCMultistepScheduler.from_config(pipe.scheduler.config)
 
     if lora_weights:
         pipe.load_lora_weights(lora_weights)
+    if low_vram and is_cuda:
+        pipe.enable_model_cpu_offload(device=device)
+        pipe.vae.enable_slicing()
+    else:
+        pipe.to(device)
 
     anns_by_filename: dict[str, list[dict[str, Any]]] = {}
     if coco_gt_path:
@@ -73,23 +116,52 @@ def run_controlnet_img2img_batch(
 
     out_path = Path(out_dir)
     out_path.mkdir(parents=True, exist_ok=True)
-    sim_files = sorted(
-        p for p in Path(sim_dir).iterdir() if p.suffix.lower() in {".jpg", ".jpeg", ".png"}
-    )
-
+    metadata = {
+        "sd_model_id": sd_model_id,
+        "controlnet_id": controlnet_id,
+        "lora_weights": lora_weights,
+        "prompt": prompt,
+        "negative_prompt": negative_prompt,
+        "seed": seed,
+        "strength": strength,
+        "controlnet_scale": controlnet_scale,
+        "steps": steps,
+        "protect_small": protect_small,
+        "low_vram": low_vram,
+        "torch_version": torch.__version__,
+        "device": device,
+        "library_versions": {
+            name: version(name) for name in ("diffusers", "transformers", "accelerate", "Pillow")
+        },
+        "sd_variant": sd_variant if is_cuda else None,
+        "sd_revision": sd_revision,
+        "vae_model_id": vae_model_id,
+        "vae_revision": vae_revision,
+        "gpu": torch.cuda.get_device_name(device) if is_cuda else None,
+        "gpu_total_vram_mib": round(
+            torch.cuda.get_device_properties(device).total_memory / 2**20, 1
+        )
+        if is_cuda
+        else None,
+        "images": [],
+    }
     for img_path in sim_files:
         orig_pil = Image.open(img_path).convert("RGB")
         orig_np = np.asarray(orig_pil)
         cond_pil = extract_canny_condition(orig_np)
-
+        if is_cuda:
+            torch.cuda.synchronize(device)
+            torch.cuda.reset_peak_memory_stats(device)
+        started = time.perf_counter()
         result_pil = pipe(
-            prompt=DEFAULT_PROMPT,
-            negative_prompt=DEFAULT_NEG_PROMPT,
+            prompt=prompt,
+            negative_prompt=negative_prompt,
             image=orig_pil,
             control_image=cond_pil,
             strength=strength,
             controlnet_conditioning_scale=controlnet_scale,
             num_inference_steps=steps,
+            generator=torch.Generator(device="cpu").manual_seed(seed),
         ).images[0]
 
         stylized_np = np.asarray(result_pil.resize(orig_pil.size, Image.Resampling.LANCZOS))
@@ -98,16 +170,53 @@ def run_controlnet_img2img_batch(
                 orig_np, stylized_np, anns_by_filename[img_path.name]
             )
         Image.fromarray(stylized_np).save(out_path / img_path.name)
+        if is_cuda:
+            torch.cuda.synchronize(device)
+        record = {
+            "file_name": img_path.name,
+            "size": list(orig_pil.size),
+            "seed": seed,
+            "seconds": round(time.perf_counter() - started, 3),
+            "peak_allocated_vram_mib": round(torch.cuda.max_memory_allocated(device) / 2**20, 1)
+            if is_cuda
+            else None,
+        }
+        metadata["images"].append(record)
+        (out_path / "run_metadata.json").write_text(
+            json.dumps(metadata, indent=2, ensure_ascii=False), encoding="utf-8"
+        )
+        print(json.dumps(record), flush=True)
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Run ControlNet + SD img2img Sim2Real translation.")
+    parser = argparse.ArgumentParser(
+        description="Run ControlNet + SD img2img Sim2Real translation."
+    )
     parser.add_argument("--sim-dir", required=True)
     parser.add_argument("--out-dir", required=True)
-    parser.add_argument("--coco-gt", default=None, help="Optional Sim COCO GT JSON to protect small objects.")
-    parser.add_argument("--strength", type=float, default=0.40, help="Denoising strength t0 in (0, 1).")
+    parser.add_argument(
+        "--coco-gt", default=None, help="Optional Sim COCO GT JSON to protect small objects."
+    )
+    parser.add_argument(
+        "--strength", type=float, default=0.40, help="Denoising strength t0 in (0, 1)."
+    )
     parser.add_argument("--lora-weights", default=None, help="Optional BDD100K LoRA checkpoint.")
     parser.add_argument("--device", default="cuda")
+    parser.add_argument("--seed", type=int, default=42)
+    parser.add_argument("--steps", type=int, default=20)
+    parser.add_argument("--prompt", default=DEFAULT_PROMPT)
+    parser.add_argument("--negative-prompt", default=DEFAULT_NEG_PROMPT)
+    parser.add_argument("--controlnet-scale", type=float, default=0.85)
+    parser.add_argument("--sd-model-id", default="runwayml/stable-diffusion-v1-5")
+    parser.add_argument("--sd-variant", default="fp16", help="Weight variant, or 'none'.")
+    parser.add_argument("--vae-model-id", default=None)
+    parser.add_argument("--sd-revision", default=None)
+    parser.add_argument("--vae-revision", default=None)
+    parser.add_argument("--low-vram", action="store_true", help="Offload model components to CPU.")
+    parser.add_argument("--max-images", type=int, default=None)
+    parser.add_argument(
+        "--protect-small", action="store_true", help="Enable optional BBox blending."
+    )
     args = parser.parse_args()
 
     run_controlnet_img2img_batch(
@@ -117,6 +226,19 @@ def main() -> None:
         lora_weights=args.lora_weights,
         strength=args.strength,
         device=args.device,
+        seed=args.seed,
+        steps=args.steps,
+        low_vram=args.low_vram,
+        max_images=args.max_images,
+        protect_small=args.protect_small,
+        prompt=args.prompt,
+        negative_prompt=args.negative_prompt,
+        controlnet_scale=args.controlnet_scale,
+        sd_model_id=args.sd_model_id,
+        sd_variant=None if args.sd_variant.lower() == "none" else args.sd_variant,
+        vae_model_id=args.vae_model_id,
+        sd_revision=args.sd_revision,
+        vae_revision=args.vae_revision,
     )
 
 

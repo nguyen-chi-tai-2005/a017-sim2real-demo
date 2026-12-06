@@ -1,0 +1,362 @@
+[
+  {
+    "file_name": "Scene01_clone_Camera_0_rgb_00008.jpg",
+    "source_file_name": "images/Scene01_clone_Camera_0_rgb_00008.jpg",
+    "image_id": 100008,
+    "scene": "Scene01",
+    "split": "train",
+    "input_sha256": "46d7f358cbb765681959be00bb1327b84b5eb2b878ec547be64448514027bf9f",
+    "output_sha256": "5a797a69a22d7864f6dbf2e2a333d0952c284e1bea8f90f776ed31526c05b503"
+  },
+  {
+    "file_name": "Scene01_clone_Camera_0_rgb_00013.jpg",
+    "source_file_name": "images/Scene01_clone_Camera_0_rgb_00013.jpg",
+    "image_id": 100013,
+    "scene": "Scene01",
+    "split": "train",
+    "input_sha256": "1ad92c7d74a7d116e905a6986639d3d9317e9546cf135453ee5260a3941121a2",
+    "output_sha256": "f943bc89594e50c25738cde576acff6ad520211c47a4fa3235f52958af17711c"
+  },
+  {
+    "file_name": "Scene01_clone_Camera_0_rgb_00119.jpg",
+    "source_file_name": "images/Scene01_clone_Camera_0_rgb_00119.jpg",
+    "image_id": 100119,
+    "scene": "Scene01",
+    "split": "train",
+    "input_sha256": "884bcfab326bfa01b063ad92d750ff35e4c87f16aa0e06193ae4cd1b53226b45",
+    "output_sha256": "9978388ca098b55a7587128a6400349bebf36ea90d804fb234a38e29d86bb121"
+  },
+  {
+    "file_name": "Scene01_clone_Camera_0_rgb_00122.jpg",
+    "source_file_name": "images/Scene01_clone_Camera_0_rgb_00122.jpg",
+    "image_id": 100122,
+    "scene": "Scene01",
+    "split": "train",
+    "input_sha256": "508bc387994e01e78ea9488120ba2673261e224dc40b85c0c755fab24b05b644",
+    "output_sha256": "2bb2eea61dc42f6a3258f05c524c877e1502b492099673800c4c8dd8d9ec1257"
+  },
+  {
+    "file_name": "Scene01_clone_Camera_0_rgb_00178.jpg",
+    "source_file_name": "images/Scene01_clone_Camera_0_rgb_00178.jpg",
+    "image_id": 100178,
+    "scene": "Scene01",
+    "split": "train",
+    "input_sha256": "15b2159b5adf1c7cf90a85bd5897c07f103eadcfeaa176c8b7a845b7a5c3dbb3",
+    "output_sha256": "71e7b6a22e1db974985d813a76bf563e2413155b288d388ea9d5ddbd8337eeab"
+  },
+  {
+    "file_name": "Scene01_clone_Camera_0_rgb_00259.jpg",
+    "source_file_name": "images/Scene01_clone_Camera_0_rgb_00259.jpg",
+    "image_id": 100259,
+    "scene": "Scene01",
+    "split": "train",
+    "input_sha256": "e4114a993c025ac71519fe583991f2d2c5d1141b1cb4991070be778efe3ddb1c",
+    "output_sha256": "bf97e47aa74a998335d3d409306dea405b23d232e0eeb72911027a9dddc1dbe2"
+  },
+  {
+    "file_name": "Scene01_clone_Camera_0_rgb_00285.jpg",
+    "source_file_name": "images/Scene01_clone_Camera_0_rgb_00285.jpg",
+    "image_id": 100285,
+    "scene": "Scene01",
+    "split": "train",
+    "input_sha256": "09bf8afa2c40274d6071d36c16996c2128ae538bddbe484c3466d8ff27f90c59",
+    "output_sha256": "9e52fa9022f377bccdf4e6d6e3ba7f3843b0b9da634e122c9cda44b5479b2980"
+  },
+  {
+    "file_name": "Scene01_clone_Camera_0_rgb_00331.jpg",
+    "source_file_name": "images/Scene01_clone_Camera_0_rgb_00331.jpg",
+    "image_id": 100331,
+    "scene": "Scene01",
+    "split": "train",
+    "input_sha256": "fe2ab3d90448dc80b2822c005fd3068f2444f024fac4cb6df2c9946434ddccbf",
+    "output_sha256": "22e40d9a44e71cff45dc6d286b872f185fdfba9c79efb161b9f301c07ac451fb"
+  },
+  {
+    "file_name": "Scene02_clone_Camera_0_rgb_00008.jpg",
+    "source_file_name": "images/Scene02_clone_Camera_0_rgb_00008.jpg",
+    "image_id": 200008,
+    "scene": "Scene02",
+    "split": "train",
+    "input_sha256": "7b01d7aca1e996543c6f050e9ccb465a70cea46201cd70957ad7241bd42e3e5c",
+    "output_sha256": "18f9cbb5a90b1074010c0c2ce57fe736deff8f1429e8754849fceae5c13cfd3d"
+  },
+  {
+    "file_name": "Scene02_clone_Camera_0_rgb_00029.jpg",
+    "source_file_name": "images/Scene02_clone_Camera_0_rgb_00029.jpg",
+    "image_id": 200029,
+    "scene": "Scene02",
+    "split": "train",
+    "input_sha256": "44aca257321456e9aea7fc0f0b4b548eddd92930cd78af59d38e845e12210850",
+    "output_sha256": "e79d569e926bcac1625012d4ff63837aec3b4ac1057ee03290a62c13d72830c1"
+  },
+  {
+    "file_name": "Scene02_clone_Camera_0_rgb_00117.jpg",
+    "source_file_name": "images/Scene02_clone_Camera_0_rgb_00117.jpg",
+    "image_id": 200117,
+    "scene": "Scene02",
+    "split": "train",
+    "input_sha256": "19f98b04e7197fbafa94adb49b6b05c06bbb177125a0e0865241c79d57593c02",
+    "output_sha256": "44f7002aac2f1ba1153ff4bc11b47c2b900e0733e6c221477cca1c83c6ea1153"
+  },
+  {
+    "file_name": "Scene02_clone_Camera_0_rgb_00119.jpg",
+    "source_file_name": "images/Scene02_clone_Camera_0_rgb_00119.jpg",
+    "image_id": 200119,
+    "scene": "Scene02",
+    "split": "train",
+    "input_sha256": "3061a5752169624a62e33023e73ccac021d99c04d288deb5e78f2489efe0ceb8",
+    "output_sha256": "2b675372ee66e03be7d6ed718bba8c8c31323129a4abf669b7a4de4a40ace6aa"
+  },
+  {
+    "file_name": "Scene02_clone_Camera_0_rgb_00122.jpg",
+    "source_file_name": "images/Scene02_clone_Camera_0_rgb_00122.jpg",
+    "image_id": 200122,
+    "scene": "Scene02",
+    "split": "train",
+    "input_sha256": "594f6ccdd05edfca592fcfe23e780fdc5e25b5ef7902315411bd90e53fa093d5",
+    "output_sha256": "807acd3631163849f02f64171ded74ed85a2e4a008006bd539dc74478f6c7610"
+  },
+  {
+    "file_name": "Scene02_clone_Camera_0_rgb_00132.jpg",
+    "source_file_name": "images/Scene02_clone_Camera_0_rgb_00132.jpg",
+    "image_id": 200132,
+    "scene": "Scene02",
+    "split": "train",
+    "input_sha256": "a36c2c2e3997a54cd1a0d2961bc2d7587c4d76b7676e5313c2c1f1e384d6c51a",
+    "output_sha256": "77a396e36b4ebbfdcc5e7130764a3a3f57091d4f24d443aa53a1bf472359bcd5"
+  },
+  {
+    "file_name": "Scene02_clone_Camera_0_rgb_00178.jpg",
+    "source_file_name": "images/Scene02_clone_Camera_0_rgb_00178.jpg",
+    "image_id": 200178,
+    "scene": "Scene02",
+    "split": "train",
+    "input_sha256": "860b360b4869a31bd5ae56f3e57c7c1f162bd6478fcb76f450644338ee3f8da8",
+    "output_sha256": "6aa7e7f537188d89bfc5c7bea05cb9f1abd586b4baa6938641f7b2efaa9c534b"
+  },
+  {
+    "file_name": "Scene02_clone_Camera_0_rgb_00218.jpg",
+    "source_file_name": "images/Scene02_clone_Camera_0_rgb_00218.jpg",
+    "image_id": 200218,
+    "scene": "Scene02",
+    "split": "train",
+    "input_sha256": "fc0cdfc33ae588ae51f55977a46e93b9e458dc2d6baed97fbd3086ebe977096b",
+    "output_sha256": "f59dbb0d120fe14d8dad6d2c5bd92c04a702005cfa37180206cbc33658aa4715"
+  },
+  {
+    "file_name": "Scene06_clone_Camera_0_rgb_00008.jpg",
+    "source_file_name": "images/Scene06_clone_Camera_0_rgb_00008.jpg",
+    "image_id": 300008,
+    "scene": "Scene06",
+    "split": "train",
+    "input_sha256": "6fea5384246b65d3a8790f296cd046970332704eb597746d82ceb3e056d353d1",
+    "output_sha256": "4519f51b9d63b27080d2ee86bf689e587a336c575b732e37b4ee3278ebf3fea7"
+  },
+  {
+    "file_name": "Scene06_clone_Camera_0_rgb_00013.jpg",
+    "source_file_name": "images/Scene06_clone_Camera_0_rgb_00013.jpg",
+    "image_id": 300013,
+    "scene": "Scene06",
+    "split": "train",
+    "input_sha256": "8c9ef64de0d0cef65b2a8ff4590f26aba22e0b5d437b833c70bb06cc2746691f",
+    "output_sha256": "f51dfafdf92339d05b48197445ab016dbc099d567977decb7c10c11f0663ae60"
+  },
+  {
+    "file_name": "Scene06_clone_Camera_0_rgb_00029.jpg",
+    "source_file_name": "images/Scene06_clone_Camera_0_rgb_00029.jpg",
+    "image_id": 300029,
+    "scene": "Scene06",
+    "split": "train",
+    "input_sha256": "b79df5f2151f858a0d71c1aff7344947e53f1a2f5f0190d645e43a1bc014a70c",
+    "output_sha256": "8d34aed8e425a379e0630210435fec5209780ea6364e089536fe8669018f43b9"
+  },
+  {
+    "file_name": "Scene06_clone_Camera_0_rgb_00119.jpg",
+    "source_file_name": "images/Scene06_clone_Camera_0_rgb_00119.jpg",
+    "image_id": 300119,
+    "scene": "Scene06",
+    "split": "train",
+    "input_sha256": "a7a48f7d0fcf216b3a4ec8cf6651202d96c10dc0769114c460fa06828c302b2c",
+    "output_sha256": "0a95e89db9993d2fcf3ef8f8e23c191742263df8e0d182822b1f4b2240ed6f1f"
+  },
+  {
+    "file_name": "Scene06_clone_Camera_0_rgb_00122.jpg",
+    "source_file_name": "images/Scene06_clone_Camera_0_rgb_00122.jpg",
+    "image_id": 300122,
+    "scene": "Scene06",
+    "split": "train",
+    "input_sha256": "fa8b1e76a55f34a7eca909164516ded2dcef169bae9cbe3c97ab4d17fd5b1f76",
+    "output_sha256": "b5e4727f6e0a36a6416fe52bc6cb8dcd8039e637ccd0fa4739625895a8566f62"
+  },
+  {
+    "file_name": "Scene06_clone_Camera_0_rgb_00178.jpg",
+    "source_file_name": "images/Scene06_clone_Camera_0_rgb_00178.jpg",
+    "image_id": 300178,
+    "scene": "Scene06",
+    "split": "train",
+    "input_sha256": "0b7dcda97c2b5400f3b2dc177924afa7e1f0f25f17b8b609af3ad21b0921916a",
+    "output_sha256": "36e5a62b76c8727b89a4e6ea7a25c0e841b4dbd27310e43c10ee2925fce589e5"
+  },
+  {
+    "file_name": "Scene06_clone_Camera_0_rgb_00239.jpg",
+    "source_file_name": "images/Scene06_clone_Camera_0_rgb_00239.jpg",
+    "image_id": 300239,
+    "scene": "Scene06",
+    "split": "train",
+    "input_sha256": "3f2ee49301c7ca7363fb8523e7487c609b2e71a93f3929655a3988aa29c599ef",
+    "output_sha256": "b881114e00be24ffbe60fcf55ee4f74f3f030433b5bf02bb349d2d3e4748c356"
+  },
+  {
+    "file_name": "Scene06_clone_Camera_0_rgb_00259.jpg",
+    "source_file_name": "images/Scene06_clone_Camera_0_rgb_00259.jpg",
+    "image_id": 300259,
+    "scene": "Scene06",
+    "split": "train",
+    "input_sha256": "f0cd5f8c932e9889078236e3b19af64c779c3327baffb78f4b26166d6187db14",
+    "output_sha256": "a42adee34b2312c9c2d0e51e14ec39ab67f22d336d070979f350eed1fce3de95"
+  },
+  {
+    "file_name": "Scene18_clone_Camera_0_rgb_00008.jpg",
+    "source_file_name": "images/Scene18_clone_Camera_0_rgb_00008.jpg",
+    "image_id": 400008,
+    "scene": "Scene18",
+    "split": "val",
+    "input_sha256": "85feafca4b61e578439cbd94f8b9334e0faff81a3e5a01761680713fb534f945",
+    "output_sha256": "85fe15a606435e3ab158dcaf5e34271c4a1cf299d1e0f41f51bee3dec32cbcaf"
+  },
+  {
+    "file_name": "Scene18_clone_Camera_0_rgb_00119.jpg",
+    "source_file_name": "images/Scene18_clone_Camera_0_rgb_00119.jpg",
+    "image_id": 400119,
+    "scene": "Scene18",
+    "split": "val",
+    "input_sha256": "eff2f74d4625356cb3c754585a98503bab1ced0433b9f24faccfc96c6d4f3558",
+    "output_sha256": "1c68abf789e3b0531d1e3af886a690fa722afcc56ea8a22fe4e8ad1089639aab"
+  },
+  {
+    "file_name": "Scene18_clone_Camera_0_rgb_00122.jpg",
+    "source_file_name": "images/Scene18_clone_Camera_0_rgb_00122.jpg",
+    "image_id": 400122,
+    "scene": "Scene18",
+    "split": "val",
+    "input_sha256": "030542c10e886810ccebab66c2e5a8b73a11b4515389f9296b4e96ad56849fa4",
+    "output_sha256": "f3aa4573e09360c2d0f83ab2bc1f1e5cc0659025d9e94342f056d83edc103052"
+  },
+  {
+    "file_name": "Scene18_clone_Camera_0_rgb_00178.jpg",
+    "source_file_name": "images/Scene18_clone_Camera_0_rgb_00178.jpg",
+    "image_id": 400178,
+    "scene": "Scene18",
+    "split": "val",
+    "input_sha256": "11ce55845e380cee44ae8e4c56cfb57d71c99a5a28d28552e656e078613b5385",
+    "output_sha256": "74f16031409d30f995c3876c28e62159f5505f3be36640ebf27d98123f85c055"
+  },
+  {
+    "file_name": "Scene18_clone_Camera_0_rgb_00239.jpg",
+    "source_file_name": "images/Scene18_clone_Camera_0_rgb_00239.jpg",
+    "image_id": 400239,
+    "scene": "Scene18",
+    "split": "val",
+    "input_sha256": "9f3b95faa0947917d4a59060e612a9999f05e6764e34bcb0b17dd5dd2e1f62df",
+    "output_sha256": "1ffacf3e3563b65475455014eb91541b59e0584678ed77bd232704d07141261c"
+  },
+  {
+    "file_name": "Scene18_clone_Camera_0_rgb_00259.jpg",
+    "source_file_name": "images/Scene18_clone_Camera_0_rgb_00259.jpg",
+    "image_id": 400259,
+    "scene": "Scene18",
+    "split": "val",
+    "input_sha256": "de91f1efe5d83af2689d7cd3a57bd0374843148d88558cf79ae19a3649b38921",
+    "output_sha256": "f3a021e953937f77cb067d926ccc0bb180e3ad5d8f520ad8f1203d87cd1a7190"
+  },
+  {
+    "file_name": "Scene18_clone_Camera_0_rgb_00285.jpg",
+    "source_file_name": "images/Scene18_clone_Camera_0_rgb_00285.jpg",
+    "image_id": 400285,
+    "scene": "Scene18",
+    "split": "val",
+    "input_sha256": "83b955c5caf0ae0728f2b9ff6cf6f2a8c0caebf5d6c0ef77ce1e55aaa9b6c856",
+    "output_sha256": "21dafa38910e520279f603b0ef2bdfb278cf0e060d60a3cfc5ed9a22fe03ca6a"
+  },
+  {
+    "file_name": "Scene18_clone_Camera_0_rgb_00331.jpg",
+    "source_file_name": "images/Scene18_clone_Camera_0_rgb_00331.jpg",
+    "image_id": 400331,
+    "scene": "Scene18",
+    "split": "val",
+    "input_sha256": "6a2e620472b647a4418273337476f92af202c93677938a5eae48bb92fe27ec47",
+    "output_sha256": "baa191a91e8f1cd41f703afbf9997cfd27713caf553de06989a9abf2abad326a"
+  },
+  {
+    "file_name": "Scene20_clone_Camera_0_rgb_00008.jpg",
+    "source_file_name": "images/Scene20_clone_Camera_0_rgb_00008.jpg",
+    "image_id": 500008,
+    "scene": "Scene20",
+    "split": "test",
+    "input_sha256": "9485e0d9cf67d989ac7a9dffa98e4d6b9ccffc9f18b88493477539fedeb3fe7e",
+    "output_sha256": "4d1a65cb339aa5de0c3addfa1cc365dae184b62da8f3300de91c1c9f8684be13"
+  },
+  {
+    "file_name": "Scene20_clone_Camera_0_rgb_00119.jpg",
+    "source_file_name": "images/Scene20_clone_Camera_0_rgb_00119.jpg",
+    "image_id": 500119,
+    "scene": "Scene20",
+    "split": "test",
+    "input_sha256": "1cdf1e55b6011209838065d90738ec92d11582244fc642348b93029f537dfc6a",
+    "output_sha256": "88139e7428865989966c5240ec937f474523be0331341d28ff7141a03af99ee2"
+  },
+  {
+    "file_name": "Scene20_clone_Camera_0_rgb_00122.jpg",
+    "source_file_name": "images/Scene20_clone_Camera_0_rgb_00122.jpg",
+    "image_id": 500122,
+    "scene": "Scene20",
+    "split": "test",
+    "input_sha256": "6907e591d1cc661b1cf3b9b8d1e0b1faeeefdfad2fde7a9542c303ae10dd3d5e",
+    "output_sha256": "086627503f474cb9f5bf352755e69f2fd39b3349dd1416e0dd38ba2e99aebe33"
+  },
+  {
+    "file_name": "Scene20_clone_Camera_0_rgb_00178.jpg",
+    "source_file_name": "images/Scene20_clone_Camera_0_rgb_00178.jpg",
+    "image_id": 500178,
+    "scene": "Scene20",
+    "split": "test",
+    "input_sha256": "a96c45e277f46e9894822e260207a81e36251d70b4bba43ac79124608db9835d",
+    "output_sha256": "daee9e6214af2485f084b15694da46ccaab84949acad1d2e6f69d7cb5691fe83"
+  },
+  {
+    "file_name": "Scene20_clone_Camera_0_rgb_00259.jpg",
+    "source_file_name": "images/Scene20_clone_Camera_0_rgb_00259.jpg",
+    "image_id": 500259,
+    "scene": "Scene20",
+    "split": "test",
+    "input_sha256": "a4b45fbec0339b98f7cd26ca2375242b51c22923efe826df2b911fe5c3af87ca",
+    "output_sha256": "cd1cf4d03a829c02f23747175ba00e7d5bda61fa21168ea0dc39a00294ec5731"
+  },
+  {
+    "file_name": "Scene20_clone_Camera_0_rgb_00331.jpg",
+    "source_file_name": "images/Scene20_clone_Camera_0_rgb_00331.jpg",
+    "image_id": 500331,
+    "scene": "Scene20",
+    "split": "test",
+    "input_sha256": "66cae573ecf1cd4353efbda58c1b1a92167807981e5b4d8bab94c16e2b189bda",
+    "output_sha256": "f65baecc6144606bf312c6b9a9111f8256a3097f020b22f0a9f5bb0abffcf668"
+  },
+  {
+    "file_name": "Scene20_clone_Camera_0_rgb_00711.jpg",
+    "source_file_name": "images/Scene20_clone_Camera_0_rgb_00711.jpg",
+    "image_id": 500711,
+    "scene": "Scene20",
+    "split": "test",
+    "input_sha256": "9a4969f6f98ae14dc370487eb88e0991c1d38370c87b32e2570336b25dc6d5b7",
+    "output_sha256": "b1c5eb3d4f6c3249d88e9863e7d83fbba3f7b761052ea17ba24fc05bd435bd25"
+  },
+  {
+    "file_name": "Scene20_clone_Camera_0_rgb_00790.jpg",
+    "source_file_name": "images/Scene20_clone_Camera_0_rgb_00790.jpg",
+    "image_id": 500790,
+    "scene": "Scene20",
+    "split": "test",
+    "input_sha256": "4f9534a1118ae933fc423e0940b2cb40ba98fb59396d2979a118bca1085e7764",
+    "output_sha256": "ba082c4fd314d5c309d8f67414745bb549729d5831e45a1222c2205a82f53cc5"
+  }
+]

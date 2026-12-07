@@ -62,6 +62,10 @@ foreach ($beta in '0.005','0.01','0.03') {
 
 TV5 nhận gallery `outputs/visualizations/tv4_demo40`, CSV `review_fda_*.csv` trong thư mục metrics, COCO GT nguyên bản và predictions của Lead 1. Overlay đọc category theo tên để nhận đúng cả ID tạm 1–10 và ID chuẩn 0–9. Kiểm định hình ảnh vẫn do reviewer thực hiện. Dữ liệu, ảnh xuất và trọng số nằm ở các thư mục Git bỏ qua, cấu hình và kết quả tóm tắt đi theo nhánh.
 
+QA mặc định tìm biên Canny trong bán kính 1 px theo mỗi trục. Dùng `--edge-radius-px 2` để chạy đối chứng khi cần phân biệt dịch biên nhẹ với biên bị mất. Chọn đường dẫn report, review CSV và gallery riêng cho lượt đối chứng. JSON ghi bán kính thực tế dùng cho cả ảnh và bbox. Bán kính rộng hơn có thể khớp cả một biên lân cận thuộc vật thể khác, vì vậy giữ cùng bán kính khi so sánh phương pháp và dùng overlay để xác nhận.
+
+Khi quét nhiều beta, FDA resize ảnh tham chiếu một lần cho mỗi cặp bằng cùng nội suy bilinear. Thời gian chuẩn bị cặp dùng chung được tính vào thời gian tổng.
+
 Notebook [TV4 trên GPU](../notebooks/tv4_fda_cyclegan.ipynb) dùng bốn thư mục split và CSV `split,file_name,group`. Với TV3, group là scene, và với BDD100K video là ID video. Notebook đã kiểm tra schema và cú pháp, chưa chạy trực tiếp trên Colab/Kaggle.
 
 

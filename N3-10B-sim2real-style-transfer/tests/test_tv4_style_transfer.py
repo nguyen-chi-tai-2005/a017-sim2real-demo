@@ -9,7 +9,7 @@ import numpy as np
 from PIL import Image
 import pytest
 
-from src.style_transfer.check_quality import audit
+from src.style_transfer.check_quality import audit, edge_recall
 from src.style_transfer.cyclegan_runner import FOLDS, prepare_unpaired_folder, require_verified_split
 from src.style_transfer.fda import BETAS, fda_source_to_target_np, run_fda_batch
 from src.style_transfer.measure_fid import validate_matched
@@ -67,6 +67,35 @@ def test_sweep_records_identical_pairing_and_isolates_corrupt_source(tmp_path: P
     assert all((sim / name).read_bytes() == content for name, content in files_before.items())
 
 
+def test_sweep_resizes_reference_once_without_changing_outputs(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    sim, real = tmp_path / "sim", tmp_path / "real"
+    sim.mkdir()
+    real.mkdir()
+    rng = np.random.default_rng(42)
+    source = rng.integers(0, 256, size=(64, 80, 3), dtype=np.uint8)
+    reference = rng.integers(0, 256, size=(72, 96, 3), dtype=np.uint8)
+    Image.fromarray(source).save(sim / "frame.png")
+    Image.fromarray(reference).save(real / "reference.png")
+    expected = {beta: fda_source_to_target_np(source, reference, beta) for beta in BETAS}
+
+    sizes = []
+    original_resize = Image.Image.resize
+
+    def count_resize(image, size, *args, **kwargs):
+        sizes.append(size)
+        return original_resize(image, size, *args, **kwargs)
+
+    monkeypatch.setattr(Image.Image, "resize", count_resize)
+    outputs = {beta: tmp_path / str(beta) for beta in BETAS}
+    run_fda_batch(sim, real, outputs)
+    assert sizes == [(80, 64)]
+    for beta, directory in outputs.items():
+        with Image.open(directory / "frame.png") as image:
+            np.testing.assert_array_equal(np.asarray(image), expected[beta])
+
+
 def test_prepare_rejects_pixel_duplicates_even_with_different_names(tmp_path: Path) -> None:
     paths = [tmp_path / split for split in FOLDS]
     for index, folder in enumerate(paths):
@@ -109,6 +138,18 @@ def test_fid_requires_same_ids_even_if_counts_match() -> None:
         validate_matched(original, {"FDA": {"a.png": Path("a.png"), "c.png": Path("c.png")}})
 
 
+def test_edge_recall_allows_configurable_pixel_shift() -> None:
+    before = np.zeros((32, 40, 3), dtype=np.uint8)
+    before[:, 16:] = 255
+    after = np.zeros_like(before)
+    after[:, 18:] = 255
+    assert edge_recall(before, after) == 0.0
+    assert edge_recall(before, after, radius_px=2) == 1.0
+    assert edge_recall(before, np.zeros_like(before), radius_px=2) == 0.0
+    with pytest.raises(ValueError, match="nonnegative"):
+        edge_recall(before, after, radius_px=-1)
+
+
 def test_quality_reports_gt_and_raster_issues_and_renders_overlay(tmp_path: Path) -> None:
     sim, styled = tmp_path / "sim", tmp_path / "styled"
     frame = np.zeros((33, 32, 3), dtype=np.uint8)
@@ -137,6 +178,7 @@ def test_quality_reports_gt_and_raster_issues_and_renders_overlay(tmp_path: Path
     before = coco.read_bytes()
     gallery = tmp_path / "gallery"
     report = audit(sim, styled, coco, gallery, 10, 35, 30, 0.65)
+    assert report["thresholds"]["edge_radius_px"] == 1
     expected = {
         "brightness_shift", "structure_change", "object_structure_change", "corrupted_stylized",
         "resolution_mismatch", "annotation_resolution_mismatch", "missing_stylized",

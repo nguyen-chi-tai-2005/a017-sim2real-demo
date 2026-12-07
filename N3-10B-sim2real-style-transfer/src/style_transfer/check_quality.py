@@ -18,6 +18,7 @@ from src.style_transfer.fda import comparison_grid
 from src.style_transfer.images import check_output, image_paths, save_image, write_csv, write_json
 
 PRIORITY = {0, 1, 8, 9}
+DEFAULT_EDGE_RADIUS_PX = 1
 LOG = logging.getLogger(__name__)
 
 
@@ -31,15 +32,23 @@ def load_pixels(path: Path) -> np.ndarray:
         return np.array(image.convert("RGB"))
 
 
-def edge_recall(before: np.ndarray, after: np.ndarray) -> float | None:
-    """Fraction of original strong edges found within one pixel in the output."""
+def edge_recall(
+    before: np.ndarray, after: np.ndarray, *, radius_px: int = DEFAULT_EDGE_RADIUS_PX,
+) -> float | None:
+    """Fraction of original strong edges within the square pixel neighborhood."""
+    if radius_px < 0:
+        raise ValueError("Edge radius must be nonnegative")
+
     def edges(rgb: np.ndarray) -> np.ndarray:
         return cv2.Canny(cv2.cvtColor(rgb, cv2.COLOR_RGB2GRAY), 50, 120)
 
     original = edges(before) > 0
     if not original.any():
         return None
-    nearby = cv2.dilate(edges(after), np.ones((3, 3), np.uint8)) > 0
+    # Offsets beyond the raster cannot match an edge. Limit the kernel for small crops.
+    height, width = after.shape[:2]
+    kernel_shape = (2 * min(radius_px, height - 1) + 1, 2 * min(radius_px, width - 1) + 1)
+    nearby = cv2.dilate(edges(after), np.ones(kernel_shape, np.uint8)) > 0
     return float(nearby[original].mean())
 
 
@@ -119,8 +128,11 @@ def overlay(pixels: np.ndarray, annotations: list[dict]) -> Image.Image:
 def audit(
     sim_dir: Path, stylized_dir: Path, gt: Path | None, gallery: Path, samples: int,
     brightness_limit: float, color_limit: float, edge_minimum: float,
+    *, edge_radius_px: int = DEFAULT_EDGE_RADIUS_PX,
 ) -> dict:
     """Evaluate handoff integrity and flag appearance or geometry changes for TV5."""
+    if edge_radius_px < 0:
+        raise ValueError("Edge radius must be nonnegative")
     if samples < 0 or not all(0 <= value <= 255 for value in (brightness_limit, color_limit)) or not 0 <= edge_minimum <= 1:
         raise ValueError("Invalid review limits")
     check_output(gallery, sim_dir, stylized_dir, *([gt] if gt else []))
@@ -171,7 +183,7 @@ def audit(
                 channel_delta = after.mean(axis=(0, 1)) - before.mean(axis=(0, 1))
                 luminance = float(np.dot(channel_delta, [0.299, 0.587, 0.114]))
                 color = float(np.abs(channel_delta - luminance).max())
-                recall = edge_recall(before, after)
+                recall = edge_recall(before, after, radius_px=edge_radius_px)
                 row.update(luminance_delta=luminance, rgb_delta_max=float(np.abs(channel_delta).max()),
                            chroma_delta_max=color, edge_recall=recall)
                 if abs(luminance) >= brightness_limit:
@@ -186,7 +198,7 @@ def audit(
                         if ann["category_id"] not in PRIORITY and w * h >= 1024:
                             continue
                         crop = np.s_[int(y):math.ceil(y + h), int(x):math.ceil(x + w)]
-                        local = edge_recall(before[crop], after[crop])
+                        local = edge_recall(before[crop], after[crop], radius_px=edge_radius_px)
                         if local is not None and local < edge_minimum:
                             flags.add("object_structure_change")
                             row["suspect_annotations"].append({"id": ann["id"], "category_id": ann["category_id"],
@@ -201,7 +213,8 @@ def audit(
                   ("Stylized", overlay(load_pixels(styled[name]), annotations))]
         save_image(comparison_grid(panels, width=640), gallery / f"{name}.png")
     return {"coco_gt": str(gt) if gt else None, "image_count": len(rows),
-            "thresholds": {"brightness": brightness_limit, "chroma": color_limit, "edge_recall": edge_minimum},
+            "thresholds": {"brightness": brightness_limit, "chroma": color_limit,
+                           "edge_recall": edge_minimum, "edge_radius_px": edge_radius_px},
             "flags": dict(Counter(flag for row in rows for flag in row["flags"])),
             "annotation_issues": issues, "rendered": min(samples, len(renderable)), "images": rows}
 
@@ -215,14 +228,19 @@ def main() -> None:
     parser.add_argument("--brightness-limit", type=float, default=35)
     parser.add_argument("--color-limit", type=float, default=30)
     parser.add_argument("--edge-minimum", type=float, default=0.65)
+    parser.add_argument("--edge-radius-px", type=int, default=DEFAULT_EDGE_RADIUS_PX,
+                        help="Square edge matching radius in pixels (default: %(default)s).")
     args = parser.parse_args()
+    if args.edge_radius_px < 0:
+        parser.error("--edge-radius-px must be nonnegative")
     sources = [args.sim_dir, args.stylized_dir, args.gallery]
     if args.coco_gt:
         sources.append(args.coco_gt)
     check_output(args.report, args.review_csv, *sources)
     check_output(args.review_csv, *sources)
     report = audit(args.sim_dir, args.stylized_dir, args.coco_gt, args.gallery, args.samples,
-                   args.brightness_limit, args.color_limit, args.edge_minimum)
+                   args.brightness_limit, args.color_limit, args.edge_minimum,
+                   edge_radius_px=args.edge_radius_px)
     write_json(args.report, report)
     fields = ["file_name", "image_id", "flags", "priority_objects", "suspect_annotations"]
     review = [{key: json.dumps(row[key], ensure_ascii=False) if isinstance(row[key], (list, dict)) else row[key]

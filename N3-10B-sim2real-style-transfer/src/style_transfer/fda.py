@@ -24,6 +24,13 @@ def validate_beta(beta: float) -> None:
         raise ValueError("beta must be finite and in [0, 0.5]")
 
 
+def _reference_pixels(reference: Image.Image, size: tuple[int, int]) -> np.ndarray:
+    """Read reference pixels at the source raster size."""
+    if reference.size != size:
+        reference = reference.resize(size, Image.Resampling.BILINEAR)
+    return np.asarray(reference)
+
+
 def fda_source_to_target_np(
     src_img: np.ndarray, trg_img: np.ndarray, beta: float = 0.01,
 ) -> np.ndarray:
@@ -41,7 +48,7 @@ def fda_source_to_target_np(
 
     height, width = src_img.shape[:2]
     if trg_img.shape != src_img.shape:
-        trg_img = np.asarray(Image.fromarray(trg_img).resize((width, height), Image.Resampling.BILINEAR))
+        trg_img = _reference_pixels(Image.fromarray(trg_img), (width, height))
 
     axes = (0, 1)
     source = fft.fftshift(fft.fft2(src_img.astype(np.float32), axes=axes), axes=axes)
@@ -99,6 +106,7 @@ def run_fda_batch(
     references = list(real)
     rows: dict[float, list[dict]] = {beta: [] for beta in outputs}
     comparisons = 0
+    swap_amplitude = any(beta > 0 for beta in outputs)
     start = perf_counter()
     for name, path in sim.items():
         reference = rng.choice(references)
@@ -106,7 +114,8 @@ def run_fda_batch(
         common_error = None
         try:
             original, target = read_rgb(path), read_rgb(real[reference])
-            src, trg = np.asarray(original), np.asarray(target)
+            src = np.asarray(original)
+            trg = _reference_pixels(target, original.size if swap_amplitude else target.size)
             panels = [("Original Sim", original), ("Reference Real", target)]
         except (OSError, ValueError) as exc:
             common_error = str(exc)

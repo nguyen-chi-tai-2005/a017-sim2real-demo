@@ -2,7 +2,8 @@ from pathlib import Path
 
 import streamlit as st
 
-VIS_DIR = Path("outputs/qa_vis")
+_main = Path("outputs/qa_vis")
+VIS_DIR = _main if any(_main.glob("*.jpg")) else Path("docs/qa_samples")
 METRICS_DIR = Path("outputs/metrics")
 
 st.set_page_config(page_title="Sim2Real QA Demo", layout="wide")
@@ -19,6 +20,7 @@ with tab_vis:
     if not imgs:
         st.warning(f"Chưa có ảnh trong {VIS_DIR}. Chạy src.qa.visualize_comparison trước.")
     else:
+        st.caption(f"Nguồn ảnh: {VIS_DIR} ({len(imgs)} ảnh)")
         pick = st.selectbox("Chọn ảnh", imgs, format_func=lambda p: p.name)
         st.image(str(pick), width="stretch")
 

@@ -4,13 +4,16 @@ import csv
 import json
 from pathlib import Path
 import shutil
+import sys
 
 import numpy as np
 from PIL import Image
 import pytest
 
 from src.style_transfer.check_quality import audit, edge_recall
-from src.style_transfer.cyclegan_runner import FOLDS, prepare_unpaired_folder, require_verified_split
+from src.style_transfer.cyclegan_runner import (
+    FOLDS, prepare_unpaired_folder, require_verified_split, seeded_training,
+)
 from src.style_transfer.fda import BETAS, fda_source_to_target_np, run_fda_batch
 from src.style_transfer.measure_fid import validate_matched
 
@@ -138,6 +141,29 @@ def test_fid_requires_same_ids_even_if_counts_match() -> None:
         validate_matched(original, {"FDA": {"a.png": Path("a.png"), "c.png": Path("c.png")}})
 
 
+@pytest.mark.parametrize("fails", [False, True])
+def test_seeded_training_restores_child_environment(tmp_path: Path, fails: bool) -> None:
+    script = tmp_path / "train.py"
+    source = (
+        "from pathlib import Path\n"
+        "import sys\n"
+        "assert Path.cwd() == Path(__file__).parent\n"
+        "assert Path(sys.path[0]) == Path(__file__).parent\n"
+        "assert sys.argv[1:] == ['--test-flag']\n"
+    )
+    if fails:
+        source += "raise RuntimeError('training failed')\n"
+    script.write_text(source, encoding="utf-8")
+    original_directory, original_path, original_argv = Path.cwd(), sys.path.copy(), sys.argv
+    if fails:
+        with pytest.raises(RuntimeError, match="training failed"):
+            seeded_training(tmp_path, 42, "cpu", ["--test-flag"])
+    else:
+        seeded_training(tmp_path, 42, "cpu", ["--test-flag"])
+    assert (Path.cwd(), sys.path) == (original_directory, original_path)
+    assert sys.argv is original_argv
+
+
 def test_edge_recall_allows_configurable_pixel_shift() -> None:
     before = np.zeros((32, 40, 3), dtype=np.uint8)
     before[:, 16:] = 255
@@ -148,6 +174,20 @@ def test_edge_recall_allows_configurable_pixel_shift() -> None:
     assert edge_recall(before, np.zeros_like(before), radius_px=2) == 0.0
     with pytest.raises(ValueError, match="nonnegative"):
         edge_recall(before, after, radius_px=-1)
+
+
+def test_edge_recall_distinguishes_weak_edges_from_missing_edges() -> None:
+    before = np.zeros((32, 40, 3), dtype=np.uint8)
+    before[:, 16:] = 255
+    weak = np.zeros_like(before)
+    weak[:, 16:] = 20
+    empty = np.zeros_like(before)
+    assert edge_recall(before, weak) == 0.0
+    assert edge_recall(before, weak, canny_thresholds=(10, 30)) == 1.0
+    assert edge_recall(before, empty, canny_thresholds=(10, 30)) == 0.0
+    assert edge_recall(empty, weak, canny_thresholds=(10, 30)) is None
+    with pytest.raises(ValueError, match="LOW < HIGH"):
+        edge_recall(before, weak, canny_thresholds=(30, 10))
 
 
 def test_quality_reports_gt_and_raster_issues_and_renders_overlay(tmp_path: Path) -> None:
@@ -179,6 +219,7 @@ def test_quality_reports_gt_and_raster_issues_and_renders_overlay(tmp_path: Path
     gallery = tmp_path / "gallery"
     report = audit(sim, styled, coco, gallery, 10, 35, 30, 0.65)
     assert report["thresholds"]["edge_radius_px"] == 1
+    assert report["thresholds"]["canny_thresholds"] == [50, 120]
     expected = {
         "brightness_shift", "structure_change", "object_structure_change", "corrupted_stylized",
         "resolution_mismatch", "annotation_resolution_mismatch", "missing_stylized",

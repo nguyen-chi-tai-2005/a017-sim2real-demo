@@ -146,12 +146,21 @@ def seeded_training(upstream: Path, seed: int, device: str, arguments: list[str]
     torch.backends.cudnn.benchmark = False
     if selected.type == "cuda":
         torch.cuda.reset_peak_memory_stats()
-    os.chdir(upstream)
-    sys.path.insert(0, str(upstream))
+    upstream = upstream.resolve()
     script = str(upstream / "train.py")
-    sys.argv = [script, *arguments]
+    original_directory = Path.cwd()
+    original_path = sys.path.copy()
+    original_argv = sys.argv
     tick = perf_counter()
-    runpy.run_path(script, run_name="__main__")
+    try:
+        os.chdir(upstream)
+        sys.path.insert(0, str(upstream))
+        sys.argv = [script, *arguments]
+        runpy.run_path(script, run_name="__main__")
+    finally:
+        sys.argv = original_argv
+        sys.path[:] = original_path
+        os.chdir(original_directory)
     print(f"TV4 train seconds: {perf_counter() - tick:.3f}", flush=True)
     if selected.type == "cuda":
         print(f"TV4 peak allocated MiB: {torch.cuda.max_memory_allocated() / 2**20:.1f}", flush=True)

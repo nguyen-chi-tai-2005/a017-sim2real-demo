@@ -19,6 +19,7 @@ from src.style_transfer.images import check_output, image_paths, save_image, wri
 
 PRIORITY = {0, 1, 8, 9}
 DEFAULT_EDGE_RADIUS_PX = 1
+DEFAULT_CANNY_THRESHOLDS = (50, 120)
 LOG = logging.getLogger(__name__)
 
 
@@ -32,15 +33,27 @@ def load_pixels(path: Path) -> np.ndarray:
         return np.array(image.convert("RGB"))
 
 
-def edge_recall(
-    before: np.ndarray, after: np.ndarray, *, radius_px: int = DEFAULT_EDGE_RADIUS_PX,
-) -> float | None:
-    """Fraction of original strong edges within the square pixel neighborhood."""
+def _validate_edge_settings(radius_px: int, canny_thresholds: tuple[int, int]) -> None:
     if radius_px < 0:
         raise ValueError("Edge radius must be nonnegative")
+    low, high = canny_thresholds
+    if not 0 <= low < high:
+        raise ValueError("Canny thresholds must satisfy 0 <= LOW < HIGH")
+
+
+def edge_recall(
+    before: np.ndarray, after: np.ndarray, *, radius_px: int = DEFAULT_EDGE_RADIUS_PX,
+    canny_thresholds: tuple[int, int] = DEFAULT_CANNY_THRESHOLDS,
+) -> float | None:
+    """Fraction of original Canny edges matched within the specified pixel radius.
+
+    Apply the same thresholds to both images. An edge-free original has no recall
+    denominator. Zero recall means the output has no matching edges at these thresholds.
+    """
+    _validate_edge_settings(radius_px, canny_thresholds)
 
     def edges(rgb: np.ndarray) -> np.ndarray:
-        return cv2.Canny(cv2.cvtColor(rgb, cv2.COLOR_RGB2GRAY), 50, 120)
+        return cv2.Canny(cv2.cvtColor(rgb, cv2.COLOR_RGB2GRAY), *canny_thresholds)
 
     original = edges(before) > 0
     if not original.any():
@@ -129,10 +142,10 @@ def audit(
     sim_dir: Path, stylized_dir: Path, gt: Path | None, gallery: Path, samples: int,
     brightness_limit: float, color_limit: float, edge_minimum: float,
     *, edge_radius_px: int = DEFAULT_EDGE_RADIUS_PX,
+    canny_thresholds: tuple[int, int] = DEFAULT_CANNY_THRESHOLDS,
 ) -> dict:
     """Evaluate handoff integrity and flag appearance or geometry changes for TV5."""
-    if edge_radius_px < 0:
-        raise ValueError("Edge radius must be nonnegative")
+    _validate_edge_settings(edge_radius_px, canny_thresholds)
     if samples < 0 or not all(0 <= value <= 255 for value in (brightness_limit, color_limit)) or not 0 <= edge_minimum <= 1:
         raise ValueError("Invalid review limits")
     check_output(gallery, sim_dir, stylized_dir, *([gt] if gt else []))
@@ -183,7 +196,9 @@ def audit(
                 channel_delta = after.mean(axis=(0, 1)) - before.mean(axis=(0, 1))
                 luminance = float(np.dot(channel_delta, [0.299, 0.587, 0.114]))
                 color = float(np.abs(channel_delta - luminance).max())
-                recall = edge_recall(before, after, radius_px=edge_radius_px)
+                recall = edge_recall(
+                    before, after, radius_px=edge_radius_px, canny_thresholds=canny_thresholds,
+                )
                 row.update(luminance_delta=luminance, rgb_delta_max=float(np.abs(channel_delta).max()),
                            chroma_delta_max=color, edge_recall=recall)
                 if abs(luminance) >= brightness_limit:
@@ -198,7 +213,10 @@ def audit(
                         if ann["category_id"] not in PRIORITY and w * h >= 1024:
                             continue
                         crop = np.s_[int(y):math.ceil(y + h), int(x):math.ceil(x + w)]
-                        local = edge_recall(before[crop], after[crop], radius_px=edge_radius_px)
+                        local = edge_recall(
+                            before[crop], after[crop], radius_px=edge_radius_px,
+                            canny_thresholds=canny_thresholds,
+                        )
                         if local is not None and local < edge_minimum:
                             flags.add("object_structure_change")
                             row["suspect_annotations"].append({"id": ann["id"], "category_id": ann["category_id"],
@@ -214,7 +232,8 @@ def audit(
         save_image(comparison_grid(panels, width=640), gallery / f"{name}.png")
     return {"coco_gt": str(gt) if gt else None, "image_count": len(rows),
             "thresholds": {"brightness": brightness_limit, "chroma": color_limit,
-                           "edge_recall": edge_minimum, "edge_radius_px": edge_radius_px},
+                           "edge_recall": edge_minimum, "edge_radius_px": edge_radius_px,
+                           "canny_thresholds": list(canny_thresholds)},
             "flags": dict(Counter(flag for row in rows for flag in row["flags"])),
             "annotation_issues": issues, "rendered": min(samples, len(renderable)), "images": rows}
 
@@ -230,9 +249,14 @@ def main() -> None:
     parser.add_argument("--edge-minimum", type=float, default=0.65)
     parser.add_argument("--edge-radius-px", type=int, default=DEFAULT_EDGE_RADIUS_PX,
                         help="Square edge matching radius in pixels (default: %(default)s).")
+    parser.add_argument("--canny-thresholds", type=int, nargs=2, metavar=("LOW", "HIGH"),
+                        default=DEFAULT_CANNY_THRESHOLDS, help="Shared Canny thresholds (default: 50 120).")
     args = parser.parse_args()
-    if args.edge_radius_px < 0:
-        parser.error("--edge-radius-px must be nonnegative")
+    low, high = args.canny_thresholds
+    try:
+        _validate_edge_settings(args.edge_radius_px, (low, high))
+    except ValueError as exc:
+        parser.error(str(exc))
     sources = [args.sim_dir, args.stylized_dir, args.gallery]
     if args.coco_gt:
         sources.append(args.coco_gt)
@@ -240,7 +264,7 @@ def main() -> None:
     check_output(args.review_csv, *sources)
     report = audit(args.sim_dir, args.stylized_dir, args.coco_gt, args.gallery, args.samples,
                    args.brightness_limit, args.color_limit, args.edge_minimum,
-                   edge_radius_px=args.edge_radius_px)
+                   edge_radius_px=args.edge_radius_px, canny_thresholds=(low, high))
     write_json(args.report, report)
     fields = ["file_name", "image_id", "flags", "priority_objects", "suspect_annotations"]
     review = [{key: json.dumps(row[key], ensure_ascii=False) if isinstance(row[key], (list, dict)) else row[key]

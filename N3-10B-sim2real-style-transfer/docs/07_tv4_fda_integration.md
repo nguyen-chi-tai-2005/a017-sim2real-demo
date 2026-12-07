@@ -64,6 +64,8 @@ TV5 nhận gallery `outputs/visualizations/tv4_demo40`, CSV `review_fda_*.csv` t
 
 QA mặc định tìm biên Canny trong bán kính 1 px theo mỗi trục. Dùng `--edge-radius-px 2` để chạy đối chứng khi cần phân biệt dịch biên nhẹ với biên bị mất. Chọn đường dẫn report, review CSV và gallery riêng cho lượt đối chứng. JSON ghi bán kính thực tế dùng cho cả ảnh và bbox. Bán kính rộng hơn có thể khớp cả một biên lân cận thuộc vật thể khác, vì vậy giữ cùng bán kính khi so sánh phương pháp và dùng overlay để xác nhận.
 
+Ngưỡng Canny mặc định là `50 120`. Nếu ảnh sau chuyển phong cách giảm tương phản, có thể chạy đối chứng với `--canny-thresholds 30 80`. QA áp dụng cùng cặp ngưỡng cho ảnh gốc, ảnh stylized và các crop bbox, rồi lưu cấu hình vào JSON. Recall bằng 0 nghĩa là không tìm thấy biên khớp theo cấu hình đã chọn. Khi ảnh gốc không có biên, báo cáo ghi `null`. Đối chiếu overlay trước khi kết luận mất chi tiết.
+
 Khi quét nhiều beta, FDA resize ảnh tham chiếu một lần cho mỗi cặp bằng cùng nội suy bilinear. Thời gian chuẩn bị cặp dùng chung được tính vào thời gian tổng.
 
 Notebook [TV4 trên GPU](../notebooks/tv4_fda_cyclegan.ipynb) dùng bốn thư mục split và CSV `split,file_name,group`. Với TV3, group là scene, và với BDD100K video là ID video. Notebook đã kiểm tra schema và cú pháp, chưa chạy trực tiếp trên Colab/Kaggle.

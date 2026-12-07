@@ -1,0 +1,10 @@
+# TV3 - VKITTI2 / BDD10 detection demo
+
+40 real RGB files from VKITTI2 Drive data (synthetic scenes, not BDD100K photos); 2 integration images are a subset of the train split. 24 train, 8 val, 8 test. All are clone / Camera_0. Original GT is bbox.txt + info.txt; no generated labels. COCO image and annotation IDs are identical between demo and integration subsets. File names in COCO JSON are relative to the corresponding processed folder. Use image IDs in data/splits to subset the demo COCO.
+
+Category IDs 1-10 are provisional; verify against existing group converter. Car->car, Truck->truck, Van->truck is provisional (review before merging). No GT for traffic light/sign in the five source info.txt files examined. Zero counts do not imply physical absence. One image Scene18 frame 8 has no camera-0 bbox records; retained as an empty-GT image, not a verified exhaustive negative. Detection only (no segmentation masks). The 40 frames were selected from accessible Drive results then frozen; not a representative random sample. Bounding boxes use inclusive source pixel endpoints converted to COCO xywh and clipped to actual image dimensions. Full clone visible-row counts are preliminary and not dataset-wide statistics.
+
+Rebuild: python src/data/tv3_build.py --root /path/to/d16/data --out /path/to/TV3_delivery. Requires Pillow. No downloads or GPU needed. See notebooks/TV3_BuildPhase.ipynb for Colab. The original Drive notebook was updated separately; this archive does not replace it. SHA256 of each source image is in manifest.json.
+
+## Integrate into A-017
+Extract this archive into the repository root. Review conflicts before replacing any existing paths. Do not overwrite existing team scripts or the root README. Shared Drive: https://drive.google.com/drive/folders/1zd_v-n1IosEtcr-8tXcWm3Lv1bu4_WMV . Only 40 unique demo images are included (two repeated in integration2); raw datasets remain on Drive. If repository is public or redistribution is not permitted, omit image files and use Drive instead. Category IDs and Van mapping must be agreed with the team before merging.

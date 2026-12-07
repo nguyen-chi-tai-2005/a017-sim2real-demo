@@ -1,0 +1,283 @@
+"""Automated Smoke & Protocol Tests for Sim2Real 10-Class BDD100K Pipeline (Lead 1).
+
+Verifies:
+  1. 10-class BDD100K taxonomy & config synchronization (`experiment.yaml`, `taxonomy_bdd100k.yaml`)
+  2. Evaluation edge cases required by mandatory checklist:
+     - Perfect predictions (100% mAP & Retention)
+     - Wrong class / low-IoU predictions (0% mAP & False Positives)
+     - Empty / zero predictions (0.00% mAP, no crash, zero-division safe)
+     - Classes & size buckets with 0 GT explicitly marked "N/A"
+  3. Before/After ΔmAP calculation, Markdown summary table, and checkpoint mismatch warning
+  4. Pre-labeler runner with mock YOLO detector (COCO-80 mapping, metadata sidecar logging)
+  5. Consistency Gate preservation statistics per class
+"""
+
+from __future__ import annotations
+
+import json
+from pathlib import Path
+from typing import Any
+
+import numpy as np
+from PIL import Image
+
+from src.data.prepare_datasets import build_coco_categories
+from src.data.taxonomy import UNIFIED_CLASSES, load_taxonomy_config, map_raw_objects_to_bdd100k
+from src.evaluation.consistency_gate import filter_corrupted_gt_annotations
+from src.evaluation.evaluate_prelabel import (
+    compare_before_after,
+    evaluate_predictions,
+    format_markdown_summary,
+    load_evaluation_config,
+    verify_comparison_integrity,
+)
+from src.evaluation.gt_normalization import normalize_coco_gt
+from src.prelabeling.run_prelabeler import (
+    get_checkpoint_class_coverage,
+    load_prelabel_config,
+    run_yolo_prelabeler,
+)
+
+
+def _sample_coco_gt() -> dict[str, Any]:
+    """Build a synthetic 2-image COCO GT covering small (traffic sign) and large (car, truck) boxes."""
+    return {
+        "info": {"description": "Synthetic test GT"},
+        "categories": build_coco_categories(),
+        "images": [
+            {"id": 1, "file_name": "rgb_00000.jpg", "width": 1242, "height": 375},
+            {"id": 2, "file_name": "rgb_00001.jpg", "width": 1242, "height": 375},
+        ],
+        "annotations": [
+            # Large car (120x100 = 12000 >= 96^2)
+            {"id": 1, "image_id": 1, "category_id": 2, "bbox": [100.0, 120.0, 120.0, 100.0], "area": 12000.0, "iscrowd": 0},
+            # Small traffic sign (20x20 = 400 < 32^2)
+            {"id": 2, "image_id": 1, "category_id": 9, "bbox": [400.0, 80.0, 20.0, 20.0], "area": 400.0, "iscrowd": 0},
+            # Medium truck (60x50 = 3000 in [32^2, 96^2))
+            {"id": 3, "image_id": 2, "category_id": 3, "bbox": [300.0, 140.0, 60.0, 50.0], "area": 3000.0, "iscrowd": 0},
+        ],
+    }
+
+
+def test_taxonomy_and_experiment_configs_load() -> None:
+    tax = load_taxonomy_config("configs/taxonomy_bdd100k.yaml")
+    assert len(tax["classes"]) == 10
+    assert list(UNIFIED_CLASSES.values()) == [tax["classes"][i] for i in range(10)]
+
+    mapped_vk = map_raw_objects_to_bdd100k(
+        [{"category": "Car", "bbox": [10, 10, 50, 40]}, {"category": "Van", "bbox": [0, 0, 30, 30]}],
+        dataset_name="vkitti2",
+        taxonomy_cfg=tax,
+    )
+    assert [m["category_id"] for m in mapped_vk] == [2, 2]
+
+    pre_cfg = load_prelabel_config("configs/experiment.yaml")
+    eval_cfg = load_evaluation_config("configs/experiment.yaml")
+    assert "detector_weights" in pre_cfg
+    assert eval_cfg.get("retention_conf_threshold") == 0.40
+
+
+def test_evaluate_perfect_predictions_and_na_classes() -> None:
+    gt = _sample_coco_gt()
+    preds = [
+        {"image_id": 1, "category_id": 2, "bbox": [100.0, 120.0, 120.0, 100.0], "score": 0.95},
+        {"image_id": 1, "category_id": 9, "bbox": [400.0, 80.0, 20.0, 20.0], "score": 0.88},
+        {"image_id": 2, "category_id": 3, "bbox": [300.0, 140.0, 60.0, 50.0], "score": 0.91},
+    ]
+    res = evaluate_predictions(gt, preds, retention_conf_thr=0.40)
+
+    assert res["mAP_50"] == 100.0
+    assert res["mAP_50_95"] == 100.0
+    assert res["AP_small"] == 100.0
+    assert res["AP_medium"] == 100.0
+    assert res["AP_large"] == 100.0
+    assert res["retention"]["iou_50"]["retention_rate_pct"] == 100.0
+    assert res["retention"]["iou_50"]["retained_gt_recall_pct"] == 100.0
+
+    # Active vs 0-GT ("N/A") classes across all 10 BDD100K categories
+    assert set(res["active_gt_classes"]) == {"car", "truck", "traffic sign"}
+    assert len(res["per_class_10_bdd100k"]) == 10
+    assert res["per_class_10_bdd100k"]["bus"]["AP50"] == "N/A"
+    assert res["per_class_10_bdd100k"]["rider"]["AP50_95"] == "N/A"
+
+
+def test_evaluate_wrong_and_empty_predictions() -> None:
+    gt = _sample_coco_gt()
+
+    # Case 1: Empty predictions (0 predictions)
+    empty_res = evaluate_predictions(gt, [], retention_conf_thr=0.40)
+    assert empty_res["mAP_50"] == 0.0
+    assert empty_res["mAP_50_95"] == 0.0
+    assert empty_res["retention"]["iou_50"]["retention_rate_pct"] == 0.0
+    assert empty_res["retention"]["iou_50"]["retained_gt_recall_pct"] == 0.0
+    assert empty_res["retention"]["iou_50"]["missed_gt_count"] == 3
+
+    # Case 2: Wrong class (among annotated classes: car=2 predicted as truck=3)
+    # non-overlapping box, plus an unannotated-class prediction (bus=4, 0 GT in subset)
+    wrong_preds = [
+        # Exact location of car (id=2), but predicted as truck (id=3, which is annotated) -> FP
+        {"image_id": 1, "category_id": 3, "bbox": [100.0, 120.0, 120.0, 100.0], "score": 0.90},
+        # Right class (car=2), but far away -> IoU = 0 -> FP
+        {"image_id": 1, "category_id": 2, "bbox": [900.0, 10.0, 50.0, 50.0], "score": 0.85},
+        # Unannotated class in this GT (bus=4) -> tracked separately, not counted as annotated FP
+        {"image_id": 1, "category_id": 4, "bbox": [10.0, 10.0, 40.0, 40.0], "score": 0.80},
+    ]
+    wrong_res = evaluate_predictions(gt, wrong_preds, retention_conf_thr=0.40)
+    assert wrong_res["mAP_50_95"] == 0.0
+    assert wrong_res["retention"]["iou_50"]["retained_count"] == 0
+    assert wrong_res["retention"]["iou_50"]["false_positive_above_conf"] == 2
+    assert wrong_res["retention"]["iou_50"]["unannotated_class_preds_above_conf"] == 1
+
+
+def test_compare_before_after_and_integrity_check() -> None:
+    gt = _sample_coco_gt()
+    preds_before = [
+        {"image_id": 1, "category_id": 2, "bbox": [100.0, 120.0, 120.0, 100.0], "score": 0.92},
+    ]
+    preds_after = [
+        {"image_id": 1, "category_id": 2, "bbox": [100.0, 120.0, 120.0, 100.0], "score": 0.94},
+        {"image_id": 2, "category_id": 3, "bbox": [300.0, 140.0, 60.0, 50.0], "score": 0.86},
+    ]
+    report = compare_before_after(gt, preds_before, preds_after, retention_conf_thr=0.40)
+    assert report["delta"]["delta_mAP_50_95"] > 0.0
+    assert report["delta"]["per_class"]["bus"]["delta_AP50_95"] == "N/A"
+
+    md = format_markdown_summary(report, method_name="FDA (beta=0.01)")
+    assert "mAP@[50:95]" in md
+    assert "`pedestrian`" in md
+    assert "N/A" in md
+
+    warnings = verify_comparison_integrity(
+        {"detector_weights": "yolov8m.pt", "is_bdd10_weights": False, "confidence_threshold": 0.25, "nms_iou_threshold": 0.6},
+        {"detector_weights": "yolov8s.pt", "is_bdd10_weights": False, "confidence_threshold": 0.25, "nms_iou_threshold": 0.6},
+    )
+    assert len(warnings) == 1
+    assert "detector_weights" in warnings[0]
+
+
+def test_prelabeler_mock_runner_and_consistency_gate(tmp_path: Path) -> None:
+    img_dir = tmp_path / "images"
+    img_dir.mkdir()
+    for fname in ("rgb_00000.jpg", "rgb_00001.jpg"):
+        Image.fromarray(np.zeros((375, 1242, 3), dtype=np.uint8)).save(img_dir / fname)
+
+    gt = _sample_coco_gt()
+    gt_path = tmp_path / "gt.json"
+    gt_path.write_text(json.dumps(gt), encoding="utf-8")
+
+    class _FakeTensor:
+        def __init__(self, arr: list[Any]) -> None:
+            self._arr = np.asarray(arr, dtype=np.float32)
+
+        def cpu(self) -> _FakeTensor:
+            return self
+
+        def numpy(self) -> np.ndarray:
+            return self._arr
+
+    class _FakeBoxes:
+        xyxy = _FakeTensor([[100.0, 120.0, 220.0, 220.0], [10.0, 10.0, 30.0, 30.0]])
+        conf = _FakeTensor([0.91, 0.75])
+        # COCO class 2 -> BDD10 car (2); COCO class 16 (dog) -> ignored (None)
+        cls = _FakeTensor([2, 16])
+
+    class _FakeResult:
+        boxes = _FakeBoxes()
+
+    class _FakeYOLO:
+        def predict(self, source: str, **kwargs: Any) -> list[_FakeResult]:
+            return [_FakeResult()] if source.endswith("rgb_00000.jpg") else []
+
+    out_pred = tmp_path / "preds" / "pred_before.json"
+    preds = run_yolo_prelabeler(
+        image_dir=img_dir,
+        coco_gt_path=gt_path,
+        output_pred_json=out_pred,
+        weights="yolov8m.pt",
+        detector=_FakeYOLO(),
+    )
+    assert len(preds) == 1
+    assert preds[0]["category_id"] == 2
+    assert preds[0]["bbox"] == [100.0, 120.0, 120.0, 100.0]
+
+    meta_file = tmp_path / "preds" / "pred_before.meta.json"
+    assert meta_file.exists()
+    meta = json.loads(meta_file.read_text(encoding="utf-8"))
+    assert meta["num_processed_images"] == 2
+    assert "rider" in meta["class_coverage"]["missing_classes"]
+
+    cov_bdd = get_checkpoint_class_coverage(is_bdd10_weights=True)
+    assert cov_bdd["missing_classes"] == []
+
+    _, gate_stats = filter_corrupted_gt_annotations(
+        gt, preds, min_consistency_iou=0.50, require_same_class=True
+    )
+    assert gate_stats["kept_sim_gt"] == 1
+    assert gate_stats["dropped_hallucinated_gt"] == 2
+    assert gate_stats["per_class"]["car"]["preservation_rate_pct"] == 100.0
+    assert gate_stats["per_class"]["bus"]["preservation_rate_pct"] == "N/A"
+
+
+def test_tv3_gt_normalization_and_flat_manifest_resolution(tmp_path: Path) -> None:
+    """Verify TV3 1..10 category alignment, Van policy, <4px filter, and Lead 2 flat output_manifest."""
+    tv3_like_coco = {
+        "info": {"description": "TV3 1-indexed sample"},
+        "categories": [
+            {"id": idx + 1, "name": cname, "supercategory": "object"}
+            for idx, cname in UNIFIED_CLASSES.items()
+        ],
+        "images": [
+            {"id": 100008, "file_name": "images/Scene01_rgb_00008.jpg", "width": 1242, "height": 375, "split": "train"},
+            {"id": 400008, "file_name": "images/Scene18_rgb_00008.jpg", "width": 1242, "height": 375, "split": "val"},
+        ],
+        "annotations": [
+            # TV3 category_id=3 ('car') -> canonical 2 ('car')
+            {"id": 1, "image_id": 100008, "category_id": 3, "bbox": [100.0, 120.0, 80.0, 60.0], "area": 4800.0, "source_label": "Car"},
+            # TV3 category_id=4 ('truck') with source_label='Van' -> canonical 2 ('car') under van_policy='car'
+            {"id": 2, "image_id": 100008, "category_id": 4, "bbox": [300.0, 140.0, 70.0, 50.0], "area": 3500.0, "source_label": "Van"},
+            # Tiny 3x3 artifact -> filtered when min_box_side_px=4.0
+            {"id": 3, "image_id": 100008, "category_id": 3, "bbox": [520.0, 188.0, 3.0, 3.0], "area": 9.0, "source_label": "Car"},
+        ],
+    }
+
+    norm_gt, stats = normalize_coco_gt(tv3_like_coco, van_policy="car", min_box_side_px=4.0, split="all")
+    assert stats["detected_1_indexed_categories"] is True
+    assert stats["remapped_van_annotations"] == 1
+    assert stats["filtered_sub_min_side_annotations"] == 1
+    assert stats["zero_gt_image_ids_kept"] == [400008]
+    assert [a["category_id"] for a in norm_gt["annotations"]] == [2, 2]
+
+    val_gt, val_stats = normalize_coco_gt(tv3_like_coco, van_policy="car", min_box_side_px=4.0, split="val")
+    assert val_stats["num_images_kept"] == 1
+    assert len(val_gt["annotations"]) == 0
+
+    # Flat output dir with output_manifest.json (Lead 2 layout)
+    flat_dir = tmp_path / "flat_stylized"
+    flat_dir.mkdir()
+    Image.fromarray(np.zeros((375, 1242, 3), dtype=np.uint8)).save(flat_dir / "Scene01_rgb_00008.jpg")
+    Image.fromarray(np.zeros((375, 1242, 3), dtype=np.uint8)).save(flat_dir / "Scene18_rgb_00008.jpg")
+    (flat_dir / "output_manifest.json").write_text(
+        json.dumps([
+            {"image_id": 100008, "file_name": "Scene01_rgb_00008.jpg", "source_file_name": "images/Scene01_rgb_00008.jpg"},
+            {"image_id": 400008, "file_name": "Scene18_rgb_00008.jpg", "source_file_name": "images/Scene18_rgb_00008.jpg"},
+        ]),
+        encoding="utf-8",
+    )
+    gt_file = tmp_path / "tv3_gt.json"
+    gt_file.write_text(json.dumps(tv3_like_coco), encoding="utf-8")
+
+    class _EmptyYOLO:
+        def predict(self, source: str, **kwargs: Any) -> list[Any]:
+            return []
+
+    out_pred = tmp_path / "flat_preds.json"
+    run_yolo_prelabeler(
+        image_dir=flat_dir,
+        coco_gt_path=gt_file,
+        output_pred_json=out_pred,
+        detector=_EmptyYOLO(),
+    )
+    meta = json.loads((tmp_path / "flat_preds.meta.json").read_text(encoding="utf-8"))
+    assert meta["num_processed_images"] == 2
+    assert meta["num_missing_images"] == 0
+

@@ -87,6 +87,8 @@ python -m src.data.vkitti2_converter \
 ```
 
 ### Bước 3: Chạy Style Transfer từ Sim sang BDD100K (TV4 & Lead 2)
+
+Xem [bàn giao FDA và kết quả demo40 của TV4](docs/07_tv4_fda_integration.md) để chạy cùng COCO GT của TV3 và checkpoint của Lead 1.
 ```bash
 # [TV4] Fast Baseline không cần GPU: Fourier Domain Adaptation (FDA)
 python -m src.style_transfer.fda \

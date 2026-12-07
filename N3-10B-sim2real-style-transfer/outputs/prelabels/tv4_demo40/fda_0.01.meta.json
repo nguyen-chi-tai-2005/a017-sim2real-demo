@@ -1,0 +1,91 @@
+{
+  "timestamp_utc": "2026-12-07T08:38:07.908292+00:00",
+  "image_dir": "data/stylized/tv4_demo40/fda_0.01/images",
+  "coco_gt_path": "data/raw/TV3_delivery/data/processed/demo40/vkitti2_demo40_bdd10.json",
+  "output_pred_json": "outputs/prelabels/tv4_demo40/fda_0.01.json",
+  "detector_weights": "weights/yolov8m.pt",
+  "detector_weights_sha256": "5d4a90cdc7a21786cc59cd19778e9eafff836df9e2da32524737c7ee6efe4fe5",
+  "is_bdd10_weights": false,
+  "confidence_threshold": 0.25,
+  "nms_iou_threshold": 0.6,
+  "imgsz": null,
+  "device": "auto",
+  "num_manifest_images": 40,
+  "num_processed_images": 40,
+  "num_missing_images": 0,
+  "missing_images": [],
+  "num_predictions": 255,
+  "runtime_seconds": 3.0146,
+  "avg_ms_per_image": 75.36,
+  "class_coverage": {
+    "mapping_mode": "coco80_to_bdd100k",
+    "supported_classes": [
+      "pedestrian",
+      "car",
+      "truck",
+      "bus",
+      "train",
+      "motorcycle",
+      "bicycle",
+      "traffic light"
+    ],
+    "partial_classes": [
+      "traffic sign"
+    ],
+    "missing_classes": [
+      "rider"
+    ],
+    "per_class": {
+      "pedestrian": {
+        "category_id": 0,
+        "status": "supported",
+        "mapping_source": "COCO[0] person (merges pedestrian & rider)"
+      },
+      "rider": {
+        "category_id": 1,
+        "status": "missing",
+        "mapping_source": "None in COCO-80 (requires --bdd10-weights)"
+      },
+      "car": {
+        "category_id": 2,
+        "status": "supported",
+        "mapping_source": "COCO[2] car"
+      },
+      "truck": {
+        "category_id": 3,
+        "status": "supported",
+        "mapping_source": "COCO[7] truck"
+      },
+      "bus": {
+        "category_id": 4,
+        "status": "supported",
+        "mapping_source": "COCO[5] bus"
+      },
+      "train": {
+        "category_id": 5,
+        "status": "supported",
+        "mapping_source": "COCO[6] train"
+      },
+      "motorcycle": {
+        "category_id": 6,
+        "status": "supported",
+        "mapping_source": "COCO[3] motorcycle"
+      },
+      "bicycle": {
+        "category_id": 7,
+        "status": "supported",
+        "mapping_source": "COCO[1] bicycle"
+      },
+      "traffic light": {
+        "category_id": 8,
+        "status": "supported",
+        "mapping_source": "COCO[9] traffic light"
+      },
+      "traffic sign": {
+        "category_id": 9,
+        "status": "partial",
+        "mapping_source": "COCO[11] stop sign only (misses speed/warning/guide signs)"
+      }
+    }
+  }
+}

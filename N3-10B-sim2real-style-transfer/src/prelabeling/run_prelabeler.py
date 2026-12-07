@@ -8,6 +8,7 @@ optionally logs execution metadata (checkpoint, class coverage, thresholds, runt
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import time
 from datetime import datetime, timezone
@@ -88,6 +89,17 @@ def get_checkpoint_class_coverage(is_bdd10_weights: bool = False) -> dict[str, A
         "missing_classes": missing,
         "per_class": per_class,
     }
+
+
+def _compute_file_sha256(path_str: str) -> str | None:
+    p = Path(path_str)
+    if not p.is_file():
+        return None
+    h = hashlib.sha256()
+    with open(p, "rb") as f:
+        for chunk in iter(lambda: f.read(1 << 20), b""):
+            h.update(chunk)
+    return h.hexdigest()
 
 
 def _resolve_image_path(
@@ -218,6 +230,7 @@ def run_yolo_prelabeler(
         "coco_gt_path": str(coco_gt_path),
         "output_pred_json": str(out_path),
         "detector_weights": weights,
+        "detector_weights_sha256": _compute_file_sha256(weights),
         "is_bdd10_weights": is_bdd10_weights,
         "confidence_threshold": conf,
         "nms_iou_threshold": nms_iou,

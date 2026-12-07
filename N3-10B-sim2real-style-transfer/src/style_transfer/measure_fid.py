@@ -3,12 +3,12 @@
 from __future__ import annotations
 
 import argparse
-from importlib.metadata import version
 import hashlib
 import json
 import math
-from pathlib import Path
 import random
+from importlib.metadata import version
+from pathlib import Path
 
 from src.style_transfer.fda import BETAS, beta_folder
 from src.style_transfer.images import check_output, image_paths, read_rgb, write_csv, write_json

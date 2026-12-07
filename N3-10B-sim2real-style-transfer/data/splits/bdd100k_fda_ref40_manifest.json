@@ -1,0 +1,331 @@
+{
+  "description": "40 daytime BDD100K real reference images (5 frames x 8 daytime videos) from Team Drive bdd100k/images/track/val for reproducible FDA baseline",
+  "drive_root_folder_id": "1dEJtihugTchKyMtuhdbrtVo_ET-XTiWh",
+  "selection_rule": "First 8 videos in bdd100k/images/track/val with daytime luminance (mean RGB >= 75.0), 5 earliest frames each",
+  "num_videos": 8,
+  "num_images": 40,
+  "videos": [
+    {
+      "video_id": "b1c66a42-6f7d68ca",
+      "drive_folder_id": "1d7ohcX4hWpu3WZkDfNa4kwY_N0f03uys",
+      "first_frame_mean_rgb": 94.8
+    },
+    {
+      "video_id": "b1c9c847-3bda4659",
+      "drive_folder_id": "14F4zdVZt8gpNJS_1fzjKptXxeY1sjFTN",
+      "first_frame_mean_rgb": 108.2
+    },
+    {
+      "video_id": "b1cac6a7-04e33135",
+      "drive_folder_id": "1NlV0fq_y3mMfb0gS_ykCTGOL2lB8dQkn",
+      "first_frame_mean_rgb": 95.3
+    },
+    {
+      "video_id": "b1cd1e94-549d0bfe",
+      "drive_folder_id": "1R_wjE9O8Ks63jeklk1GsIq-jcewF9ntC",
+      "first_frame_mean_rgb": 91.6
+    },
+    {
+      "video_id": "b1cebfb7-284f5117",
+      "drive_folder_id": "1PC-xvJKuB7bzI8PUX4OAVYnkoC9B5Fik",
+      "first_frame_mean_rgb": 140.5
+    },
+    {
+      "video_id": "b1d0091f-75824d0d",
+      "drive_folder_id": "1mZgVpidHhcL5K99SrQHQigGfxXsbfLcC",
+      "first_frame_mean_rgb": 83.3
+    },
+    {
+      "video_id": "b1d0091f-f2c2d2ae",
+      "drive_folder_id": "1AQ9QpXPBgOvflC9T26MV6fPJ-j7f1TKP",
+      "first_frame_mean_rgb": 85.0
+    },
+    {
+      "video_id": "b1d0a191-03dcecc2",
+      "drive_folder_id": "1m771LL2rDgIYHY_TuosvvwP5-MVTFXXH",
+      "first_frame_mean_rgb": 122.3
+    }
+  ],
+  "images": [
+    {
+      "file_name": "b1c66a42-6f7d68ca-0000001.jpg",
+      "video_id": "b1c66a42-6f7d68ca",
+      "drive_file_id": "1qZBA4Db_R_rwUmMC-oLg8XaiwzpfZ0If",
+      "drive_parent_id": "1d7ohcX4hWpu3WZkDfNa4kwY_N0f03uys",
+      "sha256": "942361bcc26ea328efb38b161c61adf7d4878f43cef717b5a8024e27598f7fab"
+    },
+    {
+      "file_name": "b1c66a42-6f7d68ca-0000002.jpg",
+      "video_id": "b1c66a42-6f7d68ca",
+      "drive_file_id": "1iG-VDekdnPVyMW_vUOEDWbFys42HHp4U",
+      "drive_parent_id": "1d7ohcX4hWpu3WZkDfNa4kwY_N0f03uys",
+      "sha256": "4d634bc29c2db3737ca94da04e333503124f1b5be18bc124e1ca9f5e230e6dd7"
+    },
+    {
+      "file_name": "b1c66a42-6f7d68ca-0000003.jpg",
+      "video_id": "b1c66a42-6f7d68ca",
+      "drive_file_id": "1cF641lD5lHBsg-wcTVcf-H8bLbIbGkF8",
+      "drive_parent_id": "1d7ohcX4hWpu3WZkDfNa4kwY_N0f03uys",
+      "sha256": "38ebd938be3e5fa49d3445e7fa1ec5e6f51d9a0d6474b3d8eb8b5fd7d4d1a30c"
+    },
+    {
+      "file_name": "b1c66a42-6f7d68ca-0000004.jpg",
+      "video_id": "b1c66a42-6f7d68ca",
+      "drive_file_id": "16uQUZay2NVd5epQ4uysRfsEBIZoMHb5b",
+      "drive_parent_id": "1d7ohcX4hWpu3WZkDfNa4kwY_N0f03uys",
+      "sha256": "5a6f41cf4585942861ceb8f20a0105665332fd6799b78b1abd4e39fc17865d74"
+    },
+    {
+      "file_name": "b1c66a42-6f7d68ca-0000005.jpg",
+      "video_id": "b1c66a42-6f7d68ca",
+      "drive_file_id": "14I2Gd5JfKX9ZqvABgMruBRks8ZGwKZjP",
+      "drive_parent_id": "1d7ohcX4hWpu3WZkDfNa4kwY_N0f03uys",
+      "sha256": "0c608d91a21016101730269863f17f9502a5eb30e3fe909651e587c504241fbd"
+    },
+    {
+      "file_name": "b1c9c847-3bda4659-0000001.jpg",
+      "video_id": "b1c9c847-3bda4659",
+      "drive_file_id": "1fsegAXUKHvVtdbX8fdbr-w3pYihu8Gig",
+      "drive_parent_id": "14F4zdVZt8gpNJS_1fzjKptXxeY1sjFTN",
+      "sha256": "6ac5ad4fe7a792d97ea8c34d739cdaff260df4a052dbc856db6f94d7bd6dd6a2"
+    },
+    {
+      "file_name": "b1c9c847-3bda4659-0000002.jpg",
+      "video_id": "b1c9c847-3bda4659",
+      "drive_file_id": "1UGr5Rdr72jbIY2057ssBPiZcGZojUcVk",
+      "drive_parent_id": "14F4zdVZt8gpNJS_1fzjKptXxeY1sjFTN",
+      "sha256": "57e2ad276be5d2a1320ab943f52e2a89991d5f2e51de7c15da338cbacb0c1662"
+    },
+    {
+      "file_name": "b1c9c847-3bda4659-0000003.jpg",
+      "video_id": "b1c9c847-3bda4659",
+      "drive_file_id": "1tzrvzTqT5NPSCzkXQcQ0GU2DTao-qXTU",
+      "drive_parent_id": "14F4zdVZt8gpNJS_1fzjKptXxeY1sjFTN",
+      "sha256": "673fb56939c5d8c3edc1688cdee2a3e3b02ed4a8e1cf0053aef1a77b09ec716e"
+    },
+    {
+      "file_name": "b1c9c847-3bda4659-0000004.jpg",
+      "video_id": "b1c9c847-3bda4659",
+      "drive_file_id": "1338o3Qhf3sHmXshT0I3skM3vuLNkLddE",
+      "drive_parent_id": "14F4zdVZt8gpNJS_1fzjKptXxeY1sjFTN",
+      "sha256": "c443e0be97de86bdf0c14af6a72a1f185839ce94975330e07bbb92c1331effb2"
+    },
+    {
+      "file_name": "b1c9c847-3bda4659-0000005.jpg",
+      "video_id": "b1c9c847-3bda4659",
+      "drive_file_id": "1Uc8nLF_ZAUAVaMxIcDfyPhcf9K-3lvxA",
+      "drive_parent_id": "14F4zdVZt8gpNJS_1fzjKptXxeY1sjFTN",
+      "sha256": "8d61624fc17849b36e1313232306122e3b8b9032e5791fa73aab9f79e4d46757"
+    },
+    {
+      "file_name": "b1cac6a7-04e33135-0000001.jpg",
+      "video_id": "b1cac6a7-04e33135",
+      "drive_file_id": "11DvCw_MVN_pyw83rHDrrImqS18H812oQ",
+      "drive_parent_id": "1NlV0fq_y3mMfb0gS_ykCTGOL2lB8dQkn",
+      "sha256": "76b69d5eb0f470052e0bd88b5d60274af6c63a443935d86e55d24feb18f2464a"
+    },
+    {
+      "file_name": "b1cac6a7-04e33135-0000002.jpg",
+      "video_id": "b1cac6a7-04e33135",
+      "drive_file_id": "11SoVDQr0o-IIL0A3d_JORnK9sSUTidBS",
+      "drive_parent_id": "1NlV0fq_y3mMfb0gS_ykCTGOL2lB8dQkn",
+      "sha256": "ff8c60088b7b4c5ba9b391e26868cd42b9b531dd6561eff773f3cf0e39bfd3ab"
+    },
+    {
+      "file_name": "b1cac6a7-04e33135-0000003.jpg",
+      "video_id": "b1cac6a7-04e33135",
+      "drive_file_id": "1HqEio-Apt6Jve-Kw5Pp9n-zI4pbVCAQJ",
+      "drive_parent_id": "1NlV0fq_y3mMfb0gS_ykCTGOL2lB8dQkn",
+      "sha256": "6bdda730e869329556ffa7ff32e07882888257e38bc6a953d3ba1e4e8214219e"
+    },
+    {
+      "file_name": "b1cac6a7-04e33135-0000004.jpg",
+      "video_id": "b1cac6a7-04e33135",
+      "drive_file_id": "1LYtFz9xEpBe4UrrCQ06yN-F5m0VpXl55",
+      "drive_parent_id": "1NlV0fq_y3mMfb0gS_ykCTGOL2lB8dQkn",
+      "sha256": "67ea9e5efe9f41d2114602b7c9cb8e2488859b998b383262462aac9548ee43f6"
+    },
+    {
+      "file_name": "b1cac6a7-04e33135-0000005.jpg",
+      "video_id": "b1cac6a7-04e33135",
+      "drive_file_id": "1J3UbGkxvOjIcdgWpl0-j7LylBi75rPZa",
+      "drive_parent_id": "1NlV0fq_y3mMfb0gS_ykCTGOL2lB8dQkn",
+      "sha256": "b7c80493b3baa5fce0357e60c7f38db77da537ad23ab9ac7ef50d28dc9a60305"
+    },
+    {
+      "file_name": "b1cd1e94-549d0bfe-0000001.jpg",
+      "video_id": "b1cd1e94-549d0bfe",
+      "drive_file_id": "1veFAk2xCCkWY995Bf07g7k8Z2V4EnzVK",
+      "drive_parent_id": "1R_wjE9O8Ks63jeklk1GsIq-jcewF9ntC",
+      "sha256": "75e74b99beaacc8ab1c36637c41a0b4eaf3446e31122b4726e28cdf89b7edc89"
+    },
+    {
+      "file_name": "b1cd1e94-549d0bfe-0000002.jpg",
+      "video_id": "b1cd1e94-549d0bfe",
+      "drive_file_id": "1jBt2rfHlIEYBkpADfFlnHaV2L9rRiYP2",
+      "drive_parent_id": "1R_wjE9O8Ks63jeklk1GsIq-jcewF9ntC",
+      "sha256": "974e563fd145a1c668c7ccb2f48bbe10da6f75da304aae7b42b05ae5b74a39c1"
+    },
+    {
+      "file_name": "b1cd1e94-549d0bfe-0000003.jpg",
+      "video_id": "b1cd1e94-549d0bfe",
+      "drive_file_id": "1GjG3HnqCPpOL7UfMLcqfkx8tyTLRhIpf",
+      "drive_parent_id": "1R_wjE9O8Ks63jeklk1GsIq-jcewF9ntC",
+      "sha256": "17c339873552c99dcf7254f40148ab2c1c9b522a907ad2a589f13b8af45a0f48"
+    },
+    {
+      "file_name": "b1cd1e94-549d0bfe-0000004.jpg",
+      "video_id": "b1cd1e94-549d0bfe",
+      "drive_file_id": "1nr5Kj7iJoHLgfeL69bcNdLEqFLgXZsTe",
+      "drive_parent_id": "1R_wjE9O8Ks63jeklk1GsIq-jcewF9ntC",
+      "sha256": "155e1e8bc0ecc277eb0c6d680cd90412661da1ca17b001b782ca440868a8a319"
+    },
+    {
+      "file_name": "b1cd1e94-549d0bfe-0000005.jpg",
+      "video_id": "b1cd1e94-549d0bfe",
+      "drive_file_id": "1YdKa7AWGc3oCMEtqGkjIhrGdL5kkdR9D",
+      "drive_parent_id": "1R_wjE9O8Ks63jeklk1GsIq-jcewF9ntC",
+      "sha256": "5689e43c923b3850ae067615af1b8583b727022f23eb5034c880a1a06ce4a5fb"
+    },
+    {
+      "file_name": "b1cebfb7-284f5117-0000001.jpg",
+      "video_id": "b1cebfb7-284f5117",
+      "drive_file_id": "1VM8Jr6cIYTp374I728fTS-d5l75bviY2",
+      "drive_parent_id": "1PC-xvJKuB7bzI8PUX4OAVYnkoC9B5Fik",
+      "sha256": "0546bfc907719eb26b25d4b4fa02033a621409c13b37882a4048b0865c7ff057"
+    },
+    {
+      "file_name": "b1cebfb7-284f5117-0000002.jpg",
+      "video_id": "b1cebfb7-284f5117",
+      "drive_file_id": "1UACc-S1POKjP4J9Kv7kZaArd-ItzgmtD",
+      "drive_parent_id": "1PC-xvJKuB7bzI8PUX4OAVYnkoC9B5Fik",
+      "sha256": "98236ee2d345c3e2d5c9e9cab29fb7fd47531220b4e1958b11710659d48d2002"
+    },
+    {
+      "file_name": "b1cebfb7-284f5117-0000003.jpg",
+      "video_id": "b1cebfb7-284f5117",
+      "drive_file_id": "1zN6XuGQ3kGqL4qFr4actsZtWsMhuUGOd",
+      "drive_parent_id": "1PC-xvJKuB7bzI8PUX4OAVYnkoC9B5Fik",
+      "sha256": "b5b9e4c4cf2e1d5f1e5870df8cc3fcce1bba9f3758a9c020fe5ba8db37c76785"
+    },
+    {
+      "file_name": "b1cebfb7-284f5117-0000004.jpg",
+      "video_id": "b1cebfb7-284f5117",
+      "drive_file_id": "1EUrP6ZGu13vKJWte02QvamTWDqt5jIHZ",
+      "drive_parent_id": "1PC-xvJKuB7bzI8PUX4OAVYnkoC9B5Fik",
+      "sha256": "e6ef80d5989eb76ab801003291dbf95bf6213a90f92c673939b8472fdfc7e52e"
+    },
+    {
+      "file_name": "b1cebfb7-284f5117-0000005.jpg",
+      "video_id": "b1cebfb7-284f5117",
+      "drive_file_id": "1aT_hXz8pdLauGNuOC3nCzZNiZZbaOsFi",
+      "drive_parent_id": "1PC-xvJKuB7bzI8PUX4OAVYnkoC9B5Fik",
+      "sha256": "bb244c20599dbc3c68efbf056f8e57cdea69181a4541dfec5be14a4f1dadc41c"
+    },
+    {
+      "file_name": "b1d0091f-75824d0d-0000001.jpg",
+      "video_id": "b1d0091f-75824d0d",
+      "drive_file_id": "1-7IrPxdjfuIbDyPL66fvz6grO8b9kcyZ",
+      "drive_parent_id": "1mZgVpidHhcL5K99SrQHQigGfxXsbfLcC",
+      "sha256": "5207f45eb611dd775b0b02275e732826926c8d7caa124a1b88a9a27d5be18915"
+    },
+    {
+      "file_name": "b1d0091f-75824d0d-0000002.jpg",
+      "video_id": "b1d0091f-75824d0d",
+      "drive_file_id": "1rGha8G_3MWmQZsFaknaIcSLr1icyt0wb",
+      "drive_parent_id": "1mZgVpidHhcL5K99SrQHQigGfxXsbfLcC",
+      "sha256": "3d208b1ecdc9f5377e976e1516e27e82faf9e1ed468a8d63b80a06875d8bbdf0"
+    },
+    {
+      "file_name": "b1d0091f-75824d0d-0000003.jpg",
+      "video_id": "b1d0091f-75824d0d",
+      "drive_file_id": "1wTMxKd7AFO1bPUcVlzuCMq-pZARGdst8",
+      "drive_parent_id": "1mZgVpidHhcL5K99SrQHQigGfxXsbfLcC",
+      "sha256": "b584896191a05b45d7875e5fa161d858001f6fad52b8a36b2f41f6d2a8aab9d0"
+    },
+    {
+      "file_name": "b1d0091f-75824d0d-0000004.jpg",
+      "video_id": "b1d0091f-75824d0d",
+      "drive_file_id": "1T6qPSShFO3yR3wzCr4HiBXPB92rwJyWk",
+      "drive_parent_id": "1mZgVpidHhcL5K99SrQHQigGfxXsbfLcC",
+      "sha256": "1900ef538f3be111296ffb7cb6102692d1a2282682745f92f6127aba7913a067"
+    },
+    {
+      "file_name": "b1d0091f-75824d0d-0000005.jpg",
+      "video_id": "b1d0091f-75824d0d",
+      "drive_file_id": "1bqacCKiUVBaRupbvdXqQENhleMGIT3Mw",
+      "drive_parent_id": "1mZgVpidHhcL5K99SrQHQigGfxXsbfLcC",
+      "sha256": "8a9eaaa92fe8a123f5146770e8bb65d7147dd3faa3c1afd2e2d8907b04fb6cee"
+    },
+    {
+      "file_name": "b1d0091f-f2c2d2ae-0000001.jpg",
+      "video_id": "b1d0091f-f2c2d2ae",
+      "drive_file_id": "1jif7DCXuk5i4fKKpaE01AMCpvZM3Pe4C",
+      "drive_parent_id": "1AQ9QpXPBgOvflC9T26MV6fPJ-j7f1TKP",
+      "sha256": "8400b259e2685a19daf53007ddaecddf4c9f3425d166a9d7c5450ac628d0e5da"
+    },
+    {
+      "file_name": "b1d0091f-f2c2d2ae-0000002.jpg",
+      "video_id": "b1d0091f-f2c2d2ae",
+      "drive_file_id": "19nd0BaxmsTeueBvPhW5CcJ0sPTAgMpFU",
+      "drive_parent_id": "1AQ9QpXPBgOvflC9T26MV6fPJ-j7f1TKP",
+      "sha256": "00f54b5500d88a402cac6e0ad49e56e86d958899099a92978605c9b1af1aa422"
+    },
+    {
+      "file_name": "b1d0091f-f2c2d2ae-0000003.jpg",
+      "video_id": "b1d0091f-f2c2d2ae",
+      "drive_file_id": "1qnIZJvmQ_iv0_ctEzdsWpYdJlUUsVReg",
+      "drive_parent_id": "1AQ9QpXPBgOvflC9T26MV6fPJ-j7f1TKP",
+      "sha256": "52361525b2bbea7e7892331885ca09131c37fa738389dbbb5e7af1ed96941c85"
+    },
+    {
+      "file_name": "b1d0091f-f2c2d2ae-0000004.jpg",
+      "video_id": "b1d0091f-f2c2d2ae",
+      "drive_file_id": "1IxF8_wkLdUXeVnnmeNJFzy1m_VjxBf6b",
+      "drive_parent_id": "1AQ9QpXPBgOvflC9T26MV6fPJ-j7f1TKP",
+      "sha256": "2841ceb62e142202cdb6f4415e20c7e2ec1c96677091f62bdf21568bf1a73db3"
+    },
+    {
+      "file_name": "b1d0091f-f2c2d2ae-0000005.jpg",
+      "video_id": "b1d0091f-f2c2d2ae",
+      "drive_file_id": "11miQCDzVtENeTMYJ00xLLQxPLPYDHOyW",
+      "drive_parent_id": "1AQ9QpXPBgOvflC9T26MV6fPJ-j7f1TKP",
+      "sha256": "5c118790e3aa73e18601d95b882b640e1dd3d997ed811195628ef9293dc3c029"
+    },
+    {
+      "file_name": "b1d0a191-03dcecc2-0000001.jpg",
+      "video_id": "b1d0a191-03dcecc2",
+      "drive_file_id": "1GQLpZNbaUo28JwK1IkG5xuyNTEgSutRW",
+      "drive_parent_id": "1m771LL2rDgIYHY_TuosvvwP5-MVTFXXH",
+      "sha256": "98a7f06cff6a518cfcc3df16fb0eeb55580a6e9c2d10a1a8c94d52519fd5ed50"
+    },
+    {
+      "file_name": "b1d0a191-03dcecc2-0000002.jpg",
+      "video_id": "b1d0a191-03dcecc2",
+      "drive_file_id": "1KYef4OO3RF2m8ivApr78t6prg4QRZ0WE",
+      "drive_parent_id": "1m771LL2rDgIYHY_TuosvvwP5-MVTFXXH",
+      "sha256": "f533d6df9927838fa33964233f18008dcc3a1355655b535d14c5b24890ca13ea"
+    },
+    {
+      "file_name": "b1d0a191-03dcecc2-0000003.jpg",
+      "video_id": "b1d0a191-03dcecc2",
+      "drive_file_id": "1M_xMjQNpSofeyGdHHrYFnf7R4nvyZzTU",
+      "drive_parent_id": "1m771LL2rDgIYHY_TuosvvwP5-MVTFXXH",
+      "sha256": "5474ff70ba13a488a5fb09c8023bed843578ce919dc4e99f895ea6a80042937d"
+    },
+    {
+      "file_name": "b1d0a191-03dcecc2-0000004.jpg",
+      "video_id": "b1d0a191-03dcecc2",
+      "drive_file_id": "17NQeVcmo-jabWR9PGjhGoEVHBFpmyKDW",
+      "drive_parent_id": "1m771LL2rDgIYHY_TuosvvwP5-MVTFXXH",
+      "sha256": "c26392df5905f9f1499c3fc7cef58ba4659cf9987b5f7fc49761fd4a880daef6"
+    },
+    {
+      "file_name": "b1d0a191-03dcecc2-0000005.jpg",
+      "video_id": "b1d0a191-03dcecc2",
+      "drive_file_id": "1_UEAPS6GIzrFWUYuEo6yzoYhS-YAJqvA",
+      "drive_parent_id": "1m771LL2rDgIYHY_TuosvvwP5-MVTFXXH",
+      "sha256": "deaec6de5dd7c3fe5df26ea44e36a377ce997196a32538684a3b431c28c7b109"
+    }
+  ]
+}

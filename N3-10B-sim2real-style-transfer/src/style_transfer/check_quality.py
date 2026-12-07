@@ -3,10 +3,10 @@
 from __future__ import annotations
 
 import argparse
-from collections import Counter, defaultdict
 import json
 import logging
 import math
+from collections import Counter, defaultdict
 from pathlib import Path, PurePosixPath
 
 import cv2

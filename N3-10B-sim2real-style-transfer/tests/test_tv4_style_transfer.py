@@ -2,17 +2,20 @@
 
 import csv
 import json
-from pathlib import Path
 import shutil
 import sys
+from pathlib import Path
 
 import numpy as np
-from PIL import Image
 import pytest
+from PIL import Image
 
 from src.style_transfer.check_quality import audit, edge_recall
 from src.style_transfer.cyclegan_runner import (
-    FOLDS, prepare_unpaired_folder, require_verified_split, seeded_training,
+    FOLDS,
+    prepare_unpaired_folder,
+    require_verified_split,
+    seeded_training,
 )
 from src.style_transfer.fda import BETAS, fda_source_to_target_np, run_fda_batch
 from src.style_transfer.measure_fid import validate_matched

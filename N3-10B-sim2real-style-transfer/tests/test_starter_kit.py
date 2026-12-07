@@ -148,11 +148,11 @@ def test_compare_before_after_and_integrity_check() -> None:
     assert "N/A" in md
 
     warnings = verify_comparison_integrity(
-        {"detector_weights": "yolov8m.pt", "is_bdd10_weights": False, "confidence_threshold": 0.25, "nms_iou_threshold": 0.6},
-        {"detector_weights": "yolov8s.pt", "is_bdd10_weights": False, "confidence_threshold": 0.25, "nms_iou_threshold": 0.6},
+        {"detector_weights": "yolov8m.pt", "detector_weights_sha256": "aaa", "is_bdd10_weights": False, "confidence_threshold": 0.25, "nms_iou_threshold": 0.6},
+        {"detector_weights": "yolov8s.pt", "detector_weights_sha256": "bbb", "is_bdd10_weights": False, "confidence_threshold": 0.25, "nms_iou_threshold": 0.6},
     )
-    assert len(warnings) == 1
-    assert "detector_weights" in warnings[0]
+    assert len(warnings) == 2
+    assert any("detector_weights_sha256" in w for w in warnings)
 
 
 def test_prelabeler_mock_runner_and_consistency_gate(tmp_path: Path) -> None:

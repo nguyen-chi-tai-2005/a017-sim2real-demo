@@ -441,7 +441,17 @@ def verify_comparison_integrity(
     warnings: list[str] = []
     if not meta_before or not meta_after:
         return warnings
-    for key in ("detector_weights", "is_bdd10_weights", "confidence_threshold", "nms_iou_threshold"):
+    for key in (
+        "detector_weights",
+        "detector_weights_sha256",
+        "is_bdd10_weights",
+        "confidence_threshold",
+        "nms_iou_threshold",
+    ):
+        if key == "detector_weights_sha256" and (
+            meta_before.get(key) is None or meta_after.get(key) is None
+        ):
+            continue
         if meta_before.get(key) != meta_after.get(key):
             warnings.append(
                 f"Mismatch in pre-labeler `{key}`: before={meta_before.get(key)!r} vs after={meta_after.get(key)!r}"

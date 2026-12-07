@@ -124,3 +124,17 @@ pytest -v
 ```
 
 > **Dành cho TV5 (`visualize_comparison.py`):** Lưu ý các file `outputs/prelabels/*.json` đã được xuất theo chuẩn ID `0..9` (`car=2, truck=3`). Khi dựng ảnh đối chiếu 3 cột từ `vkitti2_demo40_bdd10.json` của TV3 (vốn đánh ID `1..10`), hãy gọi hàm `normalize_coco_gt` trong `src.evaluation.gt_normalization` để đồng bộ nhãn GT và nối tên file ảnh qua `basename`.
+
+---
+
+## 5. Bổ sung Sau Merge Nhánh TV4 (`main` ngày 07/12/2026)
+
+Để **TV5** dựng Demo & kiểm định CVAT ngay từ nhánh `main` mà không bị thiếu các file JSON/CSV của **TV4** (vốn bị `.gitignore` chặn ở nhánh cũ trước khi merge) và hoàn thiện kiểm chứng mã băm checkpoint (`SHA-256`), Lead 1 đã đồng bộ bổ sung:
+
+1. **Mã băm `detector_weights_sha256` trong mọi sidecar `.meta.json`:** `run_prelabeler.py` tự động tính SHA-256 của checkpoint (`yolov8m.pt` = `5d4a90cdc7a21786cc59cd19778e9eafff836df9e2da32524737c7ee6efe4fe5`, khớp 100% với bản chạy của TV4) và `evaluate_prelabel.py` kiểm tra chéo mã băm này.
+2. **Manifest 40 ảnh thực `BDD100K` ban ngày tái lập trực tiếp từ Drive nhóm:** [`data/splits/bdd100k_fda_ref40_manifest.json`](../data/splits/bdd100k_fda_ref40_manifest.json) (8 video ban ngày × 5 frame từ `bdd100k/images/track/val`, kèm Drive ID & SHA-256). *(Báo cáo pilot cục bộ riêng của TV4 vẫn giữ nguyên tại [`07_tv4_fda_integration.md`](07_tv4_fda_integration.md)).*
+3. **Đầy đủ kết quả FDA lưu sẵn trên `main` cho TV5 đọc trực tiếp:**
+   - Ảnh stylized FDA chuẩn `beta=0.01`: `outputs/fda_tv3_demo40_b001/` (40 ảnh phẳng + `output_manifest.json`, cấu trúc giống hệt `outputs/local_tv3_demo40/` của Lead 2).
+   - Pre-labels + Sidecar SHA-256: `outputs/prelabels/tv4_demo40/fda_{0.005,0.01,0.03}.json`.
+   - Bảng điểm $\Delta\text{mAP}$ & QA CSV/JSON: `outputs/metrics/tv4_demo40/` (`fda.json`, `qa_fda_*.json`, `review_fda_*.csv`, `eval_{0.005,0.01,0.03}_{all,train,val,test}.{json,md}`).
+   - Trên bộ `bdd100k_fda_ref40` tái lập từ Drive, **`FDA beta=0.01` đạt $\Delta\text{mAP}_{50:95} = \mathbf{+0.28\%}$ (`20.58% -> 20.86%`) và $\Delta\text{mAP}_{50} = \mathbf{+1.20\%}$ (`33.58% -> 34.78%`)**, còn `FDA beta=0.005` tăng `AP_small` **`+0.42%`** (`5.89% -> 6.31%`).

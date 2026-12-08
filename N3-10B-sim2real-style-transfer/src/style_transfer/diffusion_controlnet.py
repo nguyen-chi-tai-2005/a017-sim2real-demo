@@ -17,6 +17,7 @@ import cv2
 import numpy as np
 from PIL import Image
 
+from src.evaluation.gt_normalization import normalize_coco_gt
 from src.style_transfer.instance_protect import blend_small_instances
 
 DEFAULT_PROMPT = (
@@ -26,6 +27,11 @@ DEFAULT_PROMPT = (
 DEFAULT_NEG_PROMPT = (
     "cartoon, CGI, video game, 3d render, blurry, deformed cars, distorted traffic signs, artifacts"
 )
+DEFAULT_CONTROLNET_BY_TYPE: dict[str, str] = {
+    "canny": "lllyasviel/sd-controlnet-canny",
+    "depth": "lllyasviel/sd-controlnet-depth",
+    "seg": "lllyasviel/sd-controlnet-seg",
+}
 
 
 def extract_canny_condition(rgb_np: np.ndarray, low: int = 80, high: int = 180) -> Image.Image:
@@ -34,12 +40,129 @@ def extract_canny_condition(rgb_np: np.ndarray, low: int = 80, high: int = 180) 
     return Image.fromarray(edges_3ch)
 
 
+def convert_depth_array_to_control_image(
+    depth_arr: np.ndarray,
+    target_size: tuple[int, int] | None = None,
+) -> Image.Image:
+    """Convert Simulator G-buffer metric depth (e.g. VKITTI2 uint16 cm) or disparity to 8-bit RGB."""
+    arr = np.asarray(depth_arr)
+    if arr.ndim == 3:
+        arr = arr[..., 0]
+
+    if arr.dtype == np.uint16 or float(np.max(arr)) > 255.0:
+        # Metric depth (VKITTI2 uses uint16 centimeters; 65535 = sky/infinity) -> inverse depth
+        depth_f = arr.astype(np.float32)
+        valid_mask = (depth_f > 0.0) & (depth_f < 65535.0)
+        inv = np.zeros_like(depth_f, dtype=np.float32)
+        if np.any(valid_mask):
+            inv[valid_mask] = 1.0 / np.maximum(depth_f[valid_mask], 1.0)
+            lo = float(np.percentile(inv[valid_mask], 2.0))
+            hi = float(np.percentile(inv[valid_mask], 98.0))
+            denom = max(hi - lo, 1e-6)
+            norm = np.clip((inv - lo) / denom, 0.0, 1.0)
+            norm[~valid_mask] = 0.0
+        else:
+            norm = inv
+        u8 = np.round(norm * 255.0).astype(np.uint8)
+    else:
+        arr_f = arr.astype(np.float32)
+        lo, hi = float(np.min(arr_f)), float(np.max(arr_f))
+        if hi > lo:
+            u8 = np.round((arr_f - lo) / (hi - lo) * 255.0).astype(np.uint8)
+        else:
+            u8 = arr_f.astype(np.uint8)
+
+    rgb_3ch = np.stack([u8, u8, u8], axis=-1)
+    pil_img = Image.fromarray(rgb_3ch)
+    if target_size is not None and pil_img.size != target_size:
+        pil_img = pil_img.resize(target_size, Image.Resampling.NEAREST)
+    return pil_img
+
+
+def resolve_gbuffer_condition_file(
+    condition_dir: str | Path,
+    rgb_path: str | Path,
+    condition_type: str,
+) -> Path | None:
+    """Locate matching simulator Depth or Segmentation G-buffer file for a given RGB frame."""
+    cdir = Path(condition_dir)
+    rgb_p = Path(rgb_path)
+    stem = rgb_p.stem
+
+    token_variants = [stem]
+    if condition_type == "depth":
+        token_variants.extend([stem.replace("_rgb_", "_depth_"), stem.replace("rgb_", "depth_")])
+    elif condition_type == "seg":
+        token_variants.extend(
+            [
+                stem.replace("_rgb_", "_classgt_"),
+                stem.replace("_rgb_", "_seg_"),
+                stem.replace("rgb_", "classgt_"),
+                stem.replace("rgb_", "seg_"),
+            ]
+        )
+
+    for cand_stem in dict.fromkeys(token_variants):
+        for ext in (".png", ".jpg", ".jpeg", ".tif", ".tiff"):
+            cand = cdir / f"{cand_stem}{ext}"
+            if cand.exists():
+                return cand
+    return None
+
+
+def build_spatial_condition_image(
+    orig_pil: Image.Image,
+    orig_np: np.ndarray,
+    img_path: Path,
+    condition_type: str = "canny",
+    condition_dir: str | Path | None = None,
+    depth_estimator: Any | None = None,
+) -> Image.Image:
+    """Build spatial ControlNet conditioning map (`canny`, `depth`, or `seg`)."""
+    ctype = condition_type.strip().lower()
+    if ctype == "canny":
+        return extract_canny_condition(orig_np)
+
+    if ctype == "depth":
+        if condition_dir is not None:
+            gbuf = resolve_gbuffer_condition_file(condition_dir, img_path, "depth")
+            if gbuf is None:
+                raise FileNotFoundError(
+                    f"Missing depth G-buffer for {img_path.name} inside {condition_dir}"
+                )
+            raw_depth = np.asarray(Image.open(gbuf))
+            return convert_depth_array_to_control_image(raw_depth, target_size=orig_pil.size)
+        if depth_estimator is not None:
+            pred_depth = depth_estimator(orig_pil)["depth"]
+            return convert_depth_array_to_control_image(
+                np.asarray(pred_depth), target_size=orig_pil.size
+            )
+        raise ValueError("condition_type='depth' requires --condition-dir or monocular depth model")
+
+    if ctype == "seg":
+        if condition_dir is None:
+            raise ValueError("condition_type='seg' requires --condition-dir with Sim seg masks")
+        gbuf = resolve_gbuffer_condition_file(condition_dir, img_path, "seg")
+        if gbuf is None:
+            raise FileNotFoundError(
+                f"Missing segmentation G-buffer for {img_path.name} inside {condition_dir}"
+            )
+        seg_pil = Image.open(gbuf).convert("RGB")
+        if seg_pil.size != orig_pil.size:
+            seg_pil = seg_pil.resize(orig_pil.size, Image.Resampling.NEAREST)
+        return seg_pil
+
+    raise ValueError(f"Unsupported condition_type: {condition_type!r}")
+
+
 def run_controlnet_img2img_batch(
     sim_dir: str | Path,
     out_dir: str | Path,
     coco_gt_path: str | Path | None = None,
     sd_model_id: str = "runwayml/stable-diffusion-v1-5",
-    controlnet_id: str = "lllyasviel/sd-controlnet-canny",
+    controlnet_id: str | None = None,
+    condition_type: str = "canny",
+    condition_dir: str | Path | None = None,
     lora_weights: str | None = None,
     strength: float = 0.40,
     controlnet_scale: float = 0.85,
@@ -64,6 +187,11 @@ def run_controlnet_img2img_batch(
         UniPCMultistepScheduler,
     )
 
+    ctype = condition_type.strip().lower()
+    if ctype not in DEFAULT_CONTROLNET_BY_TYPE:
+        raise ValueError(f"condition_type must be one of {tuple(DEFAULT_CONTROLNET_BY_TYPE)}")
+    resolved_controlnet_id = controlnet_id or DEFAULT_CONTROLNET_BY_TYPE[ctype]
+
     sim_files = sorted(
         p for p in Path(sim_dir).iterdir() if p.suffix.lower() in {".jpg", ".jpeg", ".png"}
     )
@@ -79,7 +207,12 @@ def run_controlnet_img2img_batch(
     if is_cuda and not torch.cuda.is_available():
         raise RuntimeError("CUDA is unavailable in this Python environment")
     dtype = torch.float16 if is_cuda else torch.float32
-    controlnet = ControlNetModel.from_pretrained(controlnet_id, torch_dtype=dtype)
+    controlnet = ControlNetModel.from_pretrained(resolved_controlnet_id, torch_dtype=dtype)
+    depth_estimator = None
+    if ctype == "depth" and condition_dir is None:
+        from transformers import pipeline as hf_pipeline
+
+        depth_estimator = hf_pipeline("depth-estimation", model="Intel/dpt-hybrid-midas")
     extra_components = {}
     if vae_model_id:
         extra_components["vae"] = AutoencoderKL.from_pretrained(
@@ -107,18 +240,24 @@ def run_controlnet_img2img_batch(
     anns_by_filename: dict[str, list[dict[str, Any]]] = {}
     if coco_gt_path:
         with open(coco_gt_path, "r", encoding="utf-8") as f:
-            coco = json.load(f)
+            raw_coco = json.load(f)
+        coco, _ = normalize_coco_gt(raw_coco, van_policy="car", min_box_side_px=4.0)
         id_to_name = {img["id"]: img["file_name"] for img in coco["images"]}
         for ann in coco["annotations"]:
             fname = id_to_name.get(ann["image_id"])
             if fname:
                 anns_by_filename.setdefault(fname, []).append(ann)
+                bname = Path(fname).name
+                if bname != fname:
+                    anns_by_filename.setdefault(bname, []).append(ann)
 
     out_path = Path(out_dir)
     out_path.mkdir(parents=True, exist_ok=True)
     metadata = {
         "sd_model_id": sd_model_id,
-        "controlnet_id": controlnet_id,
+        "controlnet_id": resolved_controlnet_id,
+        "condition_type": ctype,
+        "condition_dir": str(condition_dir) if condition_dir is not None else None,
         "lora_weights": lora_weights,
         "prompt": prompt,
         "negative_prompt": negative_prompt,
@@ -148,7 +287,14 @@ def run_controlnet_img2img_batch(
     for img_path in sim_files:
         orig_pil = Image.open(img_path).convert("RGB")
         orig_np = np.asarray(orig_pil)
-        cond_pil = extract_canny_condition(orig_np)
+        cond_pil = build_spatial_condition_image(
+            orig_pil=orig_pil,
+            orig_np=orig_np,
+            img_path=img_path,
+            condition_type=ctype,
+            condition_dir=condition_dir,
+            depth_estimator=depth_estimator,
+        )
         if is_cuda:
             torch.cuda.synchronize(device)
             torch.cuda.reset_peak_memory_stats(device)
@@ -207,6 +353,22 @@ def main() -> None:
     parser.add_argument("--prompt", default=DEFAULT_PROMPT)
     parser.add_argument("--negative-prompt", default=DEFAULT_NEG_PROMPT)
     parser.add_argument("--controlnet-scale", type=float, default=0.85)
+    parser.add_argument(
+        "--condition-type",
+        choices=["canny", "depth", "seg"],
+        default="canny",
+        help="Spatial conditioning mode: RGB Canny (default) or Sim Depth/Segmentation G-buffers.",
+    )
+    parser.add_argument(
+        "--condition-dir",
+        default=None,
+        help="Directory of Sim Depth (uint16/uint8) or Segmentation G-buffer frames.",
+    )
+    parser.add_argument(
+        "--controlnet-id",
+        default=None,
+        help="Optional explicit ControlNet model ID (auto-selected by --condition-type if omitted).",
+    )
     parser.add_argument("--sd-model-id", default="runwayml/stable-diffusion-v1-5")
     parser.add_argument("--sd-variant", default="fp16", help="Weight variant, or 'none'.")
     parser.add_argument("--vae-model-id", default=None)
@@ -234,6 +396,9 @@ def main() -> None:
         prompt=args.prompt,
         negative_prompt=args.negative_prompt,
         controlnet_scale=args.controlnet_scale,
+        controlnet_id=args.controlnet_id,
+        condition_type=args.condition_type,
+        condition_dir=args.condition_dir,
         sd_model_id=args.sd_model_id,
         sd_variant=None if args.sd_variant.lower() == "none" else args.sd_variant,
         vae_model_id=args.vae_model_id,

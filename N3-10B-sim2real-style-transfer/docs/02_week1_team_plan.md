@@ -107,17 +107,19 @@ Hai lựa chọn dưới đây là đề xuất, chưa phải kết quả đã �
 
 Ưu tiên lựa chọn giải quyết lỗi đã quan sát và hoàn thành trong ngân sách còn lại. Không mặc định fine-tune tốt hơn. Nếu hết ngày 14 chưa có bản nâng cao chạy ổn, dùng A cho bàn giao và ghi thử nghiệm chưa hoàn tất trong phần giới hạn.
 
-## 8. Checklist nghiệm thu bản bắt buộc
+## 8. Checklist nghiệm thu bản bắt buộc (Cập nhật tiến độ ngày 08/12/2026)
+
+> Xem kế hoạch chi tiết tiếp theo tại **[Kế hoạch Tuần 2 & Sprint MVP Demo Day](09_week2_mvp_and_completion_plan.md)**.
 
 - [x] Đã chốt chuẩn đánh giá thống nhất: **2D BBox 10 lớp `BDD100K`** (`configs/taxonomy_bdd100k.yaml`).
-- [ ] Ảnh và GT 2D BBox đọc đúng; schema 10 lớp `BDD100K` nhất quán, có thống kê lớp hỗ trợ/thiếu.
-- [ ] Img2img chạy được; liên kết tên file, kích thước và tọa độ đúng.
-- [ ] Một checkpoint pre-labeler cố định cho trước/sau.
-- [ ] Điểm chính là 2D Box mAP@[.5:.95]; kiểm tra trường hợp đúng, sai và không có prediction.
-- [ ] Demo hiển thị ảnh gốc, stylized, GT, prediction và số liệu thực; phân biệt ảnh trưng bày với tập đánh giá.
-- [ ] Có kiểm tra thủ công (CVAT) và nhật ký lỗi vật thể; không loại trường hợp khó để tăng điểm.
-- [ ] Có lệnh chạy lại, phiên bản môi trường, manifest, seed và kết quả lưu sẵn; người thứ hai đã chạy lại.
-- [ ] Bản ổn định được gắn tag `demo-v1` sau kiểm tra; nâng cao làm trên nhánh riêng.
+- [x] Ảnh và GT 2D BBox đọc đúng; schema 10 lớp `BDD100K` nhất quán (`gt_normalization.py`), có thống kê lớp hỗ trợ/thiếu và mở rộng chế độ 10 lớp (`--bdd10-weights` theo tên lớp, `--yolo-world`, `--infer-coco-rider`).
+- [x] Img2img (`SD1.5 + ControlNet`) và `FDA` chạy xuyên suốt trên `demo40`; liên kết tên file, kích thước `1242×375` và tọa độ BBox khớp 100%.
+- [x] Một checkpoint pre-labeler cố định (`yolov8m.pt`) cho trước/sau, tự động kiểm chứng mã băm `SHA-256` trong sidecar `.meta.json`.
+- [x] Điểm chính là 2D Box `mAP@[.5:.95]`; đã có bộ kiểm thử tự động `21/21` test pass cho các trường hợp đúng, sai, rỗng, `0-GT` (`N/A`) và giao thức Luồng 2 trên `BDD100K` thật.
+- [x] Demo Streamlit offline (`app/demo.py`) hiển thị ảnh gốc, stylized, GT, prediction `TP/FP/FN` và bảng điểm thực cho cả `FDA` và `ControlNet` (có sẵn mẫu dự phòng trong `docs/qa_samples/` và `docs/qa_samples_fda/`).
+- [x] Đã dựng Project CVAT 10 nhãn (`TrafficDet-sim2real`), xuất sẵn gói Pre-label `COCO 1.0` (`outputs/prelabels/cvat_coco10/`) và thống kê lỗi vật thể nhỏ (`small_object_errors.csv`); đang hoàn tất chấm tay mẫu Human Retention cho buổi MVP.
+- [x] Có đầy đủ lệnh chạy lại, phiên bản môi trường, manifest SHA-256, seed và kết quả lưu sẵn; nhiều thành viên (Lead 1, TV4, TV5) đã chạy chéo thành công.
+- [ ] Gắn tag `demo-v1` ngay khi khóa bản nộp MVP Demo Day (`09/12/2026`); các thử nghiệm mở rộng Tuần 2 thực hiện trên nhánh riêng.
 
 ## 9. Khoảng thiếu hiện tại trong repo
 

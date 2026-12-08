@@ -34,6 +34,7 @@ weights/*
 # Experiment outputs & logs (keep committed baseline JSON/MD deliverables; ignore ad-hoc visuals/runs)
 outputs/visualizations/*
 !outputs/visualizations/.gitkeep
+outputs/qa_vis/*
 outputs/cvat/*
 !outputs/cvat/.gitkeep
 runs/

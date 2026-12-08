@@ -121,6 +121,7 @@ def evaluate_predictions(
     predictions: list[dict[str, Any]],
     retention_conf_thr: float = 0.40,
     retention_iou_thrs: tuple[float, ...] = (0.50, 0.75),
+    detector_missing_classes: set[str] | None = None,
 ) -> dict[str, Any]:
     """Evaluate COCO 2D BBox predictions against Ground Truth across all 10 BDD100K classes."""
     gt_images = coco_gt.get("images", [])
@@ -154,9 +155,12 @@ def evaluate_predictions(
                 area_gt_counts[a_name] += 1
 
     ap50_per_cat_active: dict[str, float] = {}
+    ap50_per_cat_supported: dict[str, float] = {}
     per_class_full: dict[str, dict[str, Any]] = {}
     ap50_95_list: list[float] = []
+    ap50_95_supported_list: list[float] = []
     area_ap_lists: dict[str, list[float]] = {"small": [], "medium": [], "large": []}
+    missing_in_detector = detector_missing_classes or set()
 
     active_classes: list[str] = []
     missing_gt_classes: list[str] = []
@@ -192,7 +196,11 @@ def evaluate_predictions(
 
         cls_ap50_95 = round(float(np.mean(cat_iou_aps)) * 100.0, 2) if cat_iou_aps else 0.0
         if cat_iou_aps:
-            ap50_95_list.append(float(np.mean(cat_iou_aps)))
+            mean_cls_ap = float(np.mean(cat_iou_aps))
+            ap50_95_list.append(mean_cls_ap)
+            if cname not in missing_in_detector:
+                ap50_95_supported_list.append(mean_cls_ap)
+                ap50_per_cat_supported[cname] = cls_ap50
 
         per_class_full[cname] = {
             "category_id": cid,
@@ -275,6 +283,17 @@ def evaluate_predictions(
         else ("N/A" if total_gt == 0 else 0.0)
     )
 
+    map50_supported: float | str = (
+        round(float(np.mean(list(ap50_per_cat_supported.values()))), 2)
+        if ap50_per_cat_supported
+        else ("N/A" if total_gt == 0 else 0.0)
+    )
+    map50_95_supported: float | str = (
+        round(float(np.mean(ap50_95_supported_list) * 100.0), 2)
+        if ap50_95_supported_list
+        else ("N/A" if total_gt == 0 else 0.0)
+    )
+
     area_metrics: dict[str, float | str] = {}
     for a_name in ("small", "medium", "large"):
         if area_gt_counts[a_name] == 0:
@@ -296,12 +315,67 @@ def evaluate_predictions(
         "gt_counts_by_area": area_gt_counts,
         "mAP_50": map50,
         "mAP_50_95": map50_95,
+        "mAP_50_detector_supported": map50_supported,
+        "mAP_50_95_detector_supported": map50_95_supported,
+        "detector_excluded_gt_classes": sorted(set(active_classes) & missing_in_detector),
         "AP_small": area_metrics["AP_small"],
         "AP_medium": area_metrics["AP_medium"],
         "AP_large": area_metrics["AP_large"],
         "per_class_AP50": ap50_per_cat_active,
         "per_class_10_bdd100k": per_class_full,
         "retention": retention_stats,
+    }
+
+
+def _extract_missing_detector_classes(
+    meta_before: dict[str, Any] | None,
+    meta_after: dict[str, Any] | None,
+) -> set[str]:
+    missing: set[str] = set()
+    for meta in (meta_before, meta_after):
+        if isinstance(meta, dict):
+            cov = meta.get("class_coverage") or {}
+            for cname in cov.get("missing_classes") or []:
+                missing.add(str(cname))
+    return missing
+
+
+def extract_fid_summary(
+    fid_payload: dict[str, Any] | None,
+    after_method_hint: str | None = None,
+) -> dict[str, Any] | None:
+    """Extract Clean-FID Before/After summary from `measure_fid.py` JSON output."""
+    if not fid_payload or not isinstance(fid_payload.get("results"), list):
+        return None
+    rows = [r for r in fid_payload["results"] if isinstance(r.get("FID"), (int, float))]
+    if not rows:
+        return None
+
+    orig_row = next((r for r in rows if r.get("Method") == "Original Synthetic"), rows[0])
+    cand_rows = [r for r in rows if r is not orig_row]
+    if not cand_rows:
+        return None
+
+    chosen = None
+    if after_method_hint:
+        hint_l = after_method_hint.lower()
+        chosen = next(
+            (r for r in cand_rows if str(r.get("Method", "")).lower() in hint_l),
+            None,
+        )
+    if chosen is None:
+        chosen = min(cand_rows, key=lambda r: float(r["FID"]))
+
+    fid_before = round(float(orig_row["FID"]), 2)
+    fid_after = round(float(chosen["FID"]), 2)
+    return {
+        "before_method": orig_row.get("Method", "Original Synthetic"),
+        "after_method": chosen.get("Method"),
+        "fid_before": fid_before,
+        "fid_after": fid_after,
+        "delta_fid": round(fid_after - fid_before, 2),
+        "image_counts": fid_payload.get("image_counts"),
+        "exploratory": bool(fid_payload.get("exploratory", False)),
     }
 
 
@@ -312,18 +386,29 @@ def compare_before_after(
     retention_conf_thr: float = 0.40,
     retention_iou_thrs: tuple[float, ...] = (0.50, 0.75),
     metadata: dict[str, Any] | None = None,
+    detector_missing_classes: set[str] | None = None,
+    fid_summary: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
+    inferred_missing = detector_missing_classes
+    if inferred_missing is None and metadata is not None:
+        inferred_missing = _extract_missing_detector_classes(
+            metadata.get("prelabeler_before_meta"),
+            metadata.get("prelabeler_after_meta"),
+        )
+
     before = evaluate_predictions(
         coco_gt,
         preds_before,
         retention_conf_thr=retention_conf_thr,
         retention_iou_thrs=retention_iou_thrs,
+        detector_missing_classes=inferred_missing,
     )
     after = evaluate_predictions(
         coco_gt,
         preds_after,
         retention_conf_thr=retention_conf_thr,
         retention_iou_thrs=retention_iou_thrs,
+        detector_missing_classes=inferred_missing,
     )
 
     per_class_delta: dict[str, dict[str, Any]] = {}
@@ -339,6 +424,12 @@ def compare_before_after(
     delta: dict[str, Any] = {
         "delta_mAP_50": _compute_delta(after["mAP_50"], before["mAP_50"]),
         "delta_mAP_50_95": _compute_delta(after["mAP_50_95"], before["mAP_50_95"]),
+        "delta_mAP_50_detector_supported": _compute_delta(
+            after["mAP_50_detector_supported"], before["mAP_50_detector_supported"]
+        ),
+        "delta_mAP_50_95_detector_supported": _compute_delta(
+            after["mAP_50_95_detector_supported"], before["mAP_50_95_detector_supported"]
+        ),
         "delta_AP_small": _compute_delta(after["AP_small"], before["AP_small"]),
         "delta_AP_medium": _compute_delta(after["AP_medium"], before["AP_medium"]),
         "delta_AP_large": _compute_delta(after["AP_large"], before["AP_large"]),
@@ -357,6 +448,8 @@ def compare_before_after(
         )
 
     out: dict[str, Any] = {"before": before, "after": after, "delta": delta}
+    if fid_summary is not None:
+        out["domain_gap_fid"] = fid_summary
     if metadata is not None:
         out["metadata"] = metadata
     return out
@@ -373,10 +466,22 @@ def format_markdown_summary(report: dict[str, Any], method_name: str = "Style Tr
     r_b = b["retention"]["iou_50"]
     r_a = a["retention"]["iou_50"]
     conf_thr = r_b.get("conf_threshold", 0.40)
+    protocol = (report.get("metadata") or {}).get("protocol", "luong1_fixed_detector")
+    col_before = (
+        "Before (Sim-Trained on Real BDD100K)"
+        if protocol == "luong2_real_target"
+        else "Before (Sim Raw)"
+    )
+    col_after = (
+        "After (Stylized-Trained on Real BDD100K)"
+        if protocol == "luong2_real_target"
+        else "After (Stylized)"
+    )
 
     lines = [
         f"### Pre-label Evaluation Summary ({method_name})",
         "",
+        f"- **Evaluation protocol:** `{protocol}`",
         (
             f"- **Dataset scope:** {b['num_images']} images, {b['num_gt']} GT boxes "
             f"({len(b['active_gt_classes'])}/10 active BDD100K classes; "
@@ -384,7 +489,7 @@ def format_markdown_summary(report: dict[str, Any], method_name: str = "Style Tr
         ),
         f"- **Retention operating point:** `conf >= {conf_thr:.2f}`, greedy 1-to-1 class-matched Box IoU",
         "",
-        "| Metric | Before (Sim Raw) | After (Stylized) | Delta (After - Before) |",
+        f"| Metric | {col_before} | {col_after} | Delta (After - Before) |",
         "| :--- | ---: | ---: | ---: |",
         f"| **mAP@[50:95] (%) [Primary]** | {_fmt_metric(b['mAP_50_95'])} | {_fmt_metric(a['mAP_50_95'])} | **{_fmt_delta(d['delta_mAP_50_95'])}** |",
         f"| **mAP@50 (%)** | {_fmt_metric(b['mAP_50'])} | {_fmt_metric(a['mAP_50'])} | **{_fmt_delta(d['delta_mAP_50'])}** |",
@@ -403,12 +508,33 @@ def format_markdown_summary(report: dict[str, Any], method_name: str = "Style Tr
             f"{r_a['retained_gt_recall_pct']:.2f} ({r_a['retained_count']}/{r_a['total_gt']}) | "
             f"**{_fmt_delta(d.get('delta_retained_recall_iou50_pct'))}** |"
         ),
-        "",
-        "#### Per-Class Breakdown (10 BDD100K Classes)",
-        "",
-        "| ID | Class | GT Count | Preds (Before -> After) | AP@50 Before | AP@50 After | AP@[50:95] Before | AP@[50:95] After | Delta AP@[50:95] |",
-        "|---:|:---|---:|:---:|---:|---:|---:|---:|---:|",
     ]
+    if b.get("detector_excluded_gt_classes"):
+        excl = ", ".join(b["detector_excluded_gt_classes"])
+        lines.append(
+            f"| **mAP@[50:95] Supported-Only (excl. {excl}) (%)** | "
+            f"{_fmt_metric(b['mAP_50_95_detector_supported'])} | "
+            f"{_fmt_metric(a['mAP_50_95_detector_supported'])} | "
+            f"**{_fmt_delta(d['delta_mAP_50_95_detector_supported'])}** |"
+        )
+    fid_info = report.get("domain_gap_fid")
+    if isinstance(fid_info, dict):
+        lines.append(
+            f"| **Clean-FID vs Real BDD100K (lower is better)** | "
+            f"{_fmt_metric(fid_info.get('fid_before'))} | "
+            f"{_fmt_metric(fid_info.get('fid_after'))} | "
+            f"**{_fmt_delta(fid_info.get('delta_fid'))}** |"
+        )
+
+    lines.extend(
+        [
+            "",
+            "#### Per-Class Breakdown (10 BDD100K Classes)",
+            "",
+            "| ID | Class | GT Count | Preds (Before -> After) | AP@50 Before | AP@50 After | AP@[50:95] Before | AP@[50:95] After | Delta AP@[50:95] |",
+            "|---:|:---|---:|:---:|---:|---:|---:|---:|---:|",
+        ]
+    )
 
     for cid, cname in UNIFIED_CLASSES.items():
         bc = b["per_class_10_bdd100k"][cname]
@@ -436,19 +562,50 @@ def _load_sidecar_meta(pred_path: str | Path) -> dict[str, Any] | None:
 def verify_comparison_integrity(
     meta_before: dict[str, Any] | None,
     meta_after: dict[str, Any] | None,
+    protocol: str = "luong1_fixed_detector",
 ) -> list[str]:
-    """Check that Before and After predictions used the exact same detector checkpoint & thresholds."""
+    """Verify experimental invariants between Before and After runs.
+
+    - `luong1_fixed_detector`: Same detector checkpoint & thresholds on Raw Sim vs Stylized Sim.
+    - `luong2_real_target`: Different Sim-trained checkpoints evaluated on the exact same
+      Real BDD100K target image set & inference thresholds.
+    """
     warnings: list[str] = []
     if not meta_before or not meta_after:
         return warnings
+
+    if protocol == "luong2_real_target":
+        for key in (
+            "image_dir",
+            "coco_gt_path",
+            "num_processed_images",
+            "is_bdd10_weights",
+            "confidence_threshold",
+            "nms_iou_threshold",
+        ):
+            if meta_before.get(key) != meta_after.get(key):
+                warnings.append(
+                    f"Luồng 2 target mismatch in `{key}`: before={meta_before.get(key)!r} vs after={meta_after.get(key)!r}"
+                )
+        if (
+            meta_before.get("detector_weights_sha256") is not None
+            and meta_before.get("detector_weights_sha256") == meta_after.get("detector_weights_sha256")
+        ):
+            warnings.append(
+                "Luồng 2 expects two distinct downstream checkpoints (Sim-raw vs Sim-stylized), "
+                "but both sidecars have identical `detector_weights_sha256`."
+            )
+        return warnings
+
     for key in (
         "detector_weights",
         "detector_weights_sha256",
         "is_bdd10_weights",
+        "infer_coco_rider",
         "confidence_threshold",
         "nms_iou_threshold",
     ):
-        if key == "detector_weights_sha256" and (
+        if key in {"detector_weights_sha256", "infer_coco_rider"} and (
             meta_before.get(key) is None or meta_after.get(key) is None
         ):
             continue
@@ -486,11 +643,23 @@ def main() -> None:
         default=4.0,
         help="Minimum GT bbox side in pixels (canonical 4.0px from taxonomy_bdd100k.yaml; set 0 to disable).",
     )
+    parser.add_argument(
+        "--protocol",
+        choices=["luong1_fixed_detector", "luong2_real_target"],
+        default=None,
+        help="Evaluation protocol: fixed pre-labeler on Sim (Luồng 1) or Sim2Real detectors on Real BDD100K (Luồng 2).",
+    )
+    parser.add_argument(
+        "--fid-json",
+        default=None,
+        help="Optional Clean-FID JSON output from `src.style_transfer.measure_fid` to merge into summary.",
+    )
     parser.add_argument("--out-json", default="outputs/metrics/eval_summary.json")
     parser.add_argument("--out-md", default=None, help="Optional Markdown summary output path.")
     args = parser.parse_args()
 
     eval_cfg = load_evaluation_config(args.config)
+    protocol = args.protocol or str(eval_cfg.get("protocol", "luong1_fixed_detector"))
     conf_thr = float(
         args.conf_thr
         if args.conf_thr is not None
@@ -512,12 +681,18 @@ def main() -> None:
     with open(args.pred_after, "r", encoding="utf-8") as f:
         preds_after = json.load(f)
 
+    fid_summary = None
+    if args.fid_json:
+        with open(args.fid_json, "r", encoding="utf-8") as f:
+            fid_summary = extract_fid_summary(json.load(f), after_method_hint=args.method_name)
+
     meta_before = _load_sidecar_meta(args.pred_before)
     meta_after = _load_sidecar_meta(args.pred_after)
-    integrity_warnings = verify_comparison_integrity(meta_before, meta_after)
+    integrity_warnings = verify_comparison_integrity(meta_before, meta_after, protocol=protocol)
 
     metadata = {
         "evaluated_at_utc": datetime.now(timezone.utc).isoformat(),
+        "protocol": protocol,
         "method_name": args.method_name,
         "config_path": args.config,
         "gt_path": args.gt,
@@ -525,6 +700,7 @@ def main() -> None:
         "manifest_path": args.manifest,
         "pred_before_path": args.pred_before,
         "pred_after_path": args.pred_after,
+        "fid_json_path": args.fid_json,
         "retention_conf_threshold": conf_thr,
         "retention_iou_thresholds": list(iou_thrs),
         "prelabeler_before_meta": meta_before,
@@ -539,6 +715,7 @@ def main() -> None:
         retention_conf_thr=conf_thr,
         retention_iou_thrs=iou_thrs,
         metadata=metadata,
+        fid_summary=fid_summary,
     )
     out_path = Path(args.out_json)
     out_path.parent.mkdir(parents=True, exist_ok=True)

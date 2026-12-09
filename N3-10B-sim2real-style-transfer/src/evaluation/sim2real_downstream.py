@@ -275,13 +275,14 @@ def _default_yolo_trainer(
     from ultralytics import YOLO
 
     model = YOLO(base_weights)
+    resolved_project = project_dir.resolve()
     train_kwargs: dict[str, Any] = {
         "data": data_yaml,
         "epochs": epochs,
         "imgsz": imgsz,
         "batch": batch,
         "seed": seed,
-        "project": str(project_dir),
+        "project": str(resolved_project),
         "name": run_name,
         "exist_ok": True,
         "verbose": False,
@@ -289,8 +290,9 @@ def _default_yolo_trainer(
     if device is not None:
         train_kwargs["device"] = device
     model.train(**train_kwargs)
-    best_pt = project_dir / run_name / "weights" / "best.pt"
-    last_pt = project_dir / run_name / "weights" / "last.pt"
+    save_dir = Path(getattr(getattr(model, "trainer", None), "save_dir", resolved_project / run_name))
+    best_pt = save_dir / "weights" / "best.pt"
+    last_pt = save_dir / "weights" / "last.pt"
     return str(best_pt if best_pt.exists() else last_pt)
 
 

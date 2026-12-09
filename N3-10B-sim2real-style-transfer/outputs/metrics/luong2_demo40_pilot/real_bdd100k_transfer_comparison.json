@@ -1,0 +1,180 @@
+{
+  "evaluated_at_utc": "2026-12-09T19:50:42.970690+00:00",
+  "real_image_dir": "data/raw/bdd100k_fda_ref40",
+  "num_real_images": 40,
+  "detector_sim_raw": {
+    "audited_at_utc": "2026-12-09T19:50:42.314238+00:00",
+    "real_image_dir": "data/raw/bdd100k_fda_ref40",
+    "detector_weights": "runs/detect/runs/luong2_demo40_pilot/runs/detector_sim_raw/weights/best.pt",
+    "mapping_mode": "bdd10",
+    "infer_coco_rider": false,
+    "num_real_images": 40,
+    "num_predictions_total": 394,
+    "retention_conf_threshold": 0.4,
+    "num_cvat_ready_prelabels": 281,
+    "avg_cvat_ready_boxes_per_image": 7.03,
+    "images_with_cvat_ready_boxes": 40,
+    "active_detected_classes": [
+      "rider",
+      "car",
+      "truck",
+      "bus",
+      "train",
+      "bicycle",
+      "traffic light",
+      "traffic sign"
+    ],
+    "per_class_10_bdd100k": {
+      "pedestrian": {
+        "category_id": 0,
+        "num_preds_total": 0,
+        "num_preds_cvat_ready": 0,
+        "mean_confidence": null
+      },
+      "rider": {
+        "category_id": 1,
+        "num_preds_total": 33,
+        "num_preds_cvat_ready": 31,
+        "mean_confidence": 0.8182
+      },
+      "car": {
+        "category_id": 2,
+        "num_preds_total": 225,
+        "num_preds_cvat_ready": 169,
+        "mean_confidence": 0.5983
+      },
+      "truck": {
+        "category_id": 3,
+        "num_preds_total": 30,
+        "num_preds_cvat_ready": 24,
+        "mean_confidence": 0.5811
+      },
+      "bus": {
+        "category_id": 4,
+        "num_preds_total": 5,
+        "num_preds_cvat_ready": 5,
+        "mean_confidence": 0.5315
+      },
+      "train": {
+        "category_id": 5,
+        "num_preds_total": 1,
+        "num_preds_cvat_ready": 1,
+        "mean_confidence": 0.4307
+      },
+      "motorcycle": {
+        "category_id": 6,
+        "num_preds_total": 0,
+        "num_preds_cvat_ready": 0,
+        "mean_confidence": null
+      },
+      "bicycle": {
+        "category_id": 7,
+        "num_preds_total": 5,
+        "num_preds_cvat_ready": 0,
+        "mean_confidence": 0.299
+      },
+      "traffic light": {
+        "category_id": 8,
+        "num_preds_total": 44,
+        "num_preds_cvat_ready": 16,
+        "mean_confidence": 0.3887
+      },
+      "traffic sign": {
+        "category_id": 9,
+        "num_preds_total": 51,
+        "num_preds_cvat_ready": 35,
+        "mean_confidence": 0.5409
+      }
+    }
+  },
+  "detector_sim_fda_gated": {
+    "audited_at_utc": "2026-12-09T19:50:42.970461+00:00",
+    "real_image_dir": "data/raw/bdd100k_fda_ref40",
+    "detector_weights": "runs/detect/runs/luong2_demo40_pilot/runs/detector_sim_stylized/weights/best.pt",
+    "mapping_mode": "bdd10",
+    "infer_coco_rider": false,
+    "num_real_images": 40,
+    "num_predictions_total": 392,
+    "retention_conf_threshold": 0.4,
+    "num_cvat_ready_prelabels": 280,
+    "avg_cvat_ready_boxes_per_image": 7.0,
+    "images_with_cvat_ready_boxes": 40,
+    "active_detected_classes": [
+      "rider",
+      "car",
+      "truck",
+      "bus",
+      "train",
+      "bicycle",
+      "traffic light",
+      "traffic sign"
+    ],
+    "per_class_10_bdd100k": {
+      "pedestrian": {
+        "category_id": 0,
+        "num_preds_total": 0,
+        "num_preds_cvat_ready": 0,
+        "mean_confidence": null
+      },
+      "rider": {
+        "category_id": 1,
+        "num_preds_total": 33,
+        "num_preds_cvat_ready": 31,
+        "mean_confidence": 0.8173
+      },
+      "car": {
+        "category_id": 2,
+        "num_preds_total": 225,
+        "num_preds_cvat_ready": 169,
+        "mean_confidence": 0.5979
+      },
+      "truck": {
+        "category_id": 3,
+        "num_preds_total": 30,
+        "num_preds_cvat_ready": 24,
+        "mean_confidence": 0.5832
+      },
+      "bus": {
+        "category_id": 4,
+        "num_preds_total": 5,
+        "num_preds_cvat_ready": 4,
+        "mean_confidence": 0.5178
+      },
+      "train": {
+        "category_id": 5,
+        "num_preds_total": 1,
+        "num_preds_cvat_ready": 1,
+        "mean_confidence": 0.4213
+      },
+      "motorcycle": {
+        "category_id": 6,
+        "num_preds_total": 0,
+        "num_preds_cvat_ready": 0,
+        "mean_confidence": null
+      },
+      "bicycle": {
+        "category_id": 7,
+        "num_preds_total": 5,
+        "num_preds_cvat_ready": 0,
+        "mean_confidence": 0.2998
+      },
+      "traffic light": {
+        "category_id": 8,
+        "num_preds_total": 42,
+        "num_preds_cvat_ready": 14,
+        "mean_confidence": 0.3869
+      },
+      "traffic sign": {
+        "category_id": 9,
+        "num_preds_total": 51,
+        "num_preds_cvat_ready": 37,
+        "mean_confidence": 0.5443
+      }
+    }
+  },
+  "delta": {
+    "num_predictions_total": -2,
+    "num_cvat_ready_prelabels": -1,
+    "avg_cvat_ready_boxes_per_image": -0.03
+  }
+}

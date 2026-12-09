@@ -1,0 +1,14 @@
+{
+  "base_model": "runwayml/stable-diffusion-v1-5",
+  "base_revision": "451f4fe16113bff5a5d2269ed5ad43b0592e9a14",
+  "dataset_sha256": "3eb63411388a5991ff93269744de17a0aa8fb7891665e28846a0798ea7f23d80",
+  "prompt": "dashcam photograph of a road driving scene, natural camera colors, realistic texture, BDD100K style",
+  "rank": 4,
+  "checkpoint": {
+    "step": 64,
+    "validation_loss": 0.2229714675922878,
+    "path": "outputs\\lead2_lora_pilot\\checkpoints\\step_000064"
+  },
+  "adapter_file_sha256": "00066f8e7d3e6cc1d6697524b525491b46c398c9937cfbe1b7e1aebdc4114361",
+  "selection_note": "Fixed-noise BDD internal validation denoising MSE; not realism/mAP proof."
+}

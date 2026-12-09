@@ -1,0 +1,8 @@
+{
+  "selected_stylized": "pretrained",
+  "val_mAP": 49.82,
+  "raw_val_mAP": 51.97,
+  "deployment_choice": "raw",
+  "rule": "Highest val mAP_50_95; ties prefer candidate input order. Keep raw if no strict improvement.",
+  "selected_before_test_scoring": true
+}

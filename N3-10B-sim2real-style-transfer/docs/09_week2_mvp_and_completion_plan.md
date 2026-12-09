@@ -25,8 +25,8 @@
 
 | Mã | Khoảng trống so với đề tài gốc | Trạng thái hiện tại (08/12/2026) | Hướng chốt trong Tuần 2 |
 | :---: | :--- | :--- | :--- |
-| **VĐ-1** | **Thiếu vế "Tìm dữ liệu" & độ phủ GT hẹp (`2/10` lớp trên `demo40`)** | **Chưa xử lý xong (Trọng tâm Tuần 2)** — `demo40` mới có GT `car` (`441`) và `truck` (`10`), 8 lớp còn lại `0 GT`; chưa có thuật toán ghép cặp ảnh `BDD100K` theo thời tiết/ánh sáng. | **TV3 + TV4** mở rộng tập Sim đa thời tiết + trích tập con `SHIFT` (phủ nhóm `pedestrian`, `rider`, `bicycle`, `traffic light/sign`) và chạy script **Tìm/ghép cặp ảnh `BDD100K` khớp điều kiện (Condition-Matched Retrieval)**. |
-| **VĐ-2** | **Nhánh Diffusion chưa học phân bố thực từ ảnh `BDD100K`** | **Chưa xử lý xong (Trọng tâm Tuần 2)** — `SD1.5` mới nhận câu chữ `"BDD100K style"`, chưa nạp thông tin pixel/phổ màu từ ảnh `BDD100K` thật nên ảnh sinh hơi tối. | **Lead 2 + TV4** triển khai cầu nối **Hybrid `FDA (BDD100K matched) → ControlNet (strength 0.20–0.30) + --protect-small`** (hoặc `RealVisXL` / LoRA nhẹ trên `BDD100K`), chấm dứt lỗi tối ảnh và cứu `AP_small/medium`. |
+| **VĐ-1** | **Thiếu vế "Tìm dữ liệu" & độ phủ GT hẹp (`2/10` lớp trên `demo40`)** | **ĐÃ CÓ CODE PIPELINE (`09/12`) · Chờ TV3 đóng gói dữ liệu mở rộng (`10/12`)** — Đã bổ sung `src/data/condition_matching.py` (`match` tìm & ghép cặp Sim–Real chống rò rỉ video/hash; `merge-coco` gộp đa nguồn `VKITTI2 + SHIFT`) và cờ `--pairs-manifest` trong `src/style_transfer/fda.py`. | **TV3 + TV4** trích tập mở rộng `VKITTI2` đa thời tiết + **bắt buộc trích subset `SHIFT` (`60–100` ảnh)** để có GT nhóm `pedestrian`, `rider`, `bicycle`, `traffic light/sign` (vì `VKITTI2` chỉ gán nhãn `Car/Van/Truck`), rồi chạy `condition_matching.py match`. |
+| **VĐ-2** | **Nhánh Diffusion chưa học phân bố thực từ ảnh `BDD100K`** | **ĐÃ MỞ CỔNG HYBRID TRONG CODE (`09/12`) · Trọng tâm chạy GPU (`11–12/12`)** — `diffusion_controlnet.py` đã đọc trực tiếp cả thư mục phẳng lẫn lồng nhau (`images/...`) từ `FDA`, tự xuất `output_manifest.json` và có cờ `--raw-sim-dir` để `--protect-small` ghép đúng pixel Sim sắc nét gốc. | **Lead 2 + TV4** triển khai cầu nối **Hybrid `FDA (BDD100K matched) → ControlNet (strength 0.20–0.30) + --protect-small --raw-sim-dir`**, chấm dứt lỗi tối ảnh và cứu `AP_small/medium`. |
 | **VĐ-3** | **Giới hạn Detector COCO-80 (`rider`, `traffic sign`) & thiếu cổng G-buffer `Depth/Seg`** | **ĐÃ SỬA XONG TRONG CODE (Lead 1)** — `run_prelabeler.py` đã hỗ trợ ánh xạ tự động theo `model.names`, chế độ 10 lớp `--yolo-world`, cờ `--infer-coco-rider`; `diffusion_controlnet.py` đã mở cổng `--condition-type {canny,depth,seg}` và sửa lỗi khớp GT của `--protect-small`. | Đưa vào chạy thực nghiệm chính thức trên gói dữ liệu mở rộng của Tuần 2. |
 | **VĐ-4** | **Thiếu Luồng 2 kiểm chứng trên `BDD100K` thật & lệch nhỏ ở tool QA/CVAT** | **ĐÃ SỬA XONG TRONG CODE (Lead 1 + TV5)** — Đã bổ sung `sim2real_downstream.py` (`--protocol luong2_real_target`), xuất COCO 1.0 nạp 1-click vào CVAT, đồng bộ `app/demo.py` đọc cả `FDA` & `ControlNet`, và kiểm định thử `40` ảnh thực `BDD100K` (`431` box CVAT-ready trên `7` lớp, gồm `5` `rider`). | Chạy lệnh `run-benchmark` huấn luyện đối chứng `YOLOv8n` (*Sim gốc* vs *Stylized + Consistency Gate*) chấm trên tập `BDD100K val` có nhãn thật. |
 
@@ -90,9 +90,12 @@ Sau khi nộp xong MVP Demo Day vào ngày `09/12`, cả 5 thành viên chuyển
 
 > [!WARNING]
 > Để tránh tình trạng thành viên sau phải ngồi chờ thành viên trước trong quỹ thời gian 5 ngày (`10/12 – 14/12`), nhóm áp dụng **3 chốt chặn điều phối**:
-> 1. **Chống nghẽn tải dữ liệu lớn ngày `10/12` (Cơ chế Dữ liệu 2 Tầng cho TV3):**
->    - *Tầng Bắt buộc (chốt trước 18:00 ngày `10/12` từ dữ liệu ĐÃ CÓ SẴN trên Drive nhóm):* Mở rộng `VKITTI2` lên `150–200` ảnh đa thời tiết (`clone, morning, overcast, rain, fog, sunset`) + trích `200` ảnh **`BDD100K` trên Drive** tách đôi thành `100` ảnh tham chiếu ghép cặp điều kiện (*đóng trọn vế "Tìm dữ liệu"*) và `100` ảnh `BDD100K val` có nhãn GT đủ 10 lớp (*phục vụ Luồng 2*).
->    - *Tầng Mở rộng song song:* Chỉ bổ sung thêm gói nhỏ `60–100` ảnh `SHIFT` nếu tải nhanh được subset; **không để việc tải `SHIFT` làm chậm giờ chạy GPU của Lead 2 và TV4**.
+> 1. **Chống nghẽn tải dữ liệu lớn & đảm bảo đủ lớp ngày `10/12` (Cơ chế Dữ liệu 2 Tầng cho TV3):**
+>    - *Tầng Bắt buộc (chốt trước 18:00 ngày `10/12`):*
+>      1. Mở rộng `VKITTI2` từ Drive nhóm lên `120–180` ảnh đa thời tiết (`clone, morning, overcast, rain, fog, sunset`).
+>      2. **Bắt buộc kèm ít nhất `60–100` ảnh subset `SHIFT`** (dùng `prepare_datasets.py --dataset shift --max-images 100` rồi gộp bằng `condition_matching.py merge-coco`), bởi **`bbox.txt` gốc của `VKITTI2` chỉ có `Car/Van/Truck`** — nếu thiếu `SHIFT` thì 8 lớp còn lại (`pedestrian, rider, bicycle, traffic light, traffic sign`...) sẽ vẫn `0 GT` ở cả Luồng 1 lẫn Detector B Luồng 2.
+>      3. Trích `200–300` ảnh **`BDD100K` trên Drive** tách đôi không trùng video: `100–200` ảnh tham chiếu ghép cặp điều kiện (`condition_matching.py match --exclude-real-dir ...`) và `100` ảnh `BDD100K val` có nhãn GT đủ 10 lớp (*phục vụ Luồng 2 & Clean-FID*).
+>    - *Tầng Mở rộng song song:* Nếu tốc độ mạng/GPU cho phép, nâng tổng gói Sim lên `300–500` ảnh mà **không làm chậm giờ chạy GPU sáng `11/12` của Lead 2 và TV4**.
 > 2. **Chống nghẽn chờ tuần tự giữa TV4 và Lead 2 ngày `11–12/12`:**
 >    - *Ngày `11/12` chạy song song độc lập:* Lead 2 chạy ngay `ControlNet (Canny / Depth) + --protect-small` ở `strength ∈ {0.25, 0.35}` trên ảnh Sim gốc; cùng lúc TV4 chạy `Condition-Matched FDA`.
 >    - *Ngày `12/12` mới ghép chuỗi:* Đưa ảnh `Condition-Matched FDA` của TV4 vào **Hybrid `FDA → ControlNet + --protect-small`** đúng trên **1 mức `strength` tốt nhất** đã chọn ở ngày `11/12` (tiết kiệm 2/3 thời gian GPU). Nhánh phụ `CycleGAN` của TV4 được giới hạn tối đa `≤ 4 giờ` trên Colab/Kaggle để không ảnh hưởng bảng `Clean-FID` chính.
@@ -149,3 +152,61 @@ Sau khi nộp xong MVP Demo Day vào ngày `09/12`, cả 5 thành viên chuyển
   2. Chạy `small_object_stats.py` và `visualize_comparison.py` cho tất cả các phương pháp cuối (FDA, CycleGAN, Hybrid ControlNet + Protect-Small), phân loại trực quan các ca cứu được vật thể nhỏ và các ca còn hạn chế.
   3. Nâng cấp `app/demo.py` hiển thị thêm tab kết quả **Luồng 2 trên ảnh thật `BDD100K`**, chủ trì ghép Slide tổng kết, Báo cáo cuối và Video demo nghiệm thu.
 - **Sản phẩm bàn giao:** Bảng kết quả kiểm định CVAT thực tế (`cvat_audit_sheet.csv` đã chấm), bộ ảnh phân tích lỗi `TP/FP/FN`, Dashboard Streamlit hoàn chỉnh và bộ Slide/Video cuối kỳ.
+
+---
+
+### 4.4. Bộ Lệnh CLI Đã Tích Hợp Sẵn Trên `main` Cho Từng Thành Viên (`git pull` & Chạy Ngay)
+
+Các lỗ hổng nối ống giữa 5 thành viên đã được vá và kiểm thử tự động trên `main` (`09/12/2026`). Sau khi `git pull origin main`, từng thành viên chạy đúng các lệnh chuẩn sau từ thư mục `N3-10B-sim2real-style-transfer`:
+
+```bash
+# [TV3] 1. Gộp đa nguồn VKITTI2 đa thời tiết + SHIFT thành 1 gói COCO chuẩn 0..9 (>= 7-10 lớp)
+python -m src.data.condition_matching merge-coco \
+  --source vkitti2=data/processed/vkitti2_multi/vkitti2_multi_bdd10.json \
+  --source shift=data/processed/shift_sub100/shift_sub100_bdd10.json \
+  --output data/processed/sim_week2_merged/sim_week2_bdd10.json
+
+# [TV3] 2. Tìm & ghép cặp ảnh BDD100K khớp thời tiết/độ sáng (tự loại bỏ video trùng tập BDD100K val)
+python -m src.data.condition_matching match \
+  --sim-dir data/processed/sim_week2_merged \
+  --real-dir data/raw/bdd100k_style_ref \
+  --exclude-real-dir data/raw/bdd100k_real_val \
+  --sim-meta data/processed/sim_week2_merged/sim_week2_bdd10.json \
+  --out-manifest data/splits/week2_condition_pairs.json
+
+# [TV4] 3. Chạy Condition-Matched FDA nhận trực tiếp bảng ghép cặp của TV3
+python -m src.style_transfer.fda \
+  --sim-dir data/processed/sim_week2_merged \
+  --real-dir data/raw/bdd100k_style_ref \
+  --pairs-manifest data/splits/week2_condition_pairs.json \
+  --out-dir data/stylized/fda_cond_matched \
+  --sweep --report outputs/metrics/week2_fda_cond.json
+
+# [Lead 2] 4. Chạy chuỗi Hybrid (FDA Condition-Matched -> ControlNet + Bảo vệ vật thể nhỏ từ ảnh Sim gốc)
+python -m src.style_transfer.diffusion_controlnet \
+  --sim-dir data/stylized/fda_cond_matched/fda_0.01/images \
+  --raw-sim-dir data/processed/sim_week2_merged \
+  --coco-gt data/processed/sim_week2_merged/sim_week2_bdd10.json \
+  --out-dir data/stylized/hybrid_fda_controlnet_protect \
+  --strength 0.28 --protect-small --low-vram
+
+# [TV4] 5. Đo Clean-FID đồng bộ cho cả FDA, CycleGAN và ảnh ControlNet/Hybrid của Lead 2
+python -m src.style_transfer.measure_fid \
+  --sim-dir data/processed/sim_week2_merged \
+  --real-dir data/raw/bdd100k_real_val \
+  --fda-root data/stylized/fda_cond_matched \
+  --fda-report outputs/metrics/week2_fda_cond.json \
+  --extra-method "Hybrid_FDA_ControlNet=data/stylized/hybrid_fda_controlnet_protect" \
+  --out-json outputs/metrics/week2_clean_fid.json
+
+# [Lead 1] 6. Huấn luyện đối chứng Detector B (Luồng 2: Sim gốc vs Stylized+Gate) & chấm trên BDD100K Val thật
+python -m src.evaluation.sim2real_downstream run-benchmark \
+  --sim-gt data/processed/sim_week2_merged/sim_week2_bdd10.json \
+  --sim-raw-dir data/processed/sim_week2_merged \
+  --sim-stylized-dir data/stylized/hybrid_fda_controlnet_protect \
+  --stylized-verif-preds outputs/prelabels/week2_hybrid_verif.json \
+  --real-val-gt data/raw/bdd100k_real_val/bdd100k_val_bdd10.json \
+  --real-val-dir data/raw/bdd100k_real_val/images \
+  --fid-json outputs/metrics/week2_clean_fid.json \
+  --out-dir runs/luong2_week2_final
+```

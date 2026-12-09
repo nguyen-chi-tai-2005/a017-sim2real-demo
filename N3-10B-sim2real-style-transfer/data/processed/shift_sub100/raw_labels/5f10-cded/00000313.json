@@ -1,0 +1,100 @@
+{
+  "name": "00000313_img_front.jpg",
+  "videoName": "5f10-cded",
+  "intrinsics": {
+    "focal": [
+      640.0,
+      640.0
+    ],
+    "center": [
+      640.0,
+      400.0
+    ],
+    "skew": 0
+  },
+  "extrinsics": {
+    "location": [
+      613.9087524414062,
+      45.1778450012207,
+      1.5929278135299683
+    ],
+    "rotation": [
+      -0.0001913740174486012,
+      -0.07492717699566638,
+      -0.02801513251352727
+    ]
+  },
+  "attributes": {
+    "weather_coarse": "cloudy",
+    "timeofday_coarse": "night",
+    "weather_fine": "partial cloudy",
+    "timeofday_fine": "night",
+    "view": "front",
+    "town": "06",
+    "sun_altitude_angle": "-2",
+    "cloudiness": "50.0",
+    "precipitation": "0.0",
+    "precipitation_deposits": "0.0",
+    "wind_intensity": "10.0",
+    "sun_azimuth_angle": "0.0",
+    "fog_density": "3.0",
+    "fog_distance": "0.75",
+    "wetness": "0.0",
+    "fog_falloff": "0.1"
+  },
+  "frameIndex": 313,
+  "labels": [
+    {
+      "id": "7725",
+      "attributes": {
+        "type": "vehicle.mercedes.coupe_2020"
+      },
+      "category": "car",
+      "box2d": {
+        "x1": 423.0,
+        "y1": 407.0,
+        "x2": 538.0,
+        "y2": 476.0
+      }
+    },
+    {
+      "id": "7717",
+      "attributes": {
+        "type": "vehicle.nissan.micra"
+      },
+      "category": "car",
+      "box2d": {
+        "x1": 719.0,
+        "y1": 403.0,
+        "x2": 788.0,
+        "y2": 454.0
+      }
+    },
+    {
+      "id": "7685",
+      "attributes": {
+        "type": "vehicle.yamaha.yzf"
+      },
+      "category": "motorcycle",
+      "box2d": {
+        "x1": 791.0,
+        "y1": 403.0,
+        "x2": 815.0,
+        "y2": 439.0
+      }
+    },
+    {
+      "id": "7683",
+      "attributes": {
+        "type": "vehicle.vespa.zx125"
+      },
+      "category": "motorcycle",
+      "box2d": {
+        "x1": 546.0,
+        "y1": 400.0,
+        "x2": 566.0,
+        "y2": 439.0
+      }
+    }
+  ]
+}

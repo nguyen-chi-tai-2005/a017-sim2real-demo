@@ -1,0 +1,17 @@
+{
+  "num_images": 32,
+  "protected_boxes": 262,
+  "mean_mask_fraction": 0.1126694847020934,
+  "mean_blend_ms": 17.814518750583375,
+  "val_mAP_fda": 51.58,
+  "val_mAP_background_hybrid": 51.53,
+  "delta_vs_unprotected_hybrid_pp": 2.74,
+  "delta_vs_fda_pp": -0.05,
+  "val_recall_fda": 91.43,
+  "val_recall_background_hybrid": 91.43,
+  "passes_predefined_val_mAP_gate": false,
+  "passes_predefined_val_recall_gate": true,
+  "test_inference_performed": false,
+  "test_scoring_performed": false,
+  "scope": "GT-assisted background stylization; object pixels copied from FDA."
+}

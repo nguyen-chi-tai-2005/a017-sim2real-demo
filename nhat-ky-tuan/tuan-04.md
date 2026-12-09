@@ -48,3 +48,15 @@ Các phần việc trong kế hoạch gồm:
 ## Tổng kết giữa tuần
 
 Nhóm đã tập trung tìm hiểu đề tài Sim2Real, chuẩn bị tài liệu và bàn giao kế hoạch triển khai cho các thành viên. Tiến độ giữa tuần được ghi nhận ở giai đoạn nghiên cứu và chuẩn bị; kết quả chạy thực nghiệm sẽ được cập nhật khi triển khai.
+
+---
+
+## Cập nhật cuối tuần 04 & chuyển giao Tuần 2 Sim2Real · 06–09/12/2026
+
+- **Hoàn tất tích hợp sản phẩm Tuần 1 của cả 5 thành viên lên `main`:**
+  - **TV3 (Phạm Anh Tuấn):** Bàn giao gói `demo40` (`40` ảnh `VKITTI2`, tách `24 train / 8 val / 8 test` theo scene cố định kèm SHA-256) và manifest `40` ảnh thực `BDD100K` ban ngày.
+  - **Lead 2 (Đặng Anh Tuyền):** Chạy xuyên suốt `SD1.5 + ControlNet Canny (s=0.40)` trên local GPU RTX 4050 và chuẩn bị notebook Kaggle `SDXL / RealVisXL`.
+  - **TV4 (Nguyễn Cao Ngọc Đức):** Chạy `FDA` (`beta ∈ {0.005, 0.01, 0.03}`), kiểm định `QA Edge Recall`, đo `Clean-FID` và smoke-test `CycleGAN`.
+  - **Lead 1 (Nguyễn Chí Tài):** Khóa đánh giá 2D BBox 10 lớp `BDD100K` (`yolov8m.pt` kiểm chứng SHA-256), đo `ΔmAP@[50:95]`, `Retention Rate`, `Consistency Gate` và hoàn thiện pipeline Luồng 2 (`sim2real_downstream.py`).
+  - **TV5 (Phạm Thị Lương):** Dựng lưới đối chiếu 3 cột `TP/FP/FN`, thống kê 242 vật thể nhỏ, ứng dụng offline `app/demo.py` và Project CVAT `TrafficDet-sim2real`.
+- **Chuyển giao nhiệm vụ Tuần 2 (`10/12 – 14/12/2026`):** Đã tích hợp sẵn module tìm/ghép cặp điều kiện Sim–Real (`src/data/condition_matching.py`), cầu nối Hybrid `FDA → ControlNet + --protect-small` và hướng dẫn lệnh CLI chi tiết tại [09_week2_mvp_and_completion_plan.md](../N3-10B-sim2real-style-transfer/docs/09_week2_mvp_and_completion_plan.md) để cả 5 thành viên pull về triển khai.

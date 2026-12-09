@@ -1,0 +1,113 @@
+{
+  "name": "00000311_img_front.jpg",
+  "videoName": "9590-c27a",
+  "intrinsics": {
+    "focal": [
+      640.0,
+      640.0
+    ],
+    "center": [
+      640.0,
+      400.0
+    ],
+    "skew": 0
+  },
+  "extrinsics": {
+    "location": [
+      253.6932373046875,
+      -16.861835479736328,
+      1.5929293632507324
+    ],
+    "rotation": [
+      -0.0007922728408201801,
+      -0.06591815616866976,
+      179.8034185020362
+    ]
+  },
+  "attributes": {
+    "weather_coarse": "cloudy",
+    "timeofday_coarse": "daytime",
+    "weather_fine": "partial cloudy",
+    "timeofday_fine": "noon",
+    "view": "front",
+    "town": "06",
+    "sun_altitude_angle": "45",
+    "cloudiness": "50.0",
+    "precipitation": "0.0",
+    "precipitation_deposits": "0.0",
+    "wind_intensity": "10.0",
+    "sun_azimuth_angle": "0.0",
+    "fog_density": "3.0",
+    "fog_distance": "0.75",
+    "wetness": "0.0",
+    "fog_falloff": "0.1"
+  },
+  "frameIndex": 311,
+  "labels": [
+    {
+      "id": "4782",
+      "attributes": {
+        "type": "vehicle.audi.etron"
+      },
+      "category": "car",
+      "box2d": {
+        "x1": 628.0,
+        "y1": 401.0,
+        "x2": 650.0,
+        "y2": 419.0
+      }
+    },
+    {
+      "id": "4773",
+      "attributes": {
+        "type": "vehicle.tesla.cybertruck"
+      },
+      "category": "truck",
+      "box2d": {
+        "x1": 556.0,
+        "y1": 392.0,
+        "x2": 604.0,
+        "y2": 427.0
+      }
+    },
+    {
+      "id": "4768",
+      "attributes": {
+        "type": "vehicle.yamaha.yzf"
+      },
+      "category": "motorcycle",
+      "box2d": {
+        "x1": 671.0,
+        "y1": 402.0,
+        "x2": 679.0,
+        "y2": 416.0
+      }
+    },
+    {
+      "id": "4753",
+      "attributes": {
+        "type": "vehicle.chevrolet.impala"
+      },
+      "category": "car",
+      "box2d": {
+        "x1": 879.0,
+        "y1": 410.0,
+        "x2": 1082.0,
+        "y2": 482.0
+      }
+    },
+    {
+      "id": "4857",
+      "attributes": {
+        "type": "walker.pedestrian.0002"
+      },
+      "category": "pedestrian",
+      "box2d": {
+        "x1": 825.0,
+        "y1": 396.0,
+        "x2": 830.0,
+        "y2": 416.0
+      }
+    }
+  ]
+}

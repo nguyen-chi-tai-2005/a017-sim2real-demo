@@ -1,0 +1,191 @@
+{
+  "name": "00000473_img_front.jpg",
+  "videoName": "9590-c27a",
+  "intrinsics": {
+    "focal": [
+      640.0,
+      640.0
+    ],
+    "center": [
+      640.0,
+      400.0
+    ],
+    "skew": 0
+  },
+  "extrinsics": {
+    "location": [
+      184.50559997558594,
+      -16.608633041381836,
+      1.5929288864135742
+    ],
+    "rotation": [
+      -0.0002168350883383897,
+      -0.06972938965651503,
+      179.7892117027924
+    ]
+  },
+  "attributes": {
+    "weather_coarse": "cloudy",
+    "timeofday_coarse": "daytime",
+    "weather_fine": "partial cloudy",
+    "timeofday_fine": "noon",
+    "view": "front",
+    "town": "06",
+    "sun_altitude_angle": "45",
+    "cloudiness": "50.0",
+    "precipitation": "0.0",
+    "precipitation_deposits": "0.0",
+    "wind_intensity": "10.0",
+    "sun_azimuth_angle": "0.0",
+    "fog_density": "3.0",
+    "fog_distance": "0.75",
+    "wetness": "0.0",
+    "fog_falloff": "0.1"
+  },
+  "frameIndex": 473,
+  "labels": [
+    {
+      "id": "4782",
+      "attributes": {
+        "type": "vehicle.audi.etron"
+      },
+      "category": "car",
+      "box2d": {
+        "x1": 629.0,
+        "y1": 401.0,
+        "x2": 650.0,
+        "y2": 418.0
+      }
+    },
+    {
+      "id": "4781",
+      "attributes": {
+        "type": "vehicle.audi.etron"
+      },
+      "category": "car",
+      "box2d": {
+        "x1": 651.0,
+        "y1": 401.0,
+        "x2": 658.0,
+        "y2": 407.0
+      }
+    },
+    {
+      "id": "4778",
+      "attributes": {
+        "type": "vehicle.citroen.c3"
+      },
+      "category": "car",
+      "box2d": {
+        "x1": 622.0,
+        "y1": 401.0,
+        "x2": 628.0,
+        "y2": 407.0
+      }
+    },
+    {
+      "id": "4773",
+      "attributes": {
+        "type": "vehicle.tesla.cybertruck"
+      },
+      "category": "truck",
+      "box2d": {
+        "x1": 569.0,
+        "y1": 394.0,
+        "x2": 609.0,
+        "y2": 423.0
+      }
+    },
+    {
+      "id": "4768",
+      "attributes": {
+        "type": "vehicle.yamaha.yzf"
+      },
+      "category": "motorcycle",
+      "box2d": {
+        "x1": 671.0,
+        "y1": 402.0,
+        "x2": 679.0,
+        "y2": 416.0
+      }
+    },
+    {
+      "id": "4753",
+      "attributes": {
+        "type": "vehicle.chevrolet.impala"
+      },
+      "category": "car",
+      "box2d": {
+        "x1": 846.0,
+        "y1": 408.0,
+        "x2": 999.0,
+        "y2": 467.0
+      }
+    },
+    {
+      "id": "4737",
+      "attributes": {
+        "type": "vehicle.carlamotors.firetruck"
+      },
+      "category": "truck",
+      "box2d": {
+        "x1": 649.0,
+        "y1": 394.0,
+        "x2": 678.0,
+        "y2": 404.0
+      }
+    },
+    {
+      "id": "4841",
+      "attributes": {
+        "type": "walker.pedestrian.0037"
+      },
+      "category": "pedestrian",
+      "box2d": {
+        "x1": 800.0,
+        "y1": 397.0,
+        "x2": 806.0,
+        "y2": 414.0
+      }
+    },
+    {
+      "id": "4836",
+      "attributes": {
+        "type": "walker.pedestrian.0009"
+      },
+      "category": "pedestrian",
+      "box2d": {
+        "x1": 1175.0,
+        "y1": 421.0,
+        "x2": 1184.0,
+        "y2": 448.0
+      }
+    },
+    {
+      "id": "4828",
+      "attributes": {
+        "type": "walker.pedestrian.0045"
+      },
+      "category": "pedestrian",
+      "box2d": {
+        "x1": 823.0,
+        "y1": 396.0,
+        "x2": 828.0,
+        "y2": 416.0
+      }
+    },
+    {
+      "id": "4784",
+      "attributes": {
+        "type": "walker.pedestrian.0037"
+      },
+      "category": "pedestrian",
+      "box2d": {
+        "x1": 818.0,
+        "y1": 397.0,
+        "x2": 823.0,
+        "y2": 415.0
+      }
+    }
+  ]
+}

@@ -1,0 +1,126 @@
+{
+  "name": "00000332_img_front.jpg",
+  "videoName": "9590-c27a",
+  "intrinsics": {
+    "focal": [
+      640.0,
+      640.0
+    ],
+    "center": [
+      640.0,
+      400.0
+    ],
+    "skew": 0
+  },
+  "extrinsics": {
+    "location": [
+      245.3485107421875,
+      -16.83125877380371,
+      1.5929290056228638
+    ],
+    "rotation": [
+      0.00027465823147475353,
+      -0.06781011598794673,
+      179.78989472724163
+    ]
+  },
+  "attributes": {
+    "weather_coarse": "cloudy",
+    "timeofday_coarse": "daytime",
+    "weather_fine": "partial cloudy",
+    "timeofday_fine": "noon",
+    "view": "front",
+    "town": "06",
+    "sun_altitude_angle": "45",
+    "cloudiness": "50.0",
+    "precipitation": "0.0",
+    "precipitation_deposits": "0.0",
+    "wind_intensity": "10.0",
+    "sun_azimuth_angle": "0.0",
+    "fog_density": "3.0",
+    "fog_distance": "0.75",
+    "wetness": "0.0",
+    "fog_falloff": "0.1"
+  },
+  "frameIndex": 332,
+  "labels": [
+    {
+      "id": "4782",
+      "attributes": {
+        "type": "vehicle.audi.etron"
+      },
+      "category": "car",
+      "box2d": {
+        "x1": 629.0,
+        "y1": 400.0,
+        "x2": 650.0,
+        "y2": 418.0
+      }
+    },
+    {
+      "id": "4773",
+      "attributes": {
+        "type": "vehicle.tesla.cybertruck"
+      },
+      "category": "truck",
+      "box2d": {
+        "x1": 571.0,
+        "y1": 394.0,
+        "x2": 609.0,
+        "y2": 423.0
+      }
+    },
+    {
+      "id": "4768",
+      "attributes": {
+        "type": "vehicle.yamaha.yzf"
+      },
+      "category": "motorcycle",
+      "box2d": {
+        "x1": 671.0,
+        "y1": 402.0,
+        "x2": 677.0,
+        "y2": 416.0
+      }
+    },
+    {
+      "id": "4753",
+      "attributes": {
+        "type": "vehicle.chevrolet.impala"
+      },
+      "category": "car",
+      "box2d": {
+        "x1": 878.0,
+        "y1": 410.0,
+        "x2": 1080.0,
+        "y2": 481.0
+      }
+    },
+    {
+      "id": "4737",
+      "attributes": {
+        "type": "vehicle.carlamotors.firetruck"
+      },
+      "category": "truck",
+      "box2d": {
+        "x1": 569.0,
+        "y1": 397.0,
+        "x2": 574.0,
+        "y2": 403.0
+      }
+    },
+    {
+      "id": "4857",
+      "attributes": {
+        "type": "walker.pedestrian.0002"
+      },
+      "category": "pedestrian",
+      "box2d": {
+        "x1": 849.0,
+        "y1": 396.0,
+        "x2": 855.0,
+        "y2": 418.0
+      }
+    }
+  ]
+}

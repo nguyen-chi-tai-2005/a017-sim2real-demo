@@ -1,0 +1,1546 @@
+{
+  "info": {
+    "source": "jkdxbns/autonomous-driving-carla",
+    "source_license": "MIT as stated in dataset card",
+    "selection": "val, frame index gap >=4, rare traffic signs prioritized",
+    "limitations": "Partial labels; no train use or general full-class mAP; unknown ids and generic vehicles retained in ignore sidecar"
+  },
+  "categories": [
+    {
+      "id": 0,
+      "name": "pedestrian",
+      "supercategory": "object"
+    },
+    {
+      "id": 1,
+      "name": "rider",
+      "supercategory": "object"
+    },
+    {
+      "id": 2,
+      "name": "car",
+      "supercategory": "object"
+    },
+    {
+      "id": 3,
+      "name": "truck",
+      "supercategory": "object"
+    },
+    {
+      "id": 4,
+      "name": "bus",
+      "supercategory": "object"
+    },
+    {
+      "id": 5,
+      "name": "train",
+      "supercategory": "object"
+    },
+    {
+      "id": 6,
+      "name": "motorcycle",
+      "supercategory": "object"
+    },
+    {
+      "id": 7,
+      "name": "bicycle",
+      "supercategory": "object"
+    },
+    {
+      "id": 8,
+      "name": "traffic light",
+      "supercategory": "object"
+    },
+    {
+      "id": 9,
+      "name": "traffic sign",
+      "supercategory": "object"
+    }
+  ],
+  "images": [
+    {
+      "id": 1,
+      "file_name": "images/carla_val/000163.jpg",
+      "width": 1280,
+      "height": 720,
+      "sha256": "3b52c559bd61bed1074a35a10b85d4ae0b24b26f6b39aa444c1163a34af865f0",
+      "split": "val",
+      "source_split": "val",
+      "source_dataset": "carla",
+      "source_url": "https://huggingface.co/datasets/jkdxbns/autonomous-driving-carla/resolve/main/yolo_dataset/val/images/000163.jpg",
+      "raw_label_path": "raw_labels/000163.txt",
+      "label_sha256": "db783c692cb3c7038231e7a904740f577e31ec5eeda176cc2ca8817eb966674b",
+      "scene": "Town01",
+      "annotation_scope": "partial; eval/style only; unsupported vehicle and undocumented classes ignored"
+    },
+    {
+      "id": 2,
+      "file_name": "images/carla_val/000243.jpg",
+      "width": 1280,
+      "height": 720,
+      "sha256": "ed031680dc91948a61fb10644e3838a1cabe0d77b11a1d2d0efa9a24281f4efc",
+      "split": "val",
+      "source_split": "val",
+      "source_dataset": "carla",
+      "source_url": "https://huggingface.co/datasets/jkdxbns/autonomous-driving-carla/resolve/main/yolo_dataset/val/images/000243.jpg",
+      "raw_label_path": "raw_labels/000243.txt",
+      "label_sha256": "295154251c6ba34a063f42d3bd1e387b8c53b718e92ed05426489a89b3364450",
+      "scene": "Town01",
+      "annotation_scope": "partial; eval/style only; unsupported vehicle and undocumented classes ignored"
+    },
+    {
+      "id": 3,
+      "file_name": "images/carla_val/000247.jpg",
+      "width": 1280,
+      "height": 720,
+      "sha256": "29245574f54c21f02a628a4e95bccc655c2b7e4dfbe0642b8217fc41ef71cfe9",
+      "split": "val",
+      "source_split": "val",
+      "source_dataset": "carla",
+      "source_url": "https://huggingface.co/datasets/jkdxbns/autonomous-driving-carla/resolve/main/yolo_dataset/val/images/000247.jpg",
+      "raw_label_path": "raw_labels/000247.txt",
+      "label_sha256": "57a1c1c237405c933d1b2d4b705b54ac04c4ec8089a56f88109ccb9072513533",
+      "scene": "Town01",
+      "annotation_scope": "partial; eval/style only; unsupported vehicle and undocumented classes ignored"
+    },
+    {
+      "id": 4,
+      "file_name": "images/carla_val/000269.jpg",
+      "width": 1280,
+      "height": 720,
+      "sha256": "a211ca80b0729a3bdda0be8baa1e2c17ab14cba0b187fa683b53ed07e5c2ca84",
+      "split": "val",
+      "source_split": "val",
+      "source_dataset": "carla",
+      "source_url": "https://huggingface.co/datasets/jkdxbns/autonomous-driving-carla/resolve/main/yolo_dataset/val/images/000269.jpg",
+      "raw_label_path": "raw_labels/000269.txt",
+      "label_sha256": "9c56df21764d9522ad8e0f409bb3c6a26165d737187adad2a7fc6b98b072b96c",
+      "scene": "Town01",
+      "annotation_scope": "partial; eval/style only; unsupported vehicle and undocumented classes ignored"
+    },
+    {
+      "id": 5,
+      "file_name": "images/carla_val/000295.jpg",
+      "width": 1280,
+      "height": 720,
+      "sha256": "cdf35a351063a387984311e20c8bfe7ae5552da48c7cf1e645188ebce80a1243",
+      "split": "val",
+      "source_split": "val",
+      "source_dataset": "carla",
+      "source_url": "https://huggingface.co/datasets/jkdxbns/autonomous-driving-carla/resolve/main/yolo_dataset/val/images/000295.jpg",
+      "raw_label_path": "raw_labels/000295.txt",
+      "label_sha256": "03efdfa89cc42783b12f5b5c03aac6b6c27c096a5487bedb919ded0b633f6030",
+      "scene": "Town01",
+      "annotation_scope": "partial; eval/style only; unsupported vehicle and undocumented classes ignored"
+    },
+    {
+      "id": 6,
+      "file_name": "images/carla_val/000299.jpg",
+      "width": 1280,
+      "height": 720,
+      "sha256": "da9118795a6fbfec9f9970af8583ac65fedc5e9d581ef16e6f67f46217b7f653",
+      "split": "val",
+      "source_split": "val",
+      "source_dataset": "carla",
+      "source_url": "https://huggingface.co/datasets/jkdxbns/autonomous-driving-carla/resolve/main/yolo_dataset/val/images/000299.jpg",
+      "raw_label_path": "raw_labels/000299.txt",
+      "label_sha256": "ac2e1bc9696702193ffcb98577ba7bc56d8d7a205d8fb37ee85499798a3ee6de",
+      "scene": "Town01",
+      "annotation_scope": "partial; eval/style only; unsupported vehicle and undocumented classes ignored"
+    },
+    {
+      "id": 7,
+      "file_name": "images/carla_val/000303.jpg",
+      "width": 1280,
+      "height": 720,
+      "sha256": "0e4b7504ab407de3a0cffed36281fe4151d5a43c740e2cf66037ea4cd5b0a509",
+      "split": "val",
+      "source_split": "val",
+      "source_dataset": "carla",
+      "source_url": "https://huggingface.co/datasets/jkdxbns/autonomous-driving-carla/resolve/main/yolo_dataset/val/images/000303.jpg",
+      "raw_label_path": "raw_labels/000303.txt",
+      "label_sha256": "720671890ec5b201bbce1ce3f55f173b685e8dd19aa8b622fba71f5a57e05b04",
+      "scene": "Town01",
+      "annotation_scope": "partial; eval/style only; unsupported vehicle and undocumented classes ignored"
+    },
+    {
+      "id": 8,
+      "file_name": "images/carla_val/000307.jpg",
+      "width": 1280,
+      "height": 720,
+      "sha256": "0b0eaa90995fcdbf339b1bf08989d245648f8b3976d48a2f36bc9b471cbd2bf0",
+      "split": "val",
+      "source_split": "val",
+      "source_dataset": "carla",
+      "source_url": "https://huggingface.co/datasets/jkdxbns/autonomous-driving-carla/resolve/main/yolo_dataset/val/images/000307.jpg",
+      "raw_label_path": "raw_labels/000307.txt",
+      "label_sha256": "dcb9cc07fa376bc8143b0d816e0e5e1bf18e4e5298cfc19a669aeb2764974319",
+      "scene": "Town01",
+      "annotation_scope": "partial; eval/style only; unsupported vehicle and undocumented classes ignored"
+    },
+    {
+      "id": 9,
+      "file_name": "images/carla_val/000311.jpg",
+      "width": 1280,
+      "height": 720,
+      "sha256": "9ce8ea2489f2d643c3226f56aacf1afbbd864fd3902bf3675c3428ed60a88e54",
+      "split": "val",
+      "source_split": "val",
+      "source_dataset": "carla",
+      "source_url": "https://huggingface.co/datasets/jkdxbns/autonomous-driving-carla/resolve/main/yolo_dataset/val/images/000311.jpg",
+      "raw_label_path": "raw_labels/000311.txt",
+      "label_sha256": "2f6f8204afd29e1f73dde91bc4d04d02baf7198aa2b942f8a0ffe65901341439",
+      "scene": "Town01",
+      "annotation_scope": "partial; eval/style only; unsupported vehicle and undocumented classes ignored"
+    },
+    {
+      "id": 10,
+      "file_name": "images/carla_val/000363.jpg",
+      "width": 1280,
+      "height": 720,
+      "sha256": "1eea8bf1c8d6ba1a2c7d3e7cdf754e597497f731283059c744f4fbbbfbf45ff2",
+      "split": "val",
+      "source_split": "val",
+      "source_dataset": "carla",
+      "source_url": "https://huggingface.co/datasets/jkdxbns/autonomous-driving-carla/resolve/main/yolo_dataset/val/images/000363.jpg",
+      "raw_label_path": "raw_labels/000363.txt",
+      "label_sha256": "4cbbe8b9dd776c1df3f272fd71d14a18345ddbe3526fa4c6645c093922391133",
+      "scene": "Town01",
+      "annotation_scope": "partial; eval/style only; unsupported vehicle and undocumented classes ignored"
+    },
+    {
+      "id": 11,
+      "file_name": "images/carla_val/000766.jpg",
+      "width": 1280,
+      "height": 720,
+      "sha256": "29abe2bb7cc74ea6a9b5d219544118e42dfd4c6bb03398895a52a0e33f7e7f63",
+      "split": "val",
+      "source_split": "val",
+      "source_dataset": "carla",
+      "source_url": "https://huggingface.co/datasets/jkdxbns/autonomous-driving-carla/resolve/main/yolo_dataset/val/images/000766.jpg",
+      "raw_label_path": "raw_labels/000766.txt",
+      "label_sha256": "8f3a1d33426430ae31afd08dc4379bf75d6dbce7f85a55c18c487fe87bcb4d6b",
+      "scene": "Town01",
+      "annotation_scope": "partial; eval/style only; unsupported vehicle and undocumented classes ignored"
+    },
+    {
+      "id": 12,
+      "file_name": "images/carla_val/000770.jpg",
+      "width": 1280,
+      "height": 720,
+      "sha256": "2c3c5f20b9c51253d8e70651dfe39d0f8638c087eeceb1d02940fb02cb84a5b7",
+      "split": "val",
+      "source_split": "val",
+      "source_dataset": "carla",
+      "source_url": "https://huggingface.co/datasets/jkdxbns/autonomous-driving-carla/resolve/main/yolo_dataset/val/images/000770.jpg",
+      "raw_label_path": "raw_labels/000770.txt",
+      "label_sha256": "a1359fbd65e9cf71ac5730b90faac6b849a06ea6901a619f673da3380c7e1d32",
+      "scene": "Town01",
+      "annotation_scope": "partial; eval/style only; unsupported vehicle and undocumented classes ignored"
+    },
+    {
+      "id": 13,
+      "file_name": "images/carla_val/000774.jpg",
+      "width": 1280,
+      "height": 720,
+      "sha256": "426c1fe47998951939c1535f894bf71ce6732b618bd439773c11704a572df5ac",
+      "split": "val",
+      "source_split": "val",
+      "source_dataset": "carla",
+      "source_url": "https://huggingface.co/datasets/jkdxbns/autonomous-driving-carla/resolve/main/yolo_dataset/val/images/000774.jpg",
+      "raw_label_path": "raw_labels/000774.txt",
+      "label_sha256": "3c05e555f4f807eb9b4a4942f82a5b490a2cdd39d08f8072eebb54ec190d9bad",
+      "scene": "Town01",
+      "annotation_scope": "partial; eval/style only; unsupported vehicle and undocumented classes ignored"
+    },
+    {
+      "id": 14,
+      "file_name": "images/carla_val/000778.jpg",
+      "width": 1280,
+      "height": 720,
+      "sha256": "6a0e23065c00c85b602f63988219abdfc668bf4d21675aff4e6c9c351fa52d81",
+      "split": "val",
+      "source_split": "val",
+      "source_dataset": "carla",
+      "source_url": "https://huggingface.co/datasets/jkdxbns/autonomous-driving-carla/resolve/main/yolo_dataset/val/images/000778.jpg",
+      "raw_label_path": "raw_labels/000778.txt",
+      "label_sha256": "6cb7094d51380a640e4d9ad2e879c6e51404a0afaa7489aba5a45f70dc8d98bd",
+      "scene": "Town01",
+      "annotation_scope": "partial; eval/style only; unsupported vehicle and undocumented classes ignored"
+    },
+    {
+      "id": 15,
+      "file_name": "images/carla_val/000000.jpg",
+      "width": 1280,
+      "height": 720,
+      "sha256": "b71bbf5ef51e7a3eb4c7c46dc375f98b3e891cae62359028e03668b329ed9b24",
+      "split": "val",
+      "source_split": "val",
+      "source_dataset": "carla",
+      "source_url": "https://huggingface.co/datasets/jkdxbns/autonomous-driving-carla/resolve/main/yolo_dataset/val/images/000000.jpg",
+      "raw_label_path": "raw_labels/000000.txt",
+      "label_sha256": "bce513c79668a13c5799ae82c7a7c05c82bc3d65683e5e67a30fafd3532e7d66",
+      "scene": "Town01",
+      "annotation_scope": "partial; eval/style only; unsupported vehicle and undocumented classes ignored"
+    },
+    {
+      "id": 16,
+      "file_name": "images/carla_val/000005.jpg",
+      "width": 1280,
+      "height": 720,
+      "sha256": "4c8379d44b4676c37cc8be0bc0d92ec13412ebf45aa4eb6203c77810fa32e923",
+      "split": "val",
+      "source_split": "val",
+      "source_dataset": "carla",
+      "source_url": "https://huggingface.co/datasets/jkdxbns/autonomous-driving-carla/resolve/main/yolo_dataset/val/images/000005.jpg",
+      "raw_label_path": "raw_labels/000005.txt",
+      "label_sha256": "e6d77429820e325b7deac7680a962202c8990a8fe3050ce1873cb1a52a2bf8e3",
+      "scene": "Town01",
+      "annotation_scope": "partial; eval/style only; unsupported vehicle and undocumented classes ignored"
+    },
+    {
+      "id": 17,
+      "file_name": "images/carla_val/000009.jpg",
+      "width": 1280,
+      "height": 720,
+      "sha256": "4a3cffafac328c7b1e837e1483b2e7111b0caa7467fc003190e64b50fd8eb66a",
+      "split": "val",
+      "source_split": "val",
+      "source_dataset": "carla",
+      "source_url": "https://huggingface.co/datasets/jkdxbns/autonomous-driving-carla/resolve/main/yolo_dataset/val/images/000009.jpg",
+      "raw_label_path": "raw_labels/000009.txt",
+      "label_sha256": "51d7850df573c2d44dc60e51709116571895f6cf6631d4cc8f762f2a1ad7cd12",
+      "scene": "Town01",
+      "annotation_scope": "partial; eval/style only; unsupported vehicle and undocumented classes ignored"
+    },
+    {
+      "id": 18,
+      "file_name": "images/carla_val/000109.jpg",
+      "width": 1280,
+      "height": 720,
+      "sha256": "b3242a455e59b51de6093a6569c11ae7c94f930224d375dc43486b16dfbbe713",
+      "split": "val",
+      "source_split": "val",
+      "source_dataset": "carla",
+      "source_url": "https://huggingface.co/datasets/jkdxbns/autonomous-driving-carla/resolve/main/yolo_dataset/val/images/000109.jpg",
+      "raw_label_path": "raw_labels/000109.txt",
+      "label_sha256": "5912a25839d98e18729f4e6b72e75fb00cc68dd62610c53946e86be4dfe24f38",
+      "scene": "Town01",
+      "annotation_scope": "partial; eval/style only; unsupported vehicle and undocumented classes ignored"
+    },
+    {
+      "id": 19,
+      "file_name": "images/carla_val/000113.jpg",
+      "width": 1280,
+      "height": 720,
+      "sha256": "4535d48bb5db4b79539abe7a81fd099ce5305efdf9d33fed379b04f474cc6243",
+      "split": "val",
+      "source_split": "val",
+      "source_dataset": "carla",
+      "source_url": "https://huggingface.co/datasets/jkdxbns/autonomous-driving-carla/resolve/main/yolo_dataset/val/images/000113.jpg",
+      "raw_label_path": "raw_labels/000113.txt",
+      "label_sha256": "04dc92b4fd0c06bd58d0b30562d7209cb13a0241d45a962e07aa1bb8341e6f50",
+      "scene": "Town01",
+      "annotation_scope": "partial; eval/style only; unsupported vehicle and undocumented classes ignored"
+    },
+    {
+      "id": 20,
+      "file_name": "images/carla_val/000167.jpg",
+      "width": 1280,
+      "height": 720,
+      "sha256": "7d57f6144400354ba9ae270a5c1ea9c8a17d2cb79b3b00595fcaeaa530011fb5",
+      "split": "val",
+      "source_split": "val",
+      "source_dataset": "carla",
+      "source_url": "https://huggingface.co/datasets/jkdxbns/autonomous-driving-carla/resolve/main/yolo_dataset/val/images/000167.jpg",
+      "raw_label_path": "raw_labels/000167.txt",
+      "label_sha256": "69e221b4b3ea73d0cfe98de132a5ce10543aaed0a48c18630bb9985a880a13a4",
+      "scene": "Town01",
+      "annotation_scope": "partial; eval/style only; unsupported vehicle and undocumented classes ignored"
+    },
+    {
+      "id": 21,
+      "file_name": "images/carla_val/000172.jpg",
+      "width": 1280,
+      "height": 720,
+      "sha256": "4a7eb116fd29b3594de94b531c78423492a4cce20eb31a4bab1fe972d24c7e21",
+      "split": "val",
+      "source_split": "val",
+      "source_dataset": "carla",
+      "source_url": "https://huggingface.co/datasets/jkdxbns/autonomous-driving-carla/resolve/main/yolo_dataset/val/images/000172.jpg",
+      "raw_label_path": "raw_labels/000172.txt",
+      "label_sha256": "fe9864198bc71cc4f7d2e1a7eb8f5931d69359ef397df36d23f4705c218b6b0e",
+      "scene": "Town01",
+      "annotation_scope": "partial; eval/style only; unsupported vehicle and undocumented classes ignored"
+    },
+    {
+      "id": 22,
+      "file_name": "images/carla_val/000176.jpg",
+      "width": 1280,
+      "height": 720,
+      "sha256": "786b26fbc3fe30e3f90eae09b74617636afffbeb459dd7b1c70304801cef2ea2",
+      "split": "val",
+      "source_split": "val",
+      "source_dataset": "carla",
+      "source_url": "https://huggingface.co/datasets/jkdxbns/autonomous-driving-carla/resolve/main/yolo_dataset/val/images/000176.jpg",
+      "raw_label_path": "raw_labels/000176.txt",
+      "label_sha256": "0d872f90672bef4b4cc3d58f1fc1c3a98227eb6a9f0e1e07abd3d2055019cdda",
+      "scene": "Town01",
+      "annotation_scope": "partial; eval/style only; unsupported vehicle and undocumented classes ignored"
+    },
+    {
+      "id": 23,
+      "file_name": "images/carla_val/000231.jpg",
+      "width": 1280,
+      "height": 720,
+      "sha256": "1a18653f9dc819ef5175880915a57ed9838b364a5f883d1aa5e76b979fdfece6",
+      "split": "val",
+      "source_split": "val",
+      "source_dataset": "carla",
+      "source_url": "https://huggingface.co/datasets/jkdxbns/autonomous-driving-carla/resolve/main/yolo_dataset/val/images/000231.jpg",
+      "raw_label_path": "raw_labels/000231.txt",
+      "label_sha256": "6fa843d165a338358be16925369c8f9c13599a573e9dad34b65d1db7370a748a",
+      "scene": "Town01",
+      "annotation_scope": "partial; eval/style only; unsupported vehicle and undocumented classes ignored"
+    },
+    {
+      "id": 24,
+      "file_name": "images/carla_val/000235.jpg",
+      "width": 1280,
+      "height": 720,
+      "sha256": "dfbb4737e562ca86e04535dc4f1f990cf64f56a299ba06415db04b9bbf307f56",
+      "split": "val",
+      "source_split": "val",
+      "source_dataset": "carla",
+      "source_url": "https://huggingface.co/datasets/jkdxbns/autonomous-driving-carla/resolve/main/yolo_dataset/val/images/000235.jpg",
+      "raw_label_path": "raw_labels/000235.txt",
+      "label_sha256": "02fefa0ec6e815cefa54bceb4ab9bced20b6f129f926be6cd93b5d0d7dfe505c",
+      "scene": "Town01",
+      "annotation_scope": "partial; eval/style only; unsupported vehicle and undocumented classes ignored"
+    },
+    {
+      "id": 25,
+      "file_name": "images/carla_val/000262.jpg",
+      "width": 1280,
+      "height": 720,
+      "sha256": "75d78371ee40b56f8d72f3dcc75af36ee7a0f23b16cf4aa0582994769d3f035e",
+      "split": "val",
+      "source_split": "val",
+      "source_dataset": "carla",
+      "source_url": "https://huggingface.co/datasets/jkdxbns/autonomous-driving-carla/resolve/main/yolo_dataset/val/images/000262.jpg",
+      "raw_label_path": "raw_labels/000262.txt",
+      "label_sha256": "ba84c176b9bc1f858573bb8f7e08d93e1d9408b3dbb06c1e051359ed1020454d",
+      "scene": "Town01",
+      "annotation_scope": "partial; eval/style only; unsupported vehicle and undocumented classes ignored"
+    },
+    {
+      "id": 26,
+      "file_name": "images/carla_val/000275.jpg",
+      "width": 1280,
+      "height": 720,
+      "sha256": "ce84eea821ea6b149a036800e76b1869b2fe2c4424290bed928463b40d5ee3ed",
+      "split": "val",
+      "source_split": "val",
+      "source_dataset": "carla",
+      "source_url": "https://huggingface.co/datasets/jkdxbns/autonomous-driving-carla/resolve/main/yolo_dataset/val/images/000275.jpg",
+      "raw_label_path": "raw_labels/000275.txt",
+      "label_sha256": "79935d5dd81e71b21f0a6ae01df1e1ca706146c7b990796e685e9f05bf824e1c",
+      "scene": "Town01",
+      "annotation_scope": "partial; eval/style only; unsupported vehicle and undocumented classes ignored"
+    },
+    {
+      "id": 27,
+      "file_name": "images/carla_val/000400.jpg",
+      "width": 1280,
+      "height": 720,
+      "sha256": "92362b9279120f19efc26f070af30ae1f8d1be6d6cfa59a95b1547de8e3bbb00",
+      "split": "val",
+      "source_split": "val",
+      "source_dataset": "carla",
+      "source_url": "https://huggingface.co/datasets/jkdxbns/autonomous-driving-carla/resolve/main/yolo_dataset/val/images/000400.jpg",
+      "raw_label_path": "raw_labels/000400.txt",
+      "label_sha256": "f0dd7ded9baab0a06dc449a2619fe18895c8fc3baa0adfcfa32f41cc416b226e",
+      "scene": "Town01",
+      "annotation_scope": "partial; eval/style only; unsupported vehicle and undocumented classes ignored"
+    },
+    {
+      "id": 28,
+      "file_name": "images/carla_val/000404.jpg",
+      "width": 1280,
+      "height": 720,
+      "sha256": "6d43fb45d9f912af2d3596f03f4ad886d66335c0f3b1e4e6b1a60f1842a35e84",
+      "split": "val",
+      "source_split": "val",
+      "source_dataset": "carla",
+      "source_url": "https://huggingface.co/datasets/jkdxbns/autonomous-driving-carla/resolve/main/yolo_dataset/val/images/000404.jpg",
+      "raw_label_path": "raw_labels/000404.txt",
+      "label_sha256": "f806fad934636d641aaac4118e1a4c3a4aa56144f75f86689692ecff999759be",
+      "scene": "Town01",
+      "annotation_scope": "partial; eval/style only; unsupported vehicle and undocumented classes ignored"
+    },
+    {
+      "id": 29,
+      "file_name": "images/carla_val/000408.jpg",
+      "width": 1280,
+      "height": 720,
+      "sha256": "15c5a4503d7fecb2855c09360bfdf8ec82200357ab0b44cbb7db0a62ed626eaa",
+      "split": "val",
+      "source_split": "val",
+      "source_dataset": "carla",
+      "source_url": "https://huggingface.co/datasets/jkdxbns/autonomous-driving-carla/resolve/main/yolo_dataset/val/images/000408.jpg",
+      "raw_label_path": "raw_labels/000408.txt",
+      "label_sha256": "0723e46833f286161e5d872293042e37e41bff81b59a6650562bf5865d6ad7af",
+      "scene": "Town01",
+      "annotation_scope": "partial; eval/style only; unsupported vehicle and undocumented classes ignored"
+    },
+    {
+      "id": 30,
+      "file_name": "images/carla_val/000412.jpg",
+      "width": 1280,
+      "height": 720,
+      "sha256": "ba43938c3919436293b2d6d12433ee39253e92e83f4c2ee71b21011d52d9d827",
+      "split": "val",
+      "source_split": "val",
+      "source_dataset": "carla",
+      "source_url": "https://huggingface.co/datasets/jkdxbns/autonomous-driving-carla/resolve/main/yolo_dataset/val/images/000412.jpg",
+      "raw_label_path": "raw_labels/000412.txt",
+      "label_sha256": "d9d2cbfdcc46a4d03becfd83da477798913129e4f0ed8e256a1d71c4c064c626",
+      "scene": "Town01",
+      "annotation_scope": "partial; eval/style only; unsupported vehicle and undocumented classes ignored"
+    },
+    {
+      "id": 31,
+      "file_name": "images/carla_val/000416.jpg",
+      "width": 1280,
+      "height": 720,
+      "sha256": "dcc93f12f5c3cd474f159ac36b39c48122d15d21b8908835bde846928e0cfe2a",
+      "split": "val",
+      "source_split": "val",
+      "source_dataset": "carla",
+      "source_url": "https://huggingface.co/datasets/jkdxbns/autonomous-driving-carla/resolve/main/yolo_dataset/val/images/000416.jpg",
+      "raw_label_path": "raw_labels/000416.txt",
+      "label_sha256": "5bc6196f49a97888815f29881e10a87786031e3357b845356783d7890e4578af",
+      "scene": "Town01",
+      "annotation_scope": "partial; eval/style only; unsupported vehicle and undocumented classes ignored"
+    },
+    {
+      "id": 32,
+      "file_name": "images/carla_val/000420.jpg",
+      "width": 1280,
+      "height": 720,
+      "sha256": "54cafa9f581514b30a2110f33f4eff46df692a993acdb2f993ec483cf2a7e793",
+      "split": "val",
+      "source_split": "val",
+      "source_dataset": "carla",
+      "source_url": "https://huggingface.co/datasets/jkdxbns/autonomous-driving-carla/resolve/main/yolo_dataset/val/images/000420.jpg",
+      "raw_label_path": "raw_labels/000420.txt",
+      "label_sha256": "72f36dbc6d8a840b0d7208cc05eab0199c2fa6554f9a3729165c5355bed9dfa1",
+      "scene": "Town01",
+      "annotation_scope": "partial; eval/style only; unsupported vehicle and undocumented classes ignored"
+    },
+    {
+      "id": 33,
+      "file_name": "images/carla_val/000424.jpg",
+      "width": 1280,
+      "height": 720,
+      "sha256": "ad2a39704b4786acc2fa9cf3bae967a79d8093a4eb66b533af48372d568baa53",
+      "split": "val",
+      "source_split": "val",
+      "source_dataset": "carla",
+      "source_url": "https://huggingface.co/datasets/jkdxbns/autonomous-driving-carla/resolve/main/yolo_dataset/val/images/000424.jpg",
+      "raw_label_path": "raw_labels/000424.txt",
+      "label_sha256": "fd8ffb6cdfa9266bae1d550961097667b377cf79edcc7d99be1d693c272c6fee",
+      "scene": "Town01",
+      "annotation_scope": "partial; eval/style only; unsupported vehicle and undocumented classes ignored"
+    },
+    {
+      "id": 34,
+      "file_name": "images/carla_val/000428.jpg",
+      "width": 1280,
+      "height": 720,
+      "sha256": "2531d7ff5492efdb247263ca4a30edd5bb69ce8316c47934a4b0014fcddd0413",
+      "split": "val",
+      "source_split": "val",
+      "source_dataset": "carla",
+      "source_url": "https://huggingface.co/datasets/jkdxbns/autonomous-driving-carla/resolve/main/yolo_dataset/val/images/000428.jpg",
+      "raw_label_path": "raw_labels/000428.txt",
+      "label_sha256": "e6f755e6c905e2bba4977deefbab097a80503430a77640fea6f1b18f99ee78e8",
+      "scene": "Town01",
+      "annotation_scope": "partial; eval/style only; unsupported vehicle and undocumented classes ignored"
+    },
+    {
+      "id": 35,
+      "file_name": "images/carla_val/000432.jpg",
+      "width": 1280,
+      "height": 720,
+      "sha256": "f8433cf5d53f4205610d842a58e3b2ff772d29b8907d93b2b78967932963f3b1",
+      "split": "val",
+      "source_split": "val",
+      "source_dataset": "carla",
+      "source_url": "https://huggingface.co/datasets/jkdxbns/autonomous-driving-carla/resolve/main/yolo_dataset/val/images/000432.jpg",
+      "raw_label_path": "raw_labels/000432.txt",
+      "label_sha256": "80a966e0e0d0545e40882a232010808df94fd7ad7156b9cd125543b6992704e8",
+      "scene": "Town01",
+      "annotation_scope": "partial; eval/style only; unsupported vehicle and undocumented classes ignored"
+    },
+    {
+      "id": 36,
+      "file_name": "images/carla_val/000555.jpg",
+      "width": 1280,
+      "height": 720,
+      "sha256": "7533b6129a924db30888a20a5520a4fb3d61896c59611741d105f4c1c6febf73",
+      "split": "val",
+      "source_split": "val",
+      "source_dataset": "carla",
+      "source_url": "https://huggingface.co/datasets/jkdxbns/autonomous-driving-carla/resolve/main/yolo_dataset/val/images/000555.jpg",
+      "raw_label_path": "raw_labels/000555.txt",
+      "label_sha256": "e7b9537976454dc809b052ae716f3dad66d5f1f5367f63cacfa559db9660401e",
+      "scene": "Town01",
+      "annotation_scope": "partial; eval/style only; unsupported vehicle and undocumented classes ignored"
+    },
+    {
+      "id": 37,
+      "file_name": "images/carla_val/000576.jpg",
+      "width": 1280,
+      "height": 720,
+      "sha256": "8496cbce83b643c83ea4737cdcd65ee26c8681915ef24e9a6e9e59dfdf8ada5f",
+      "split": "val",
+      "source_split": "val",
+      "source_dataset": "carla",
+      "source_url": "https://huggingface.co/datasets/jkdxbns/autonomous-driving-carla/resolve/main/yolo_dataset/val/images/000576.jpg",
+      "raw_label_path": "raw_labels/000576.txt",
+      "label_sha256": "643ab053d854bb2703029d4fdd92f18863d0657e087f9204611b4f8119a7dd69",
+      "scene": "Town01",
+      "annotation_scope": "partial; eval/style only; unsupported vehicle and undocumented classes ignored"
+    },
+    {
+      "id": 38,
+      "file_name": "images/carla_val/000580.jpg",
+      "width": 1280,
+      "height": 720,
+      "sha256": "b531cd46979ecc1ac56b12ab88885437b68c199615dfb108631e61fc755bc1b0",
+      "split": "val",
+      "source_split": "val",
+      "source_dataset": "carla",
+      "source_url": "https://huggingface.co/datasets/jkdxbns/autonomous-driving-carla/resolve/main/yolo_dataset/val/images/000580.jpg",
+      "raw_label_path": "raw_labels/000580.txt",
+      "label_sha256": "bc3492d9066a64604a8dfbb3ed886d7f2ddeefeedf9e61af2934c44402227622",
+      "scene": "Town01",
+      "annotation_scope": "partial; eval/style only; unsupported vehicle and undocumented classes ignored"
+    },
+    {
+      "id": 39,
+      "file_name": "images/carla_val/000584.jpg",
+      "width": 1280,
+      "height": 720,
+      "sha256": "55938d249f937c166d0c0ed977ff0a8a3578430cfdb5b13ffa20a8e4fc8ed6fc",
+      "split": "val",
+      "source_split": "val",
+      "source_dataset": "carla",
+      "source_url": "https://huggingface.co/datasets/jkdxbns/autonomous-driving-carla/resolve/main/yolo_dataset/val/images/000584.jpg",
+      "raw_label_path": "raw_labels/000584.txt",
+      "label_sha256": "51c16ca293306a89ab86c317615ea14640e5f21e1a5cbbea10d9d5bf7dbd0cfe",
+      "scene": "Town01",
+      "annotation_scope": "partial; eval/style only; unsupported vehicle and undocumented classes ignored"
+    },
+    {
+      "id": 40,
+      "file_name": "images/carla_val/000588.jpg",
+      "width": 1280,
+      "height": 720,
+      "sha256": "5a74d9433197c7c1037e2a8dc975f1c63a9c711a8edf9f07197cb685227b6e21",
+      "split": "val",
+      "source_split": "val",
+      "source_dataset": "carla",
+      "source_url": "https://huggingface.co/datasets/jkdxbns/autonomous-driving-carla/resolve/main/yolo_dataset/val/images/000588.jpg",
+      "raw_label_path": "raw_labels/000588.txt",
+      "label_sha256": "2d705dc9ad666b6c471a9512ef5add3ce3f2d0335075897e1481150271880d4a",
+      "scene": "Town01",
+      "annotation_scope": "partial; eval/style only; unsupported vehicle and undocumented classes ignored"
+    }
+  ],
+  "annotations": [
+    {
+      "id": 1,
+      "category_id": 0,
+      "image_id": 1,
+      "bbox": [
+        362.43392,
+        373.54643999999996,
+        17.01248000000004,
+        59.83848000000006
+      ],
+      "area": 1018.0009442304034,
+      "iscrowd": 0,
+      "source_category_id": 1
+    },
+    {
+      "id": 2,
+      "category_id": 9,
+      "image_id": 1,
+      "bbox": [
+        685.74528,
+        361.6624799999999,
+        14.181120000000078,
+        15.65856000000008
+      ],
+      "area": 222.05591838720235,
+      "iscrowd": 0,
+      "source_category_id": 31
+    },
+    {
+      "id": 3,
+      "category_id": 9,
+      "image_id": 2,
+      "bbox": [
+        195.40223999999998,
+        363.83256000000006,
+        14.640640000000019,
+        16.999199999999917
+      ],
+      "area": 248.8791674879991,
+      "iscrowd": 0,
+      "source_category_id": 31
+    },
+    {
+      "id": 4,
+      "category_id": 9,
+      "image_id": 3,
+      "bbox": [
+        147.95264,
+        363.90744000000007,
+        16.762879999999996,
+        19.395359999999926
+      ],
+      "area": 325.12209223679866,
+      "iscrowd": 0,
+      "source_category_id": 31
+    },
+    {
+      "id": 5,
+      "category_id": 9,
+      "image_id": 4,
+      "bbox": [
+        855.9993600000001,
+        378.99972,
+        74.00063999999986,
+        82.00007999999991
+      ],
+      "area": 6068.058400051182,
+      "iscrowd": 0,
+      "source_category_id": 31
+    },
+    {
+      "id": 6,
+      "category_id": 9,
+      "image_id": 5,
+      "bbox": [
+        1003.7619199999999,
+        364.95072,
+        15.057920000000081,
+        19.853279999999984
+      ],
+      "area": 298.94910197760134,
+      "iscrowd": 0,
+      "source_category_id": 31
+    },
+    {
+      "id": 7,
+      "category_id": 9,
+      "image_id": 6,
+      "bbox": [
+        1137.48224,
+        367.9848,
+        21.987840000000006,
+        23.371199999999988
+      ],
+      "area": 513.8822062079998,
+      "iscrowd": 0,
+      "source_category_id": 31
+    },
+    {
+      "id": 8,
+      "category_id": 9,
+      "image_id": 7,
+      "bbox": [
+        1137.3529600000002,
+        368.01612,
+        22.051839999999856,
+        23.54759999999999
+      ],
+      "area": 519.2679075839964,
+      "iscrowd": 0,
+      "source_category_id": 31
+    },
+    {
+      "id": 9,
+      "category_id": 9,
+      "image_id": 8,
+      "bbox": [
+        1140.75328,
+        367.07724,
+        22.342399999999998,
+        24.73127999999997
+      ],
+      "area": 552.5561502719993,
+      "iscrowd": 0,
+      "source_category_id": 31
+    },
+    {
+      "id": 10,
+      "category_id": 9,
+      "image_id": 9,
+      "bbox": [
+        1141.48544,
+        366.96312,
+        22.721280000000206,
+        25.56000000000006
+      ],
+      "area": 580.7559168000066,
+      "iscrowd": 0,
+      "source_category_id": 31
+    },
+    {
+      "id": 11,
+      "category_id": 0,
+      "image_id": 10,
+      "bbox": [
+        142.19008,
+        370.19376,
+        20.042239999999993,
+        40.934879999999964
+      ],
+      "area": 820.426689331199,
+      "iscrowd": 0,
+      "source_category_id": 1
+    },
+    {
+      "id": 12,
+      "category_id": 9,
+      "image_id": 10,
+      "bbox": [
+        182.7744,
+        360.96263999999996,
+        14.28607999999997,
+        17.370720000000063
+      ],
+      "area": 248.15949557760038,
+      "iscrowd": 0,
+      "source_category_id": 33
+    },
+    {
+      "id": 13,
+      "category_id": 0,
+      "image_id": 11,
+      "bbox": [
+        116.87168,
+        384.18156000000005,
+        37.166079999999994,
+        107.74295999999998
+      ],
+      "area": 4004.3834707967985,
+      "iscrowd": 0,
+      "source_category_id": 1
+    },
+    {
+      "id": 14,
+      "category_id": 0,
+      "image_id": 11,
+      "bbox": [
+        213.344,
+        407.43756,
+        28.874240000000015,
+        65.55095999999998
+      ],
+      "area": 1892.7341512704002,
+      "iscrowd": 0,
+      "source_category_id": 1
+    },
+    {
+      "id": 15,
+      "category_id": 9,
+      "image_id": 11,
+      "bbox": [
+        683.2851199999999,
+        361.37267999999995,
+        18.18496000000016,
+        18.295920000000024
+      ],
+      "area": 332.71057336320337,
+      "iscrowd": 0,
+      "source_category_id": 31
+    },
+    {
+      "id": 16,
+      "category_id": 8,
+      "image_id": 11,
+      "bbox": [
+        670.00064,
+        345.99996000000004,
+        8.000000000000114,
+        21.000239999999906
+      ],
+      "area": 168.00192000000163,
+      "iscrowd": 0,
+      "source_category_id": 21
+    },
+    {
+      "id": 17,
+      "category_id": 9,
+      "image_id": 12,
+      "bbox": [
+        699.9366400000001,
+        362.43935999999997,
+        22.22975999999983,
+        22.206240000000037
+      ],
+      "area": 493.639385702397,
+      "iscrowd": 0,
+      "source_category_id": 31
+    },
+    {
+      "id": 18,
+      "category_id": 0,
+      "image_id": 12,
+      "bbox": [
+        682.8512,
+        366.33996,
+        11.621120000000019,
+        30.82535999999999
+      ],
+      "area": 358.2252076032005,
+      "iscrowd": 0,
+      "source_category_id": 1
+    },
+    {
+      "id": 19,
+      "category_id": 8,
+      "image_id": 12,
+      "bbox": [
+        678.0,
+        344.99951999999996,
+        8.999680000000012,
+        22.000320000000045
+      ],
+      "area": 197.99583989760066,
+      "iscrowd": 0,
+      "source_category_id": 21
+    },
+    {
+      "id": 20,
+      "category_id": 9,
+      "image_id": 13,
+      "bbox": [
+        718.3609600000001,
+        363.05640000000005,
+        28.258559999999875,
+        28.29167999999993
+      ],
+      "area": 799.4821367807945,
+      "iscrowd": 0,
+      "source_category_id": 31
+    },
+    {
+      "id": 21,
+      "category_id": 0,
+      "image_id": 13,
+      "bbox": [
+        691.6006400000001,
+        367.90956,
+        11.233279999999809,
+        30.882960000000026
+      ],
+      "area": 346.91693690879436,
+      "iscrowd": 0,
+      "source_category_id": 1
+    },
+    {
+      "id": 22,
+      "category_id": 0,
+      "image_id": 13,
+      "bbox": [
+        707.6857600000001,
+        368.93088,
+        10.745599999999968,
+        30.585600000000056
+      ],
+      "area": 328.6606233599996,
+      "iscrowd": 0,
+      "source_category_id": 1
+    },
+    {
+      "id": 23,
+      "category_id": 8,
+      "image_id": 13,
+      "bbox": [
+        682.9996799999999,
+        345.9996,
+        8.999680000000012,
+        22.000319999999988
+      ],
+      "area": 197.99583989760015,
+      "iscrowd": 0,
+      "source_category_id": 21
+    },
+    {
+      "id": 24,
+      "category_id": 0,
+      "image_id": 14,
+      "bbox": [
+        721.12768,
+        370.47924,
+        10.132479999999987,
+        45.92375999999996
+      ],
+      "area": 465.321579724799,
+      "iscrowd": 0,
+      "source_category_id": 1
+    },
+    {
+      "id": 25,
+      "category_id": 0,
+      "image_id": 14,
+      "bbox": [
+        734.27648,
+        369.36755999999997,
+        9.498879999999872,
+        40.996080000000006
+      ],
+      "area": 389.41684439039483,
+      "iscrowd": 0,
+      "source_category_id": 1
+    },
+    {
+      "id": 26,
+      "category_id": 8,
+      "image_id": 14,
+      "bbox": [
+        714.0,
+        332.99964,
+        13.999360000000024,
+        37.00007999999997
+      ],
+      "area": 517.9774399488005,
+      "iscrowd": 0,
+      "source_category_id": 21
+    },
+    {
+      "id": 27,
+      "category_id": 9,
+      "image_id": 14,
+      "bbox": [
+        974.5388800000001,
+        375.38964,
+        129.98271999999997,
+        123.83351999999996
+      ],
+      "area": 16096.217756774391,
+      "iscrowd": 0,
+      "source_category_id": 31
+    },
+    {
+      "id": 28,
+      "category_id": 8,
+      "image_id": 15,
+      "bbox": [
+        693.99936,
+        343.9998,
+        8.0,
+        23.999760000000038
+      ],
+      "area": 191.9980800000003,
+      "iscrowd": 0,
+      "source_category_id": 21
+    },
+    {
+      "id": 29,
+      "category_id": 8,
+      "image_id": 16,
+      "bbox": [
+        690.0,
+        343.00008,
+        8.999680000000012,
+        24.99983999999995
+      ],
+      "area": 224.99056005119985,
+      "iscrowd": 0,
+      "source_category_id": 21
+    },
+    {
+      "id": 30,
+      "category_id": 8,
+      "image_id": 17,
+      "bbox": [
+        690.0006400000001,
+        340.99992,
+        9.99935999999991,
+        27.0
+      ],
+      "area": 269.9827199999976,
+      "iscrowd": 0,
+      "source_category_id": 21
+    },
+    {
+      "id": 31,
+      "category_id": 8,
+      "image_id": 18,
+      "bbox": [
+        675.99936,
+        351.00000000000006,
+        7.000319999999874,
+        15.99983999999995
+      ],
+      "area": 112.00399994879763,
+      "iscrowd": 0,
+      "source_category_id": 21
+    },
+    {
+      "id": 32,
+      "category_id": 8,
+      "image_id": 19,
+      "bbox": [
+        676.00064,
+        348.00012000000004,
+        8.999680000000126,
+        19.000080000000025
+      ],
+      "area": 170.99463997440262,
+      "iscrowd": 0,
+      "source_category_id": 21
+    },
+    {
+      "id": 33,
+      "category_id": 0,
+      "image_id": 20,
+      "bbox": [
+        126.42560000000002,
+        384.40403999999995,
+        37.926400000000015,
+        108.57960000000008
+      ],
+      "area": 4118.033341440005,
+      "iscrowd": 0,
+      "source_category_id": 1
+    },
+    {
+      "id": 34,
+      "category_id": 8,
+      "image_id": 20,
+      "bbox": [
+        674.9996799999999,
+        346.99968,
+        5.999360000000252,
+        20.000159999999994
+      ],
+      "area": 119.988159897605,
+      "iscrowd": 0,
+      "source_category_id": 23
+    },
+    {
+      "id": 35,
+      "category_id": 8,
+      "image_id": 21,
+      "bbox": [
+        678.0,
+        345.9996,
+        7.000319999999874,
+        22.000319999999988
+      ],
+      "area": 154.00928010239716,
+      "iscrowd": 0,
+      "source_category_id": 22
+    },
+    {
+      "id": 36,
+      "category_id": 8,
+      "image_id": 22,
+      "bbox": [
+        682.0,
+        345.99996000000004,
+        7.000319999999988,
+        21.000239999999906
+      ],
+      "area": 147.0084000767991,
+      "iscrowd": 0,
+      "source_category_id": 21
+    },
+    {
+      "id": 37,
+      "category_id": 8,
+      "image_id": 23,
+      "bbox": [
+        733.0003199999999,
+        351.00000000000006,
+        5.999360000000138,
+        13.000319999999931
+      ],
+      "area": 77.99359979520138,
+      "iscrowd": 0,
+      "source_category_id": 23
+    },
+    {
+      "id": 38,
+      "category_id": 8,
+      "image_id": 24,
+      "bbox": [
+        700.9996799999999,
+        343.00008,
+        8.000000000000114,
+        27.0
+      ],
+      "area": 216.00000000000307,
+      "iscrowd": 0,
+      "source_category_id": 23
+    },
+    {
+      "id": 39,
+      "category_id": 8,
+      "image_id": 25,
+      "bbox": [
+        25.000320000000002,
+        348.00048000000004,
+        12.0,
+        22.999679999999955
+      ],
+      "area": 275.99615999999946,
+      "iscrowd": 0,
+      "source_category_id": 21
+    },
+    {
+      "id": 40,
+      "category_id": 8,
+      "image_id": 26,
+      "bbox": [
+        763.00032,
+        321.99984,
+        19.0003200000001,
+        53.99999999999994
+      ],
+      "area": 1026.0172800000043,
+      "iscrowd": 0,
+      "source_category_id": 23
+    },
+    {
+      "id": 41,
+      "category_id": 8,
+      "image_id": 27,
+      "bbox": [
+        758.00064,
+        331.99992,
+        12.999680000000012,
+        40.99968000000007
+      ],
+      "area": 532.9827201024013,
+      "iscrowd": 0,
+      "source_category_id": 23
+    },
+    {
+      "id": 42,
+      "category_id": 8,
+      "image_id": 28,
+      "bbox": [
+        820.99968,
+        304.99992000000003,
+        28.999680000000012,
+        76.00031999999999
+      ],
+      "area": 2203.9849598976007,
+      "iscrowd": 0,
+      "source_category_id": 22
+    },
+    {
+      "id": 43,
+      "category_id": 8,
+      "image_id": 29,
+      "bbox": [
+        823.00032,
+        304.99992000000003,
+        27.000319999999988,
+        78.99984
+      ],
+      "area": 2133.0209599487994,
+      "iscrowd": 0,
+      "source_category_id": 21
+    },
+    {
+      "id": 44,
+      "category_id": 8,
+      "image_id": 30,
+      "bbox": [
+        822.9996799999999,
+        305.99964,
+        28.000000000000114,
+        75.00023999999996
+      ],
+      "area": 2100.0067200000076,
+      "iscrowd": 0,
+      "source_category_id": 21
+    },
+    {
+      "id": 45,
+      "category_id": 8,
+      "image_id": 31,
+      "bbox": [
+        819.99936,
+        305.99964,
+        31.000319999999988,
+        73.00008000000003
+      ],
+      "area": 2263.0258400256,
+      "iscrowd": 0,
+      "source_category_id": 21
+    },
+    {
+      "id": 46,
+      "category_id": 8,
+      "image_id": 32,
+      "bbox": [
+        822.00064,
+        307.99980000000005,
+        28.999680000000012,
+        73.00007999999991
+      ],
+      "area": 2116.9789599743985,
+      "iscrowd": 0,
+      "source_category_id": 21
+    },
+    {
+      "id": 47,
+      "category_id": 8,
+      "image_id": 33,
+      "bbox": [
+        822.9996799999999,
+        306.0,
+        26.00064000000009,
+        76.00032000000004
+      ],
+      "area": 1976.0569602048079,
+      "iscrowd": 0,
+      "source_category_id": 21
+    },
+    {
+      "id": 48,
+      "category_id": 8,
+      "image_id": 34,
+      "bbox": [
+        823.00032,
+        304.99992,
+        28.999680000000012,
+        74.00016000000005
+      ],
+      "area": 2145.9809599488026,
+      "iscrowd": 0,
+      "source_category_id": 21
+    },
+    {
+      "id": 49,
+      "category_id": 8,
+      "image_id": 35,
+      "bbox": [
+        820.9996799999999,
+        300.99996,
+        30.00064000000009,
+        77.99975999999998
+      ],
+      "area": 2340.0427198464063,
+      "iscrowd": 0,
+      "source_category_id": 21
+    },
+    {
+      "id": 50,
+      "category_id": 0,
+      "image_id": 36,
+      "bbox": [
+        706.73344,
+        365.87916,
+        8.339200000000119,
+        18.388080000000002
+      ],
+      "area": 153.3418767360022,
+      "iscrowd": 0,
+      "source_category_id": 1
+    },
+    {
+      "id": 51,
+      "category_id": 0,
+      "image_id": 36,
+      "bbox": [
+        420.08063999999996,
+        381.36672000000004,
+        8.78848000000005,
+        25.479359999999986
+      ],
+      "area": 223.92484577280115,
+      "iscrowd": 0,
+      "source_category_id": 1
+    },
+    {
+      "id": 52,
+      "category_id": 8,
+      "image_id": 36,
+      "bbox": [
+        674.9996800000001,
+        351.00036,
+        7.000319999999874,
+        14.99975999999998
+      ],
+      "area": 105.00311992319797,
+      "iscrowd": 0,
+      "source_category_id": 23
+    },
+    {
+      "id": 53,
+      "category_id": 0,
+      "image_id": 37,
+      "bbox": [
+        165.62240000000003,
+        376.65252,
+        24.654079999999965,
+        72.93239999999997
+      ],
+      "area": 1798.0812241919969,
+      "iscrowd": 0,
+      "source_category_id": 1
+    },
+    {
+      "id": 54,
+      "category_id": 8,
+      "image_id": 37,
+      "bbox": [
+        671.99936,
+        347.00004,
+        7.000319999999988,
+        19.00007999999997
+      ],
+      "area": 133.00664002559955,
+      "iscrowd": 0,
+      "source_category_id": 23
+    },
+    {
+      "id": 55,
+      "category_id": 0,
+      "image_id": 38,
+      "bbox": [
+        217.78624000000002,
+        374.38056,
+        20.29952,
+        62.74655999999999
+      ],
+      "area": 1273.7250496512,
+      "iscrowd": 0,
+      "source_category_id": 1
+    },
+    {
+      "id": 56,
+      "category_id": 0,
+      "image_id": 38,
+      "bbox": [
+        702.00064,
+        366.99984,
+        12.999680000000126,
+        22.999679999999955
+      ],
+      "area": 298.9884801024023,
+      "iscrowd": 0,
+      "source_category_id": 1
+    },
+    {
+      "id": 57,
+      "category_id": 8,
+      "image_id": 38,
+      "bbox": [
+        674.0,
+        348.99984,
+        7.000319999999988,
+        18.0
+      ],
+      "area": 126.00575999999978,
+      "iscrowd": 0,
+      "source_category_id": 22
+    },
+    {
+      "id": 58,
+      "category_id": 0,
+      "image_id": 39,
+      "bbox": [
+        237.13472000000002,
+        373.59648,
+        18.691839999999985,
+        59.12784000000005
+      ],
+      "area": 1105.2081248256,
+      "iscrowd": 0,
+      "source_category_id": 1
+    },
+    {
+      "id": 59,
+      "category_id": 8,
+      "image_id": 39,
+      "bbox": [
+        676.0,
+        348.00012000000004,
+        8.0,
+        19.000080000000025
+      ],
+      "area": 152.0006400000002,
+      "iscrowd": 0,
+      "source_category_id": 22
+    },
+    {
+      "id": 60,
+      "category_id": 0,
+      "image_id": 39,
+      "bbox": [
+        704.01472,
+        368.36963999999995,
+        9.427200000000084,
+        21.37608000000006
+      ],
+      "area": 201.51658137600236,
+      "iscrowd": 0,
+      "source_category_id": 1
+    },
+    {
+      "id": 61,
+      "category_id": 0,
+      "image_id": 40,
+      "bbox": [
+        235.18144,
+        372.71808,
+        16.049920000000014,
+        55.51776000000001
+      ],
+      "area": 891.0556065792009,
+      "iscrowd": 0,
+      "source_category_id": 1
+    },
+    {
+      "id": 62,
+      "category_id": 0,
+      "image_id": 40,
+      "bbox": [
+        706.3231999999999,
+        368.4614400000001,
+        8.639999999999986,
+        22.308479999999918
+      ],
+      "area": 192.74526719999898,
+      "iscrowd": 0,
+      "source_category_id": 1
+    },
+    {
+      "id": 63,
+      "category_id": 8,
+      "image_id": 40,
+      "bbox": [
+        676.99968,
+        345.99996000000004,
+        8.000000000000114,
+        21.000239999999906
+      ],
+      "area": 168.00192000000163,
+      "iscrowd": 0,
+      "source_category_id": 22
+    }
+  ]
+}

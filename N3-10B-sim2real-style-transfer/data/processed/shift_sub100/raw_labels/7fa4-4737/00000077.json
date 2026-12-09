@@ -1,0 +1,113 @@
+{
+  "name": "00000077_img_front.jpg",
+  "videoName": "7fa4-4737",
+  "intrinsics": {
+    "focal": [
+      640.0,
+      640.0
+    ],
+    "center": [
+      640.0,
+      400.0
+    ],
+    "skew": 0
+  },
+  "extrinsics": {
+    "location": [
+      289.6249694824219,
+      1.971494436264038,
+      1.5929328203201294
+    ],
+    "rotation": [
+      0.0012817381171356087,
+      -0.035680903009423656,
+      0.010532849493401412
+    ]
+  },
+  "attributes": {
+    "weather_coarse": "rainy",
+    "timeofday_coarse": "night",
+    "weather_fine": "mid rain",
+    "timeofday_fine": "night",
+    "view": "front",
+    "town": "01",
+    "sun_altitude_angle": "-2",
+    "cloudiness": "80.0",
+    "precipitation": "50.0",
+    "precipitation_deposits": "80.0",
+    "wind_intensity": "60.0",
+    "sun_azimuth_angle": "0.0",
+    "fog_density": "3.0",
+    "fog_distance": "0.75",
+    "wetness": "0.0",
+    "fog_falloff": "0.1"
+  },
+  "frameIndex": 77,
+  "labels": [
+    {
+      "id": "5446",
+      "attributes": {
+        "type": "vehicle.mercedes.coupe"
+      },
+      "category": "car",
+      "box2d": {
+        "x1": 580.0,
+        "y1": 398.0,
+        "x2": 699.0,
+        "y2": 490.0
+      }
+    },
+    {
+      "id": "5396",
+      "attributes": {
+        "type": "vehicle.volkswagen.t2_2021"
+      },
+      "category": "bus",
+      "box2d": {
+        "x1": 653.0,
+        "y1": 398.0,
+        "x2": 676.0,
+        "y2": 407.0
+      }
+    },
+    {
+      "id": "5359",
+      "attributes": {
+        "type": "vehicle.mercedes.sprinter"
+      },
+      "category": "car",
+      "box2d": {
+        "x1": 857.0,
+        "y1": 394.0,
+        "x2": 889.0,
+        "y2": 401.0
+      }
+    },
+    {
+      "id": "5304",
+      "attributes": {
+        "type": "vehicle.carlamotors.carlacola"
+      },
+      "category": "truck",
+      "box2d": {
+        "x1": 581.0,
+        "y1": 390.0,
+        "x2": 609.0,
+        "y2": 418.0
+      }
+    },
+    {
+      "id": "5284",
+      "attributes": {
+        "type": "vehicle.carlamotors.firetruck"
+      },
+      "category": "truck",
+      "box2d": {
+        "x1": 627.0,
+        "y1": 381.0,
+        "x2": 653.0,
+        "y2": 398.0
+      }
+    }
+  ]
+}

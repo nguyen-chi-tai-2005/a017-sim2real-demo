@@ -1,0 +1,113 @@
+{
+  "name": "00000247_img_front.jpg",
+  "videoName": "9590-c27a",
+  "intrinsics": {
+    "focal": [
+      640.0,
+      640.0
+    ],
+    "center": [
+      640.0,
+      400.0
+    ],
+    "skew": 0
+  },
+  "extrinsics": {
+    "location": [
+      279.1244812011719,
+      -16.95486831665039,
+      1.592929482460022
+    ],
+    "rotation": [
+      -0.00033565830953843375,
+      -0.06591815730756279,
+      179.80317261261382
+    ]
+  },
+  "attributes": {
+    "weather_coarse": "cloudy",
+    "timeofday_coarse": "daytime",
+    "weather_fine": "partial cloudy",
+    "timeofday_fine": "noon",
+    "view": "front",
+    "town": "06",
+    "sun_altitude_angle": "45",
+    "cloudiness": "50.0",
+    "precipitation": "0.0",
+    "precipitation_deposits": "0.0",
+    "wind_intensity": "10.0",
+    "sun_azimuth_angle": "0.0",
+    "fog_density": "3.0",
+    "fog_distance": "0.75",
+    "wetness": "0.0",
+    "fog_falloff": "0.1"
+  },
+  "frameIndex": 247,
+  "labels": [
+    {
+      "id": "4782",
+      "attributes": {
+        "type": "vehicle.audi.etron"
+      },
+      "category": "car",
+      "box2d": {
+        "x1": 628.0,
+        "y1": 401.0,
+        "x2": 651.0,
+        "y2": 419.0
+      }
+    },
+    {
+      "id": "4773",
+      "attributes": {
+        "type": "vehicle.tesla.cybertruck"
+      },
+      "category": "truck",
+      "box2d": {
+        "x1": 330.0,
+        "y1": 376.0,
+        "x2": 540.0,
+        "y2": 496.0
+      }
+    },
+    {
+      "id": "4768",
+      "attributes": {
+        "type": "vehicle.yamaha.yzf"
+      },
+      "category": "motorcycle",
+      "box2d": {
+        "x1": 678.0,
+        "y1": 402.0,
+        "x2": 688.0,
+        "y2": 420.0
+      }
+    },
+    {
+      "id": "4753",
+      "attributes": {
+        "type": "vehicle.chevrolet.impala"
+      },
+      "category": "car",
+      "box2d": {
+        "x1": 882.0,
+        "y1": 410.0,
+        "x2": 1091.0,
+        "y2": 483.0
+      }
+    },
+    {
+      "id": "4743",
+      "attributes": {
+        "type": "vehicle.tesla.cybertruck"
+      },
+      "category": "truck",
+      "box2d": {
+        "x1": 654.0,
+        "y1": 399.0,
+        "x2": 659.0,
+        "y2": 404.0
+      }
+    }
+  ]
+}

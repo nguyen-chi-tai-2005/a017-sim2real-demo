@@ -1,0 +1,450 @@
+[
+    {
+        "bbox": {
+            "xMax": 1846,
+            "xMin": 1749,
+            "yMax": 472,
+            "yMin": 406
+        },
+        "color": [
+            187,
+            28,
+            13,
+            255
+        ],
+        "label": "car",
+        "occlusion_percentage": 0.11
+    },
+    {
+        "bbox": {
+            "xMax": 851,
+            "xMin": 802,
+            "yMax": 558,
+            "yMin": 492
+        },
+        "color": [
+            233,
+            108,
+            17,
+            255
+        ],
+        "label": "motorcycle",
+        "occlusion_percentage": 3.44
+    },
+    {
+        "bbox": {
+            "xMax": 1919,
+            "xMin": 1868,
+            "yMax": 475,
+            "yMin": 376
+        },
+        "color": [
+            186,
+            83,
+            11,
+            255
+        ],
+        "label": "person",
+        "occlusion_percentage": 59.63
+    },
+    {
+        "bbox": {
+            "xMax": 1398,
+            "xMin": 1373,
+            "yMax": 498,
+            "yMin": 434
+        },
+        "color": [
+            119,
+            136,
+            11,
+            255
+        ],
+        "label": "person",
+        "occlusion_percentage": 35.51
+    },
+    {
+        "bbox": {
+            "xMax": 1199,
+            "xMin": 1030,
+            "yMax": 512,
+            "yMin": 439
+        },
+        "color": [
+            71,
+            112,
+            13,
+            255
+        ],
+        "label": "car",
+        "occlusion_percentage": 57.95
+    },
+    {
+        "bbox": {
+            "xMax": 1467,
+            "xMin": 1349,
+            "yMax": 489,
+            "yMin": 440
+        },
+        "color": [
+            96,
+            224,
+            13,
+            255
+        ],
+        "label": "car",
+        "occlusion_percentage": 62.75
+    },
+    {
+        "bbox": {
+            "xMax": 1738,
+            "xMin": 1622,
+            "yMax": 490,
+            "yMin": 418
+        },
+        "color": [
+            73,
+            56,
+            13,
+            255
+        ],
+        "label": "car",
+        "occlusion_percentage": 63.88
+    },
+    {
+        "bbox": {
+            "xMax": 1884,
+            "xMin": 1868,
+            "yMax": 455,
+            "yMin": 402
+        },
+        "color": [
+            48,
+            199,
+            11,
+            255
+        ],
+        "label": "person",
+        "occlusion_percentage": 47.1
+    },
+    {
+        "bbox": {
+            "xMax": 908,
+            "xMin": 869,
+            "yMax": 554,
+            "yMin": 453
+        },
+        "color": [
+            93,
+            79,
+            11,
+            255
+        ],
+        "label": "person",
+        "occlusion_percentage": 6.04
+    },
+    {
+        "bbox": {
+            "xMax": 1736,
+            "xMin": 1706,
+            "yMax": 472,
+            "yMin": 409
+        },
+        "color": [
+            161,
+            226,
+            11,
+            255
+        ],
+        "label": "person",
+        "occlusion_percentage": 76.89
+    },
+    {
+        "bbox": {
+            "xMax": 243,
+            "xMin": 106,
+            "yMax": 739,
+            "yMin": 424
+        },
+        "color": [
+            73,
+            56,
+            11,
+            255
+        ],
+        "label": "person",
+        "occlusion_percentage": 0.0
+    },
+    {
+        "bbox": {
+            "xMax": 898,
+            "xMin": 833,
+            "yMax": 547,
+            "yMin": 493
+        },
+        "color": [
+            50,
+            144,
+            18,
+            255
+        ],
+        "label": "bicycle",
+        "occlusion_percentage": 49.51
+    },
+    {
+        "bbox": {
+            "xMax": 875,
+            "xMin": 843,
+            "yMax": 532,
+            "yMin": 460
+        },
+        "color": [
+            50,
+            144,
+            12,
+            255
+        ],
+        "label": "rider",
+        "occlusion_percentage": 9.55
+    },
+    {
+        "bbox": {
+            "xMax": 847,
+            "xMin": 743,
+            "yMax": 535,
+            "yMin": 486
+        },
+        "color": [
+            72,
+            212,
+            13,
+            255
+        ],
+        "label": "car",
+        "occlusion_percentage": 77.22
+    },
+    {
+        "bbox": {
+            "xMax": 685,
+            "xMin": 630,
+            "yMax": 603,
+            "yMin": 461
+        },
+        "color": [
+            163,
+            16,
+            11,
+            255
+        ],
+        "label": "person",
+        "occlusion_percentage": 26.17
+    },
+    {
+        "bbox": {
+            "xMax": 1225,
+            "xMin": 1207,
+            "yMax": 510,
+            "yMin": 447
+        },
+        "color": [
+            26,
+            132,
+            11,
+            255
+        ],
+        "label": "person",
+        "occlusion_percentage": 76.77
+    },
+    {
+        "bbox": {
+            "xMax": 1634,
+            "xMin": 1598,
+            "yMax": 520,
+            "yMin": 399
+        },
+        "color": [
+            210,
+            195,
+            11,
+            255
+        ],
+        "label": "person",
+        "occlusion_percentage": 25.91
+    },
+    {
+        "bbox": {
+            "xMax": 1263,
+            "xMin": 1240,
+            "yMax": 493,
+            "yMin": 453
+        },
+        "color": [
+            162,
+            71,
+            11,
+            255
+        ],
+        "label": "person",
+        "occlusion_percentage": 47.59
+    },
+    {
+        "bbox": {
+            "xMax": 1279,
+            "xMin": 1266,
+            "yMax": 485,
+            "yMin": 456
+        },
+        "color": [
+            49,
+            44,
+            11,
+            255
+        ],
+        "label": "person",
+        "occlusion_percentage": 42.6
+    },
+    {
+        "bbox": {
+            "xMax": 1692,
+            "xMin": 1662,
+            "yMax": 497,
+            "yMin": 403
+        },
+        "color": [
+            187,
+            28,
+            11,
+            255
+        ],
+        "label": "person",
+        "occlusion_percentage": 47.17
+    },
+    {
+        "bbox": {
+            "xMax": 1242,
+            "xMin": 1175,
+            "yMax": 568,
+            "yMin": 474
+        },
+        "color": [
+            234,
+            208,
+            17,
+            255
+        ],
+        "label": "motorcycle",
+        "occlusion_percentage": 4.62
+    },
+    {
+        "bbox": {
+            "xMax": 1235,
+            "xMin": 1180,
+            "yMax": 546,
+            "yMin": 434
+        },
+        "color": [
+            234,
+            208,
+            12,
+            255
+        ],
+        "label": "rider",
+        "occlusion_percentage": 41.92
+    },
+    {
+        "bbox": {
+            "xMax": 1759,
+            "xMin": 1595,
+            "yMax": 475,
+            "yMin": 417
+        },
+        "color": [
+            48,
+            199,
+            13,
+            255
+        ],
+        "label": "car",
+        "occlusion_percentage": 90.08
+    },
+    {
+        "bbox": {
+            "xMax": 1638,
+            "xMin": 1575,
+            "yMax": 495,
+            "yMin": 442
+        },
+        "color": [
+            212,
+            140,
+            18,
+            255
+        ],
+        "label": "bicycle",
+        "occlusion_percentage": 53.95
+    },
+    {
+        "bbox": {
+            "xMax": 1627,
+            "xMin": 1573,
+            "yMax": 481,
+            "yMin": 408
+        },
+        "color": [
+            212,
+            140,
+            12,
+            255
+        ],
+        "label": "rider",
+        "occlusion_percentage": 63.29
+    },
+    {
+        "bbox": {
+            "xMax": 1572,
+            "xMin": 1541,
+            "yMax": 484,
+            "yMin": 419
+        },
+        "color": [
+            189,
+            228,
+            11,
+            255
+        ],
+        "label": "person",
+        "occlusion_percentage": 85.34
+    },
+    {
+        "bbox": {
+            "xMax": 1110,
+            "xMin": 1086,
+            "yMax": 548,
+            "yMin": 486
+        },
+        "color": [
+            164,
+            116,
+            18,
+            255
+        ],
+        "label": "bicycle",
+        "occlusion_percentage": 13.49
+    },
+    {
+        "bbox": {
+            "xMax": 1115,
+            "xMin": 1076,
+            "yMax": 531,
+            "yMin": 430
+        },
+        "color": [
+            164,
+            116,
+            12,
+            255
+        ],
+        "label": "rider",
+        "occlusion_percentage": 5.04
+    }
+]

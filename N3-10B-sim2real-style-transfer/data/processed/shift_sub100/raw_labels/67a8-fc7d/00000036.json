@@ -1,0 +1,126 @@
+{
+  "name": "00000036_img_front.jpg",
+  "videoName": "67a8-fc7d",
+  "intrinsics": {
+    "focal": [
+      640.0,
+      640.0
+    ],
+    "center": [
+      640.0,
+      400.0
+    ],
+    "skew": 0
+  },
+  "extrinsics": {
+    "location": [
+      24.568344116210938,
+      109.4608383178711,
+      1.5929980278015137
+    ],
+    "rotation": [
+      3.052233717362811e-05,
+      -0.34808694213736124,
+      90.02466101028362
+    ]
+  },
+  "attributes": {
+    "weather_coarse": "rainy",
+    "timeofday_coarse": "dawn/dusk",
+    "weather_fine": "heavy rain",
+    "timeofday_fine": "dawn/dusk",
+    "view": "front",
+    "town": "05",
+    "sun_altitude_angle": "3",
+    "cloudiness": "100.0",
+    "precipitation": "100.0",
+    "precipitation_deposits": "100.0",
+    "wind_intensity": "100.0",
+    "sun_azimuth_angle": "0.0",
+    "fog_density": "7.0",
+    "fog_distance": "0.75",
+    "wetness": "0.0",
+    "fog_falloff": "0.1"
+  },
+  "frameIndex": 36,
+  "labels": [
+    {
+      "id": "251",
+      "attributes": {
+        "type": "vehicle.kawasaki.ninja"
+      },
+      "category": "motorcycle",
+      "box2d": {
+        "x1": 424.0,
+        "y1": 408.0,
+        "x2": 479.0,
+        "y2": 495.0
+      }
+    },
+    {
+      "id": "238",
+      "attributes": {
+        "type": "vehicle.ford.ambulance"
+      },
+      "category": "truck",
+      "box2d": {
+        "x1": 435.0,
+        "y1": 384.0,
+        "x2": 517.0,
+        "y2": 443.0
+      }
+    },
+    {
+      "id": "220",
+      "attributes": {
+        "type": "vehicle.nissan.micra"
+      },
+      "category": "car",
+      "box2d": {
+        "x1": 61.0,
+        "y1": 409.0,
+        "x2": 303.0,
+        "y2": 516.0
+      }
+    },
+    {
+      "id": "188",
+      "attributes": {
+        "type": "vehicle.mercedes.coupe"
+      },
+      "category": "car",
+      "box2d": {
+        "x1": 521.0,
+        "y1": 405.0,
+        "x2": 527.0,
+        "y2": 413.0
+      }
+    },
+    {
+      "id": "175",
+      "attributes": {
+        "type": "vehicle.bh.crossbike"
+      },
+      "category": "bicycle",
+      "box2d": {
+        "x1": 27.0,
+        "y1": 403.0,
+        "x2": 97.0,
+        "y2": 493.0
+      }
+    },
+    {
+      "id": "172",
+      "attributes": {
+        "type": "vehicle.volkswagen.t2"
+      },
+      "category": "bus",
+      "box2d": {
+        "x1": 517.0,
+        "y1": 399.0,
+        "x2": 522.0,
+        "y2": 422.0
+      }
+    }
+  ]
+}

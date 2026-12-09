@@ -1,0 +1,204 @@
+{
+  "name": "00000413_img_front.jpg",
+  "videoName": "eba5-a5bd",
+  "intrinsics": {
+    "focal": [
+      640.0,
+      640.0
+    ],
+    "center": [
+      640.0,
+      400.0
+    ],
+    "skew": 0
+  },
+  "extrinsics": {
+    "location": [
+      7.759462833404541,
+      -21.36899185180664,
+      1.5930142402648926
+    ],
+    "rotation": [
+      -0.6585296284243547,
+      -0.05215532151338652,
+      -155.70029537116116
+    ]
+  },
+  "attributes": {
+    "weather_coarse": "foggy",
+    "timeofday_coarse": "dawn/dusk",
+    "weather_fine": "small fog",
+    "timeofday_fine": "sunrise/sunset",
+    "view": "front",
+    "town": "03",
+    "sun_altitude_angle": "0",
+    "cloudiness": "60.0",
+    "precipitation": "0",
+    "precipitation_deposits": "10.0",
+    "wind_intensity": "10.0",
+    "sun_azimuth_angle": "0.0",
+    "fog_density": "30.0",
+    "fog_distance": "15.0",
+    "wetness": "0.0",
+    "fog_falloff": "0.2"
+  },
+  "frameIndex": 413,
+  "labels": [
+    {
+      "id": "1132",
+      "attributes": {
+        "type": "vehicle.ford.mustang"
+      },
+      "category": "car",
+      "box2d": {
+        "x1": 0.0,
+        "y1": 415.0,
+        "x2": 19.0,
+        "y2": 423.0
+      }
+    },
+    {
+      "id": "1119",
+      "attributes": {
+        "type": "vehicle.dodge.charger_police"
+      },
+      "category": "car",
+      "box2d": {
+        "x1": 10.0,
+        "y1": 408.0,
+        "x2": 25.0,
+        "y2": 420.0
+      }
+    },
+    {
+      "id": "1113",
+      "attributes": {
+        "type": "vehicle.nissan.micra"
+      },
+      "category": "car",
+      "box2d": {
+        "x1": 78.0,
+        "y1": 408.0,
+        "x2": 110.0,
+        "y2": 426.0
+      }
+    },
+    {
+      "id": "1111",
+      "attributes": {
+        "type": "vehicle.volkswagen.t2"
+      },
+      "category": "bus",
+      "box2d": {
+        "x1": 0.0,
+        "y1": 404.0,
+        "x2": 13.0,
+        "y2": 414.0
+      }
+    },
+    {
+      "id": "1106",
+      "attributes": {
+        "type": "vehicle.ford.ambulance"
+      },
+      "category": "truck",
+      "box2d": {
+        "x1": 24.0,
+        "y1": 395.0,
+        "x2": 97.0,
+        "y2": 430.0
+      }
+    },
+    {
+      "id": "1089",
+      "attributes": {
+        "type": "vehicle.micro.microlino"
+      },
+      "category": "car",
+      "box2d": {
+        "x1": 108.0,
+        "y1": 409.0,
+        "x2": 126.0,
+        "y2": 424.0
+      }
+    },
+    {
+      "id": "1087",
+      "attributes": {
+        "type": "vehicle.audi.etron"
+      },
+      "category": "car",
+      "box2d": {
+        "x1": 220.0,
+        "y1": 405.0,
+        "x2": 227.0,
+        "y2": 413.0
+      }
+    },
+    {
+      "id": "1084",
+      "attributes": {
+        "type": "vehicle.tesla.model3"
+      },
+      "category": "car",
+      "box2d": {
+        "x1": 174.0,
+        "y1": 407.0,
+        "x2": 193.0,
+        "y2": 413.0
+      }
+    },
+    {
+      "id": "1347",
+      "attributes": {
+        "type": "walker.pedestrian.0038"
+      },
+      "category": "pedestrian",
+      "box2d": {
+        "x1": 228.0,
+        "y1": 405.0,
+        "x2": 233.0,
+        "y2": 417.0
+      }
+    },
+    {
+      "id": "1218",
+      "attributes": {
+        "type": "walker.pedestrian.0027"
+      },
+      "category": "pedestrian",
+      "box2d": {
+        "x1": 542.0,
+        "y1": 395.0,
+        "x2": 550.0,
+        "y2": 430.0
+      }
+    },
+    {
+      "id": "1216",
+      "attributes": {
+        "type": "walker.pedestrian.0012"
+      },
+      "category": "pedestrian",
+      "box2d": {
+        "x1": 261.0,
+        "y1": 409.0,
+        "x2": 266.0,
+        "y2": 421.0
+      }
+    },
+    {
+      "id": "1214",
+      "attributes": {
+        "type": "walker.pedestrian.0049"
+      },
+      "category": "pedestrian",
+      "box2d": {
+        "x1": 453.0,
+        "y1": 411.0,
+        "x2": 464.0,
+        "y2": 433.0
+      }
+    }
+  ]
+}

@@ -1,0 +1,126 @@
+{
+  "name": "00000000_img_front.jpg",
+  "videoName": "5f10-cded",
+  "intrinsics": {
+    "focal": [
+      640.0,
+      640.0
+    ],
+    "center": [
+      640.0,
+      400.0
+    ],
+    "skew": 0
+  },
+  "extrinsics": {
+    "location": [
+      454.82080078125,
+      45.2429084777832,
+      1.5671530961990356
+    ],
+    "rotation": [
+      1.8302103258898958e-13,
+      -0.07343135871491581,
+      -0.027893067911922163
+    ]
+  },
+  "attributes": {
+    "weather_coarse": "cloudy",
+    "timeofday_coarse": "night",
+    "weather_fine": "partial cloudy",
+    "timeofday_fine": "night",
+    "view": "front",
+    "town": "06",
+    "sun_altitude_angle": "-2",
+    "cloudiness": "50.0",
+    "precipitation": "0.0",
+    "precipitation_deposits": "0.0",
+    "wind_intensity": "10.0",
+    "sun_azimuth_angle": "0.0",
+    "fog_density": "3.0",
+    "fog_distance": "0.75",
+    "wetness": "0.0",
+    "fog_falloff": "0.1"
+  },
+  "frameIndex": 0,
+  "labels": [
+    {
+      "id": "7725",
+      "attributes": {
+        "type": "vehicle.mercedes.coupe_2020"
+      },
+      "category": "car",
+      "box2d": {
+        "x1": 516.0,
+        "y1": 404.0,
+        "x2": 575.0,
+        "y2": 444.0
+      }
+    },
+    {
+      "id": "7717",
+      "attributes": {
+        "type": "vehicle.nissan.micra"
+      },
+      "category": "car",
+      "box2d": {
+        "x1": 721.0,
+        "y1": 402.0,
+        "x2": 749.0,
+        "y2": 421.0
+      }
+    },
+    {
+      "id": "7716",
+      "attributes": {
+        "type": "vehicle.mini.cooper_s_2021"
+      },
+      "category": "car",
+      "box2d": {
+        "x1": 85.0,
+        "y1": 389.0,
+        "x2": 348.0,
+        "y2": 503.0
+      }
+    },
+    {
+      "id": "7695",
+      "attributes": {
+        "type": "vehicle.mini.cooper_s"
+      },
+      "category": "car",
+      "box2d": {
+        "x1": 390.0,
+        "y1": 407.0,
+        "x2": 525.0,
+        "y2": 486.0
+      }
+    },
+    {
+      "id": "7685",
+      "attributes": {
+        "type": "vehicle.yamaha.yzf"
+      },
+      "category": "motorcycle",
+      "box2d": {
+        "x1": 705.0,
+        "y1": 402.0,
+        "x2": 711.0,
+        "y2": 414.0
+      }
+    },
+    {
+      "id": "7683",
+      "attributes": {
+        "type": "vehicle.vespa.zx125"
+      },
+      "category": "motorcycle",
+      "box2d": {
+        "x1": 614.0,
+        "y1": 401.0,
+        "x2": 619.0,
+        "y2": 410.0
+      }
+    }
+  ]
+}

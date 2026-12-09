@@ -1,0 +1,113 @@
+{
+  "name": "00000374_img_front.jpg",
+  "videoName": "eba5-a5bd",
+  "intrinsics": {
+    "focal": [
+      640.0,
+      640.0
+    ],
+    "center": [
+      640.0,
+      400.0
+    ],
+    "skew": 0
+  },
+  "extrinsics": {
+    "location": [
+      19.40985870361328,
+      -11.539046287536621,
+      1.5928236246109009
+    ],
+    "rotation": [
+      -0.6877307328504421,
+      -0.05520160258347789,
+      -118.95537907577128
+    ]
+  },
+  "attributes": {
+    "weather_coarse": "foggy",
+    "timeofday_coarse": "dawn/dusk",
+    "weather_fine": "small fog",
+    "timeofday_fine": "sunrise/sunset",
+    "view": "front",
+    "town": "03",
+    "sun_altitude_angle": "0",
+    "cloudiness": "60.0",
+    "precipitation": "0",
+    "precipitation_deposits": "10.0",
+    "wind_intensity": "10.0",
+    "sun_azimuth_angle": "0.0",
+    "fog_density": "30.0",
+    "fog_distance": "15.0",
+    "wetness": "0.0",
+    "fog_falloff": "0.2"
+  },
+  "frameIndex": 374,
+  "labels": [
+    {
+      "id": "1170",
+      "attributes": {
+        "type": "vehicle.tesla.cybertruck"
+      },
+      "category": "truck",
+      "box2d": {
+        "x1": 471.0,
+        "y1": 387.0,
+        "x2": 599.0,
+        "y2": 450.0
+      }
+    },
+    {
+      "id": "1375",
+      "attributes": {
+        "type": "walker.pedestrian.0010"
+      },
+      "category": "pedestrian",
+      "box2d": {
+        "x1": 778.0,
+        "y1": 410.0,
+        "x2": 788.0,
+        "y2": 441.0
+      }
+    },
+    {
+      "id": "1354",
+      "attributes": {
+        "type": "walker.pedestrian.0039"
+      },
+      "category": "pedestrian",
+      "box2d": {
+        "x1": 673.0,
+        "y1": 397.0,
+        "x2": 679.0,
+        "y2": 412.0
+      }
+    },
+    {
+      "id": "1218",
+      "attributes": {
+        "type": "walker.pedestrian.0027"
+      },
+      "category": "pedestrian",
+      "box2d": {
+        "x1": 204.0,
+        "y1": 400.0,
+        "x2": 218.0,
+        "y2": 429.0
+      }
+    },
+    {
+      "id": "1214",
+      "attributes": {
+        "type": "walker.pedestrian.0049"
+      },
+      "category": "pedestrian",
+      "box2d": {
+        "x1": 11.0,
+        "y1": 415.0,
+        "x2": 18.0,
+        "y2": 436.0
+      }
+    }
+  ]
+}

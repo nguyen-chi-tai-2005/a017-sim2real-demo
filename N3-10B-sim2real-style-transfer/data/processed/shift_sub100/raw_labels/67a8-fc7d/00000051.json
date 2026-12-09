@@ -1,0 +1,87 @@
+{
+  "name": "00000051_img_front.jpg",
+  "videoName": "67a8-fc7d",
+  "intrinsics": {
+    "focal": [
+      640.0,
+      640.0
+    ],
+    "center": [
+      640.0,
+      400.0
+    ],
+    "skew": 0
+  },
+  "extrinsics": {
+    "location": [
+      24.566110610961914,
+      114.93150329589844,
+      1.5929303169250488
+    ],
+    "rotation": [
+      3.0518910361338405e-05,
+      -0.13462984486178337,
+      90.02342185076483
+    ]
+  },
+  "attributes": {
+    "weather_coarse": "rainy",
+    "timeofday_coarse": "dawn/dusk",
+    "weather_fine": "heavy rain",
+    "timeofday_fine": "dawn/dusk",
+    "view": "front",
+    "town": "05",
+    "sun_altitude_angle": "3",
+    "cloudiness": "100.0",
+    "precipitation": "100.0",
+    "precipitation_deposits": "100.0",
+    "wind_intensity": "100.0",
+    "sun_azimuth_angle": "0.0",
+    "fog_density": "7.0",
+    "fog_distance": "0.75",
+    "wetness": "0.0",
+    "fog_falloff": "0.1"
+  },
+  "frameIndex": 51,
+  "labels": [
+    {
+      "id": "251",
+      "attributes": {
+        "type": "vehicle.kawasaki.ninja"
+      },
+      "category": "motorcycle",
+      "box2d": {
+        "x1": 351.0,
+        "y1": 407.0,
+        "x2": 434.0,
+        "y2": 522.0
+      }
+    },
+    {
+      "id": "238",
+      "attributes": {
+        "type": "vehicle.ford.ambulance"
+      },
+      "category": "truck",
+      "box2d": {
+        "x1": 346.0,
+        "y1": 374.0,
+        "x2": 478.0,
+        "y2": 456.0
+      }
+    },
+    {
+      "id": "172",
+      "attributes": {
+        "type": "vehicle.volkswagen.t2"
+      },
+      "category": "bus",
+      "box2d": {
+        "x1": 477.0,
+        "y1": 395.0,
+        "x2": 498.0,
+        "y2": 426.0
+      }
+    }
+  ]
+}

@@ -1,0 +1,152 @@
+{
+  "name": "00000143_img_front.jpg",
+  "videoName": "7fa4-4737",
+  "intrinsics": {
+    "focal": [
+      640.0,
+      640.0
+    ],
+    "center": [
+      640.0,
+      400.0
+    ],
+    "skew": 0
+  },
+  "extrinsics": {
+    "location": [
+      310.2764892578125,
+      1.9810444116592407,
+      1.5928781032562256
+    ],
+    "rotation": [
+      -0.0001494351899753052,
+      -0.2841973197146495,
+      0.024090897899865883
+    ]
+  },
+  "attributes": {
+    "weather_coarse": "rainy",
+    "timeofday_coarse": "night",
+    "weather_fine": "mid rain",
+    "timeofday_fine": "night",
+    "view": "front",
+    "town": "01",
+    "sun_altitude_angle": "-2",
+    "cloudiness": "80.0",
+    "precipitation": "50.0",
+    "precipitation_deposits": "80.0",
+    "wind_intensity": "60.0",
+    "sun_azimuth_angle": "0.0",
+    "fog_density": "3.0",
+    "fog_distance": "0.75",
+    "wetness": "0.0",
+    "fog_falloff": "0.1"
+  },
+  "frameIndex": 143,
+  "labels": [
+    {
+      "id": "5446",
+      "attributes": {
+        "type": "vehicle.mercedes.coupe"
+      },
+      "category": "car",
+      "box2d": {
+        "x1": 580.0,
+        "y1": 401.0,
+        "x2": 699.0,
+        "y2": 491.0
+      }
+    },
+    {
+      "id": "5441",
+      "attributes": {
+        "type": "vehicle.nissan.patrol_2021"
+      },
+      "category": "car",
+      "box2d": {
+        "x1": 1053.0,
+        "y1": 400.0,
+        "x2": 1094.0,
+        "y2": 413.0
+      }
+    },
+    {
+      "id": "5440",
+      "attributes": {
+        "type": "vehicle.mercedes.coupe"
+      },
+      "category": "car",
+      "box2d": {
+        "x1": 703.0,
+        "y1": 403.0,
+        "x2": 742.0,
+        "y2": 413.0
+      }
+    },
+    {
+      "id": "5396",
+      "attributes": {
+        "type": "vehicle.volkswagen.t2_2021"
+      },
+      "category": "bus",
+      "box2d": {
+        "x1": 852.0,
+        "y1": 400.0,
+        "x2": 860.0,
+        "y2": 413.0
+      }
+    },
+    {
+      "id": "5359",
+      "attributes": {
+        "type": "vehicle.mercedes.sprinter"
+      },
+      "category": "car",
+      "box2d": {
+        "x1": 1211.0,
+        "y1": 396.0,
+        "x2": 1265.0,
+        "y2": 409.0
+      }
+    },
+    {
+      "id": "5324",
+      "attributes": {
+        "type": "vehicle.audi.a2"
+      },
+      "category": "car",
+      "box2d": {
+        "x1": 584.0,
+        "y1": 404.0,
+        "x2": 603.0,
+        "y2": 421.0
+      }
+    },
+    {
+      "id": "5304",
+      "attributes": {
+        "type": "vehicle.carlamotors.carlacola"
+      },
+      "category": "truck",
+      "box2d": {
+        "x1": 861.0,
+        "y1": 380.0,
+        "x2": 1016.0,
+        "y2": 445.0
+      }
+    },
+    {
+      "id": "5284",
+      "attributes": {
+        "type": "vehicle.carlamotors.firetruck"
+      },
+      "category": "truck",
+      "box2d": {
+        "x1": 625.0,
+        "y1": 381.0,
+        "x2": 654.0,
+        "y2": 400.0
+      }
+    }
+  ]
+}

@@ -23,6 +23,9 @@ transformers>=4.39.0
 accelerate>=0.28.0
 peft>=0.10.0
 
+# Offline QA & MVP Demo UI (TV5)
+streamlit>=1.68,<2
+
 # Testing & Code quality
 pytest>=8.0.0
 ruff>=0.4.0

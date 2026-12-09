@@ -2,13 +2,15 @@
 
 **Chủ đề 10 · Sim2Real:** Thu hẹp khoảng cách miền từ dữ liệu mô phỏng (**Virtual KITTI 2 / SHIFT**) sang dữ liệu thực tế (**BDD100K**) bằng **Style Transfer** (`FDA`, `CycleGAN/CUT`, `ControlNet + Diffusion img2img`) và đánh giá sự cải thiện chất lượng gán nhãn tự động (**Pre-labeling**).
 
-## Kế hoạch hiện hành: 3 tuần, hoàn thành phần bắt buộc trước
+## Kế hoạch hiện hành: Tuần 2 — Nộp MVP Demo Day & Hoàn thiện Đề tài
 
-Đọc [kế hoạch triển khai và phân công 21 ngày](docs/02_week1_team_plan.md) để biết đầu việc, người phụ trách, tiêu chí bàn giao và các điểm chặn cần giải quyết.
-
-- **Bắt buộc:** một pipeline img2img pretrained → pre-label 2D BBox trước/sau bằng cùng checkpoint → đánh giá theo chuẩn **10 lớp `BDD100K` (2D BBox)** → demo có kết quả lưu sẵn. Mục tiêu demo nhỏ ngày 3–4, hoàn thiện bản bắt buộc trong tuần 1; phụ thuộc dữ liệu và GPU.
-- **Nâng cao:** sau khi nghiệm thu bản bắt buộc, chọn một cải tiến bảo vệ vật thể nhỏ hoặc fine-tune nhẹ mô hình chuyển phong cách. Tuần 3 dành cho đánh giá cuối và bàn giao.
-- **Trạng thái code:** repo đã chốt và chuẩn hóa về **10 lớp 2D Object Detection của `BDD100K`** (`configs/taxonomy_bdd100k.yaml`). Converter, pre-labeler, đánh giá và trực quan hóa xử lý thống nhất **2D BBox**. Mapping pre-labeler YOLO COCO mặc định chưa phủ đủ toàn bộ 10 lớp BDD100K (thiếu `rider` riêng và `traffic sign` tổng quát — cần checkpoint BDD100K hoặc ghi rõ giới hạn lớp); CycleGAN runner mới chuẩn bị dữ liệu; `consistency_gate.py` so khớp box IoU.
+- Xem **[Kế hoạch Tuần 2 & Phân luồng Sprint 2 Ngày MVP Demo Day](docs/09_week2_mvp_and_completion_plan.md)** và [kế hoạch tổng thể 21 ngày](docs/02_week1_team_plan.md) để nắm tiến độ hiện tại, đầu việc từng thành viên và tiêu chí nghiệm thu.
+- **Trạng thái tích hợp (08/12/2026 — Đã merge đủ `5/5` nhánh thành viên lên `main`):**
+  - **Dữ liệu (TV3):** Đã khóa gói `demo40` (`VKITTI2` tách theo scene + SHA-256) và manifest `40` ảnh thực `BDD100K` ([`docs/TV3_DATA_PIPELINE.md`](docs/TV3_DATA_PIPELINE.md)).
+  - **Style Transfer (TV4 & Lead 2):** Hoàn thành baseline **`FDA`** đạt cải thiện dương `ΔmAP@[50:95] = +0.28%`, `ΔmAP@50 = +1.20%`, giảm `Clean-FID` `-19.54` điểm ([`docs/07_tv4_fda_integration.md`](docs/07_tv4_fda_integration.md)) và baseline **`SD1.5 + ControlNet Canny`** chứng minh thực nghiệm quy luật *Realism–Faithfulness Trade-off* trên vật thể nhỏ ([`docs/05_lead2_week1_handoff_week2_plan.md`](docs/05_lead2_week1_handoff_week2_plan.md)), mở sẵn cổng G-buffer `Depth / Segmentation`.
+  - **Pre-label & Đánh giá Luồng 1 + Luồng 2 (Lead 1):** Đã hỗ trợ ánh xạ tự động theo `model.names` cho mọi checkpoint `BDD100K`, chế độ 10 lớp `--yolo-world`, tách hình học `--infer-coco-rider`, xuất `COCO 1.0` nạp thẳng CVAT, và khép kín pipeline **Luồng 2 (`src/evaluation/sim2real_downstream.py`)** kiểm chứng trực tiếp trên ảnh thật `BDD100K` ([`docs/06_lead1_week1_handoff_eval_report.md`](docs/06_lead1_week1_handoff_eval_report.md)).
+  - **QA `TP/FP/FN`, Streamlit Demo Offline & CVAT (TV5):** Hoàn thành lưới đối chiếu 3 cột tô màu `TP/FP/FN`, thống kê lỗi vật thể nhỏ, ứng dụng `streamlit run app/demo.py` đọc sẵn cả `FDA` & `ControlNet` không cần GPU, và Project CVAT 10 nhãn `TrafficDet-sim2real` ([`docs/08_tv5_qa_report.md`](docs/08_tv5_qa_report.md)).
+- **Trọng tâm Tuần 2 (`08–14/12/2026`):** (1) Nộp **MVP Demo Day (`demo-v1`)** trong 2 ngày `08–09/12`; (2) Mở rộng **Tìm dữ liệu `BDD100K` khớp điều kiện** + đa lớp (`VKITTI2` đa thời tiết / `SHIFT`), nối chuỗi **Hybrid `FDA → ControlNet + --protect-small`** và chạy benchmark Luồng 2 trên tập `BDD100K val` có nhãn thật.
 
 Các phương pháp trong báo cáo nghiên cứu là hướng tham khảo, không phải tất cả đều cần triển khai trong 3 tuần. Kết quả trên ảnh Sim đã chuyển phong cách chưa chứng minh cải thiện trên ảnh thật BDD100K.
 
@@ -87,6 +89,8 @@ python -m src.data.vkitti2_converter \
 ```
 
 ### Bước 3: Chạy Style Transfer từ Sim sang BDD100K (TV4 & Lead 2)
+
+Xem [bàn giao FDA và kết quả demo40 của TV4](docs/07_tv4_fda_integration.md) để chạy cùng COCO GT của TV3 và checkpoint của Lead 1.
 ```bash
 # [TV4] Fast Baseline không cần GPU: Fourier Domain Adaptation (FDA)
 python -m src.style_transfer.fda \
@@ -125,18 +129,31 @@ python -m src.evaluation.evaluate_prelabel \
   --out-json outputs/metrics/controlnet_s040.json
 ```
 
-### Bước 5: Xuất lưới ảnh đối chiếu 3 cột cho CVAT & Báo cáo (TV5)
+### Bước 5: Xuất lưới ảnh đối chiếu 3 cột `TP/FP/FN`, Chạy Streamlit Demo & Nạp CVAT (TV5 & Lead 1)
 ```bash
+# Xuất lưới 3 cột tô màu TP (xanh lá) / FP (đỏ) / FN (vàng) + bảng cvat_audit_sheet.csv
 python -m src.qa.visualize_comparison \
-  --sim-dir data/raw/shift/images \
-  --stylized-dir data/stylized/controlnet_s040/images \
-  --gt data/processed/shift_val_bdd10.json \
-  --pred-before outputs/prelabels/pred_before.json \
-  --pred-after outputs/prelabels/pred_after_controlnet.json \
-  --out-dir outputs/visualizations/controlnet_s040
+  --sim-dir data/raw/TV3_delivery/data/processed/demo40 \
+  --stylized-dir outputs/local_tv3_demo40 \
+  --gt data/raw/TV3_delivery/data/processed/demo40/vkitti2_demo40_bdd10.json \
+  --pred-before outputs/prelabels/demo40_before_yolov8m.json \
+  --pred-after outputs/prelabels/demo40_after_sd15_controlnet_yolov8m.json \
+  --out-dir outputs/qa_vis --max-samples 40
+
+# Mở dashboard offline (cài bộ dependency nhẹ, chép ảnh theo app/README.md)
+pip install -r app/requirements.txt
+streamlit run app/demo.py
+
+# Xuất Pre-labels sang chuẩn COCO 1.0 đầy đủ để upload 1-click vào CVAT
+python -m src.prelabeling.run_prelabeler \
+  --coco-gt data/raw/TV3_delivery/data/processed/demo40/vkitti2_demo40_bdd10.json \
+  --convert-existing-pred outputs/prelabels/tv4_demo40/fda_0.01.json \
+  --out-cvat-coco outputs/prelabels/cvat_coco10/cvat_demo40_fda_0.01_coco10.json
 ```
 
 ---
+
+Hướng dẫn web demo Hybrid, dữ liệu chép riêng và giới hạn kết quả: [app/README.md](app/README.md).
 
 ## 4. Kiểm thử Tự động (Smoke Test)
 ```bash

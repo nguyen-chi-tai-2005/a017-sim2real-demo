@@ -1,0 +1,1018 @@
+{
+  "seed": 42,
+  "sim_dir": "data/raw/TV3_delivery/data/processed/demo40",
+  "real_reference_dir": "data/raw/bdd100k_fda_ref40",
+  "total_seconds": 4.572184458000038,
+  "comparisons": 12,
+  "methods": {
+    "fda_0.005": {
+      "beta": 0.005,
+      "image_dir": "data/stylized/tv4_demo40/fda_0.005/images",
+      "success": 40,
+      "failed": 0,
+      "resolutions": [
+        [
+          1242,
+          375
+        ]
+      ],
+      "seconds": 1.3243668769998749,
+      "seconds_per_image": 0.03310917192499687,
+      "images": [
+        {
+          "file_name": "images/Scene01_clone_Camera_0_rgb_00008.jpg",
+          "reference": "b1c9c847-3bda4659-0000003.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.07623045800005457
+        },
+        {
+          "file_name": "images/Scene01_clone_Camera_0_rgb_00013.jpg",
+          "reference": "b1c66a42-6f7d68ca-0000002.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.03618170899994766
+        },
+        {
+          "file_name": "images/Scene01_clone_Camera_0_rgb_00119.jpg",
+          "reference": "b1cd1e94-549d0bfe-0000003.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.03501770899993062
+        },
+        {
+          "file_name": "images/Scene01_clone_Camera_0_rgb_00122.jpg",
+          "reference": "b1cd1e94-549d0bfe-0000001.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.039851125000041066
+        },
+        {
+          "file_name": "images/Scene01_clone_Camera_0_rgb_00178.jpg",
+          "reference": "b1cac6a7-04e33135-0000005.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.03260058299997581
+        },
+        {
+          "file_name": "images/Scene01_clone_Camera_0_rgb_00259.jpg",
+          "reference": "b1c9c847-3bda4659-0000004.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.03258612499985247
+        },
+        {
+          "file_name": "images/Scene01_clone_Camera_0_rgb_00285.jpg",
+          "reference": "b1c9c847-3bda4659-0000002.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.033358166999960304
+        },
+        {
+          "file_name": "images/Scene01_clone_Camera_0_rgb_00331.jpg",
+          "reference": "b1d0091f-f2c2d2ae-0000005.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.034512708999955066
+        },
+        {
+          "file_name": "images/Scene02_clone_Camera_0_rgb_00008.jpg",
+          "reference": "b1c9c847-3bda4659-0000001.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.034226459000137766
+        },
+        {
+          "file_name": "images/Scene02_clone_Camera_0_rgb_00029.jpg",
+          "reference": "b1d0a191-03dcecc2-0000003.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.03322941700002957
+        },
+        {
+          "file_name": "images/Scene02_clone_Camera_0_rgb_00117.jpg",
+          "reference": "b1d0091f-75824d0d-0000003.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.03461216699997749
+        },
+        {
+          "file_name": "images/Scene02_clone_Camera_0_rgb_00119.jpg",
+          "reference": "b1c66a42-6f7d68ca-0000003.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.033973958000160565
+        },
+        {
+          "file_name": "images/Scene02_clone_Camera_0_rgb_00122.jpg",
+          "reference": "b1c66a42-6f7d68ca-0000002.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.029637416000014127
+        },
+        {
+          "file_name": "images/Scene02_clone_Camera_0_rgb_00132.jpg",
+          "reference": "b1c9c847-3bda4659-0000001.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.031390500000043176
+        },
+        {
+          "file_name": "images/Scene02_clone_Camera_0_rgb_00178.jpg",
+          "reference": "b1cac6a7-04e33135-0000004.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.031038707999869075
+        },
+        {
+          "file_name": "images/Scene02_clone_Camera_0_rgb_00218.jpg",
+          "reference": "b1cac6a7-04e33135-0000005.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.029861542000162444
+        },
+        {
+          "file_name": "images/Scene06_clone_Camera_0_rgb_00008.jpg",
+          "reference": "b1d0091f-f2c2d2ae-0000003.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.030234249999921303
+        },
+        {
+          "file_name": "images/Scene06_clone_Camera_0_rgb_00013.jpg",
+          "reference": "b1d0a191-03dcecc2-0000004.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.031400207999922713
+        },
+        {
+          "file_name": "images/Scene06_clone_Camera_0_rgb_00029.jpg",
+          "reference": "b1c66a42-6f7d68ca-0000002.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.03024387499999648
+        },
+        {
+          "file_name": "images/Scene06_clone_Camera_0_rgb_00119.jpg",
+          "reference": "b1d0a191-03dcecc2-0000001.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.03182204099994124
+        },
+        {
+          "file_name": "images/Scene06_clone_Camera_0_rgb_00122.jpg",
+          "reference": "b1cac6a7-04e33135-0000003.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.030953708999959417
+        },
+        {
+          "file_name": "images/Scene06_clone_Camera_0_rgb_00178.jpg",
+          "reference": "b1d0091f-f2c2d2ae-0000005.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.02998329100000774
+        },
+        {
+          "file_name": "images/Scene06_clone_Camera_0_rgb_00239.jpg",
+          "reference": "b1d0091f-75824d0d-0000002.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.03092225000000326
+        },
+        {
+          "file_name": "images/Scene06_clone_Camera_0_rgb_00259.jpg",
+          "reference": "b1cac6a7-04e33135-0000005.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.03165645800004313
+        },
+        {
+          "file_name": "images/Scene18_clone_Camera_0_rgb_00008.jpg",
+          "reference": "b1d0091f-75824d0d-0000004.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.03194154199991317
+        },
+        {
+          "file_name": "images/Scene18_clone_Camera_0_rgb_00119.jpg",
+          "reference": "b1d0a191-03dcecc2-0000003.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.031193291999898065
+        },
+        {
+          "file_name": "images/Scene18_clone_Camera_0_rgb_00122.jpg",
+          "reference": "b1cd1e94-549d0bfe-0000003.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.030756625000094573
+        },
+        {
+          "file_name": "images/Scene18_clone_Camera_0_rgb_00178.jpg",
+          "reference": "b1c66a42-6f7d68ca-0000001.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.031712334000076225
+        },
+        {
+          "file_name": "images/Scene18_clone_Camera_0_rgb_00239.jpg",
+          "reference": "b1cac6a7-04e33135-0000001.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.03313929199998711
+        },
+        {
+          "file_name": "images/Scene18_clone_Camera_0_rgb_00259.jpg",
+          "reference": "b1d0091f-75824d0d-0000003.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.030315707999989172
+        },
+        {
+          "file_name": "images/Scene18_clone_Camera_0_rgb_00285.jpg",
+          "reference": "b1cebfb7-284f5117-0000002.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.031136582999806706
+        },
+        {
+          "file_name": "images/Scene18_clone_Camera_0_rgb_00331.jpg",
+          "reference": "b1cd1e94-549d0bfe-0000003.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.030391291000114506
+        },
+        {
+          "file_name": "images/Scene20_clone_Camera_0_rgb_00008.jpg",
+          "reference": "b1c9c847-3bda4659-0000005.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.030013125000095897
+        },
+        {
+          "file_name": "images/Scene20_clone_Camera_0_rgb_00119.jpg",
+          "reference": "b1cac6a7-04e33135-0000004.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.032504000000017186
+        },
+        {
+          "file_name": "images/Scene20_clone_Camera_0_rgb_00122.jpg",
+          "reference": "b1cebfb7-284f5117-0000002.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.030062667000038346
+        },
+        {
+          "file_name": "images/Scene20_clone_Camera_0_rgb_00178.jpg",
+          "reference": "b1c9c847-3bda4659-0000002.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.031161708000126964
+        },
+        {
+          "file_name": "images/Scene20_clone_Camera_0_rgb_00259.jpg",
+          "reference": "b1c9c847-3bda4659-0000001.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.031100166999976864
+        },
+        {
+          "file_name": "images/Scene20_clone_Camera_0_rgb_00331.jpg",
+          "reference": "b1cebfb7-284f5117-0000005.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.030934542000068177
+        },
+        {
+          "file_name": "images/Scene20_clone_Camera_0_rgb_00711.jpg",
+          "reference": "b1c9c847-3bda4659-0000002.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.030971374999808177
+        },
+        {
+          "file_name": "images/Scene20_clone_Camera_0_rgb_00790.jpg",
+          "reference": "b1cebfb7-284f5117-0000003.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.03150779199995668
+        }
+      ]
+    },
+    "fda_0.01": {
+      "beta": 0.01,
+      "image_dir": "data/stylized/tv4_demo40/fda_0.01/images",
+      "success": 40,
+      "failed": 0,
+      "resolutions": [
+        [
+          1242,
+          375
+        ]
+      ],
+      "seconds": 1.2754227910011195,
+      "seconds_per_image": 0.03188556977502799,
+      "images": [
+        {
+          "file_name": "images/Scene01_clone_Camera_0_rgb_00008.jpg",
+          "reference": "b1c9c847-3bda4659-0000003.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.03639562500006832
+        },
+        {
+          "file_name": "images/Scene01_clone_Camera_0_rgb_00013.jpg",
+          "reference": "b1c66a42-6f7d68ca-0000002.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.034709791000068435
+        },
+        {
+          "file_name": "images/Scene01_clone_Camera_0_rgb_00119.jpg",
+          "reference": "b1cd1e94-549d0bfe-0000003.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.03498841700002231
+        },
+        {
+          "file_name": "images/Scene01_clone_Camera_0_rgb_00122.jpg",
+          "reference": "b1cd1e94-549d0bfe-0000001.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.0345262079999884
+        },
+        {
+          "file_name": "images/Scene01_clone_Camera_0_rgb_00178.jpg",
+          "reference": "b1cac6a7-04e33135-0000005.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.03350404200000412
+        },
+        {
+          "file_name": "images/Scene01_clone_Camera_0_rgb_00259.jpg",
+          "reference": "b1c9c847-3bda4659-0000004.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.033000666999896566
+        },
+        {
+          "file_name": "images/Scene01_clone_Camera_0_rgb_00285.jpg",
+          "reference": "b1c9c847-3bda4659-0000002.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.03253674999996292
+        },
+        {
+          "file_name": "images/Scene01_clone_Camera_0_rgb_00331.jpg",
+          "reference": "b1d0091f-f2c2d2ae-0000005.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.03280566700004783
+        },
+        {
+          "file_name": "images/Scene02_clone_Camera_0_rgb_00008.jpg",
+          "reference": "b1c9c847-3bda4659-0000001.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.03613925000013296
+        },
+        {
+          "file_name": "images/Scene02_clone_Camera_0_rgb_00029.jpg",
+          "reference": "b1d0a191-03dcecc2-0000003.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.033224250000102984
+        },
+        {
+          "file_name": "images/Scene02_clone_Camera_0_rgb_00117.jpg",
+          "reference": "b1d0091f-75824d0d-0000003.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.03432091699983175
+        },
+        {
+          "file_name": "images/Scene02_clone_Camera_0_rgb_00119.jpg",
+          "reference": "b1c66a42-6f7d68ca-0000003.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.03453333300012673
+        },
+        {
+          "file_name": "images/Scene02_clone_Camera_0_rgb_00122.jpg",
+          "reference": "b1c66a42-6f7d68ca-0000002.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.029837458000201877
+        },
+        {
+          "file_name": "images/Scene02_clone_Camera_0_rgb_00132.jpg",
+          "reference": "b1c9c847-3bda4659-0000001.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.030191833000117185
+        },
+        {
+          "file_name": "images/Scene02_clone_Camera_0_rgb_00178.jpg",
+          "reference": "b1cac6a7-04e33135-0000004.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.031572124999911466
+        },
+        {
+          "file_name": "images/Scene02_clone_Camera_0_rgb_00218.jpg",
+          "reference": "b1cac6a7-04e33135-0000005.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.03097708300015256
+        },
+        {
+          "file_name": "images/Scene06_clone_Camera_0_rgb_00008.jpg",
+          "reference": "b1d0091f-f2c2d2ae-0000003.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.030415875000016968
+        },
+        {
+          "file_name": "images/Scene06_clone_Camera_0_rgb_00013.jpg",
+          "reference": "b1d0a191-03dcecc2-0000004.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.03090195799995854
+        },
+        {
+          "file_name": "images/Scene06_clone_Camera_0_rgb_00029.jpg",
+          "reference": "b1c66a42-6f7d68ca-0000002.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.03040029199996752
+        },
+        {
+          "file_name": "images/Scene06_clone_Camera_0_rgb_00119.jpg",
+          "reference": "b1d0a191-03dcecc2-0000001.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.030358041999988927
+        },
+        {
+          "file_name": "images/Scene06_clone_Camera_0_rgb_00122.jpg",
+          "reference": "b1cac6a7-04e33135-0000003.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.03167395800005579
+        },
+        {
+          "file_name": "images/Scene06_clone_Camera_0_rgb_00178.jpg",
+          "reference": "b1d0091f-f2c2d2ae-0000005.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.03053724999995211
+        },
+        {
+          "file_name": "images/Scene06_clone_Camera_0_rgb_00239.jpg",
+          "reference": "b1d0091f-75824d0d-0000002.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.03048575000002529
+        },
+        {
+          "file_name": "images/Scene06_clone_Camera_0_rgb_00259.jpg",
+          "reference": "b1cac6a7-04e33135-0000005.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.0317341249999572
+        },
+        {
+          "file_name": "images/Scene18_clone_Camera_0_rgb_00008.jpg",
+          "reference": "b1d0091f-75824d0d-0000004.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.03128762500000448
+        },
+        {
+          "file_name": "images/Scene18_clone_Camera_0_rgb_00119.jpg",
+          "reference": "b1d0a191-03dcecc2-0000003.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.03169054199997845
+        },
+        {
+          "file_name": "images/Scene18_clone_Camera_0_rgb_00122.jpg",
+          "reference": "b1cd1e94-549d0bfe-0000003.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.03031150000015259
+        },
+        {
+          "file_name": "images/Scene18_clone_Camera_0_rgb_00178.jpg",
+          "reference": "b1c66a42-6f7d68ca-0000001.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.03032262500005345
+        },
+        {
+          "file_name": "images/Scene18_clone_Camera_0_rgb_00239.jpg",
+          "reference": "b1cac6a7-04e33135-0000001.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.03178641699992113
+        },
+        {
+          "file_name": "images/Scene18_clone_Camera_0_rgb_00259.jpg",
+          "reference": "b1d0091f-75824d0d-0000003.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.031108791000178826
+        },
+        {
+          "file_name": "images/Scene18_clone_Camera_0_rgb_00285.jpg",
+          "reference": "b1cebfb7-284f5117-0000002.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.030828500000097847
+        },
+        {
+          "file_name": "images/Scene18_clone_Camera_0_rgb_00331.jpg",
+          "reference": "b1cd1e94-549d0bfe-0000003.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.03135737499997049
+        },
+        {
+          "file_name": "images/Scene20_clone_Camera_0_rgb_00008.jpg",
+          "reference": "b1c9c847-3bda4659-0000005.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.030020832999980485
+        },
+        {
+          "file_name": "images/Scene20_clone_Camera_0_rgb_00119.jpg",
+          "reference": "b1cac6a7-04e33135-0000004.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.031039749999990818
+        },
+        {
+          "file_name": "images/Scene20_clone_Camera_0_rgb_00122.jpg",
+          "reference": "b1cebfb7-284f5117-0000002.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.02997583400019721
+        },
+        {
+          "file_name": "images/Scene20_clone_Camera_0_rgb_00178.jpg",
+          "reference": "b1c9c847-3bda4659-0000002.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.02998400000001311
+        },
+        {
+          "file_name": "images/Scene20_clone_Camera_0_rgb_00259.jpg",
+          "reference": "b1c9c847-3bda4659-0000001.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.030233665999958248
+        },
+        {
+          "file_name": "images/Scene20_clone_Camera_0_rgb_00331.jpg",
+          "reference": "b1cebfb7-284f5117-0000005.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.033271667000008165
+        },
+        {
+          "file_name": "images/Scene20_clone_Camera_0_rgb_00711.jpg",
+          "reference": "b1c9c847-3bda4659-0000002.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.030662000000120315
+        },
+        {
+          "file_name": "images/Scene20_clone_Camera_0_rgb_00790.jpg",
+          "reference": "b1cebfb7-284f5117-0000003.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.03177099999993516
+        }
+      ]
+    },
+    "fda_0.03": {
+      "beta": 0.03,
+      "image_dir": "data/stylized/tv4_demo40/fda_0.03/images",
+      "success": 40,
+      "failed": 0,
+      "resolutions": [
+        [
+          1242,
+          375
+        ]
+      ],
+      "seconds": 1.2826355009999588,
+      "seconds_per_image": 0.03206588752499897,
+      "images": [
+        {
+          "file_name": "images/Scene01_clone_Camera_0_rgb_00008.jpg",
+          "reference": "b1c9c847-3bda4659-0000003.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.03668650000008711
+        },
+        {
+          "file_name": "images/Scene01_clone_Camera_0_rgb_00013.jpg",
+          "reference": "b1c66a42-6f7d68ca-0000002.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.03546962500013251
+        },
+        {
+          "file_name": "images/Scene01_clone_Camera_0_rgb_00119.jpg",
+          "reference": "b1cd1e94-549d0bfe-0000003.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.032953874999975596
+        },
+        {
+          "file_name": "images/Scene01_clone_Camera_0_rgb_00122.jpg",
+          "reference": "b1cd1e94-549d0bfe-0000001.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.0339921659999618
+        },
+        {
+          "file_name": "images/Scene01_clone_Camera_0_rgb_00178.jpg",
+          "reference": "b1cac6a7-04e33135-0000005.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.03373270800011596
+        },
+        {
+          "file_name": "images/Scene01_clone_Camera_0_rgb_00259.jpg",
+          "reference": "b1c9c847-3bda4659-0000004.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.03300354099997094
+        },
+        {
+          "file_name": "images/Scene01_clone_Camera_0_rgb_00285.jpg",
+          "reference": "b1c9c847-3bda4659-0000002.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.032463624999991225
+        },
+        {
+          "file_name": "images/Scene01_clone_Camera_0_rgb_00331.jpg",
+          "reference": "b1d0091f-f2c2d2ae-0000005.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.03340329200000269
+        },
+        {
+          "file_name": "images/Scene02_clone_Camera_0_rgb_00008.jpg",
+          "reference": "b1c9c847-3bda4659-0000001.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.0352181670000391
+        },
+        {
+          "file_name": "images/Scene02_clone_Camera_0_rgb_00029.jpg",
+          "reference": "b1d0a191-03dcecc2-0000003.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.037479957999948965
+        },
+        {
+          "file_name": "images/Scene02_clone_Camera_0_rgb_00117.jpg",
+          "reference": "b1d0091f-75824d0d-0000003.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.033111209000026065
+        },
+        {
+          "file_name": "images/Scene02_clone_Camera_0_rgb_00119.jpg",
+          "reference": "b1c66a42-6f7d68ca-0000003.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.03305000000000291
+        },
+        {
+          "file_name": "images/Scene02_clone_Camera_0_rgb_00122.jpg",
+          "reference": "b1c66a42-6f7d68ca-0000002.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.03126441600011276
+        },
+        {
+          "file_name": "images/Scene02_clone_Camera_0_rgb_00132.jpg",
+          "reference": "b1c9c847-3bda4659-0000001.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.030408834000127172
+        },
+        {
+          "file_name": "images/Scene02_clone_Camera_0_rgb_00178.jpg",
+          "reference": "b1cac6a7-04e33135-0000004.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.03027095799984636
+        },
+        {
+          "file_name": "images/Scene02_clone_Camera_0_rgb_00218.jpg",
+          "reference": "b1cac6a7-04e33135-0000005.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.03214195800001107
+        },
+        {
+          "file_name": "images/Scene06_clone_Camera_0_rgb_00008.jpg",
+          "reference": "b1d0091f-f2c2d2ae-0000003.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.030033374999902662
+        },
+        {
+          "file_name": "images/Scene06_clone_Camera_0_rgb_00013.jpg",
+          "reference": "b1d0a191-03dcecc2-0000004.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.03149945800009846
+        },
+        {
+          "file_name": "images/Scene06_clone_Camera_0_rgb_00029.jpg",
+          "reference": "b1c66a42-6f7d68ca-0000002.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.03013612499989904
+        },
+        {
+          "file_name": "images/Scene06_clone_Camera_0_rgb_00119.jpg",
+          "reference": "b1d0a191-03dcecc2-0000001.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.03003016699994987
+        },
+        {
+          "file_name": "images/Scene06_clone_Camera_0_rgb_00122.jpg",
+          "reference": "b1cac6a7-04e33135-0000003.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.03079033399990294
+        },
+        {
+          "file_name": "images/Scene06_clone_Camera_0_rgb_00178.jpg",
+          "reference": "b1d0091f-f2c2d2ae-0000005.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.032848042000068745
+        },
+        {
+          "file_name": "images/Scene06_clone_Camera_0_rgb_00239.jpg",
+          "reference": "b1d0091f-75824d0d-0000002.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.0309114579999914
+        },
+        {
+          "file_name": "images/Scene06_clone_Camera_0_rgb_00259.jpg",
+          "reference": "b1cac6a7-04e33135-0000005.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.03001062499993168
+        },
+        {
+          "file_name": "images/Scene18_clone_Camera_0_rgb_00008.jpg",
+          "reference": "b1d0091f-75824d0d-0000004.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.03259224999987964
+        },
+        {
+          "file_name": "images/Scene18_clone_Camera_0_rgb_00119.jpg",
+          "reference": "b1d0a191-03dcecc2-0000003.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.03219549999994342
+        },
+        {
+          "file_name": "images/Scene18_clone_Camera_0_rgb_00122.jpg",
+          "reference": "b1cd1e94-549d0bfe-0000003.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.03149183300001823
+        },
+        {
+          "file_name": "images/Scene18_clone_Camera_0_rgb_00178.jpg",
+          "reference": "b1c66a42-6f7d68ca-0000001.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.030338292000124056
+        },
+        {
+          "file_name": "images/Scene18_clone_Camera_0_rgb_00239.jpg",
+          "reference": "b1cac6a7-04e33135-0000001.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.03122991700001876
+        },
+        {
+          "file_name": "images/Scene18_clone_Camera_0_rgb_00259.jpg",
+          "reference": "b1d0091f-75824d0d-0000003.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.03345666700010952
+        },
+        {
+          "file_name": "images/Scene18_clone_Camera_0_rgb_00285.jpg",
+          "reference": "b1cebfb7-284f5117-0000002.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.030833333999908064
+        },
+        {
+          "file_name": "images/Scene18_clone_Camera_0_rgb_00331.jpg",
+          "reference": "b1cd1e94-549d0bfe-0000003.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.0323946660000729
+        },
+        {
+          "file_name": "images/Scene20_clone_Camera_0_rgb_00008.jpg",
+          "reference": "b1c9c847-3bda4659-0000005.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.03092620799998258
+        },
+        {
+          "file_name": "images/Scene20_clone_Camera_0_rgb_00119.jpg",
+          "reference": "b1cac6a7-04e33135-0000004.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.030236999999942782
+        },
+        {
+          "file_name": "images/Scene20_clone_Camera_0_rgb_00122.jpg",
+          "reference": "b1cebfb7-284f5117-0000002.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.03222295899990968
+        },
+        {
+          "file_name": "images/Scene20_clone_Camera_0_rgb_00178.jpg",
+          "reference": "b1c9c847-3bda4659-0000002.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.030778666999822235
+        },
+        {
+          "file_name": "images/Scene20_clone_Camera_0_rgb_00259.jpg",
+          "reference": "b1c9c847-3bda4659-0000001.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.030076333000124578
+        },
+        {
+          "file_name": "images/Scene20_clone_Camera_0_rgb_00331.jpg",
+          "reference": "b1cebfb7-284f5117-0000005.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.03056054200010294
+        },
+        {
+          "file_name": "images/Scene20_clone_Camera_0_rgb_00711.jpg",
+          "reference": "b1c9c847-3bda4659-0000002.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.03146641700004693
+        },
+        {
+          "file_name": "images/Scene20_clone_Camera_0_rgb_00790.jpg",
+          "reference": "b1cebfb7-284f5117-0000003.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.03092449999985547
+        }
+      ]
+    }
+  },
+  "real_reference_manifest": "data/splits/bdd100k_fda_ref40_manifest.json"
+}

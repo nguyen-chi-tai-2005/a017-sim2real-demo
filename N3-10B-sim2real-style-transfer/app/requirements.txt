@@ -1,0 +1,4 @@
+# Minimal offline demo; no torch, CUDA or model download.
+streamlit>=1.68,<2
+Pillow>=10
+PyYAML>=6

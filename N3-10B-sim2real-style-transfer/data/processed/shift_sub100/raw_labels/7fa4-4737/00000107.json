@@ -1,0 +1,126 @@
+{
+  "name": "00000107_img_front.jpg",
+  "videoName": "7fa4-4737",
+  "intrinsics": {
+    "focal": [
+      640.0,
+      640.0
+    ],
+    "center": [
+      640.0,
+      400.0
+    ],
+    "skew": 0
+  },
+  "extrinsics": {
+    "location": [
+      300.3927001953125,
+      1.9760023355484009,
+      1.5929386615753174
+    ],
+    "rotation": [
+      -0.0011010108853212483,
+      0.01812049024668611,
+      0.06957910477400622
+    ]
+  },
+  "attributes": {
+    "weather_coarse": "rainy",
+    "timeofday_coarse": "night",
+    "weather_fine": "mid rain",
+    "timeofday_fine": "night",
+    "view": "front",
+    "town": "01",
+    "sun_altitude_angle": "-2",
+    "cloudiness": "80.0",
+    "precipitation": "50.0",
+    "precipitation_deposits": "80.0",
+    "wind_intensity": "60.0",
+    "sun_azimuth_angle": "0.0",
+    "fog_density": "3.0",
+    "fog_distance": "0.75",
+    "wetness": "0.0",
+    "fog_falloff": "0.1"
+  },
+  "frameIndex": 107,
+  "labels": [
+    {
+      "id": "5446",
+      "attributes": {
+        "type": "vehicle.mercedes.coupe"
+      },
+      "category": "car",
+      "box2d": {
+        "x1": 581.0,
+        "y1": 398.0,
+        "x2": 697.0,
+        "y2": 486.0
+      }
+    },
+    {
+      "id": "5441",
+      "attributes": {
+        "type": "vehicle.nissan.patrol_2021"
+      },
+      "category": "car",
+      "box2d": {
+        "x1": 1105.0,
+        "y1": 397.0,
+        "x2": 1146.0,
+        "y2": 402.0
+      }
+    },
+    {
+      "id": "5396",
+      "attributes": {
+        "type": "vehicle.volkswagen.t2_2021"
+      },
+      "category": "bus",
+      "box2d": {
+        "x1": 731.0,
+        "y1": 397.0,
+        "x2": 761.0,
+        "y2": 409.0
+      }
+    },
+    {
+      "id": "5359",
+      "attributes": {
+        "type": "vehicle.mercedes.sprinter"
+      },
+      "category": "car",
+      "box2d": {
+        "x1": 984.0,
+        "y1": 393.0,
+        "x2": 1026.0,
+        "y2": 402.0
+      }
+    },
+    {
+      "id": "5304",
+      "attributes": {
+        "type": "vehicle.carlamotors.carlacola"
+      },
+      "category": "truck",
+      "box2d": {
+        "x1": 585.0,
+        "y1": 385.0,
+        "x2": 666.0,
+        "y2": 419.0
+      }
+    },
+    {
+      "id": "5284",
+      "attributes": {
+        "type": "vehicle.carlamotors.firetruck"
+      },
+      "category": "truck",
+      "box2d": {
+        "x1": 627.0,
+        "y1": 379.0,
+        "x2": 653.0,
+        "y2": 389.0
+      }
+    }
+  ]
+}

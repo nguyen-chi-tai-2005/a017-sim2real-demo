@@ -1,0 +1,243 @@
+{
+  "name": "00000464_img_front.jpg",
+  "videoName": "7fa4-4737",
+  "intrinsics": {
+    "focal": [
+      640.0,
+      640.0
+    ],
+    "center": [
+      640.0,
+      400.0
+    ],
+    "skew": 0
+  },
+  "extrinsics": {
+    "location": [
+      392.3746643066406,
+      15.983393669128418,
+      1.5929325819015503
+    ],
+    "rotation": [
+      0.02142334288642835,
+      -0.0618063757618366,
+      90.0377746498252
+    ]
+  },
+  "attributes": {
+    "weather_coarse": "rainy",
+    "timeofday_coarse": "night",
+    "weather_fine": "mid rain",
+    "timeofday_fine": "night",
+    "view": "front",
+    "town": "01",
+    "sun_altitude_angle": "-2",
+    "cloudiness": "80.0",
+    "precipitation": "50.0",
+    "precipitation_deposits": "80.0",
+    "wind_intensity": "60.0",
+    "sun_azimuth_angle": "0.0",
+    "fog_density": "3.0",
+    "fog_distance": "0.75",
+    "wetness": "0.0",
+    "fog_falloff": "0.1"
+  },
+  "frameIndex": 464,
+  "labels": [
+    {
+      "id": "5459",
+      "attributes": {
+        "type": "vehicle.toyota.prius"
+      },
+      "category": "car",
+      "box2d": {
+        "x1": 953.0,
+        "y1": 401.0,
+        "x2": 973.0,
+        "y2": 409.0
+      }
+    },
+    {
+      "id": "5457",
+      "attributes": {
+        "type": "vehicle.dodge.charger_police"
+      },
+      "category": "car",
+      "box2d": {
+        "x1": 1094.0,
+        "y1": 402.0,
+        "x2": 1107.0,
+        "y2": 408.0
+      }
+    },
+    {
+      "id": "5432",
+      "attributes": {
+        "type": "vehicle.lincoln.mkz_2020"
+      },
+      "category": "car",
+      "box2d": {
+        "x1": 1017.0,
+        "y1": 401.0,
+        "x2": 1045.0,
+        "y2": 411.0
+      }
+    },
+    {
+      "id": "5419",
+      "attributes": {
+        "type": "vehicle.volkswagen.t2_2021"
+      },
+      "category": "bus",
+      "box2d": {
+        "x1": 968.0,
+        "y1": 399.0,
+        "x2": 983.0,
+        "y2": 405.0
+      }
+    },
+    {
+      "id": "5416",
+      "attributes": {
+        "type": "vehicle.harley-davidson.low_rider"
+      },
+      "category": "motorcycle",
+      "box2d": {
+        "x1": 582.0,
+        "y1": 400.0,
+        "x2": 591.0,
+        "y2": 421.0
+      }
+    },
+    {
+      "id": "5409",
+      "attributes": {
+        "type": "vehicle.mercedes.sprinter"
+      },
+      "category": "car",
+      "box2d": {
+        "x1": 917.0,
+        "y1": 397.0,
+        "x2": 938.0,
+        "y2": 403.0
+      }
+    },
+    {
+      "id": "5369",
+      "attributes": {
+        "type": "vehicle.volkswagen.t2"
+      },
+      "category": "bus",
+      "box2d": {
+        "x1": 1066.0,
+        "y1": 399.0,
+        "x2": 1083.0,
+        "y2": 405.0
+      }
+    },
+    {
+      "id": "5360",
+      "attributes": {
+        "type": "vehicle.mercedes.sprinter"
+      },
+      "category": "car",
+      "box2d": {
+        "x1": 625.0,
+        "y1": 398.0,
+        "x2": 630.0,
+        "y2": 404.0
+      }
+    },
+    {
+      "id": "5332",
+      "attributes": {
+        "type": "vehicle.bh.crossbike"
+      },
+      "category": "bicycle",
+      "box2d": {
+        "x1": 1011.0,
+        "y1": 401.0,
+        "x2": 1017.0,
+        "y2": 408.0
+      }
+    },
+    {
+      "id": "5327",
+      "attributes": {
+        "type": "vehicle.ford.mustang"
+      },
+      "category": "car",
+      "box2d": {
+        "x1": 1046.0,
+        "y1": 402.0,
+        "x2": 1072.0,
+        "y2": 408.0
+      }
+    },
+    {
+      "id": "5319",
+      "attributes": {
+        "type": "vehicle.audi.a2"
+      },
+      "category": "car",
+      "box2d": {
+        "x1": 1184.0,
+        "y1": 401.0,
+        "x2": 1231.0,
+        "y2": 417.0
+      }
+    },
+    {
+      "id": "5303",
+      "attributes": {
+        "type": "vehicle.nissan.patrol_2021"
+      },
+      "category": "car",
+      "box2d": {
+        "x1": 880.0,
+        "y1": 399.0,
+        "x2": 897.0,
+        "y2": 407.0
+      }
+    },
+    {
+      "id": "5284",
+      "attributes": {
+        "type": "vehicle.carlamotors.firetruck"
+      },
+      "category": "truck",
+      "box2d": {
+        "x1": 631.0,
+        "y1": 388.0,
+        "x2": 648.0,
+        "y2": 408.0
+      }
+    },
+    {
+      "id": "5514",
+      "attributes": {
+        "type": "walker.pedestrian.0003"
+      },
+      "category": "pedestrian",
+      "box2d": {
+        "x1": 971.0,
+        "y1": 399.0,
+        "x2": 976.0,
+        "y2": 410.0
+      }
+    },
+    {
+      "id": "5497",
+      "attributes": {
+        "type": "walker.pedestrian.0034"
+      },
+      "category": "pedestrian",
+      "box2d": {
+        "x1": 1213.0,
+        "y1": 398.0,
+        "x2": 1219.0,
+        "y2": 403.0
+      }
+    }
+  ]
+}

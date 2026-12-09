@@ -1,0 +1,35 @@
+{
+  "images": 40,
+  "annotations": 468,
+  "integration_images": 2,
+  "integration_annotations": 79,
+  "split_sizes": {
+    "train": 24,
+    "val": 8,
+    "test": 8
+  },
+  "classes_present": [
+    "car",
+    "truck"
+  ],
+  "source_track_counts": {
+    "Car": 245,
+    "Van": 22,
+    "Truck": 6
+  },
+  "filtered_rows": {},
+  "images_without_mapped_annotations": [
+    400008
+  ],
+  "full_clone_camera0_visible_raw_row_counts_before_box_validation": {
+    "car": 24603,
+    "truck": 2515
+  },
+  "checks": "unique IDs, valid references, positive in-bounds boxes, decodable images, nonoverlapping scene splits",
+  "mapping": {
+    "Car": "car",
+    "Truck": "truck",
+    "Van": "truck"
+  },
+  "limitations": "Van mapped to truck provisionally; no traffic sign/light bbox in available info.txt; no masks; category IDs provisional; no BDD real images in this package."
+}

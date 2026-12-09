@@ -41,7 +41,7 @@ def main() -> None:
         gts = gt_by_img.get(iid, [])
         row = {"image": Path(im["file_name"]).name, "gt_small": sum(_area(g) < SMALL_AREA for g in gts)}
         for tag, preds in (("before", pb), ("after", pa)):
-            tp, fp, fn = match_tp_fp_fn(gts, preds.get(iid, []), a.iou)
+            _tp, fp, fn = match_tp_fp_fn(gts, preds.get(iid, []), a.iou)
             row[f"{tag}_fn_small"] = sum(_area(g) < SMALL_AREA for g in fn)
             row[f"{tag}_fn_total"] = len(fn)
             row[f"{tag}_fp_small"] = sum(_area(p) < SMALL_AREA for p in fp)
@@ -56,7 +56,8 @@ def main() -> None:
         w.writeheader()
         w.writerows(rows)
 
-    tot = lambda k: sum(r[k] for r in rows)
+    def tot(key: str) -> int:
+        return sum(int(r[key]) for r in rows)
     print(f"GT nhỏ: {tot('gt_small')}")
     print(f"FN nhỏ trước: {tot('before_fn_small')} -> sau: {tot('after_fn_small')}")
     print(f"FP nhỏ trước: {tot('before_fp_small')} -> sau: {tot('after_fp_small')}")

@@ -1,0 +1,165 @@
+{
+  "name": "00000045_img_front.jpg",
+  "videoName": "eba5-a5bd",
+  "intrinsics": {
+    "focal": [
+      640.0,
+      640.0
+    ],
+    "center": [
+      640.0,
+      400.0
+    ],
+    "skew": 0
+  },
+  "extrinsics": {
+    "location": [
+      5.375776767730713,
+      113.55018615722656,
+      1.592804193496704
+    ],
+    "rotation": [
+      -0.0008551393748138652,
+      -0.5497823975085047,
+      -90.36366925819726
+    ]
+  },
+  "attributes": {
+    "weather_coarse": "foggy",
+    "timeofday_coarse": "dawn/dusk",
+    "weather_fine": "small fog",
+    "timeofday_fine": "sunrise/sunset",
+    "view": "front",
+    "town": "03",
+    "sun_altitude_angle": "0",
+    "cloudiness": "60.0",
+    "precipitation": "0",
+    "precipitation_deposits": "10.0",
+    "wind_intensity": "10.0",
+    "sun_azimuth_angle": "0.0",
+    "fog_density": "30.0",
+    "fog_distance": "15.0",
+    "wetness": "0.0",
+    "fog_falloff": "0.2"
+  },
+  "frameIndex": 45,
+  "labels": [
+    {
+      "id": "1121",
+      "attributes": {
+        "type": "vehicle.kawasaki.ninja"
+      },
+      "category": "motorcycle",
+      "box2d": {
+        "x1": 411.0,
+        "y1": 407.0,
+        "x2": 423.0,
+        "y2": 429.0
+      }
+    },
+    {
+      "id": "1104",
+      "attributes": {
+        "type": "vehicle.dodge.charger_police"
+      },
+      "category": "car",
+      "box2d": {
+        "x1": 495.0,
+        "y1": 406.0,
+        "x2": 515.0,
+        "y2": 415.0
+      }
+    },
+    {
+      "id": "1335",
+      "attributes": {
+        "type": "walker.pedestrian.0015"
+      },
+      "category": "pedestrian",
+      "box2d": {
+        "x1": 755.0,
+        "y1": 399.0,
+        "x2": 765.0,
+        "y2": 434.0
+      }
+    },
+    {
+      "id": "1307",
+      "attributes": {
+        "type": "walker.pedestrian.0003"
+      },
+      "category": "pedestrian",
+      "box2d": {
+        "x1": 950.0,
+        "y1": 386.0,
+        "x2": 982.0,
+        "y2": 480.0
+      }
+    },
+    {
+      "id": "1262",
+      "attributes": {
+        "type": "walker.pedestrian.0038"
+      },
+      "category": "pedestrian",
+      "box2d": {
+        "x1": 0.0,
+        "y1": 397.0,
+        "x2": 23.0,
+        "y2": 448.0
+      }
+    },
+    {
+      "id": "1225",
+      "attributes": {
+        "type": "walker.pedestrian.0001"
+      },
+      "category": "pedestrian",
+      "box2d": {
+        "x1": 904.0,
+        "y1": 384.0,
+        "x2": 932.0,
+        "y2": 485.0
+      }
+    },
+    {
+      "id": "1217",
+      "attributes": {
+        "type": "walker.pedestrian.0042"
+      },
+      "category": "pedestrian",
+      "box2d": {
+        "x1": 739.0,
+        "y1": 400.0,
+        "x2": 749.0,
+        "y2": 430.0
+      }
+    },
+    {
+      "id": "1215",
+      "attributes": {
+        "type": "walker.pedestrian.0016"
+      },
+      "category": "pedestrian",
+      "box2d": {
+        "x1": 707.0,
+        "y1": 402.0,
+        "x2": 714.0,
+        "y2": 424.0
+      }
+    },
+    {
+      "id": "1179",
+      "attributes": {
+        "type": "walker.pedestrian.0016"
+      },
+      "category": "pedestrian",
+      "box2d": {
+        "x1": 404.0,
+        "y1": 403.0,
+        "x2": 411.0,
+        "y2": 421.0
+      }
+    }
+  ]
+}

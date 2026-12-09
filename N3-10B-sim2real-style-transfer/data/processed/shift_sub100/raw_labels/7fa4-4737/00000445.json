@@ -1,0 +1,204 @@
+{
+  "name": "00000445_img_front.jpg",
+  "videoName": "7fa4-4737",
+  "intrinsics": {
+    "focal": [
+      640.0,
+      640.0
+    ],
+    "center": [
+      640.0,
+      400.0
+    ],
+    "skew": 0
+  },
+  "extrinsics": {
+    "location": [
+      392.2917785644531,
+      8.412784576416016,
+      1.5906342267990112
+    ],
+    "rotation": [
+      2.2268372264401615,
+      0.01581193298387186,
+      77.03052386624913
+    ]
+  },
+  "attributes": {
+    "weather_coarse": "rainy",
+    "timeofday_coarse": "night",
+    "weather_fine": "mid rain",
+    "timeofday_fine": "night",
+    "view": "front",
+    "town": "01",
+    "sun_altitude_angle": "-2",
+    "cloudiness": "80.0",
+    "precipitation": "50.0",
+    "precipitation_deposits": "80.0",
+    "wind_intensity": "60.0",
+    "sun_azimuth_angle": "0.0",
+    "fog_density": "3.0",
+    "fog_distance": "0.75",
+    "wetness": "0.0",
+    "fog_falloff": "0.1"
+  },
+  "frameIndex": 445,
+  "labels": [
+    {
+      "id": "5459",
+      "attributes": {
+        "type": "vehicle.toyota.prius"
+      },
+      "category": "car",
+      "box2d": {
+        "x1": 1124.0,
+        "y1": 419.0,
+        "x2": 1145.0,
+        "y2": 428.0
+      }
+    },
+    {
+      "id": "5432",
+      "attributes": {
+        "type": "vehicle.lincoln.mkz_2020"
+      },
+      "category": "car",
+      "box2d": {
+        "x1": 1207.0,
+        "y1": 423.0,
+        "x2": 1242.0,
+        "y2": 434.0
+      }
+    },
+    {
+      "id": "5419",
+      "attributes": {
+        "type": "vehicle.volkswagen.t2_2021"
+      },
+      "category": "bus",
+      "box2d": {
+        "x1": 1181.0,
+        "y1": 420.0,
+        "x2": 1202.0,
+        "y2": 427.0
+      }
+    },
+    {
+      "id": "5416",
+      "attributes": {
+        "type": "vehicle.harley-davidson.low_rider"
+      },
+      "category": "motorcycle",
+      "box2d": {
+        "x1": 741.0,
+        "y1": 404.0,
+        "x2": 748.0,
+        "y2": 419.0
+      }
+    },
+    {
+      "id": "5409",
+      "attributes": {
+        "type": "vehicle.mercedes.sprinter"
+      },
+      "category": "car",
+      "box2d": {
+        "x1": 1116.0,
+        "y1": 415.0,
+        "x2": 1143.0,
+        "y2": 421.0
+      }
+    },
+    {
+      "id": "5360",
+      "attributes": {
+        "type": "vehicle.mercedes.sprinter"
+      },
+      "category": "car",
+      "box2d": {
+        "x1": 772.0,
+        "y1": 402.0,
+        "x2": 778.0,
+        "y2": 409.0
+      }
+    },
+    {
+      "id": "5350",
+      "attributes": {
+        "type": "vehicle.dodge.charger_police"
+      },
+      "category": "car",
+      "box2d": {
+        "x1": 1069.0,
+        "y1": 417.0,
+        "x2": 1083.0,
+        "y2": 424.0
+      }
+    },
+    {
+      "id": "5332",
+      "attributes": {
+        "type": "vehicle.bh.crossbike"
+      },
+      "category": "bicycle",
+      "box2d": {
+        "x1": 1239.0,
+        "y1": 423.0,
+        "x2": 1244.0,
+        "y2": 432.0
+      }
+    },
+    {
+      "id": "5303",
+      "attributes": {
+        "type": "vehicle.nissan.patrol_2021"
+      },
+      "category": "car",
+      "box2d": {
+        "x1": 1048.0,
+        "y1": 414.0,
+        "x2": 1068.0,
+        "y2": 423.0
+      }
+    },
+    {
+      "id": "5295",
+      "attributes": {
+        "type": "vehicle.nissan.micra"
+      },
+      "category": "car",
+      "box2d": {
+        "x1": 1254.0,
+        "y1": 424.0,
+        "x2": 1271.0,
+        "y2": 429.0
+      }
+    },
+    {
+      "id": "5284",
+      "attributes": {
+        "type": "vehicle.carlamotors.firetruck"
+      },
+      "category": "truck",
+      "box2d": {
+        "x1": 778.0,
+        "y1": 393.0,
+        "x2": 796.0,
+        "y2": 414.0
+      }
+    },
+    {
+      "id": "5514",
+      "attributes": {
+        "type": "walker.pedestrian.0003"
+      },
+      "category": "pedestrian",
+      "box2d": {
+        "x1": 1157.0,
+        "y1": 418.0,
+        "x2": 1163.0,
+        "y2": 430.0
+      }
+    }
+  ]
+}

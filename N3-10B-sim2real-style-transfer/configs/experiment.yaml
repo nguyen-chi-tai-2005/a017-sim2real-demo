@@ -32,6 +32,9 @@ style_transfer:
   diffusion_img2img:
     backbone: "runwayml/stable-diffusion-v1-5"
     controlnet: "lllyasviel/sd-controlnet-canny"
+    controlnet_depth: "lllyasviel/sd-controlnet-depth"
+    controlnet_seg: "lllyasviel/sd-controlnet-seg"
+    condition_type: "canny"           # "canny" (Level A) | "depth" | "seg" (Sim G-buffer Level B)
     denoising_strength: 0.40          # Sweep on dev_scenes: [0.25, 0.40, 0.55]
     controlnet_conditioning_scale: 0.85
     num_inference_steps: 20
@@ -45,14 +48,26 @@ style_transfer:
 prelabeling:
   # Lead 1: Fixed 2D Object Detector Pre-labeler across Before & After
   detector_weights: "yolov8m.pt"
+  mapping_mode: "auto"                # "auto" | "coco80" | "bdd10" | "yolo_world"
   is_bdd10_weights: false             # Set true when using a BDD100K 10-class trained checkpoint
+  infer_coco_rider: false             # Optional COCO-80 geometric rider disambiguation (keep false for Week 1 baseline)
   confidence_threshold: 0.25
   nms_iou_threshold: 0.60
 
 evaluation:
   # Lead 1: Core Pilot metrics — 2D Box mAP@[.5:.95], ΔmAP & Pre-label Retention Rate
+  protocol: "luong1_fixed_detector"   # "luong1_fixed_detector" (Sim Before/After) | "luong2_real_target" (BDD100K Real Val)
   primary_metric: "mAP_50_95"
   retention_conf_threshold: 0.40
   retention_iou_thresholds: [0.50, 0.75]
   # Consistency Gate threshold to audit hallucinated/erased Sim objects (reported separately)
   consistency_iou_threshold: 0.50
+
+downstream_sim2real:
+  # Lead 1 (Luồng 2): Fine-tune lightweight detector on Sim Raw vs Stylized+Filtered -> evaluate on Real BDD100K Val
+  base_weights: "yolov8n.pt"
+  epochs: 25
+  imgsz: 640
+  batch: 16
+  use_consistency_gate: true
+  consistency_same_class: true

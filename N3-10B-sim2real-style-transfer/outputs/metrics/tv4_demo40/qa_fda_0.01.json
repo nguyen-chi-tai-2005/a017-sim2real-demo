@@ -1,0 +1,505 @@
+{
+  "coco_gt": "data/raw/TV3_delivery/data/processed/demo40/vkitti2_demo40_bdd10.json",
+  "image_count": 40,
+  "thresholds": {
+    "brightness": 35,
+    "chroma": 30,
+    "edge_recall": 0.65,
+    "edge_radius_px": 1,
+    "canny_thresholds": [
+      50,
+      120
+    ]
+  },
+  "flags": {
+    "brightness_shift": 14,
+    "color_shift": 8
+  },
+  "annotation_issues": [],
+  "rendered": 12,
+  "images": [
+    {
+      "file_name": "images/Scene01_clone_Camera_0_rgb_00008.jpg",
+      "image_id": 100008,
+      "flags": [
+        "brightness_shift"
+      ],
+      "priority_objects": {},
+      "luminance_delta": 36.11345567793881,
+      "rgb_delta_max": 39.70537198067633,
+      "edge_recall": 0.9708688034263667,
+      "suspect_annotations": [],
+      "chroma_delta_max": 5.848689172302748
+    },
+    {
+      "file_name": "images/Scene01_clone_Camera_0_rgb_00013.jpg",
+      "image_id": 100013,
+      "flags": [],
+      "priority_objects": {},
+      "luminance_delta": 9.720844777241004,
+      "rgb_delta_max": 12.504227589908737,
+      "edge_recall": 0.971420109580927,
+      "suspect_annotations": [],
+      "chroma_delta_max": 2.980314449812118
+    },
+    {
+      "file_name": "images/Scene01_clone_Camera_0_rgb_00119.jpg",
+      "image_id": 100119,
+      "flags": [
+        "brightness_shift"
+      ],
+      "priority_objects": {},
+      "luminance_delta": 59.558713429951695,
+      "rgb_delta_max": 62.93903596349974,
+      "edge_recall": 0.9814273686295875,
+      "suspect_annotations": [],
+      "chroma_delta_max": 3.3803225335480462
+    },
+    {
+      "file_name": "images/Scene01_clone_Camera_0_rgb_00122.jpg",
+      "image_id": 100122,
+      "flags": [
+        "brightness_shift"
+      ],
+      "priority_objects": {},
+      "luminance_delta": 53.256927609232406,
+      "rgb_delta_max": 56.31341921631777,
+      "edge_recall": 0.9792676927401786,
+      "suspect_annotations": [],
+      "chroma_delta_max": 3.0564916070853627
+    },
+    {
+      "file_name": "images/Scene01_clone_Camera_0_rgb_00178.jpg",
+      "image_id": 100178,
+      "flags": [],
+      "priority_objects": {},
+      "luminance_delta": -2.842503660762209,
+      "rgb_delta_max": 3.932547504025763,
+      "edge_recall": 0.9132962588473206,
+      "suspect_annotations": [],
+      "chroma_delta_max": 1.788285732689208
+    },
+    {
+      "file_name": "images/Scene01_clone_Camera_0_rgb_00259.jpg",
+      "image_id": 100259,
+      "flags": [],
+      "priority_objects": {},
+      "luminance_delta": -22.036554456253356,
+      "rgb_delta_max": 25.43031454643048,
+      "edge_recall": 0.9498255494748774,
+      "suspect_annotations": [],
+      "chroma_delta_max": 3.3937600901771248
+    },
+    {
+      "file_name": "images/Scene01_clone_Camera_0_rgb_00285.jpg",
+      "image_id": 100285,
+      "flags": [],
+      "priority_objects": {},
+      "luminance_delta": -1.1676122898550774,
+      "rgb_delta_max": 4.333264626945791,
+      "edge_recall": 0.959542081295328,
+      "suspect_annotations": [],
+      "chroma_delta_max": 3.1656523370907137
+    },
+    {
+      "file_name": "images/Scene01_clone_Camera_0_rgb_00331.jpg",
+      "image_id": 100331,
+      "flags": [],
+      "priority_objects": {},
+      "luminance_delta": -8.646547753086413,
+      "rgb_delta_max": 11.364916800858836,
+      "edge_recall": 0.945651797164743,
+      "suspect_annotations": [],
+      "chroma_delta_max": 3.533012594739663
+    },
+    {
+      "file_name": "images/Scene02_clone_Camera_0_rgb_00008.jpg",
+      "image_id": 200008,
+      "flags": [],
+      "priority_objects": {},
+      "luminance_delta": 11.492124096618358,
+      "rgb_delta_max": 21.119808910359637,
+      "edge_recall": 0.9593804958302604,
+      "suspect_annotations": [],
+      "chroma_delta_max": 9.62768481374128
+    },
+    {
+      "file_name": "images/Scene02_clone_Camera_0_rgb_00029.jpg",
+      "image_id": 200029,
+      "flags": [],
+      "priority_objects": {},
+      "luminance_delta": -1.0428340096618296,
+      "rgb_delta_max": 19.836528180354264,
+      "edge_recall": 0.9815088913792739,
+      "suspect_annotations": [],
+      "chroma_delta_max": 20.879362190016096
+    },
+    {
+      "file_name": "images/Scene02_clone_Camera_0_rgb_00117.jpg",
+      "image_id": 200117,
+      "flags": [
+        "brightness_shift"
+      ],
+      "priority_objects": {},
+      "luminance_delta": -71.29356701449277,
+      "rgb_delta_max": 74.85206655931295,
+      "edge_recall": 0.864628761999919,
+      "suspect_annotations": [],
+      "chroma_delta_max": 16.352918597960297
+    },
+    {
+      "file_name": "images/Scene02_clone_Camera_0_rgb_00119.jpg",
+      "image_id": 200119,
+      "flags": [
+        "brightness_shift"
+      ],
+      "priority_objects": {},
+      "luminance_delta": -64.9857622844874,
+      "rgb_delta_max": 69.1569082125604,
+      "edge_recall": 0.9162957937584804,
+      "suspect_annotations": [],
+      "chroma_delta_max": 15.788012418679571
+    },
+    {
+      "file_name": "images/Scene02_clone_Camera_0_rgb_00122.jpg",
+      "image_id": 200122,
+      "flags": [
+        "brightness_shift"
+      ],
+      "priority_objects": {},
+      "luminance_delta": -66.64462076650562,
+      "rgb_delta_max": 70.8860225442834,
+      "edge_recall": 0.9132958877170296,
+      "suspect_annotations": [],
+      "chroma_delta_max": 16.006301925925897
+    },
+    {
+      "file_name": "images/Scene02_clone_Camera_0_rgb_00132.jpg",
+      "image_id": 200132,
+      "flags": [
+        "brightness_shift"
+      ],
+      "priority_objects": {},
+      "luminance_delta": -53.24205987117552,
+      "rgb_delta_max": 57.00014170692431,
+      "edge_recall": 0.928036588820982,
+      "suspect_annotations": [],
+      "chroma_delta_max": 13.349761427804616
+    },
+    {
+      "file_name": "images/Scene02_clone_Camera_0_rgb_00178.jpg",
+      "image_id": 200178,
+      "flags": [
+        "brightness_shift"
+      ],
+      "priority_objects": {},
+      "luminance_delta": -68.643333208803,
+      "rgb_delta_max": 73.2171680085883,
+      "edge_recall": 0.829088415572784,
+      "suspect_annotations": [],
+      "chroma_delta_max": 18.03106911862588
+    },
+    {
+      "file_name": "images/Scene02_clone_Camera_0_rgb_00218.jpg",
+      "image_id": 200218,
+      "flags": [
+        "brightness_shift"
+      ],
+      "priority_objects": {},
+      "luminance_delta": -68.70167326677401,
+      "rgb_delta_max": 73.41123993558776,
+      "edge_recall": 0.8337818628465753,
+      "suspect_annotations": [],
+      "chroma_delta_max": 18.45714723349434
+    },
+    {
+      "file_name": "images/Scene06_clone_Camera_0_rgb_00008.jpg",
+      "image_id": 300008,
+      "flags": [
+        "brightness_shift"
+      ],
+      "priority_objects": {},
+      "luminance_delta": -36.944370278046165,
+      "rgb_delta_max": 39.941582393988185,
+      "edge_recall": 0.8806385397051588,
+      "suspect_annotations": [],
+      "chroma_delta_max": 7.497931201288253
+    },
+    {
+      "file_name": "images/Scene06_clone_Camera_0_rgb_00013.jpg",
+      "image_id": 300013,
+      "flags": [],
+      "priority_objects": {},
+      "luminance_delta": -6.540698673107895,
+      "rgb_delta_max": 10.646501341921635,
+      "edge_recall": 0.9898667477326848,
+      "suspect_annotations": [],
+      "chroma_delta_max": 16.960911233494368
+    },
+    {
+      "file_name": "images/Scene06_clone_Camera_0_rgb_00029.jpg",
+      "image_id": 300029,
+      "flags": [],
+      "priority_objects": {},
+      "luminance_delta": -32.37346034138486,
+      "rgb_delta_max": 35.749719806763295,
+      "edge_recall": 0.9236012207527976,
+      "suspect_annotations": [],
+      "chroma_delta_max": 11.00827515619968
+    },
+    {
+      "file_name": "images/Scene06_clone_Camera_0_rgb_00119.jpg",
+      "image_id": 300119,
+      "flags": [],
+      "priority_objects": {},
+      "luminance_delta": -7.586905086419752,
+      "rgb_delta_max": 11.558797638217925,
+      "edge_recall": 0.9894114709065179,
+      "suspect_annotations": [],
+      "chroma_delta_max": 16.34404947718733
+    },
+    {
+      "file_name": "images/Scene06_clone_Camera_0_rgb_00122.jpg",
+      "image_id": 300122,
+      "flags": [],
+      "priority_objects": {},
+      "luminance_delta": -32.00597918196457,
+      "rgb_delta_max": 35.61726247987117,
+      "edge_recall": 0.9138477535344727,
+      "suspect_annotations": [],
+      "chroma_delta_max": 13.602159536231873
+    },
+    {
+      "file_name": "images/Scene06_clone_Camera_0_rgb_00178.jpg",
+      "image_id": 300178,
+      "flags": [
+        "brightness_shift"
+      ],
+      "priority_objects": {},
+      "luminance_delta": -37.6746214213634,
+      "rgb_delta_max": 40.65610520665594,
+      "edge_recall": 0.8757274326701854,
+      "suspect_annotations": [],
+      "chroma_delta_max": 7.76021240365003
+    },
+    {
+      "file_name": "images/Scene06_clone_Camera_0_rgb_00239.jpg",
+      "image_id": 300239,
+      "flags": [
+        "brightness_shift"
+      ],
+      "priority_objects": {},
+      "luminance_delta": -37.14719216317766,
+      "rgb_delta_max": 40.098381105743414,
+      "edge_recall": 0.8736981370090611,
+      "suspect_annotations": [],
+      "chroma_delta_max": 16.280016639828226
+    },
+    {
+      "file_name": "images/Scene06_clone_Camera_0_rgb_00259.jpg",
+      "image_id": 300259,
+      "flags": [],
+      "priority_objects": {},
+      "luminance_delta": -16.051787579173375,
+      "rgb_delta_max": 20.564382179280727,
+      "edge_recall": 0.9499011604219167,
+      "suspect_annotations": [],
+      "chroma_delta_max": 15.429348502415447
+    },
+    {
+      "file_name": "images/Scene18_clone_Camera_0_rgb_00008.jpg",
+      "image_id": 400008,
+      "flags": [
+        "color_shift"
+      ],
+      "priority_objects": {},
+      "luminance_delta": -21.93754861406334,
+      "rgb_delta_max": 26.8081760601181,
+      "edge_recall": 0.9430250768911448,
+      "suspect_annotations": [],
+      "chroma_delta_max": 35.915358597960285
+    },
+    {
+      "file_name": "images/Scene18_clone_Camera_0_rgb_00119.jpg",
+      "image_id": 400119,
+      "flags": [
+        "color_shift"
+      ],
+      "priority_objects": {},
+      "luminance_delta": 7.7878260096618375,
+      "rgb_delta_max": 48.82405367686526,
+      "edge_recall": 0.9899810291676547,
+      "suspect_annotations": [],
+      "chroma_delta_max": 41.03622766720343
+    },
+    {
+      "file_name": "images/Scene18_clone_Camera_0_rgb_00122.jpg",
+      "image_id": 400122,
+      "flags": [
+        "color_shift"
+      ],
+      "priority_objects": {},
+      "luminance_delta": -16.90266361137949,
+      "rgb_delta_max": 22.539119699409554,
+      "edge_recall": 0.9617953593008093,
+      "suspect_annotations": [],
+      "chroma_delta_max": 39.15323365968868
+    },
+    {
+      "file_name": "images/Scene18_clone_Camera_0_rgb_00178.jpg",
+      "image_id": 400178,
+      "flags": [
+        "color_shift"
+      ],
+      "priority_objects": {},
+      "luminance_delta": -25.257294312399356,
+      "rgb_delta_max": 30.542874932903914,
+      "edge_recall": 0.968572383818121,
+      "suspect_annotations": [],
+      "chroma_delta_max": 37.057107516908204
+    },
+    {
+      "file_name": "images/Scene18_clone_Camera_0_rgb_00239.jpg",
+      "image_id": 400239,
+      "flags": [
+        "color_shift"
+      ],
+      "priority_objects": {},
+      "luminance_delta": -27.870082810520667,
+      "rgb_delta_max": 34.09321953837896,
+      "edge_recall": 0.9330710509760471,
+      "suspect_annotations": [],
+      "chroma_delta_max": 41.361172450885675
+    },
+    {
+      "file_name": "images/Scene18_clone_Camera_0_rgb_00259.jpg",
+      "image_id": 400259,
+      "flags": [
+        "brightness_shift",
+        "color_shift"
+      ],
+      "priority_objects": {},
+      "luminance_delta": -40.248261423510456,
+      "rgb_delta_max": 45.30961030595812,
+      "edge_recall": 0.9443895444592997,
+      "suspect_annotations": [],
+      "chroma_delta_max": 37.01584274396134
+    },
+    {
+      "file_name": "images/Scene18_clone_Camera_0_rgb_00285.jpg",
+      "image_id": 400285,
+      "flags": [
+        "color_shift"
+      ],
+      "priority_objects": {},
+      "luminance_delta": 15.100087959205585,
+      "rgb_delta_max": 64.94383038110576,
+      "edge_recall": 0.9688484530252848,
+      "suspect_annotations": [],
+      "chroma_delta_max": 49.843742421900174
+    },
+    {
+      "file_name": "images/Scene18_clone_Camera_0_rgb_00331.jpg",
+      "image_id": 400331,
+      "flags": [
+        "color_shift"
+      ],
+      "priority_objects": {},
+      "luminance_delta": -16.442454159957066,
+      "rgb_delta_max": 22.08590874932905,
+      "edge_recall": 0.9548276579101108,
+      "suspect_annotations": [],
+      "chroma_delta_max": 36.269462211486854
+    },
+    {
+      "file_name": "images/Scene20_clone_Camera_0_rgb_00008.jpg",
+      "image_id": 500008,
+      "flags": [],
+      "priority_objects": {},
+      "luminance_delta": 11.239941573805684,
+      "rgb_delta_max": 17.35432528180354,
+      "edge_recall": 0.9825711783677566,
+      "suspect_annotations": [],
+      "chroma_delta_max": 6.114383707997856
+    },
+    {
+      "file_name": "images/Scene20_clone_Camera_0_rgb_00119.jpg",
+      "image_id": 500119,
+      "flags": [],
+      "priority_objects": {},
+      "luminance_delta": -10.404837230273758,
+      "rgb_delta_max": 13.997743424584016,
+      "edge_recall": 0.9401665329819334,
+      "suspect_annotations": [],
+      "chroma_delta_max": 5.272504433709075
+    },
+    {
+      "file_name": "images/Scene20_clone_Camera_0_rgb_00122.jpg",
+      "image_id": 500122,
+      "flags": [],
+      "priority_objects": {},
+      "luminance_delta": 31.916540676328506,
+      "rgb_delta_max": 47.64814814814817,
+      "edge_recall": 0.9890653172802885,
+      "suspect_annotations": [],
+      "chroma_delta_max": 16.184929296833058
+    },
+    {
+      "file_name": "images/Scene20_clone_Camera_0_rgb_00178.jpg",
+      "image_id": 500178,
+      "flags": [],
+      "priority_objects": {},
+      "luminance_delta": 19.67736077079979,
+      "rgb_delta_max": 26.26745893719807,
+      "edge_recall": 0.9843204775022957,
+      "suspect_annotations": [],
+      "chroma_delta_max": 6.590098166398281
+    },
+    {
+      "file_name": "images/Scene20_clone_Camera_0_rgb_00259.jpg",
+      "image_id": 500259,
+      "flags": [],
+      "priority_objects": {},
+      "luminance_delta": 26.47156874288782,
+      "rgb_delta_max": 33.88509715512615,
+      "edge_recall": 0.9887382090878211,
+      "suspect_annotations": [],
+      "chroma_delta_max": 7.413528412238328
+    },
+    {
+      "file_name": "images/Scene20_clone_Camera_0_rgb_00331.jpg",
+      "image_id": 500331,
+      "flags": [
+        "brightness_shift"
+      ],
+      "priority_objects": {},
+      "luminance_delta": 37.10967967149759,
+      "rgb_delta_max": 47.798604401502956,
+      "edge_recall": 0.9798150860490663,
+      "suspect_annotations": [],
+      "chroma_delta_max": 15.244266896403644
+    },
+    {
+      "file_name": "images/Scene20_clone_Camera_0_rgb_00711.jpg",
+      "image_id": 500711,
+      "flags": [],
+      "priority_objects": {},
+      "luminance_delta": 15.07745387010198,
+      "rgb_delta_max": 22.80311540526033,
+      "edge_recall": 0.967472647933048,
+      "suspect_annotations": [],
+      "chroma_delta_max": 7.725661535158348
+    },
+    {
+      "file_name": "images/Scene20_clone_Camera_0_rgb_00790.jpg",
+      "image_id": 500790,
+      "flags": [],
+      "priority_objects": {},
+      "luminance_delta": 11.044576107353723,
+      "rgb_delta_max": 36.539190552871716,
+      "edge_recall": 0.9877611616033602,
+      "suspect_annotations": [],
+      "chroma_delta_max": 25.494614445517993
+    }
+  ]
+}

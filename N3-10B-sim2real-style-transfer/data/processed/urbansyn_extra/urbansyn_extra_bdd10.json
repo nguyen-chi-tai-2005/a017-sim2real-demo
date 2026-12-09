@@ -1,0 +1,8541 @@
+{
+  "info": {
+    "source": "UrbanSyn/UrbanSyn",
+    "license": "CC BY-SA 4.0",
+    "citation": "Gomez et al., Neurocomputing 637 (2025) 130038, doi:10.1016/j.neucom.2025.130038",
+    "selection": "rare-class targeted, evaluation/style only, no supplied weather metadata; matching inferred",
+    "limitations": "native boxes only for dynamic objects; no full-class mAP"
+  },
+  "categories": [
+    {
+      "id": 0,
+      "name": "pedestrian",
+      "supercategory": "object"
+    },
+    {
+      "id": 1,
+      "name": "rider",
+      "supercategory": "object"
+    },
+    {
+      "id": 2,
+      "name": "car",
+      "supercategory": "object"
+    },
+    {
+      "id": 3,
+      "name": "truck",
+      "supercategory": "object"
+    },
+    {
+      "id": 4,
+      "name": "bus",
+      "supercategory": "object"
+    },
+    {
+      "id": 5,
+      "name": "train",
+      "supercategory": "object"
+    },
+    {
+      "id": 6,
+      "name": "motorcycle",
+      "supercategory": "object"
+    },
+    {
+      "id": 7,
+      "name": "bicycle",
+      "supercategory": "object"
+    },
+    {
+      "id": 8,
+      "name": "traffic light",
+      "supercategory": "object"
+    },
+    {
+      "id": 9,
+      "name": "traffic sign",
+      "supercategory": "object"
+    }
+  ],
+  "images": [
+    {
+      "id": 1,
+      "file_name": "images/urbansyn/rgb_0003.png",
+      "width": 2048,
+      "height": 1024,
+      "sha256": "2fc7434280e0a89f429f7e5552a80c16434a18425d871d7c343771933e727174",
+      "split": "val",
+      "source_split": "unspecified",
+      "source_dataset": "urbansyn",
+      "source_url": "https://huggingface.co/datasets/UrbanSyn/UrbanSyn/resolve/main/rgb/rgb_0003.png",
+      "raw_label_path": "raw_labels/bbox2d_0003.json",
+      "label_sha256": "baf97f240cc9845accd1ac74845d78ef1cde1298d426880eebc163cd011dde13",
+      "annotation_scope": "dynamic objects only; research/style coverage, not full-class mAP"
+    },
+    {
+      "id": 2,
+      "file_name": "images/urbansyn/rgb_0004.png",
+      "width": 2048,
+      "height": 1024,
+      "sha256": "ca363802fb474c9d7f07b0f7873eacf147dcb517ce57bf757f3bdcd59e4d0e34",
+      "split": "val",
+      "source_split": "unspecified",
+      "source_dataset": "urbansyn",
+      "source_url": "https://huggingface.co/datasets/UrbanSyn/UrbanSyn/resolve/main/rgb/rgb_0004.png",
+      "raw_label_path": "raw_labels/bbox2d_0004.json",
+      "label_sha256": "bffc0da3dcfd23987f120f5eaad5d149f7cceb47325eb00f8bb1c6e6cd7410d0",
+      "annotation_scope": "dynamic objects only; research/style coverage, not full-class mAP"
+    },
+    {
+      "id": 3,
+      "file_name": "images/urbansyn/rgb_0005.png",
+      "width": 2048,
+      "height": 1024,
+      "sha256": "c7d4a97be43c22ba93ab5063a961edc633cbe2d81f8f74f6840f05f5f5958af0",
+      "split": "val",
+      "source_split": "unspecified",
+      "source_dataset": "urbansyn",
+      "source_url": "https://huggingface.co/datasets/UrbanSyn/UrbanSyn/resolve/main/rgb/rgb_0005.png",
+      "raw_label_path": "raw_labels/bbox2d_0005.json",
+      "label_sha256": "245adf6d375b21312c511f7ccc7bc2148b6a4edf5c05d0e7a1a65bd6b3194a22",
+      "annotation_scope": "dynamic objects only; research/style coverage, not full-class mAP"
+    },
+    {
+      "id": 4,
+      "file_name": "images/urbansyn/rgb_0014.png",
+      "width": 2048,
+      "height": 1024,
+      "sha256": "29c3cfa0fdb0eab05b272911fff502027bb90aa6648d1127013746c379cf4557",
+      "split": "val",
+      "source_split": "unspecified",
+      "source_dataset": "urbansyn",
+      "source_url": "https://huggingface.co/datasets/UrbanSyn/UrbanSyn/resolve/main/rgb/rgb_0014.png",
+      "raw_label_path": "raw_labels/bbox2d_0014.json",
+      "label_sha256": "d140a8cff46b1d2a7572ac3bde698c6d094330b7fdefb3bf24818b14101940be",
+      "annotation_scope": "dynamic objects only; research/style coverage, not full-class mAP"
+    },
+    {
+      "id": 5,
+      "file_name": "images/urbansyn/rgb_0027.png",
+      "width": 2048,
+      "height": 1024,
+      "sha256": "f37b0176023931788401e5a0cd6772535ec96830f738a3ffab60a3a82e11cfc0",
+      "split": "val",
+      "source_split": "unspecified",
+      "source_dataset": "urbansyn",
+      "source_url": "https://huggingface.co/datasets/UrbanSyn/UrbanSyn/resolve/main/rgb/rgb_0027.png",
+      "raw_label_path": "raw_labels/bbox2d_0027.json",
+      "label_sha256": "39a1b1b1b980f06724bbc9d30a9dae32140ee46d6eb51e55ceb7dafab38b876e",
+      "annotation_scope": "dynamic objects only; research/style coverage, not full-class mAP"
+    },
+    {
+      "id": 6,
+      "file_name": "images/urbansyn/rgb_0028.png",
+      "width": 2048,
+      "height": 1024,
+      "sha256": "46c77befd8938094f14852ab6f128a408f9fb4dbf81ade2b3e18dac3845481d7",
+      "split": "val",
+      "source_split": "unspecified",
+      "source_dataset": "urbansyn",
+      "source_url": "https://huggingface.co/datasets/UrbanSyn/UrbanSyn/resolve/main/rgb/rgb_0028.png",
+      "raw_label_path": "raw_labels/bbox2d_0028.json",
+      "label_sha256": "62ee5194c0d0b4c9296ca9653b81dd2d5f50c47c9dc0b1f5582c9bf7786e9681",
+      "annotation_scope": "dynamic objects only; research/style coverage, not full-class mAP"
+    },
+    {
+      "id": 7,
+      "file_name": "images/urbansyn/rgb_0033.png",
+      "width": 2048,
+      "height": 1024,
+      "sha256": "aa9d271d837493cd45d8f8c5f8555930fca23911a1a617c0f87998fc9fd3aecb",
+      "split": "val",
+      "source_split": "unspecified",
+      "source_dataset": "urbansyn",
+      "source_url": "https://huggingface.co/datasets/UrbanSyn/UrbanSyn/resolve/main/rgb/rgb_0033.png",
+      "raw_label_path": "raw_labels/bbox2d_0033.json",
+      "label_sha256": "8231277036d1820e56bc5de09c32b0549d935fe4423bd01e22b0f8942427b4af",
+      "annotation_scope": "dynamic objects only; research/style coverage, not full-class mAP"
+    },
+    {
+      "id": 8,
+      "file_name": "images/urbansyn/rgb_0035.png",
+      "width": 2048,
+      "height": 1024,
+      "sha256": "13817cd061eb02841cd9ca33b29a378a08792b85383e67c61e954686405617b2",
+      "split": "val",
+      "source_split": "unspecified",
+      "source_dataset": "urbansyn",
+      "source_url": "https://huggingface.co/datasets/UrbanSyn/UrbanSyn/resolve/main/rgb/rgb_0035.png",
+      "raw_label_path": "raw_labels/bbox2d_0035.json",
+      "label_sha256": "5f2823ff853dc3b255ec2f79deb8ebe8474d34a68b6a5216f4922dff78b0d25a",
+      "annotation_scope": "dynamic objects only; research/style coverage, not full-class mAP"
+    },
+    {
+      "id": 9,
+      "file_name": "images/urbansyn/rgb_0036.png",
+      "width": 2048,
+      "height": 1024,
+      "sha256": "faf9f6c7ffa4ac9d192f2bf7295832b2fb92408520196c1dc715e960caaa5b75",
+      "split": "val",
+      "source_split": "unspecified",
+      "source_dataset": "urbansyn",
+      "source_url": "https://huggingface.co/datasets/UrbanSyn/UrbanSyn/resolve/main/rgb/rgb_0036.png",
+      "raw_label_path": "raw_labels/bbox2d_0036.json",
+      "label_sha256": "6a48d8369964c852f7c945d8ff39f2b4bc4a45e422745e9e98c98a36cf936144",
+      "annotation_scope": "dynamic objects only; research/style coverage, not full-class mAP"
+    },
+    {
+      "id": 10,
+      "file_name": "images/urbansyn/rgb_0037.png",
+      "width": 2048,
+      "height": 1024,
+      "sha256": "a4c6fb2a808681709a4813bd0a5e5483eef030594fd15f71fbb0712c95a24b0c",
+      "split": "val",
+      "source_split": "unspecified",
+      "source_dataset": "urbansyn",
+      "source_url": "https://huggingface.co/datasets/UrbanSyn/UrbanSyn/resolve/main/rgb/rgb_0037.png",
+      "raw_label_path": "raw_labels/bbox2d_0037.json",
+      "label_sha256": "da7cd8aee258bf557e2495f61e916792cab72f06ea70492b8034decf88a9d2ad",
+      "annotation_scope": "dynamic objects only; research/style coverage, not full-class mAP"
+    },
+    {
+      "id": 11,
+      "file_name": "images/urbansyn/rgb_0038.png",
+      "width": 2048,
+      "height": 1024,
+      "sha256": "fed512b84f9c3c3eaa060e782cad3aca14eb29f4a94d51af3562d54c25b689f2",
+      "split": "val",
+      "source_split": "unspecified",
+      "source_dataset": "urbansyn",
+      "source_url": "https://huggingface.co/datasets/UrbanSyn/UrbanSyn/resolve/main/rgb/rgb_0038.png",
+      "raw_label_path": "raw_labels/bbox2d_0038.json",
+      "label_sha256": "c625ff32cbf05da71926eaa0b911a86949090d649cff14c832c46bc3aa743917",
+      "annotation_scope": "dynamic objects only; research/style coverage, not full-class mAP"
+    },
+    {
+      "id": 12,
+      "file_name": "images/urbansyn/rgb_0041.png",
+      "width": 2048,
+      "height": 1024,
+      "sha256": "793ec55f283e658b83d6ee430e28e04909e81014f0aee1d39e7199f14bbec45c",
+      "split": "val",
+      "source_split": "unspecified",
+      "source_dataset": "urbansyn",
+      "source_url": "https://huggingface.co/datasets/UrbanSyn/UrbanSyn/resolve/main/rgb/rgb_0041.png",
+      "raw_label_path": "raw_labels/bbox2d_0041.json",
+      "label_sha256": "b3a7fd0bbaf4151043650dfdf42883dfe3059db2ad4cb8f1298ff4764bc6befc",
+      "annotation_scope": "dynamic objects only; research/style coverage, not full-class mAP"
+    },
+    {
+      "id": 13,
+      "file_name": "images/urbansyn/rgb_0043.png",
+      "width": 2048,
+      "height": 1024,
+      "sha256": "3097526f83c5ea9a9e498731e0e3232528960c878bdf644a1eec9b8f478f6cdc",
+      "split": "val",
+      "source_split": "unspecified",
+      "source_dataset": "urbansyn",
+      "source_url": "https://huggingface.co/datasets/UrbanSyn/UrbanSyn/resolve/main/rgb/rgb_0043.png",
+      "raw_label_path": "raw_labels/bbox2d_0043.json",
+      "label_sha256": "0357ae3e85a08382d7dc6abc4e0556e49505896ea3dcceeeb08a02a8cddb6fa0",
+      "annotation_scope": "dynamic objects only; research/style coverage, not full-class mAP"
+    },
+    {
+      "id": 14,
+      "file_name": "images/urbansyn/rgb_0045.png",
+      "width": 2048,
+      "height": 1024,
+      "sha256": "9be8631a70e958ea3694fa9578617a3c8b65ff66559d1fa1eb1c62015680564c",
+      "split": "val",
+      "source_split": "unspecified",
+      "source_dataset": "urbansyn",
+      "source_url": "https://huggingface.co/datasets/UrbanSyn/UrbanSyn/resolve/main/rgb/rgb_0045.png",
+      "raw_label_path": "raw_labels/bbox2d_0045.json",
+      "label_sha256": "3aac6cbae01fce1a8d54d283102311b4265057648c0af61fc91b2621d283c227",
+      "annotation_scope": "dynamic objects only; research/style coverage, not full-class mAP"
+    },
+    {
+      "id": 15,
+      "file_name": "images/urbansyn/rgb_0048.png",
+      "width": 2048,
+      "height": 1024,
+      "sha256": "e3f9fba92dd997cbb8589cab0b171b8a2a8820e9a022818d860b2cb3442e9cf2",
+      "split": "val",
+      "source_split": "unspecified",
+      "source_dataset": "urbansyn",
+      "source_url": "https://huggingface.co/datasets/UrbanSyn/UrbanSyn/resolve/main/rgb/rgb_0048.png",
+      "raw_label_path": "raw_labels/bbox2d_0048.json",
+      "label_sha256": "c2035e15768a6de5297a430ef7d0e43262a9cff542b692f1cb62cabc40bcbbf3",
+      "annotation_scope": "dynamic objects only; research/style coverage, not full-class mAP"
+    },
+    {
+      "id": 16,
+      "file_name": "images/urbansyn/rgb_0002.png",
+      "width": 2048,
+      "height": 1024,
+      "sha256": "166dc891c5aec0af7a2882c6f71e76d7c1ed850559fe7c925b3169f8ff1049ff",
+      "split": "val",
+      "source_split": "unspecified",
+      "source_dataset": "urbansyn",
+      "source_url": "https://huggingface.co/datasets/UrbanSyn/UrbanSyn/resolve/main/rgb/rgb_0002.png",
+      "raw_label_path": "raw_labels/bbox2d_0002.json",
+      "label_sha256": "96cbbd4997d65354dd396db1f4c35264d1761bc15e5df9b192e91659813747e2",
+      "annotation_scope": "dynamic objects only; research/style coverage, not full-class mAP"
+    },
+    {
+      "id": 17,
+      "file_name": "images/urbansyn/rgb_0023.png",
+      "width": 2048,
+      "height": 1024,
+      "sha256": "0790c27ec9fb98bf824bd3ec27d135bf8f68fc97896cb02bdae25891232cc7f1",
+      "split": "val",
+      "source_split": "unspecified",
+      "source_dataset": "urbansyn",
+      "source_url": "https://huggingface.co/datasets/UrbanSyn/UrbanSyn/resolve/main/rgb/rgb_0023.png",
+      "raw_label_path": "raw_labels/bbox2d_0023.json",
+      "label_sha256": "d6ddd78a9884309ccaa0efca57018ba8e93515226e6c7670e60b8acdaa1dfe03",
+      "annotation_scope": "dynamic objects only; research/style coverage, not full-class mAP"
+    },
+    {
+      "id": 18,
+      "file_name": "images/urbansyn/rgb_0030.png",
+      "width": 2048,
+      "height": 1024,
+      "sha256": "dc38d57bbb234e704bdc75d4f50f66180f68a78783a782d830daea6a7180c523",
+      "split": "val",
+      "source_split": "unspecified",
+      "source_dataset": "urbansyn",
+      "source_url": "https://huggingface.co/datasets/UrbanSyn/UrbanSyn/resolve/main/rgb/rgb_0030.png",
+      "raw_label_path": "raw_labels/bbox2d_0030.json",
+      "label_sha256": "dc73c0e23aeb5b54b7b5b158be1056d287c62776f6e7ed70e10209286b177137",
+      "annotation_scope": "dynamic objects only; research/style coverage, not full-class mAP"
+    },
+    {
+      "id": 19,
+      "file_name": "images/urbansyn/rgb_0042.png",
+      "width": 2048,
+      "height": 1024,
+      "sha256": "ff62e4edd8303fe39f3f0cf3e2a36778c4c93b87cc8a414cf0ba26f1bb00e94d",
+      "split": "val",
+      "source_split": "unspecified",
+      "source_dataset": "urbansyn",
+      "source_url": "https://huggingface.co/datasets/UrbanSyn/UrbanSyn/resolve/main/rgb/rgb_0042.png",
+      "raw_label_path": "raw_labels/bbox2d_0042.json",
+      "label_sha256": "2416471a3c6183b690082ec84a40a9d62a6d509ecd4785ca3cd0a542b63aa34e",
+      "annotation_scope": "dynamic objects only; research/style coverage, not full-class mAP"
+    },
+    {
+      "id": 20,
+      "file_name": "images/urbansyn/rgb_0055.png",
+      "width": 2048,
+      "height": 1024,
+      "sha256": "ac5352e398d32a0ab5cd5118fd245aa1444e0c9f4297c1a1ed1150b1df099e76",
+      "split": "val",
+      "source_split": "unspecified",
+      "source_dataset": "urbansyn",
+      "source_url": "https://huggingface.co/datasets/UrbanSyn/UrbanSyn/resolve/main/rgb/rgb_0055.png",
+      "raw_label_path": "raw_labels/bbox2d_0055.json",
+      "label_sha256": "7f2a4f286d5da87dfdd8f1b233fb01cabcfc0e2d25a4691ce9a6ad651933dcac",
+      "annotation_scope": "dynamic objects only; research/style coverage, not full-class mAP"
+    },
+    {
+      "id": 21,
+      "file_name": "images/urbansyn/rgb_0062.png",
+      "width": 2048,
+      "height": 1024,
+      "sha256": "163f79f57ff5f8400597b7c479f54c4024283157fcd2ccd5b7b67f044b6b5e33",
+      "split": "val",
+      "source_split": "unspecified",
+      "source_dataset": "urbansyn",
+      "source_url": "https://huggingface.co/datasets/UrbanSyn/UrbanSyn/resolve/main/rgb/rgb_0062.png",
+      "raw_label_path": "raw_labels/bbox2d_0062.json",
+      "label_sha256": "83e00e230cf9c722abcd0fd6665e3b8c9a60296308dfc330ecbb7161f911cc7f",
+      "annotation_scope": "dynamic objects only; research/style coverage, not full-class mAP"
+    },
+    {
+      "id": 22,
+      "file_name": "images/urbansyn/rgb_0068.png",
+      "width": 2048,
+      "height": 1024,
+      "sha256": "bc27a0bc7b8bcc8c42c6ed70aaff84464d80df7ab9163e41908ae15bdf6bb217",
+      "split": "val",
+      "source_split": "unspecified",
+      "source_dataset": "urbansyn",
+      "source_url": "https://huggingface.co/datasets/UrbanSyn/UrbanSyn/resolve/main/rgb/rgb_0068.png",
+      "raw_label_path": "raw_labels/bbox2d_0068.json",
+      "label_sha256": "63068af1d774f688a1e65da31a841b20c1648a8f384db3c3122e06f6d833c587",
+      "annotation_scope": "dynamic objects only; research/style coverage, not full-class mAP"
+    },
+    {
+      "id": 23,
+      "file_name": "images/urbansyn/rgb_0071.png",
+      "width": 2048,
+      "height": 1024,
+      "sha256": "955849ec7d1fa20790ca4c47e34b5249bdaa6c11a5888fb597502d58f1b05c33",
+      "split": "val",
+      "source_split": "unspecified",
+      "source_dataset": "urbansyn",
+      "source_url": "https://huggingface.co/datasets/UrbanSyn/UrbanSyn/resolve/main/rgb/rgb_0071.png",
+      "raw_label_path": "raw_labels/bbox2d_0071.json",
+      "label_sha256": "e0d9d2ddb1c704ea62fe2af3d06ecb5a99fbc5ecc759107c048bd0f33d64416f",
+      "annotation_scope": "dynamic objects only; research/style coverage, not full-class mAP"
+    },
+    {
+      "id": 24,
+      "file_name": "images/urbansyn/rgb_0077.png",
+      "width": 2048,
+      "height": 1024,
+      "sha256": "e98c2c4219fa0f24ffa3565fdba0b423ee135e1dd05e9b7f070325bef53155da",
+      "split": "val",
+      "source_split": "unspecified",
+      "source_dataset": "urbansyn",
+      "source_url": "https://huggingface.co/datasets/UrbanSyn/UrbanSyn/resolve/main/rgb/rgb_0077.png",
+      "raw_label_path": "raw_labels/bbox2d_0077.json",
+      "label_sha256": "c881a913eb053531329bfc76f5d034d2459564ec69da76060ccb3e15096bedb5",
+      "annotation_scope": "dynamic objects only; research/style coverage, not full-class mAP"
+    },
+    {
+      "id": 25,
+      "file_name": "images/urbansyn/rgb_0086.png",
+      "width": 2048,
+      "height": 1024,
+      "sha256": "4c33fe22919c0c7428270218cb31dd323578c2f21297f1ed473cc2865af43261",
+      "split": "val",
+      "source_split": "unspecified",
+      "source_dataset": "urbansyn",
+      "source_url": "https://huggingface.co/datasets/UrbanSyn/UrbanSyn/resolve/main/rgb/rgb_0086.png",
+      "raw_label_path": "raw_labels/bbox2d_0086.json",
+      "label_sha256": "ef46e4b91fd4575ace399b967621becfbd463178fa26f014bbbaaf2ddb2ac289",
+      "annotation_scope": "dynamic objects only; research/style coverage, not full-class mAP"
+    },
+    {
+      "id": 26,
+      "file_name": "images/urbansyn/rgb_0090.png",
+      "width": 2048,
+      "height": 1024,
+      "sha256": "92a8956c62e31147f64c818f27c204df1d754cdb71c1967913c97fc4b072599e",
+      "split": "val",
+      "source_split": "unspecified",
+      "source_dataset": "urbansyn",
+      "source_url": "https://huggingface.co/datasets/UrbanSyn/UrbanSyn/resolve/main/rgb/rgb_0090.png",
+      "raw_label_path": "raw_labels/bbox2d_0090.json",
+      "label_sha256": "2692e7c60538f7890efb5d3cd5c40e022fb15ccfe2a7e5c27cc8c3e33f1cf8a1",
+      "annotation_scope": "dynamic objects only; research/style coverage, not full-class mAP"
+    },
+    {
+      "id": 27,
+      "file_name": "images/urbansyn/rgb_0094.png",
+      "width": 2048,
+      "height": 1024,
+      "sha256": "8774a55c919323da015c3c82c73b62dd6dab508a8cdd89ac739e5c35f909d966",
+      "split": "val",
+      "source_split": "unspecified",
+      "source_dataset": "urbansyn",
+      "source_url": "https://huggingface.co/datasets/UrbanSyn/UrbanSyn/resolve/main/rgb/rgb_0094.png",
+      "raw_label_path": "raw_labels/bbox2d_0094.json",
+      "label_sha256": "7185806e30dd42b002b0dbe05fd8cc4704826582bb3a47cf4c0dbe5b7a2a327b",
+      "annotation_scope": "dynamic objects only; research/style coverage, not full-class mAP"
+    },
+    {
+      "id": 28,
+      "file_name": "images/urbansyn/rgb_0097.png",
+      "width": 2048,
+      "height": 1024,
+      "sha256": "28ad59763fe575baa7e9534088b345045a4c0c6dbcd9af191797d47462068175",
+      "split": "val",
+      "source_split": "unspecified",
+      "source_dataset": "urbansyn",
+      "source_url": "https://huggingface.co/datasets/UrbanSyn/UrbanSyn/resolve/main/rgb/rgb_0097.png",
+      "raw_label_path": "raw_labels/bbox2d_0097.json",
+      "label_sha256": "a20083b1390926575880517fd7b4bae8c157e6c98871cbd557fb77c68c4ce9d4",
+      "annotation_scope": "dynamic objects only; research/style coverage, not full-class mAP"
+    },
+    {
+      "id": 29,
+      "file_name": "images/urbansyn/rgb_0100.png",
+      "width": 2048,
+      "height": 1024,
+      "sha256": "3bf6f1e1bba4f7cd992d86cf8bf0cc4becdf8b8b9f26255d6318a55612813aa1",
+      "split": "val",
+      "source_split": "unspecified",
+      "source_dataset": "urbansyn",
+      "source_url": "https://huggingface.co/datasets/UrbanSyn/UrbanSyn/resolve/main/rgb/rgb_0100.png",
+      "raw_label_path": "raw_labels/bbox2d_0100.json",
+      "label_sha256": "df175bb4e5a670b1cb2bd8b9aef690e03a39a8d05f4c61d4c6ec104b9dd79535",
+      "annotation_scope": "dynamic objects only; research/style coverage, not full-class mAP"
+    }
+  ],
+  "annotations": [
+    {
+      "id": 1,
+      "image_id": 1,
+      "category_id": 2,
+      "bbox": [
+        1450,
+        465,
+        131,
+        66
+      ],
+      "area": 8646,
+      "iscrowd": 0,
+      "source_label": "car",
+      "occlusion_percentage": 81.05
+    },
+    {
+      "id": 2,
+      "image_id": 1,
+      "category_id": 2,
+      "bbox": [
+        784,
+        532,
+        117,
+        102
+      ],
+      "area": 11934,
+      "iscrowd": 0,
+      "source_label": "car",
+      "occlusion_percentage": 0.53
+    },
+    {
+      "id": 3,
+      "image_id": 1,
+      "category_id": 0,
+      "bbox": [
+        1665,
+        346,
+        113,
+        321
+      ],
+      "area": 36273,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 0.02
+    },
+    {
+      "id": 4,
+      "image_id": 1,
+      "category_id": 6,
+      "bbox": [
+        1432,
+        492,
+        31,
+        25
+      ],
+      "area": 775,
+      "iscrowd": 0,
+      "source_label": "motorcycle",
+      "occlusion_percentage": 69.75
+    },
+    {
+      "id": 5,
+      "image_id": 1,
+      "category_id": 0,
+      "bbox": [
+        1124,
+        517,
+        12,
+        29
+      ],
+      "area": 348,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 46.49
+    },
+    {
+      "id": 6,
+      "image_id": 1,
+      "category_id": 2,
+      "bbox": [
+        1281,
+        485,
+        133,
+        49
+      ],
+      "area": 6517,
+      "iscrowd": 0,
+      "source_label": "car",
+      "occlusion_percentage": 81.35
+    },
+    {
+      "id": 7,
+      "image_id": 1,
+      "category_id": 0,
+      "bbox": [
+        1336,
+        489,
+        14,
+        45
+      ],
+      "area": 630,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 57.71
+    },
+    {
+      "id": 8,
+      "image_id": 1,
+      "category_id": 0,
+      "bbox": [
+        670,
+        565,
+        28,
+        46
+      ],
+      "area": 1288,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 45.83
+    },
+    {
+      "id": 9,
+      "image_id": 1,
+      "category_id": 0,
+      "bbox": [
+        738,
+        562,
+        23,
+        47
+      ],
+      "area": 1081,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 76.72
+    },
+    {
+      "id": 10,
+      "image_id": 1,
+      "category_id": 0,
+      "bbox": [
+        1272,
+        500,
+        10,
+        34
+      ],
+      "area": 340,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 50.5
+    },
+    {
+      "id": 11,
+      "image_id": 1,
+      "category_id": 0,
+      "bbox": [
+        842,
+        535,
+        28,
+        82
+      ],
+      "area": 2296,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 86.49
+    },
+    {
+      "id": 12,
+      "image_id": 1,
+      "category_id": 6,
+      "bbox": [
+        617,
+        589,
+        58,
+        44
+      ],
+      "area": 2552,
+      "iscrowd": 0,
+      "source_label": "motorcycle",
+      "occlusion_percentage": 83.47
+    },
+    {
+      "id": 13,
+      "image_id": 1,
+      "category_id": 6,
+      "bbox": [
+        644,
+        587,
+        61,
+        44
+      ],
+      "area": 2684,
+      "iscrowd": 0,
+      "source_label": "motorcycle",
+      "occlusion_percentage": 95.73
+    },
+    {
+      "id": 14,
+      "image_id": 1,
+      "category_id": 2,
+      "bbox": [
+        1171,
+        512,
+        36,
+        31
+      ],
+      "area": 1116,
+      "iscrowd": 0,
+      "source_label": "car",
+      "occlusion_percentage": 29.28
+    },
+    {
+      "id": 15,
+      "image_id": 1,
+      "category_id": 0,
+      "bbox": [
+        1313,
+        466,
+        36,
+        112
+      ],
+      "area": 4032,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 60.54
+    },
+    {
+      "id": 16,
+      "image_id": 1,
+      "category_id": 5,
+      "bbox": [
+        0,
+        212,
+        472,
+        757
+      ],
+      "area": 357304,
+      "iscrowd": 0,
+      "source_label": "train",
+      "occlusion_percentage": 0.12
+    },
+    {
+      "id": 17,
+      "image_id": 1,
+      "category_id": 0,
+      "bbox": [
+        1360,
+        458,
+        40,
+        128
+      ],
+      "area": 5120,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 28.08
+    },
+    {
+      "id": 18,
+      "image_id": 1,
+      "category_id": 0,
+      "bbox": [
+        903,
+        525,
+        42,
+        80
+      ],
+      "area": 3360,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 0.56
+    },
+    {
+      "id": 19,
+      "image_id": 1,
+      "category_id": 0,
+      "bbox": [
+        1007,
+        533,
+        13,
+        32
+      ],
+      "area": 416,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 77.45
+    },
+    {
+      "id": 20,
+      "image_id": 1,
+      "category_id": 0,
+      "bbox": [
+        636,
+        564,
+        20,
+        68
+      ],
+      "area": 1360,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 51.24
+    },
+    {
+      "id": 21,
+      "image_id": 1,
+      "category_id": 0,
+      "bbox": [
+        1437,
+        456,
+        33,
+        109
+      ],
+      "area": 3597,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 0.0
+    },
+    {
+      "id": 22,
+      "image_id": 1,
+      "category_id": 0,
+      "bbox": [
+        1121,
+        497,
+        49,
+        80
+      ],
+      "area": 3920,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 0.09
+    },
+    {
+      "id": 23,
+      "image_id": 1,
+      "category_id": 2,
+      "bbox": [
+        1029,
+        522,
+        133,
+        60
+      ],
+      "area": 7980,
+      "iscrowd": 0,
+      "source_label": "car",
+      "occlusion_percentage": 9.39
+    },
+    {
+      "id": 24,
+      "image_id": 1,
+      "category_id": 2,
+      "bbox": [
+        838,
+        540,
+        128,
+        48
+      ],
+      "area": 6144,
+      "iscrowd": 0,
+      "source_label": "car",
+      "occlusion_percentage": 83.85
+    },
+    {
+      "id": 25,
+      "image_id": 1,
+      "category_id": 0,
+      "bbox": [
+        1028,
+        532,
+        8,
+        27
+      ],
+      "area": 216,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 48.57
+    },
+    {
+      "id": 26,
+      "image_id": 2,
+      "category_id": 0,
+      "bbox": [
+        1048,
+        445,
+        39,
+        103
+      ],
+      "area": 4017,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 6.81
+    },
+    {
+      "id": 27,
+      "image_id": 2,
+      "category_id": 0,
+      "bbox": [
+        523,
+        355,
+        81,
+        228
+      ],
+      "area": 18468,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 0.26
+    },
+    {
+      "id": 28,
+      "image_id": 2,
+      "category_id": 0,
+      "bbox": [
+        2024,
+        574,
+        23,
+        101
+      ],
+      "area": 2323,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 0.46
+    },
+    {
+      "id": 29,
+      "image_id": 2,
+      "category_id": 0,
+      "bbox": [
+        1041,
+        451,
+        30,
+        94
+      ],
+      "area": 2820,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 76.19
+    },
+    {
+      "id": 30,
+      "image_id": 2,
+      "category_id": 0,
+      "bbox": [
+        1117,
+        473,
+        24,
+        67
+      ],
+      "area": 1608,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 2.57
+    },
+    {
+      "id": 31,
+      "image_id": 2,
+      "category_id": 0,
+      "bbox": [
+        1136,
+        480,
+        23,
+        52
+      ],
+      "area": 1196,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 61.57
+    },
+    {
+      "id": 32,
+      "image_id": 2,
+      "category_id": 2,
+      "bbox": [
+        1482,
+        531,
+        70,
+        33
+      ],
+      "area": 2310,
+      "iscrowd": 0,
+      "source_label": "car",
+      "occlusion_percentage": 85.19
+    },
+    {
+      "id": 33,
+      "image_id": 2,
+      "category_id": 5,
+      "bbox": [
+        1270,
+        438,
+        113,
+        131
+      ],
+      "area": 14803,
+      "iscrowd": 0,
+      "source_label": "train",
+      "occlusion_percentage": 60.87
+    },
+    {
+      "id": 34,
+      "image_id": 2,
+      "category_id": 0,
+      "bbox": [
+        1470,
+        522,
+        11,
+        42
+      ],
+      "area": 462,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 0.31
+    },
+    {
+      "id": 35,
+      "image_id": 2,
+      "category_id": 0,
+      "bbox": [
+        0,
+        55,
+        162,
+        813
+      ],
+      "area": 131706,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 5.58
+    },
+    {
+      "id": 36,
+      "image_id": 2,
+      "category_id": 0,
+      "bbox": [
+        1709,
+        534,
+        42,
+        86
+      ],
+      "area": 3612,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 90.81
+    },
+    {
+      "id": 37,
+      "image_id": 2,
+      "category_id": 0,
+      "bbox": [
+        1596,
+        531,
+        18,
+        58
+      ],
+      "area": 1044,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 6.51
+    },
+    {
+      "id": 38,
+      "image_id": 2,
+      "category_id": 0,
+      "bbox": [
+        1107,
+        475,
+        16,
+        46
+      ],
+      "area": 736,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 88.64
+    },
+    {
+      "id": 39,
+      "image_id": 2,
+      "category_id": 0,
+      "bbox": [
+        1492,
+        525,
+        11,
+        40
+      ],
+      "area": 440,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 36.02
+    },
+    {
+      "id": 40,
+      "image_id": 2,
+      "category_id": 2,
+      "bbox": [
+        1489,
+        528,
+        110,
+        74
+      ],
+      "area": 8140,
+      "iscrowd": 0,
+      "source_label": "car",
+      "occlusion_percentage": 0.61
+    },
+    {
+      "id": 41,
+      "image_id": 2,
+      "category_id": 0,
+      "bbox": [
+        1403,
+        517,
+        11,
+        29
+      ],
+      "area": 319,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 43.05
+    },
+    {
+      "id": 42,
+      "image_id": 2,
+      "category_id": 2,
+      "bbox": [
+        1132,
+        451,
+        255,
+        201
+      ],
+      "area": 51255,
+      "iscrowd": 0,
+      "source_label": "car",
+      "occlusion_percentage": 0.31
+    },
+    {
+      "id": 43,
+      "image_id": 2,
+      "category_id": 2,
+      "bbox": [
+        1669,
+        534,
+        267,
+        147
+      ],
+      "area": 39249,
+      "iscrowd": 0,
+      "source_label": "car",
+      "occlusion_percentage": 0.27
+    },
+    {
+      "id": 44,
+      "image_id": 2,
+      "category_id": 0,
+      "bbox": [
+        1442,
+        517,
+        16,
+        42
+      ],
+      "area": 672,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 18.48
+    },
+    {
+      "id": 45,
+      "image_id": 2,
+      "category_id": 0,
+      "bbox": [
+        1414,
+        520,
+        7,
+        27
+      ],
+      "area": 189,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 49.61
+    },
+    {
+      "id": 46,
+      "image_id": 3,
+      "category_id": 0,
+      "bbox": [
+        1739,
+        477,
+        63,
+        153
+      ],
+      "area": 9639,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 39.22
+    },
+    {
+      "id": 47,
+      "image_id": 3,
+      "category_id": 0,
+      "bbox": [
+        1229,
+        533,
+        9,
+        27
+      ],
+      "area": 243,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 56.82
+    },
+    {
+      "id": 48,
+      "image_id": 3,
+      "category_id": 5,
+      "bbox": [
+        1223,
+        403,
+        214,
+        231
+      ],
+      "area": 49434,
+      "iscrowd": 0,
+      "source_label": "train",
+      "occlusion_percentage": 0.55
+    },
+    {
+      "id": 49,
+      "image_id": 3,
+      "category_id": 0,
+      "bbox": [
+        1624,
+        500,
+        20,
+        77
+      ],
+      "area": 1540,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 21.3
+    },
+    {
+      "id": 50,
+      "image_id": 3,
+      "category_id": 0,
+      "bbox": [
+        1163,
+        527,
+        14,
+        46
+      ],
+      "area": 644,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 73.18
+    },
+    {
+      "id": 51,
+      "image_id": 3,
+      "category_id": 0,
+      "bbox": [
+        978,
+        522,
+        29,
+        81
+      ],
+      "area": 2349,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 0.0
+    },
+    {
+      "id": 52,
+      "image_id": 3,
+      "category_id": 0,
+      "bbox": [
+        1532,
+        513,
+        16,
+        45
+      ],
+      "area": 720,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 64.16
+    },
+    {
+      "id": 53,
+      "image_id": 3,
+      "category_id": 2,
+      "bbox": [
+        1014,
+        527,
+        111,
+        95
+      ],
+      "area": 10545,
+      "iscrowd": 0,
+      "source_label": "car",
+      "occlusion_percentage": 0.52
+    },
+    {
+      "id": 54,
+      "image_id": 3,
+      "category_id": 2,
+      "bbox": [
+        1439,
+        525,
+        51,
+        37
+      ],
+      "area": 1887,
+      "iscrowd": 0,
+      "source_label": "car",
+      "occlusion_percentage": 99.59
+    },
+    {
+      "id": 55,
+      "image_id": 3,
+      "category_id": 0,
+      "bbox": [
+        1601,
+        496,
+        29,
+        79
+      ],
+      "area": 2291,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 26.9
+    },
+    {
+      "id": 56,
+      "image_id": 3,
+      "category_id": 0,
+      "bbox": [
+        1164,
+        524,
+        18,
+        49
+      ],
+      "area": 882,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 38.99
+    },
+    {
+      "id": 57,
+      "image_id": 3,
+      "category_id": 0,
+      "bbox": [
+        641,
+        516,
+        70,
+        142
+      ],
+      "area": 9940,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 0.0
+    },
+    {
+      "id": 58,
+      "image_id": 3,
+      "category_id": 0,
+      "bbox": [
+        1506,
+        518,
+        13,
+        34
+      ],
+      "area": 442,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 38.46
+    },
+    {
+      "id": 59,
+      "image_id": 3,
+      "category_id": 0,
+      "bbox": [
+        742,
+        525,
+        37,
+        114
+      ],
+      "area": 4218,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 0.0
+    },
+    {
+      "id": 60,
+      "image_id": 3,
+      "category_id": 0,
+      "bbox": [
+        1525,
+        518,
+        8,
+        35
+      ],
+      "area": 280,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 85.71
+    },
+    {
+      "id": 61,
+      "image_id": 3,
+      "category_id": 2,
+      "bbox": [
+        1167,
+        526,
+        72,
+        62
+      ],
+      "area": 4464,
+      "iscrowd": 0,
+      "source_label": "car",
+      "occlusion_percentage": 0.58
+    },
+    {
+      "id": 62,
+      "image_id": 3,
+      "category_id": 2,
+      "bbox": [
+        1433,
+        518,
+        77,
+        54
+      ],
+      "area": 4158,
+      "iscrowd": 0,
+      "source_label": "car",
+      "occlusion_percentage": 1.69
+    },
+    {
+      "id": 63,
+      "image_id": 3,
+      "category_id": 0,
+      "bbox": [
+        1513,
+        521,
+        7,
+        28
+      ],
+      "area": 196,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 57.58
+    },
+    {
+      "id": 64,
+      "image_id": 3,
+      "category_id": 0,
+      "bbox": [
+        1636,
+        497,
+        37,
+        99
+      ],
+      "area": 3663,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 0.0
+    },
+    {
+      "id": 65,
+      "image_id": 3,
+      "category_id": 0,
+      "bbox": [
+        1218,
+        530,
+        13,
+        37
+      ],
+      "area": 481,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 90.2
+    },
+    {
+      "id": 66,
+      "image_id": 3,
+      "category_id": 0,
+      "bbox": [
+        1940,
+        484,
+        75,
+        205
+      ],
+      "area": 15375,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 0.08
+    },
+    {
+      "id": 67,
+      "image_id": 3,
+      "category_id": 0,
+      "bbox": [
+        982,
+        533,
+        20,
+        62
+      ],
+      "area": 1240,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 68.46
+    },
+    {
+      "id": 68,
+      "image_id": 3,
+      "category_id": 0,
+      "bbox": [
+        1618,
+        512,
+        14,
+        49
+      ],
+      "area": 686,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 90.09
+    },
+    {
+      "id": 69,
+      "image_id": 4,
+      "category_id": 2,
+      "bbox": [
+        730,
+        486,
+        160,
+        62
+      ],
+      "area": 9920,
+      "iscrowd": 0,
+      "source_label": "car",
+      "occlusion_percentage": 95.1
+    },
+    {
+      "id": 70,
+      "image_id": 4,
+      "category_id": 7,
+      "bbox": [
+        1210,
+        500,
+        166,
+        184
+      ],
+      "area": 30544,
+      "iscrowd": 0,
+      "source_label": "bicycle",
+      "occlusion_percentage": 11.08
+    },
+    {
+      "id": 71,
+      "image_id": 4,
+      "category_id": 1,
+      "bbox": [
+        1222,
+        398,
+        148,
+        231
+      ],
+      "area": 34188,
+      "iscrowd": 0,
+      "source_label": "rider",
+      "occlusion_percentage": 15.29
+    },
+    {
+      "id": 72,
+      "image_id": 4,
+      "category_id": 0,
+      "bbox": [
+        1837,
+        384,
+        85,
+        309
+      ],
+      "area": 26265,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 5.33
+    },
+    {
+      "id": 73,
+      "image_id": 4,
+      "category_id": 0,
+      "bbox": [
+        1804,
+        466,
+        40,
+        73
+      ],
+      "area": 2920,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 83.48
+    },
+    {
+      "id": 74,
+      "image_id": 4,
+      "category_id": 0,
+      "bbox": [
+        940,
+        473,
+        26,
+        74
+      ],
+      "area": 1924,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 48.07
+    },
+    {
+      "id": 75,
+      "image_id": 4,
+      "category_id": 0,
+      "bbox": [
+        1392,
+        478,
+        13,
+        39
+      ],
+      "area": 507,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 58.72
+    },
+    {
+      "id": 76,
+      "image_id": 4,
+      "category_id": 6,
+      "bbox": [
+        1688,
+        488,
+        33,
+        41
+      ],
+      "area": 1353,
+      "iscrowd": 0,
+      "source_label": "motorcycle",
+      "occlusion_percentage": 83.84
+    },
+    {
+      "id": 77,
+      "image_id": 4,
+      "category_id": 6,
+      "bbox": [
+        1731,
+        490,
+        32,
+        39
+      ],
+      "area": 1248,
+      "iscrowd": 0,
+      "source_label": "motorcycle",
+      "occlusion_percentage": 82.63
+    },
+    {
+      "id": 78,
+      "image_id": 4,
+      "category_id": 0,
+      "bbox": [
+        1331,
+        479,
+        15,
+        46
+      ],
+      "area": 690,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 57.64
+    },
+    {
+      "id": 79,
+      "image_id": 4,
+      "category_id": 2,
+      "bbox": [
+        1129,
+        493,
+        33,
+        26
+      ],
+      "area": 858,
+      "iscrowd": 0,
+      "source_label": "car",
+      "occlusion_percentage": 26.78
+    },
+    {
+      "id": 80,
+      "image_id": 4,
+      "category_id": 2,
+      "bbox": [
+        495,
+        452,
+        367,
+        136
+      ],
+      "area": 49912,
+      "iscrowd": 0,
+      "source_label": "car",
+      "occlusion_percentage": 28.49
+    },
+    {
+      "id": 81,
+      "image_id": 4,
+      "category_id": 2,
+      "bbox": [
+        1789,
+        442,
+        252,
+        121
+      ],
+      "area": 30492,
+      "iscrowd": 0,
+      "source_label": "car",
+      "occlusion_percentage": 74.57
+    },
+    {
+      "id": 82,
+      "image_id": 4,
+      "category_id": 6,
+      "bbox": [
+        1652,
+        490,
+        33,
+        39
+      ],
+      "area": 1287,
+      "iscrowd": 0,
+      "source_label": "motorcycle",
+      "occlusion_percentage": 85.0
+    },
+    {
+      "id": 83,
+      "image_id": 4,
+      "category_id": 0,
+      "bbox": [
+        1342,
+        489,
+        8,
+        27
+      ],
+      "area": 216,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 60.43
+    },
+    {
+      "id": 84,
+      "image_id": 4,
+      "category_id": 0,
+      "bbox": [
+        895,
+        477,
+        22,
+        75
+      ],
+      "area": 1650,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 45.42
+    },
+    {
+      "id": 85,
+      "image_id": 4,
+      "category_id": 2,
+      "bbox": [
+        1176,
+        481,
+        115,
+        55
+      ],
+      "area": 6325,
+      "iscrowd": 0,
+      "source_label": "car",
+      "occlusion_percentage": 57.55
+    },
+    {
+      "id": 86,
+      "image_id": 4,
+      "category_id": 0,
+      "bbox": [
+        707,
+        451,
+        41,
+        147
+      ],
+      "area": 6027,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 34.57
+    },
+    {
+      "id": 87,
+      "image_id": 4,
+      "category_id": 0,
+      "bbox": [
+        1541,
+        474,
+        15,
+        50
+      ],
+      "area": 750,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 85.78
+    },
+    {
+      "id": 88,
+      "image_id": 4,
+      "category_id": 5,
+      "bbox": [
+        1217,
+        465,
+        43,
+        51
+      ],
+      "area": 2193,
+      "iscrowd": 0,
+      "source_label": "train",
+      "occlusion_percentage": 76.7
+    },
+    {
+      "id": 89,
+      "image_id": 4,
+      "category_id": 0,
+      "bbox": [
+        1413,
+        483,
+        15,
+        35
+      ],
+      "area": 525,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 59.36
+    },
+    {
+      "id": 90,
+      "image_id": 4,
+      "category_id": 0,
+      "bbox": [
+        1301,
+        477,
+        22,
+        48
+      ],
+      "area": 1056,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 81.13
+    },
+    {
+      "id": 91,
+      "image_id": 4,
+      "category_id": 0,
+      "bbox": [
+        777,
+        454,
+        38,
+        145
+      ],
+      "area": 5510,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 0.54
+    },
+    {
+      "id": 92,
+      "image_id": 4,
+      "category_id": 6,
+      "bbox": [
+        350,
+        509,
+        133,
+        80
+      ],
+      "area": 10640,
+      "iscrowd": 0,
+      "source_label": "motorcycle",
+      "occlusion_percentage": 99.35
+    },
+    {
+      "id": 93,
+      "image_id": 4,
+      "category_id": 0,
+      "bbox": [
+        1163,
+        479,
+        29,
+        47
+      ],
+      "area": 1363,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 20.81
+    },
+    {
+      "id": 94,
+      "image_id": 4,
+      "category_id": 0,
+      "bbox": [
+        1381,
+        482,
+        9,
+        36
+      ],
+      "area": 324,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 78.51
+    },
+    {
+      "id": 95,
+      "image_id": 4,
+      "category_id": 0,
+      "bbox": [
+        1051,
+        487,
+        9,
+        38
+      ],
+      "area": 342,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 39.34
+    },
+    {
+      "id": 96,
+      "image_id": 4,
+      "category_id": 2,
+      "bbox": [
+        1273,
+        482,
+        69,
+        42
+      ],
+      "area": 2898,
+      "iscrowd": 0,
+      "source_label": "car",
+      "occlusion_percentage": 83.68
+    },
+    {
+      "id": 97,
+      "image_id": 5,
+      "category_id": 0,
+      "bbox": [
+        1067,
+        499,
+        18,
+        55
+      ],
+      "area": 990,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 83.95
+    },
+    {
+      "id": 98,
+      "image_id": 5,
+      "category_id": 2,
+      "bbox": [
+        1258,
+        442,
+        242,
+        200
+      ],
+      "area": 48400,
+      "iscrowd": 0,
+      "source_label": "car",
+      "occlusion_percentage": 0.5
+    },
+    {
+      "id": 99,
+      "image_id": 5,
+      "category_id": 0,
+      "bbox": [
+        1142,
+        505,
+        9,
+        27
+      ],
+      "area": 243,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 61.87
+    },
+    {
+      "id": 100,
+      "image_id": 5,
+      "category_id": 0,
+      "bbox": [
+        1488,
+        448,
+        38,
+        109
+      ],
+      "area": 4142,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 4.78
+    },
+    {
+      "id": 101,
+      "image_id": 5,
+      "category_id": 0,
+      "bbox": [
+        1460,
+        470,
+        18,
+        66
+      ],
+      "area": 1188,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 59.68
+    },
+    {
+      "id": 102,
+      "image_id": 5,
+      "category_id": 0,
+      "bbox": [
+        1573,
+        441,
+        29,
+        127
+      ],
+      "area": 3683,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 9.45
+    },
+    {
+      "id": 103,
+      "image_id": 5,
+      "category_id": 5,
+      "bbox": [
+        304,
+        295,
+        767,
+        424
+      ],
+      "area": 325208,
+      "iscrowd": 0,
+      "source_label": "train",
+      "occlusion_percentage": 0.12
+    },
+    {
+      "id": 104,
+      "image_id": 5,
+      "category_id": 0,
+      "bbox": [
+        1105,
+        494,
+        27,
+        55
+      ],
+      "area": 1485,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 36.92
+    },
+    {
+      "id": 105,
+      "image_id": 5,
+      "category_id": 0,
+      "bbox": [
+        1828,
+        341,
+        131,
+        315
+      ],
+      "area": 41265,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 8.95
+    },
+    {
+      "id": 106,
+      "image_id": 5,
+      "category_id": 0,
+      "bbox": [
+        1255,
+        483,
+        33,
+        55
+      ],
+      "area": 1815,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 48.05
+    },
+    {
+      "id": 107,
+      "image_id": 5,
+      "category_id": 0,
+      "bbox": [
+        305,
+        509,
+        86,
+        167
+      ],
+      "area": 14362,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 4.86
+    },
+    {
+      "id": 108,
+      "image_id": 5,
+      "category_id": 2,
+      "bbox": [
+        1182,
+        499,
+        97,
+        43
+      ],
+      "area": 4171,
+      "iscrowd": 0,
+      "source_label": "car",
+      "occlusion_percentage": 11.92
+    },
+    {
+      "id": 109,
+      "image_id": 5,
+      "category_id": 2,
+      "bbox": [
+        1046,
+        497,
+        74,
+        62
+      ],
+      "area": 4588,
+      "iscrowd": 0,
+      "source_label": "car",
+      "occlusion_percentage": 22.3
+    },
+    {
+      "id": 110,
+      "image_id": 6,
+      "category_id": 2,
+      "bbox": [
+        1658,
+        532,
+        89,
+        40
+      ],
+      "area": 3560,
+      "iscrowd": 0,
+      "source_label": "car",
+      "occlusion_percentage": 62.4
+    },
+    {
+      "id": 111,
+      "image_id": 6,
+      "category_id": 0,
+      "bbox": [
+        1163,
+        484,
+        21,
+        65
+      ],
+      "area": 1365,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 85.7
+    },
+    {
+      "id": 112,
+      "image_id": 6,
+      "category_id": 2,
+      "bbox": [
+        1821,
+        523,
+        226,
+        144
+      ],
+      "area": 32544,
+      "iscrowd": 0,
+      "source_label": "car",
+      "occlusion_percentage": 0.57
+    },
+    {
+      "id": 113,
+      "image_id": 6,
+      "category_id": 2,
+      "bbox": [
+        1167,
+        501,
+        92,
+        36
+      ],
+      "area": 3312,
+      "iscrowd": 0,
+      "source_label": "car",
+      "occlusion_percentage": 91.07
+    },
+    {
+      "id": 114,
+      "image_id": 6,
+      "category_id": 0,
+      "bbox": [
+        1216,
+        502,
+        18,
+        56
+      ],
+      "area": 1008,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 72.39
+    },
+    {
+      "id": 115,
+      "image_id": 6,
+      "category_id": 0,
+      "bbox": [
+        898,
+        386,
+        99,
+        260
+      ],
+      "area": 25740,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 0.02
+    },
+    {
+      "id": 116,
+      "image_id": 6,
+      "category_id": 2,
+      "bbox": [
+        1378,
+        515,
+        88,
+        42
+      ],
+      "area": 3696,
+      "iscrowd": 0,
+      "source_label": "car",
+      "occlusion_percentage": 76.24
+    },
+    {
+      "id": 117,
+      "image_id": 6,
+      "category_id": 0,
+      "bbox": [
+        1962,
+        527,
+        32,
+        97
+      ],
+      "area": 3104,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 95.79
+    },
+    {
+      "id": 118,
+      "image_id": 6,
+      "category_id": 5,
+      "bbox": [
+        1402,
+        373,
+        259,
+        262
+      ],
+      "area": 67858,
+      "iscrowd": 0,
+      "source_label": "train",
+      "occlusion_percentage": 0.12
+    },
+    {
+      "id": 119,
+      "image_id": 6,
+      "category_id": 0,
+      "bbox": [
+        1848,
+        521,
+        30,
+        88
+      ],
+      "area": 2640,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 74.04
+    },
+    {
+      "id": 120,
+      "image_id": 6,
+      "category_id": 0,
+      "bbox": [
+        1706,
+        525,
+        15,
+        57
+      ],
+      "area": 855,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 2.1
+    },
+    {
+      "id": 121,
+      "image_id": 6,
+      "category_id": 0,
+      "bbox": [
+        1140,
+        469,
+        42,
+        120
+      ],
+      "area": 5040,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 13.68
+    },
+    {
+      "id": 122,
+      "image_id": 6,
+      "category_id": 0,
+      "bbox": [
+        1683,
+        522,
+        16,
+        61
+      ],
+      "area": 976,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 0.14
+    },
+    {
+      "id": 123,
+      "image_id": 6,
+      "category_id": 0,
+      "bbox": [
+        906,
+        407,
+        69,
+        225
+      ],
+      "area": 15525,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 75.97
+    },
+    {
+      "id": 124,
+      "image_id": 6,
+      "category_id": 0,
+      "bbox": [
+        1184,
+        491,
+        18,
+        60
+      ],
+      "area": 1080,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 0.61
+    },
+    {
+      "id": 125,
+      "image_id": 6,
+      "category_id": 0,
+      "bbox": [
+        1193,
+        485,
+        35,
+        81
+      ],
+      "area": 2835,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 19.31
+    },
+    {
+      "id": 126,
+      "image_id": 6,
+      "category_id": 2,
+      "bbox": [
+        1304,
+        505,
+        80,
+        53
+      ],
+      "area": 4240,
+      "iscrowd": 0,
+      "source_label": "car",
+      "occlusion_percentage": 0.89
+    },
+    {
+      "id": 127,
+      "image_id": 7,
+      "category_id": 0,
+      "bbox": [
+        639,
+        472,
+        35,
+        92
+      ],
+      "area": 3220,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 0.11
+    },
+    {
+      "id": 128,
+      "image_id": 7,
+      "category_id": 0,
+      "bbox": [
+        767,
+        482,
+        28,
+        67
+      ],
+      "area": 1876,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 0.79
+    },
+    {
+      "id": 129,
+      "image_id": 7,
+      "category_id": 2,
+      "bbox": [
+        1049,
+        500,
+        78,
+        34
+      ],
+      "area": 2652,
+      "iscrowd": 0,
+      "source_label": "car",
+      "occlusion_percentage": 6.33
+    },
+    {
+      "id": 130,
+      "image_id": 7,
+      "category_id": 0,
+      "bbox": [
+        1800,
+        437,
+        52,
+        177
+      ],
+      "area": 9204,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 0.27
+    },
+    {
+      "id": 131,
+      "image_id": 7,
+      "category_id": 5,
+      "bbox": [
+        778,
+        387,
+        243,
+        184
+      ],
+      "area": 44712,
+      "iscrowd": 0,
+      "source_label": "train",
+      "occlusion_percentage": 0.15
+    },
+    {
+      "id": 132,
+      "image_id": 7,
+      "category_id": 0,
+      "bbox": [
+        319,
+        441,
+        54,
+        147
+      ],
+      "area": 7938,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 49.16
+    },
+    {
+      "id": 133,
+      "image_id": 7,
+      "category_id": 0,
+      "bbox": [
+        1111,
+        490,
+        26,
+        43
+      ],
+      "area": 1118,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 0.0
+    },
+    {
+      "id": 134,
+      "image_id": 7,
+      "category_id": 2,
+      "bbox": [
+        1158,
+        408,
+        390,
+        267
+      ],
+      "area": 104130,
+      "iscrowd": 0,
+      "source_label": "car",
+      "occlusion_percentage": 0.23
+    },
+    {
+      "id": 135,
+      "image_id": 7,
+      "category_id": 2,
+      "bbox": [
+        1156,
+        475,
+        125,
+        100
+      ],
+      "area": 12500,
+      "iscrowd": 0,
+      "source_label": "car",
+      "occlusion_percentage": 88.73
+    },
+    {
+      "id": 136,
+      "image_id": 7,
+      "category_id": 0,
+      "bbox": [
+        292,
+        428,
+        71,
+        165
+      ],
+      "area": 11715,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 0.03
+    },
+    {
+      "id": 137,
+      "image_id": 8,
+      "category_id": 0,
+      "bbox": [
+        669,
+        448,
+        53,
+        147
+      ],
+      "area": 7791,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 0.18
+    },
+    {
+      "id": 138,
+      "image_id": 8,
+      "category_id": 6,
+      "bbox": [
+        1322,
+        506,
+        18,
+        22
+      ],
+      "area": 396,
+      "iscrowd": 0,
+      "source_label": "motorcycle",
+      "occlusion_percentage": 40.53
+    },
+    {
+      "id": 139,
+      "image_id": 8,
+      "category_id": 0,
+      "bbox": [
+        778,
+        486,
+        24,
+        61
+      ],
+      "area": 1464,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 0.35
+    },
+    {
+      "id": 140,
+      "image_id": 8,
+      "category_id": 0,
+      "bbox": [
+        800,
+        475,
+        22,
+        72
+      ],
+      "area": 1584,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 30.01
+    },
+    {
+      "id": 141,
+      "image_id": 8,
+      "category_id": 2,
+      "bbox": [
+        1463,
+        453,
+        263,
+        160
+      ],
+      "area": 42080,
+      "iscrowd": 0,
+      "source_label": "car",
+      "occlusion_percentage": 0.5
+    },
+    {
+      "id": 142,
+      "image_id": 8,
+      "category_id": 2,
+      "bbox": [
+        1187,
+        495,
+        103,
+        33
+      ],
+      "area": 3399,
+      "iscrowd": 0,
+      "source_label": "car",
+      "occlusion_percentage": 91.94
+    },
+    {
+      "id": 143,
+      "image_id": 8,
+      "category_id": 2,
+      "bbox": [
+        849,
+        497,
+        96,
+        34
+      ],
+      "area": 3264,
+      "iscrowd": 0,
+      "source_label": "car",
+      "occlusion_percentage": 80.24
+    },
+    {
+      "id": 144,
+      "image_id": 8,
+      "category_id": 0,
+      "bbox": [
+        845,
+        490,
+        20,
+        63
+      ],
+      "area": 1260,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 18.17
+    },
+    {
+      "id": 145,
+      "image_id": 8,
+      "category_id": 0,
+      "bbox": [
+        0,
+        305,
+        179,
+        415
+      ],
+      "area": 74285,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 0.02
+    },
+    {
+      "id": 146,
+      "image_id": 8,
+      "category_id": 0,
+      "bbox": [
+        1372,
+        485,
+        15,
+        59
+      ],
+      "area": 885,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 10.63
+    },
+    {
+      "id": 147,
+      "image_id": 8,
+      "category_id": 5,
+      "bbox": [
+        992,
+        289,
+        261,
+        330
+      ],
+      "area": 86130,
+      "iscrowd": 0,
+      "source_label": "train",
+      "occlusion_percentage": 0.09
+    },
+    {
+      "id": 148,
+      "image_id": 8,
+      "category_id": 0,
+      "bbox": [
+        1504,
+        466,
+        27,
+        94
+      ],
+      "area": 2538,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 87.81
+    },
+    {
+      "id": 149,
+      "image_id": 8,
+      "category_id": 0,
+      "bbox": [
+        1346,
+        483,
+        17,
+        63
+      ],
+      "area": 1071,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 0.0
+    },
+    {
+      "id": 150,
+      "image_id": 8,
+      "category_id": 2,
+      "bbox": [
+        1336,
+        495,
+        87,
+        41
+      ],
+      "area": 3567,
+      "iscrowd": 0,
+      "source_label": "car",
+      "occlusion_percentage": 74.95
+    },
+    {
+      "id": 151,
+      "image_id": 8,
+      "category_id": 0,
+      "bbox": [
+        800,
+        470,
+        37,
+        93
+      ],
+      "area": 3441,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 0.62
+    },
+    {
+      "id": 152,
+      "image_id": 8,
+      "category_id": 0,
+      "bbox": [
+        1304,
+        482,
+        18,
+        61
+      ],
+      "area": 1098,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 5.92
+    },
+    {
+      "id": 153,
+      "image_id": 8,
+      "category_id": 0,
+      "bbox": [
+        79,
+        348,
+        132,
+        343
+      ],
+      "area": 45276,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 37.06
+    },
+    {
+      "id": 154,
+      "image_id": 8,
+      "category_id": 2,
+      "bbox": [
+        968,
+        488,
+        81,
+        56
+      ],
+      "area": 4536,
+      "iscrowd": 0,
+      "source_label": "car",
+      "occlusion_percentage": 52.88
+    },
+    {
+      "id": 155,
+      "image_id": 9,
+      "category_id": 2,
+      "bbox": [
+        1314,
+        494,
+        93,
+        44
+      ],
+      "area": 4092,
+      "iscrowd": 0,
+      "source_label": "car",
+      "occlusion_percentage": 79.3
+    },
+    {
+      "id": 156,
+      "image_id": 9,
+      "category_id": 6,
+      "bbox": [
+        1305,
+        506,
+        19,
+        22
+      ],
+      "area": 418,
+      "iscrowd": 0,
+      "source_label": "motorcycle",
+      "occlusion_percentage": 73.99
+    },
+    {
+      "id": 157,
+      "image_id": 9,
+      "category_id": 0,
+      "bbox": [
+        1208,
+        492,
+        14,
+        40
+      ],
+      "area": 560,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 40.45
+    },
+    {
+      "id": 158,
+      "image_id": 9,
+      "category_id": 0,
+      "bbox": [
+        700,
+        471,
+        25,
+        80
+      ],
+      "area": 2000,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 59.97
+    },
+    {
+      "id": 159,
+      "image_id": 9,
+      "category_id": 2,
+      "bbox": [
+        1407,
+        434,
+        338,
+        211
+      ],
+      "area": 71318,
+      "iscrowd": 0,
+      "source_label": "car",
+      "occlusion_percentage": 0.47
+    },
+    {
+      "id": 160,
+      "image_id": 9,
+      "category_id": 2,
+      "bbox": [
+        1164,
+        495,
+        108,
+        33
+      ],
+      "area": 3564,
+      "iscrowd": 0,
+      "source_label": "car",
+      "occlusion_percentage": 65.78
+    },
+    {
+      "id": 161,
+      "image_id": 9,
+      "category_id": 0,
+      "bbox": [
+        1266,
+        479,
+        19,
+        67
+      ],
+      "area": 1273,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 11.47
+    },
+    {
+      "id": 162,
+      "image_id": 9,
+      "category_id": 0,
+      "bbox": [
+        1222,
+        496,
+        8,
+        35
+      ],
+      "area": 280,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 46.67
+    },
+    {
+      "id": 163,
+      "image_id": 9,
+      "category_id": 2,
+      "bbox": [
+        1012,
+        497,
+        96,
+        42
+      ],
+      "area": 4032,
+      "iscrowd": 0,
+      "source_label": "car",
+      "occlusion_percentage": 72.25
+    },
+    {
+      "id": 164,
+      "image_id": 9,
+      "category_id": 5,
+      "bbox": [
+        654,
+        189,
+        421,
+        481
+      ],
+      "area": 202501,
+      "iscrowd": 0,
+      "source_label": "train",
+      "occlusion_percentage": 0.08
+    },
+    {
+      "id": 165,
+      "image_id": 9,
+      "category_id": 0,
+      "bbox": [
+        1341,
+        483,
+        18,
+        65
+      ],
+      "area": 1170,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 31.42
+    },
+    {
+      "id": 166,
+      "image_id": 9,
+      "category_id": 0,
+      "bbox": [
+        1156,
+        499,
+        6,
+        28
+      ],
+      "area": 168,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 50.0
+    },
+    {
+      "id": 167,
+      "image_id": 9,
+      "category_id": 6,
+      "bbox": [
+        1287,
+        508,
+        24,
+        21
+      ],
+      "area": 504,
+      "iscrowd": 0,
+      "source_label": "motorcycle",
+      "occlusion_percentage": 56.3
+    },
+    {
+      "id": 168,
+      "image_id": 9,
+      "category_id": 0,
+      "bbox": [
+        1103,
+        484,
+        33,
+        55
+      ],
+      "area": 1815,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 0.0
+    },
+    {
+      "id": 169,
+      "image_id": 9,
+      "category_id": 0,
+      "bbox": [
+        369,
+        429,
+        80,
+        191
+      ],
+      "area": 15280,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 0.14
+    },
+    {
+      "id": 170,
+      "image_id": 9,
+      "category_id": 0,
+      "bbox": [
+        649,
+        463,
+        45,
+        109
+      ],
+      "area": 4905,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 0.55
+    },
+    {
+      "id": 171,
+      "image_id": 9,
+      "category_id": 0,
+      "bbox": [
+        1309,
+        479,
+        19,
+        71
+      ],
+      "area": 1349,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 0.0
+    },
+    {
+      "id": 172,
+      "image_id": 10,
+      "category_id": 0,
+      "bbox": [
+        537,
+        463,
+        43,
+        112
+      ],
+      "area": 4816,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 0.04
+    },
+    {
+      "id": 173,
+      "image_id": 10,
+      "category_id": 0,
+      "bbox": [
+        1157,
+        495,
+        11,
+        34
+      ],
+      "area": 374,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 79.51
+    },
+    {
+      "id": 174,
+      "image_id": 10,
+      "category_id": 0,
+      "bbox": [
+        716,
+        480,
+        19,
+        63
+      ],
+      "area": 1197,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 68.01
+    },
+    {
+      "id": 175,
+      "image_id": 10,
+      "category_id": 2,
+      "bbox": [
+        1162,
+        468,
+        163,
+        120
+      ],
+      "area": 19560,
+      "iscrowd": 0,
+      "source_label": "car",
+      "occlusion_percentage": 0.58
+    },
+    {
+      "id": 176,
+      "image_id": 10,
+      "category_id": 2,
+      "bbox": [
+        1126,
+        496,
+        96,
+        31
+      ],
+      "area": 2976,
+      "iscrowd": 0,
+      "source_label": "car",
+      "occlusion_percentage": 79.86
+    },
+    {
+      "id": 177,
+      "image_id": 10,
+      "category_id": 0,
+      "bbox": [
+        43,
+        394,
+        105,
+        234
+      ],
+      "area": 24570,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 0.01
+    },
+    {
+      "id": 178,
+      "image_id": 10,
+      "category_id": 2,
+      "bbox": [
+        979,
+        500,
+        83,
+        35
+      ],
+      "area": 2905,
+      "iscrowd": 0,
+      "source_label": "car",
+      "occlusion_percentage": 4.13
+    },
+    {
+      "id": 179,
+      "image_id": 10,
+      "category_id": 0,
+      "bbox": [
+        1342,
+        473,
+        21,
+        85
+      ],
+      "area": 1785,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 0.0
+    },
+    {
+      "id": 180,
+      "image_id": 10,
+      "category_id": 5,
+      "bbox": [
+        720,
+        355,
+        259,
+        232
+      ],
+      "area": 60088,
+      "iscrowd": 0,
+      "source_label": "train",
+      "occlusion_percentage": 0.13
+    },
+    {
+      "id": 181,
+      "image_id": 10,
+      "category_id": 2,
+      "bbox": [
+        1383,
+        318,
+        664,
+        482
+      ],
+      "area": 320048,
+      "iscrowd": 0,
+      "source_label": "car",
+      "occlusion_percentage": 0.16
+    },
+    {
+      "id": 182,
+      "image_id": 10,
+      "category_id": 0,
+      "bbox": [
+        1277,
+        474,
+        25,
+        78
+      ],
+      "area": 1950,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 93.35
+    },
+    {
+      "id": 183,
+      "image_id": 10,
+      "category_id": 0,
+      "bbox": [
+        1172,
+        486,
+        16,
+        53
+      ],
+      "area": 848,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 83.77
+    },
+    {
+      "id": 184,
+      "image_id": 10,
+      "category_id": 0,
+      "bbox": [
+        686,
+        477,
+        32,
+        78
+      ],
+      "area": 2496,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 0.3
+    },
+    {
+      "id": 185,
+      "image_id": 10,
+      "category_id": 0,
+      "bbox": [
+        1050,
+        489,
+        28,
+        45
+      ],
+      "area": 1260,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 0.27
+    },
+    {
+      "id": 186,
+      "image_id": 10,
+      "category_id": 0,
+      "bbox": [
+        737,
+        485,
+        17,
+        58
+      ],
+      "area": 986,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 37.2
+    },
+    {
+      "id": 187,
+      "image_id": 10,
+      "category_id": 0,
+      "bbox": [
+        1170,
+        498,
+        7,
+        31
+      ],
+      "area": 217,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 72.32
+    },
+    {
+      "id": 188,
+      "image_id": 10,
+      "category_id": 0,
+      "bbox": [
+        90,
+        414,
+        80,
+        204
+      ],
+      "area": 16320,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 34.99
+    },
+    {
+      "id": 189,
+      "image_id": 11,
+      "category_id": 0,
+      "bbox": [
+        2011,
+        651,
+        36,
+        73
+      ],
+      "area": 2628,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 88.94
+    },
+    {
+      "id": 190,
+      "image_id": 11,
+      "category_id": 2,
+      "bbox": [
+        932,
+        497,
+        100,
+        43
+      ],
+      "area": 4300,
+      "iscrowd": 0,
+      "source_label": "car",
+      "occlusion_percentage": 5.48
+    },
+    {
+      "id": 191,
+      "image_id": 11,
+      "category_id": 0,
+      "bbox": [
+        1429,
+        448,
+        35,
+        141
+      ],
+      "area": 4935,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 41.31
+    },
+    {
+      "id": 192,
+      "image_id": 11,
+      "category_id": 5,
+      "bbox": [
+        0,
+        89,
+        858,
+        633
+      ],
+      "area": 543114,
+      "iscrowd": 0,
+      "source_label": "train",
+      "occlusion_percentage": 0.1
+    },
+    {
+      "id": 193,
+      "image_id": 11,
+      "category_id": 0,
+      "bbox": [
+        854,
+        484,
+        29,
+        57
+      ],
+      "area": 1653,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 59.34
+    },
+    {
+      "id": 194,
+      "image_id": 11,
+      "category_id": 0,
+      "bbox": [
+        1108,
+        499,
+        7,
+        29
+      ],
+      "area": 203,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 50.36
+    },
+    {
+      "id": 195,
+      "image_id": 11,
+      "category_id": 2,
+      "bbox": [
+        1123,
+        418,
+        337,
+        255
+      ],
+      "area": 85935,
+      "iscrowd": 0,
+      "source_label": "car",
+      "occlusion_percentage": 0.47
+    },
+    {
+      "id": 196,
+      "image_id": 11,
+      "category_id": 0,
+      "bbox": [
+        1013,
+        483,
+        35,
+        57
+      ],
+      "area": 1995,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 0.0
+    },
+    {
+      "id": 197,
+      "image_id": 11,
+      "category_id": 2,
+      "bbox": [
+        1115,
+        494,
+        109,
+        35
+      ],
+      "area": 3815,
+      "iscrowd": 0,
+      "source_label": "car",
+      "occlusion_percentage": 87.33
+    },
+    {
+      "id": 198,
+      "image_id": 11,
+      "category_id": 0,
+      "bbox": [
+        879,
+        500,
+        9,
+        28
+      ],
+      "area": 252,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 64.05
+    },
+    {
+      "id": 199,
+      "image_id": 11,
+      "category_id": 2,
+      "bbox": [
+        795,
+        485,
+        82,
+        64
+      ],
+      "area": 5248,
+      "iscrowd": 0,
+      "source_label": "car",
+      "occlusion_percentage": 66.03
+    },
+    {
+      "id": 200,
+      "image_id": 12,
+      "category_id": 0,
+      "bbox": [
+        1442,
+        472,
+        33,
+        91
+      ],
+      "area": 3003,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 6.81
+    },
+    {
+      "id": 201,
+      "image_id": 12,
+      "category_id": 0,
+      "bbox": [
+        768,
+        471,
+        29,
+        83
+      ],
+      "area": 2407,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 5.38
+    },
+    {
+      "id": 202,
+      "image_id": 12,
+      "category_id": 2,
+      "bbox": [
+        891,
+        488,
+        79,
+        60
+      ],
+      "area": 4740,
+      "iscrowd": 0,
+      "source_label": "car",
+      "occlusion_percentage": 88.45
+    },
+    {
+      "id": 203,
+      "image_id": 12,
+      "category_id": 2,
+      "bbox": [
+        1119,
+        491,
+        79,
+        52
+      ],
+      "area": 4108,
+      "iscrowd": 0,
+      "source_label": "car",
+      "occlusion_percentage": 97.81
+    },
+    {
+      "id": 204,
+      "image_id": 12,
+      "category_id": 0,
+      "bbox": [
+        721,
+        485,
+        18,
+        63
+      ],
+      "area": 1134,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 0.53
+    },
+    {
+      "id": 205,
+      "image_id": 12,
+      "category_id": 0,
+      "bbox": [
+        656,
+        457,
+        33,
+        120
+      ],
+      "area": 3960,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 76.31
+    },
+    {
+      "id": 206,
+      "image_id": 12,
+      "category_id": 5,
+      "bbox": [
+        1122,
+        363,
+        264,
+        220
+      ],
+      "area": 58080,
+      "iscrowd": 0,
+      "source_label": "train",
+      "occlusion_percentage": 0.5
+    },
+    {
+      "id": 207,
+      "image_id": 12,
+      "category_id": 5,
+      "bbox": [
+        963,
+        465,
+        53,
+        68
+      ],
+      "area": 3604,
+      "iscrowd": 0,
+      "source_label": "train",
+      "occlusion_percentage": 2.49
+    },
+    {
+      "id": 208,
+      "image_id": 12,
+      "category_id": 0,
+      "bbox": [
+        1683,
+        451,
+        45,
+        136
+      ],
+      "area": 6120,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 9.35
+    },
+    {
+      "id": 209,
+      "image_id": 12,
+      "category_id": 0,
+      "bbox": [
+        842,
+        489,
+        12,
+        46
+      ],
+      "area": 552,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 51.46
+    },
+    {
+      "id": 210,
+      "image_id": 12,
+      "category_id": 2,
+      "bbox": [
+        854,
+        481,
+        110,
+        90
+      ],
+      "area": 9900,
+      "iscrowd": 0,
+      "source_label": "car",
+      "occlusion_percentage": 0.41
+    },
+    {
+      "id": 211,
+      "image_id": 12,
+      "category_id": 2,
+      "bbox": [
+        1086,
+        497,
+        52,
+        39
+      ],
+      "area": 2028,
+      "iscrowd": 0,
+      "source_label": "car",
+      "occlusion_percentage": 35.74
+    },
+    {
+      "id": 212,
+      "image_id": 12,
+      "category_id": 0,
+      "bbox": [
+        630,
+        441,
+        65,
+        148
+      ],
+      "area": 9620,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 59.31
+    },
+    {
+      "id": 213,
+      "image_id": 12,
+      "category_id": 0,
+      "bbox": [
+        845,
+        486,
+        18,
+        50
+      ],
+      "area": 900,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 14.34
+    },
+    {
+      "id": 214,
+      "image_id": 12,
+      "category_id": 0,
+      "bbox": [
+        233,
+        337,
+        113,
+        387
+      ],
+      "area": 43731,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 0.11
+    },
+    {
+      "id": 215,
+      "image_id": 13,
+      "category_id": 0,
+      "bbox": [
+        525,
+        402,
+        105,
+        231
+      ],
+      "area": 24255,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 2.11
+    },
+    {
+      "id": 216,
+      "image_id": 13,
+      "category_id": 0,
+      "bbox": [
+        1163,
+        494,
+        11,
+        36
+      ],
+      "area": 396,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 81.31
+    },
+    {
+      "id": 217,
+      "image_id": 13,
+      "category_id": 2,
+      "bbox": [
+        903,
+        484,
+        94,
+        70
+      ],
+      "area": 6580,
+      "iscrowd": 0,
+      "source_label": "car",
+      "occlusion_percentage": 99.86
+    },
+    {
+      "id": 218,
+      "image_id": 13,
+      "category_id": 2,
+      "bbox": [
+        1159,
+        488,
+        94,
+        60
+      ],
+      "area": 5640,
+      "iscrowd": 0,
+      "source_label": "car",
+      "occlusion_percentage": 66.65
+    },
+    {
+      "id": 219,
+      "image_id": 13,
+      "category_id": 0,
+      "bbox": [
+        703,
+        480,
+        22,
+        75
+      ],
+      "area": 1650,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 0.29
+    },
+    {
+      "id": 220,
+      "image_id": 13,
+      "category_id": 0,
+      "bbox": [
+        589,
+        434,
+        48,
+        170
+      ],
+      "area": 8160,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 39.42
+    },
+    {
+      "id": 221,
+      "image_id": 13,
+      "category_id": 5,
+      "bbox": [
+        1196,
+        290,
+        481,
+        329
+      ],
+      "area": 158249,
+      "iscrowd": 0,
+      "source_label": "train",
+      "occlusion_percentage": 0.44
+    },
+    {
+      "id": 222,
+      "image_id": 13,
+      "category_id": 5,
+      "bbox": [
+        980,
+        460,
+        58,
+        76
+      ],
+      "area": 4408,
+      "iscrowd": 0,
+      "source_label": "train",
+      "occlusion_percentage": 19.35
+    },
+    {
+      "id": 223,
+      "image_id": 13,
+      "category_id": 0,
+      "bbox": [
+        845,
+        487,
+        14,
+        51
+      ],
+      "area": 714,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 58.61
+    },
+    {
+      "id": 224,
+      "image_id": 13,
+      "category_id": 0,
+      "bbox": [
+        848,
+        483,
+        21,
+        56
+      ],
+      "area": 1176,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 0.93
+    },
+    {
+      "id": 225,
+      "image_id": 13,
+      "category_id": 2,
+      "bbox": [
+        865,
+        470,
+        145,
+        119
+      ],
+      "area": 17255,
+      "iscrowd": 0,
+      "source_label": "car",
+      "occlusion_percentage": 0.4
+    },
+    {
+      "id": 226,
+      "image_id": 13,
+      "category_id": 2,
+      "bbox": [
+        1113,
+        498,
+        58,
+        41
+      ],
+      "area": 2378,
+      "iscrowd": 0,
+      "source_label": "car",
+      "occlusion_percentage": 15.5
+    },
+    {
+      "id": 227,
+      "image_id": 13,
+      "category_id": 0,
+      "bbox": [
+        756,
+        461,
+        37,
+        104
+      ],
+      "area": 3848,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 7.28
+    },
+    {
+      "id": 228,
+      "image_id": 13,
+      "category_id": 0,
+      "bbox": [
+        1112,
+        497,
+        8,
+        30
+      ],
+      "area": 240,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 52.48
+    },
+    {
+      "id": 229,
+      "image_id": 14,
+      "category_id": 0,
+      "bbox": [
+        1523,
+        459,
+        45,
+        121
+      ],
+      "area": 5445,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 1.96
+    },
+    {
+      "id": 230,
+      "image_id": 14,
+      "category_id": 0,
+      "bbox": [
+        198,
+        404,
+        123,
+        226
+      ],
+      "area": 27798,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 0.0
+    },
+    {
+      "id": 231,
+      "image_id": 14,
+      "category_id": 2,
+      "bbox": [
+        899,
+        484,
+        84,
+        70
+      ],
+      "area": 5880,
+      "iscrowd": 0,
+      "source_label": "car",
+      "occlusion_percentage": 0.72
+    },
+    {
+      "id": 232,
+      "image_id": 14,
+      "category_id": 0,
+      "bbox": [
+        683,
+        480,
+        22,
+        74
+      ],
+      "area": 1628,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 59.85
+    },
+    {
+      "id": 233,
+      "image_id": 14,
+      "category_id": 0,
+      "bbox": [
+        376,
+        435,
+        54,
+        168
+      ],
+      "area": 9072,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 0.0
+    },
+    {
+      "id": 234,
+      "image_id": 14,
+      "category_id": 5,
+      "bbox": [
+        1124,
+        284,
+        271,
+        338
+      ],
+      "area": 91598,
+      "iscrowd": 0,
+      "source_label": "train",
+      "occlusion_percentage": 0.55
+    },
+    {
+      "id": 235,
+      "image_id": 14,
+      "category_id": 5,
+      "bbox": [
+        1016,
+        460,
+        68,
+        76
+      ],
+      "area": 5168,
+      "iscrowd": 0,
+      "source_label": "train",
+      "occlusion_percentage": 0.16
+    },
+    {
+      "id": 236,
+      "image_id": 14,
+      "category_id": 0,
+      "bbox": [
+        1434,
+        470,
+        22,
+        87
+      ],
+      "area": 1914,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 0.0
+    },
+    {
+      "id": 237,
+      "image_id": 14,
+      "category_id": 0,
+      "bbox": [
+        875,
+        487,
+        14,
+        51
+      ],
+      "area": 714,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 90.66
+    },
+    {
+      "id": 238,
+      "image_id": 14,
+      "category_id": 0,
+      "bbox": [
+        1864,
+        415,
+        74,
+        217
+      ],
+      "area": 16058,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 9.72
+    },
+    {
+      "id": 239,
+      "image_id": 14,
+      "category_id": 2,
+      "bbox": [
+        751,
+        468,
+        136,
+        121
+      ],
+      "area": 16456,
+      "iscrowd": 0,
+      "source_label": "car",
+      "occlusion_percentage": 0.43
+    },
+    {
+      "id": 240,
+      "image_id": 14,
+      "category_id": 0,
+      "bbox": [
+        690,
+        462,
+        35,
+        102
+      ],
+      "area": 3570,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 0.0
+    },
+    {
+      "id": 241,
+      "image_id": 14,
+      "category_id": 0,
+      "bbox": [
+        1405,
+        466,
+        32,
+        89
+      ],
+      "area": 2848,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 43.73
+    },
+    {
+      "id": 242,
+      "image_id": 14,
+      "category_id": 0,
+      "bbox": [
+        876,
+        483,
+        21,
+        56
+      ],
+      "area": 1176,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 6.32
+    },
+    {
+      "id": 243,
+      "image_id": 14,
+      "category_id": 2,
+      "bbox": [
+        1017,
+        500,
+        41,
+        28
+      ],
+      "area": 1148,
+      "iscrowd": 0,
+      "source_label": "car",
+      "occlusion_percentage": 93.97
+    },
+    {
+      "id": 244,
+      "image_id": 15,
+      "category_id": 0,
+      "bbox": [
+        1603,
+        468,
+        38,
+        101
+      ],
+      "area": 3838,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 8.69
+    },
+    {
+      "id": 245,
+      "image_id": 15,
+      "category_id": 0,
+      "bbox": [
+        866,
+        468,
+        31,
+        89
+      ],
+      "area": 2759,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 23.83
+    },
+    {
+      "id": 246,
+      "image_id": 15,
+      "category_id": 2,
+      "bbox": [
+        1005,
+        487,
+        82,
+        63
+      ],
+      "area": 5166,
+      "iscrowd": 0,
+      "source_label": "car",
+      "occlusion_percentage": 74.88
+    },
+    {
+      "id": 247,
+      "image_id": 15,
+      "category_id": 2,
+      "bbox": [
+        1246,
+        490,
+        85,
+        55
+      ],
+      "area": 4675,
+      "iscrowd": 0,
+      "source_label": "car",
+      "occlusion_percentage": 99.86
+    },
+    {
+      "id": 248,
+      "image_id": 15,
+      "category_id": 0,
+      "bbox": [
+        824,
+        484,
+        19,
+        66
+      ],
+      "area": 1254,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 0.6
+    },
+    {
+      "id": 249,
+      "image_id": 15,
+      "category_id": 0,
+      "bbox": [
+        723,
+        451,
+        37,
+        133
+      ],
+      "area": 4921,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 35.47
+    },
+    {
+      "id": 250,
+      "image_id": 15,
+      "category_id": 5,
+      "bbox": [
+        1247,
+        339,
+        302,
+        256
+      ],
+      "area": 77312,
+      "iscrowd": 0,
+      "source_label": "train",
+      "occlusion_percentage": 0.5
+    },
+    {
+      "id": 251,
+      "image_id": 15,
+      "category_id": 5,
+      "bbox": [
+        1084,
+        463,
+        55,
+        71
+      ],
+      "area": 3905,
+      "iscrowd": 0,
+      "source_label": "train",
+      "occlusion_percentage": 0.11
+    },
+    {
+      "id": 252,
+      "image_id": 15,
+      "category_id": 0,
+      "bbox": [
+        958,
+        489,
+        13,
+        47
+      ],
+      "area": 611,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 87.36
+    },
+    {
+      "id": 253,
+      "image_id": 15,
+      "category_id": 0,
+      "bbox": [
+        1906,
+        440,
+        56,
+        161
+      ],
+      "area": 9016,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 10.33
+    },
+    {
+      "id": 254,
+      "image_id": 15,
+      "category_id": 2,
+      "bbox": [
+        954,
+        478,
+        117,
+        98
+      ],
+      "area": 11466,
+      "iscrowd": 0,
+      "source_label": "car",
+      "occlusion_percentage": 0.36
+    },
+    {
+      "id": 255,
+      "image_id": 15,
+      "category_id": 2,
+      "bbox": [
+        1214,
+        499,
+        54,
+        38
+      ],
+      "area": 2052,
+      "iscrowd": 0,
+      "source_label": "car",
+      "occlusion_percentage": 42.16
+    },
+    {
+      "id": 256,
+      "image_id": 15,
+      "category_id": 0,
+      "bbox": [
+        961,
+        485,
+        19,
+        52
+      ],
+      "area": 988,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 87.73
+    },
+    {
+      "id": 257,
+      "image_id": 15,
+      "category_id": 0,
+      "bbox": [
+        677,
+        432,
+        76,
+        167
+      ],
+      "area": 12692,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 9.52
+    },
+    {
+      "id": 258,
+      "image_id": 15,
+      "category_id": 0,
+      "bbox": [
+        0,
+        289,
+        47,
+        477
+      ],
+      "area": 22419,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 0.01
+    },
+    {
+      "id": 259,
+      "image_id": 16,
+      "category_id": 0,
+      "bbox": [
+        1620,
+        416,
+        21,
+        54
+      ],
+      "area": 1134,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 91.05
+    },
+    {
+      "id": 260,
+      "image_id": 16,
+      "category_id": 0,
+      "bbox": [
+        1380,
+        428,
+        23,
+        68
+      ],
+      "area": 1564,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 7.68
+    },
+    {
+      "id": 261,
+      "image_id": 16,
+      "category_id": 0,
+      "bbox": [
+        81,
+        465,
+        122,
+        282
+      ],
+      "area": 34404,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 54.14
+    },
+    {
+      "id": 262,
+      "image_id": 16,
+      "category_id": 2,
+      "bbox": [
+        1142,
+        453,
+        93,
+        62
+      ],
+      "area": 5766,
+      "iscrowd": 0,
+      "source_label": "car",
+      "occlusion_percentage": 98.47
+    },
+    {
+      "id": 263,
+      "image_id": 16,
+      "category_id": 0,
+      "bbox": [
+        1411,
+        395,
+        49,
+        161
+      ],
+      "area": 7889,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 14.37
+    },
+    {
+      "id": 264,
+      "image_id": 16,
+      "category_id": 6,
+      "bbox": [
+        1078,
+        482,
+        189,
+        158
+      ],
+      "area": 29862,
+      "iscrowd": 0,
+      "source_label": "motorcycle",
+      "occlusion_percentage": 51.17
+    },
+    {
+      "id": 265,
+      "image_id": 16,
+      "category_id": 2,
+      "bbox": [
+        1760,
+        389,
+        195,
+        91
+      ],
+      "area": 17745,
+      "iscrowd": 0,
+      "source_label": "car",
+      "occlusion_percentage": 99.27
+    },
+    {
+      "id": 266,
+      "image_id": 16,
+      "category_id": 6,
+      "bbox": [
+        841,
+        497,
+        251,
+        187
+      ],
+      "area": 46937,
+      "iscrowd": 0,
+      "source_label": "motorcycle",
+      "occlusion_percentage": 43.66
+    },
+    {
+      "id": 267,
+      "image_id": 16,
+      "category_id": 6,
+      "bbox": [
+        680,
+        519,
+        291,
+        200
+      ],
+      "area": 58200,
+      "iscrowd": 0,
+      "source_label": "motorcycle",
+      "occlusion_percentage": 0.0
+    },
+    {
+      "id": 268,
+      "image_id": 16,
+      "category_id": 6,
+      "bbox": [
+        1255,
+        464,
+        35,
+        55
+      ],
+      "area": 1925,
+      "iscrowd": 0,
+      "source_label": "motorcycle",
+      "occlusion_percentage": 58.6
+    },
+    {
+      "id": 269,
+      "image_id": 16,
+      "category_id": 1,
+      "bbox": [
+        1253,
+        440,
+        36,
+        65
+      ],
+      "area": 2340,
+      "iscrowd": 0,
+      "source_label": "rider",
+      "occlusion_percentage": 47.1
+    },
+    {
+      "id": 270,
+      "image_id": 16,
+      "category_id": 0,
+      "bbox": [
+        1236,
+        451,
+        13,
+        42
+      ],
+      "area": 546,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 7.99
+    },
+    {
+      "id": 271,
+      "image_id": 16,
+      "category_id": 0,
+      "bbox": [
+        1704,
+        375,
+        55,
+        138
+      ],
+      "area": 7590,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 0.0
+    },
+    {
+      "id": 272,
+      "image_id": 16,
+      "category_id": 2,
+      "bbox": [
+        1332,
+        450,
+        56,
+        37
+      ],
+      "area": 2072,
+      "iscrowd": 0,
+      "source_label": "car",
+      "occlusion_percentage": 66.86
+    },
+    {
+      "id": 273,
+      "image_id": 16,
+      "category_id": 0,
+      "bbox": [
+        1677,
+        386,
+        40,
+        126
+      ],
+      "area": 5040,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 7.86
+    },
+    {
+      "id": 274,
+      "image_id": 16,
+      "category_id": 0,
+      "bbox": [
+        1539,
+        427,
+        14,
+        47
+      ],
+      "area": 658,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 59.26
+    },
+    {
+      "id": 275,
+      "image_id": 16,
+      "category_id": 6,
+      "bbox": [
+        959,
+        482,
+        239,
+        177
+      ],
+      "area": 42303,
+      "iscrowd": 0,
+      "source_label": "motorcycle",
+      "occlusion_percentage": 44.02
+    },
+    {
+      "id": 276,
+      "image_id": 17,
+      "category_id": 6,
+      "bbox": [
+        570,
+        497,
+        35,
+        34
+      ],
+      "area": 1190,
+      "iscrowd": 0,
+      "source_label": "motorcycle",
+      "occlusion_percentage": 91.44
+    },
+    {
+      "id": 277,
+      "image_id": 17,
+      "category_id": 2,
+      "bbox": [
+        870,
+        490,
+        39,
+        29
+      ],
+      "area": 1131,
+      "iscrowd": 0,
+      "source_label": "car",
+      "occlusion_percentage": 75.08
+    },
+    {
+      "id": 278,
+      "image_id": 17,
+      "category_id": 0,
+      "bbox": [
+        954,
+        445,
+        34,
+        119
+      ],
+      "area": 4046,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 56.48
+    },
+    {
+      "id": 279,
+      "image_id": 17,
+      "category_id": 0,
+      "bbox": [
+        840,
+        484,
+        15,
+        40
+      ],
+      "area": 600,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 11.02
+    },
+    {
+      "id": 280,
+      "image_id": 17,
+      "category_id": 0,
+      "bbox": [
+        935,
+        450,
+        34,
+        119
+      ],
+      "area": 4046,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 0.82
+    },
+    {
+      "id": 281,
+      "image_id": 17,
+      "category_id": 0,
+      "bbox": [
+        1377,
+        462,
+        18,
+        51
+      ],
+      "area": 918,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 9.54
+    },
+    {
+      "id": 282,
+      "image_id": 17,
+      "category_id": 0,
+      "bbox": [
+        1034,
+        480,
+        7,
+        32
+      ],
+      "area": 224,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 55.8
+    },
+    {
+      "id": 283,
+      "image_id": 17,
+      "category_id": 0,
+      "bbox": [
+        1541,
+        348,
+        154,
+        315
+      ],
+      "area": 48510,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 10.24
+    },
+    {
+      "id": 284,
+      "image_id": 17,
+      "category_id": 0,
+      "bbox": [
+        1018,
+        476,
+        17,
+        39
+      ],
+      "area": 663,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 28.86
+    },
+    {
+      "id": 285,
+      "image_id": 17,
+      "category_id": 2,
+      "bbox": [
+        1143,
+        471,
+        130,
+        51
+      ],
+      "area": 6630,
+      "iscrowd": 0,
+      "source_label": "car",
+      "occlusion_percentage": 74.2
+    },
+    {
+      "id": 286,
+      "image_id": 17,
+      "category_id": 0,
+      "bbox": [
+        982,
+        479,
+        11,
+        40
+      ],
+      "area": 440,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 76.9
+    },
+    {
+      "id": 287,
+      "image_id": 17,
+      "category_id": 0,
+      "bbox": [
+        251,
+        471,
+        37,
+        101
+      ],
+      "area": 3737,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 9.12
+    },
+    {
+      "id": 288,
+      "image_id": 17,
+      "category_id": 2,
+      "bbox": [
+        1091,
+        482,
+        35,
+        28
+      ],
+      "area": 980,
+      "iscrowd": 0,
+      "source_label": "car",
+      "occlusion_percentage": 91.73
+    },
+    {
+      "id": 289,
+      "image_id": 17,
+      "category_id": 0,
+      "bbox": [
+        967,
+        471,
+        19,
+        54
+      ],
+      "area": 1026,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 87.74
+    },
+    {
+      "id": 290,
+      "image_id": 17,
+      "category_id": 0,
+      "bbox": [
+        1040,
+        479,
+        9,
+        30
+      ],
+      "area": 270,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 34.0
+    },
+    {
+      "id": 291,
+      "image_id": 17,
+      "category_id": 0,
+      "bbox": [
+        864,
+        484,
+        9,
+        29
+      ],
+      "area": 261,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 19.38
+    },
+    {
+      "id": 292,
+      "image_id": 17,
+      "category_id": 2,
+      "bbox": [
+        276,
+        475,
+        196,
+        82
+      ],
+      "area": 16072,
+      "iscrowd": 0,
+      "source_label": "car",
+      "occlusion_percentage": 20.98
+    },
+    {
+      "id": 293,
+      "image_id": 17,
+      "category_id": 0,
+      "bbox": [
+        660,
+        462,
+        37,
+        95
+      ],
+      "area": 3515,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 16.76
+    },
+    {
+      "id": 294,
+      "image_id": 17,
+      "category_id": 2,
+      "bbox": [
+        1389,
+        467,
+        75,
+        60
+      ],
+      "area": 4500,
+      "iscrowd": 0,
+      "source_label": "car",
+      "occlusion_percentage": 75.87
+    },
+    {
+      "id": 295,
+      "image_id": 17,
+      "category_id": 0,
+      "bbox": [
+        807,
+        483,
+        12,
+        36
+      ],
+      "area": 432,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 48.53
+    },
+    {
+      "id": 296,
+      "image_id": 17,
+      "category_id": 0,
+      "bbox": [
+        1029,
+        481,
+        10,
+        30
+      ],
+      "area": 300,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 64.61
+    },
+    {
+      "id": 297,
+      "image_id": 17,
+      "category_id": 0,
+      "bbox": [
+        290,
+        450,
+        83,
+        145
+      ],
+      "area": 12035,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 2.57
+    },
+    {
+      "id": 298,
+      "image_id": 17,
+      "category_id": 0,
+      "bbox": [
+        916,
+        470,
+        25,
+        82
+      ],
+      "area": 2050,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 61.56
+    },
+    {
+      "id": 299,
+      "image_id": 17,
+      "category_id": 0,
+      "bbox": [
+        1264,
+        448,
+        32,
+        103
+      ],
+      "area": 3296,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 13.84
+    },
+    {
+      "id": 300,
+      "image_id": 17,
+      "category_id": 0,
+      "bbox": [
+        575,
+        464,
+        35,
+        105
+      ],
+      "area": 3675,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 71.33
+    },
+    {
+      "id": 301,
+      "image_id": 17,
+      "category_id": 6,
+      "bbox": [
+        1089,
+        480,
+        145,
+        240
+      ],
+      "area": 34800,
+      "iscrowd": 0,
+      "source_label": "motorcycle",
+      "occlusion_percentage": 30.06
+    },
+    {
+      "id": 302,
+      "image_id": 17,
+      "category_id": 1,
+      "bbox": [
+        1085,
+        381,
+        148,
+        269
+      ],
+      "area": 39812,
+      "iscrowd": 0,
+      "source_label": "rider",
+      "occlusion_percentage": 9.02
+    },
+    {
+      "id": 303,
+      "image_id": 17,
+      "category_id": 2,
+      "bbox": [
+        398,
+        481,
+        171,
+        56
+      ],
+      "area": 9576,
+      "iscrowd": 0,
+      "source_label": "car",
+      "occlusion_percentage": 79.55
+    },
+    {
+      "id": 304,
+      "image_id": 17,
+      "category_id": 0,
+      "bbox": [
+        652,
+        483,
+        17,
+        44
+      ],
+      "area": 748,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 25.31
+    },
+    {
+      "id": 305,
+      "image_id": 18,
+      "category_id": 0,
+      "bbox": [
+        838,
+        383,
+        184,
+        390
+      ],
+      "area": 71760,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 0.0
+    },
+    {
+      "id": 306,
+      "image_id": 18,
+      "category_id": 0,
+      "bbox": [
+        1751,
+        534,
+        32,
+        85
+      ],
+      "area": 2720,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 32.75
+    },
+    {
+      "id": 307,
+      "image_id": 18,
+      "category_id": 0,
+      "bbox": [
+        1049,
+        458,
+        64,
+        184
+      ],
+      "area": 11776,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 9.51
+    },
+    {
+      "id": 308,
+      "image_id": 18,
+      "category_id": 0,
+      "bbox": [
+        516,
+        437,
+        45,
+        165
+      ],
+      "area": 7425,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 0.76
+    },
+    {
+      "id": 309,
+      "image_id": 18,
+      "category_id": 0,
+      "bbox": [
+        1493,
+        469,
+        93,
+        276
+      ],
+      "area": 25668,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 0.61
+    },
+    {
+      "id": 310,
+      "image_id": 18,
+      "category_id": 0,
+      "bbox": [
+        1513,
+        514,
+        47,
+        102
+      ],
+      "area": 4794,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 73.79
+    },
+    {
+      "id": 311,
+      "image_id": 18,
+      "category_id": 2,
+      "bbox": [
+        1919,
+        558,
+        128,
+        84
+      ],
+      "area": 10752,
+      "iscrowd": 0,
+      "source_label": "car",
+      "occlusion_percentage": 22.06
+    },
+    {
+      "id": 312,
+      "image_id": 18,
+      "category_id": 0,
+      "bbox": [
+        1952,
+        548,
+        27,
+        76
+      ],
+      "area": 2052,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 77.69
+    },
+    {
+      "id": 313,
+      "image_id": 18,
+      "category_id": 0,
+      "bbox": [
+        1148,
+        474,
+        61,
+        172
+      ],
+      "area": 10492,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 1.02
+    },
+    {
+      "id": 314,
+      "image_id": 18,
+      "category_id": 6,
+      "bbox": [
+        1669,
+        564,
+        74,
+        73
+      ],
+      "area": 5402,
+      "iscrowd": 0,
+      "source_label": "motorcycle",
+      "occlusion_percentage": 67.35
+    },
+    {
+      "id": 315,
+      "image_id": 18,
+      "category_id": 1,
+      "bbox": [
+        1678,
+        532,
+        54,
+        87
+      ],
+      "area": 4698,
+      "iscrowd": 0,
+      "source_label": "rider",
+      "occlusion_percentage": 61.32
+    },
+    {
+      "id": 316,
+      "image_id": 19,
+      "category_id": 0,
+      "bbox": [
+        837,
+        492,
+        15,
+        39
+      ],
+      "area": 585,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 48.18
+    },
+    {
+      "id": 317,
+      "image_id": 19,
+      "category_id": 6,
+      "bbox": [
+        1317,
+        501,
+        34,
+        43
+      ],
+      "area": 1462,
+      "iscrowd": 0,
+      "source_label": "motorcycle",
+      "occlusion_percentage": 75.73
+    },
+    {
+      "id": 318,
+      "image_id": 19,
+      "category_id": 7,
+      "bbox": [
+        886,
+        508,
+        27,
+        31
+      ],
+      "area": 837,
+      "iscrowd": 0,
+      "source_label": "bicycle",
+      "occlusion_percentage": 38.29
+    },
+    {
+      "id": 319,
+      "image_id": 19,
+      "category_id": 1,
+      "bbox": [
+        888,
+        490,
+        23,
+        41
+      ],
+      "area": 943,
+      "iscrowd": 0,
+      "source_label": "rider",
+      "occlusion_percentage": 19.12
+    },
+    {
+      "id": 320,
+      "image_id": 19,
+      "category_id": 0,
+      "bbox": [
+        789,
+        495,
+        12,
+        35
+      ],
+      "area": 420,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 63.0
+    },
+    {
+      "id": 321,
+      "image_id": 19,
+      "category_id": 0,
+      "bbox": [
+        1136,
+        468,
+        33,
+        89
+      ],
+      "area": 2937,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 41.04
+    },
+    {
+      "id": 322,
+      "image_id": 19,
+      "category_id": 0,
+      "bbox": [
+        192,
+        482,
+        35,
+        64
+      ],
+      "area": 2240,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 20.3
+    },
+    {
+      "id": 323,
+      "image_id": 19,
+      "category_id": 0,
+      "bbox": [
+        846,
+        497,
+        10,
+        32
+      ],
+      "area": 320,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 58.67
+    },
+    {
+      "id": 324,
+      "image_id": 19,
+      "category_id": 0,
+      "bbox": [
+        1779,
+        485,
+        29,
+        70
+      ],
+      "area": 2030,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 14.44
+    },
+    {
+      "id": 325,
+      "image_id": 19,
+      "category_id": 2,
+      "bbox": [
+        338,
+        480,
+        226,
+        72
+      ],
+      "area": 16272,
+      "iscrowd": 0,
+      "source_label": "car",
+      "occlusion_percentage": 65.41
+    },
+    {
+      "id": 326,
+      "image_id": 19,
+      "category_id": 2,
+      "bbox": [
+        1420,
+        464,
+        223,
+        118
+      ],
+      "area": 26314,
+      "iscrowd": 0,
+      "source_label": "car",
+      "occlusion_percentage": 24.93
+    },
+    {
+      "id": 327,
+      "image_id": 19,
+      "category_id": 0,
+      "bbox": [
+        0,
+        473,
+        31,
+        82
+      ],
+      "area": 2542,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 0.0
+    },
+    {
+      "id": 328,
+      "image_id": 19,
+      "category_id": 0,
+      "bbox": [
+        1165,
+        477,
+        19,
+        78
+      ],
+      "area": 1482,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 48.34
+    },
+    {
+      "id": 329,
+      "image_id": 19,
+      "category_id": 2,
+      "bbox": [
+        523,
+        459,
+        313,
+        137
+      ],
+      "area": 42881,
+      "iscrowd": 0,
+      "source_label": "car",
+      "occlusion_percentage": 17.04
+    },
+    {
+      "id": 330,
+      "image_id": 19,
+      "category_id": 2,
+      "bbox": [
+        899,
+        497,
+        46,
+        37
+      ],
+      "area": 1702,
+      "iscrowd": 0,
+      "source_label": "car",
+      "occlusion_percentage": 40.51
+    },
+    {
+      "id": 331,
+      "image_id": 19,
+      "category_id": 0,
+      "bbox": [
+        499,
+        484,
+        18,
+        56
+      ],
+      "area": 1008,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 85.23
+    },
+    {
+      "id": 332,
+      "image_id": 19,
+      "category_id": 0,
+      "bbox": [
+        1069,
+        487,
+        15,
+        53
+      ],
+      "area": 795,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 91.63
+    },
+    {
+      "id": 333,
+      "image_id": 19,
+      "category_id": 0,
+      "bbox": [
+        61,
+        479,
+        44,
+        89
+      ],
+      "area": 3916,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 0.4
+    },
+    {
+      "id": 334,
+      "image_id": 19,
+      "category_id": 0,
+      "bbox": [
+        0,
+        584,
+        34,
+        68
+      ],
+      "area": 2312,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 0.41
+    },
+    {
+      "id": 335,
+      "image_id": 19,
+      "category_id": 6,
+      "bbox": [
+        1282,
+        505,
+        43,
+        39
+      ],
+      "area": 1677,
+      "iscrowd": 0,
+      "source_label": "motorcycle",
+      "occlusion_percentage": 92.49
+    },
+    {
+      "id": 336,
+      "image_id": 19,
+      "category_id": 0,
+      "bbox": [
+        641,
+        381,
+        163,
+        260
+      ],
+      "area": 42380,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 0.12
+    },
+    {
+      "id": 337,
+      "image_id": 19,
+      "category_id": 2,
+      "bbox": [
+        1055,
+        480,
+        199,
+        63
+      ],
+      "area": 12537,
+      "iscrowd": 0,
+      "source_label": "car",
+      "occlusion_percentage": 64.76
+    },
+    {
+      "id": 338,
+      "image_id": 19,
+      "category_id": 0,
+      "bbox": [
+        1043,
+        489,
+        12,
+        51
+      ],
+      "area": 612,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 52.05
+    },
+    {
+      "id": 339,
+      "image_id": 19,
+      "category_id": 0,
+      "bbox": [
+        816,
+        493,
+        11,
+        43
+      ],
+      "area": 473,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 53.33
+    },
+    {
+      "id": 340,
+      "image_id": 20,
+      "category_id": 7,
+      "bbox": [
+        854,
+        521,
+        29,
+        45
+      ],
+      "area": 1305,
+      "iscrowd": 0,
+      "source_label": "bicycle",
+      "occlusion_percentage": 16.53
+    },
+    {
+      "id": 341,
+      "image_id": 20,
+      "category_id": 7,
+      "bbox": [
+        590,
+        526,
+        17,
+        31
+      ],
+      "area": 527,
+      "iscrowd": 0,
+      "source_label": "bicycle",
+      "occlusion_percentage": 85.19
+    },
+    {
+      "id": 342,
+      "image_id": 20,
+      "category_id": 1,
+      "bbox": [
+        850,
+        491,
+        33,
+        65
+      ],
+      "area": 2145,
+      "iscrowd": 0,
+      "source_label": "rider",
+      "occlusion_percentage": 1.85
+    },
+    {
+      "id": 343,
+      "image_id": 20,
+      "category_id": 2,
+      "bbox": [
+        603,
+        502,
+        89,
+        68
+      ],
+      "area": 6052,
+      "iscrowd": 0,
+      "source_label": "car",
+      "occlusion_percentage": 0.0
+    },
+    {
+      "id": 344,
+      "image_id": 20,
+      "category_id": 2,
+      "bbox": [
+        0,
+        443,
+        405,
+        307
+      ],
+      "area": 124335,
+      "iscrowd": 0,
+      "source_label": "car",
+      "occlusion_percentage": 0.05
+    },
+    {
+      "id": 345,
+      "image_id": 20,
+      "category_id": 2,
+      "bbox": [
+        697,
+        481,
+        144,
+        117
+      ],
+      "area": 16848,
+      "iscrowd": 0,
+      "source_label": "car",
+      "occlusion_percentage": 0.2
+    },
+    {
+      "id": 346,
+      "image_id": 20,
+      "category_id": 2,
+      "bbox": [
+        659,
+        504,
+        48,
+        43
+      ],
+      "area": 2064,
+      "iscrowd": 0,
+      "source_label": "car",
+      "occlusion_percentage": 69.03
+    },
+    {
+      "id": 347,
+      "image_id": 20,
+      "category_id": 0,
+      "bbox": [
+        1079,
+        478,
+        33,
+        92
+      ],
+      "area": 3036,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 0.0
+    },
+    {
+      "id": 348,
+      "image_id": 20,
+      "category_id": 0,
+      "bbox": [
+        503,
+        507,
+        16,
+        48
+      ],
+      "area": 768,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 53.71
+    },
+    {
+      "id": 349,
+      "image_id": 20,
+      "category_id": 2,
+      "bbox": [
+        805,
+        489,
+        99,
+        74
+      ],
+      "area": 7326,
+      "iscrowd": 0,
+      "source_label": "car",
+      "occlusion_percentage": 39.68
+    },
+    {
+      "id": 350,
+      "image_id": 20,
+      "category_id": 2,
+      "bbox": [
+        531,
+        499,
+        96,
+        68
+      ],
+      "area": 6528,
+      "iscrowd": 0,
+      "source_label": "car",
+      "occlusion_percentage": 19.51
+    },
+    {
+      "id": 351,
+      "image_id": 20,
+      "category_id": 0,
+      "bbox": [
+        1533,
+        403,
+        152,
+        327
+      ],
+      "area": 49704,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 0.05
+    },
+    {
+      "id": 352,
+      "image_id": 21,
+      "category_id": 2,
+      "bbox": [
+        922,
+        477,
+        84,
+        68
+      ],
+      "area": 5712,
+      "iscrowd": 0,
+      "source_label": "car",
+      "occlusion_percentage": 0.0
+    },
+    {
+      "id": 353,
+      "image_id": 21,
+      "category_id": 2,
+      "bbox": [
+        1005,
+        482,
+        48,
+        40
+      ],
+      "area": 1920,
+      "iscrowd": 0,
+      "source_label": "car",
+      "occlusion_percentage": 86.08
+    },
+    {
+      "id": 354,
+      "image_id": 21,
+      "category_id": 0,
+      "bbox": [
+        1415,
+        402,
+        68,
+        170
+      ],
+      "area": 11560,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 0.0
+    },
+    {
+      "id": 355,
+      "image_id": 21,
+      "category_id": 2,
+      "bbox": [
+        1004,
+        453,
+        143,
+        109
+      ],
+      "area": 15587,
+      "iscrowd": 0,
+      "source_label": "car",
+      "occlusion_percentage": 23.45
+    },
+    {
+      "id": 356,
+      "image_id": 21,
+      "category_id": 7,
+      "bbox": [
+        1055,
+        497,
+        45,
+        72
+      ],
+      "area": 3240,
+      "iscrowd": 0,
+      "source_label": "bicycle",
+      "occlusion_percentage": 11.79
+    },
+    {
+      "id": 357,
+      "image_id": 21,
+      "category_id": 1,
+      "bbox": [
+        1046,
+        452,
+        53,
+        101
+      ],
+      "area": 5353,
+      "iscrowd": 0,
+      "source_label": "rider",
+      "occlusion_percentage": 1.78
+    },
+    {
+      "id": 358,
+      "image_id": 21,
+      "category_id": 2,
+      "bbox": [
+        536,
+        418,
+        389,
+        272
+      ],
+      "area": 105808,
+      "iscrowd": 0,
+      "source_label": "car",
+      "occlusion_percentage": 0.09
+    },
+    {
+      "id": 359,
+      "image_id": 21,
+      "category_id": 2,
+      "bbox": [
+        885,
+        485,
+        61,
+        50
+      ],
+      "area": 3050,
+      "iscrowd": 0,
+      "source_label": "car",
+      "occlusion_percentage": 69.16
+    },
+    {
+      "id": 360,
+      "image_id": 22,
+      "category_id": 2,
+      "bbox": [
+        950,
+        489,
+        121,
+        50
+      ],
+      "area": 6050,
+      "iscrowd": 0,
+      "source_label": "car",
+      "occlusion_percentage": 90.35
+    },
+    {
+      "id": 361,
+      "image_id": 22,
+      "category_id": 0,
+      "bbox": [
+        594,
+        485,
+        13,
+        51
+      ],
+      "area": 663,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 78.76
+    },
+    {
+      "id": 362,
+      "image_id": 22,
+      "category_id": 0,
+      "bbox": [
+        882,
+        481,
+        20,
+        59
+      ],
+      "area": 1180,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 38.26
+    },
+    {
+      "id": 363,
+      "image_id": 22,
+      "category_id": 2,
+      "bbox": [
+        0,
+        437,
+        129,
+        125
+      ],
+      "area": 16125,
+      "iscrowd": 0,
+      "source_label": "car",
+      "occlusion_percentage": 67.03
+    },
+    {
+      "id": 364,
+      "image_id": 22,
+      "category_id": 2,
+      "bbox": [
+        1095,
+        458,
+        256,
+        127
+      ],
+      "area": 32512,
+      "iscrowd": 0,
+      "source_label": "car",
+      "occlusion_percentage": 10.26
+    },
+    {
+      "id": 365,
+      "image_id": 22,
+      "category_id": 2,
+      "bbox": [
+        1074,
+        488,
+        131,
+        59
+      ],
+      "area": 7729,
+      "iscrowd": 0,
+      "source_label": "car",
+      "occlusion_percentage": 95.31
+    },
+    {
+      "id": 366,
+      "image_id": 22,
+      "category_id": 0,
+      "bbox": [
+        1455,
+        439,
+        41,
+        161
+      ],
+      "area": 6601,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 85.93
+    },
+    {
+      "id": 367,
+      "image_id": 22,
+      "category_id": 0,
+      "bbox": [
+        146,
+        477,
+        29,
+        66
+      ],
+      "area": 1914,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 16.74
+    },
+    {
+      "id": 368,
+      "image_id": 22,
+      "category_id": 7,
+      "bbox": [
+        1376,
+        499,
+        115,
+        99
+      ],
+      "area": 11385,
+      "iscrowd": 0,
+      "source_label": "bicycle",
+      "occlusion_percentage": 35.1
+    },
+    {
+      "id": 369,
+      "image_id": 22,
+      "category_id": 0,
+      "bbox": [
+        1360,
+        474,
+        37,
+        66
+      ],
+      "area": 2442,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 84.99
+    },
+    {
+      "id": 370,
+      "image_id": 22,
+      "category_id": 0,
+      "bbox": [
+        868,
+        483,
+        21,
+        53
+      ],
+      "area": 1113,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 61.45
+    },
+    {
+      "id": 371,
+      "image_id": 22,
+      "category_id": 0,
+      "bbox": [
+        791,
+        484,
+        19,
+        50
+      ],
+      "area": 950,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 69.01
+    },
+    {
+      "id": 372,
+      "image_id": 22,
+      "category_id": 7,
+      "bbox": [
+        1352,
+        505,
+        46,
+        40
+      ],
+      "area": 1840,
+      "iscrowd": 0,
+      "source_label": "bicycle",
+      "occlusion_percentage": 67.74
+    },
+    {
+      "id": 373,
+      "image_id": 22,
+      "category_id": 1,
+      "bbox": [
+        1354,
+        477,
+        34,
+        57
+      ],
+      "area": 1938,
+      "iscrowd": 0,
+      "source_label": "rider",
+      "occlusion_percentage": 29.86
+    },
+    {
+      "id": 374,
+      "image_id": 22,
+      "category_id": 2,
+      "bbox": [
+        592,
+        486,
+        86,
+        56
+      ],
+      "area": 4816,
+      "iscrowd": 0,
+      "source_label": "car",
+      "occlusion_percentage": 43.74
+    },
+    {
+      "id": 375,
+      "image_id": 22,
+      "category_id": 0,
+      "bbox": [
+        557,
+        456,
+        40,
+        118
+      ],
+      "area": 4720,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 39.3
+    },
+    {
+      "id": 376,
+      "image_id": 22,
+      "category_id": 0,
+      "bbox": [
+        1100,
+        487,
+        13,
+        47
+      ],
+      "area": 611,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 65.88
+    },
+    {
+      "id": 377,
+      "image_id": 22,
+      "category_id": 0,
+      "bbox": [
+        517,
+        482,
+        15,
+        56
+      ],
+      "area": 840,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 35.96
+    },
+    {
+      "id": 378,
+      "image_id": 22,
+      "category_id": 0,
+      "bbox": [
+        783,
+        482,
+        21,
+        59
+      ],
+      "area": 1239,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 40.25
+    },
+    {
+      "id": 379,
+      "image_id": 22,
+      "category_id": 0,
+      "bbox": [
+        928,
+        358,
+        172,
+        404
+      ],
+      "area": 69488,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 0.0
+    },
+    {
+      "id": 380,
+      "image_id": 22,
+      "category_id": 2,
+      "bbox": [
+        786,
+        498,
+        41,
+        28
+      ],
+      "area": 1148,
+      "iscrowd": 0,
+      "source_label": "car",
+      "occlusion_percentage": 86.31
+    },
+    {
+      "id": 381,
+      "image_id": 22,
+      "category_id": 0,
+      "bbox": [
+        673,
+        490,
+        14,
+        47
+      ],
+      "area": 658,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 17.45
+    },
+    {
+      "id": 382,
+      "image_id": 22,
+      "category_id": 0,
+      "bbox": [
+        904,
+        477,
+        21,
+        71
+      ],
+      "area": 1491,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 23.32
+    },
+    {
+      "id": 383,
+      "image_id": 22,
+      "category_id": 2,
+      "bbox": [
+        0,
+        466,
+        146,
+        118
+      ],
+      "area": 17228,
+      "iscrowd": 0,
+      "source_label": "car",
+      "occlusion_percentage": 87.5
+    },
+    {
+      "id": 384,
+      "image_id": 22,
+      "category_id": 2,
+      "bbox": [
+        0,
+        464,
+        100,
+        149
+      ],
+      "area": 14900,
+      "iscrowd": 0,
+      "source_label": "car",
+      "occlusion_percentage": 57.73
+    },
+    {
+      "id": 385,
+      "image_id": 22,
+      "category_id": 0,
+      "bbox": [
+        1089,
+        486,
+        11,
+        49
+      ],
+      "area": 539,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 59.42
+    },
+    {
+      "id": 386,
+      "image_id": 23,
+      "category_id": 2,
+      "bbox": [
+        957,
+        455,
+        315,
+        215
+      ],
+      "area": 67725,
+      "iscrowd": 0,
+      "source_label": "car",
+      "occlusion_percentage": 28.09
+    },
+    {
+      "id": 387,
+      "image_id": 23,
+      "category_id": 0,
+      "bbox": [
+        685,
+        537,
+        10,
+        37
+      ],
+      "area": 370,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 21.01
+    },
+    {
+      "id": 388,
+      "image_id": 23,
+      "category_id": 2,
+      "bbox": [
+        257,
+        486,
+        374,
+        258
+      ],
+      "area": 96492,
+      "iscrowd": 0,
+      "source_label": "car",
+      "occlusion_percentage": 0.0
+    },
+    {
+      "id": 389,
+      "image_id": 23,
+      "category_id": 2,
+      "bbox": [
+        779,
+        505,
+        122,
+        108
+      ],
+      "area": 13176,
+      "iscrowd": 0,
+      "source_label": "car",
+      "occlusion_percentage": 0.0
+    },
+    {
+      "id": 390,
+      "image_id": 23,
+      "category_id": 2,
+      "bbox": [
+        856,
+        520,
+        60,
+        51
+      ],
+      "area": 3060,
+      "iscrowd": 0,
+      "source_label": "car",
+      "occlusion_percentage": 65.56
+    },
+    {
+      "id": 391,
+      "image_id": 23,
+      "category_id": 0,
+      "bbox": [
+        608,
+        537,
+        18,
+        46
+      ],
+      "area": 828,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 21.64
+    },
+    {
+      "id": 392,
+      "image_id": 23,
+      "category_id": 0,
+      "bbox": [
+        651,
+        535,
+        21,
+        47
+      ],
+      "area": 987,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 56.03
+    },
+    {
+      "id": 393,
+      "image_id": 23,
+      "category_id": 2,
+      "bbox": [
+        845,
+        513,
+        120,
+        48
+      ],
+      "area": 5760,
+      "iscrowd": 0,
+      "source_label": "car",
+      "occlusion_percentage": 60.57
+    },
+    {
+      "id": 394,
+      "image_id": 23,
+      "category_id": 2,
+      "bbox": [
+        664,
+        539,
+        74,
+        32
+      ],
+      "area": 2368,
+      "iscrowd": 0,
+      "source_label": "car",
+      "occlusion_percentage": 77.53
+    },
+    {
+      "id": 395,
+      "image_id": 23,
+      "category_id": 2,
+      "bbox": [
+        780,
+        526,
+        61,
+        44
+      ],
+      "area": 2684,
+      "iscrowd": 0,
+      "source_label": "car",
+      "occlusion_percentage": 97.58
+    },
+    {
+      "id": 396,
+      "image_id": 23,
+      "category_id": 7,
+      "bbox": [
+        1146,
+        542,
+        117,
+        167
+      ],
+      "area": 19539,
+      "iscrowd": 0,
+      "source_label": "bicycle",
+      "occlusion_percentage": 21.09
+    },
+    {
+      "id": 397,
+      "image_id": 23,
+      "category_id": 1,
+      "bbox": [
+        1134,
+        437,
+        127,
+        233
+      ],
+      "area": 29591,
+      "iscrowd": 0,
+      "source_label": "rider",
+      "occlusion_percentage": 5.13
+    },
+    {
+      "id": 398,
+      "image_id": 23,
+      "category_id": 0,
+      "bbox": [
+        646,
+        538,
+        15,
+        36
+      ],
+      "area": 540,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 42.63
+    },
+    {
+      "id": 399,
+      "image_id": 23,
+      "category_id": 0,
+      "bbox": [
+        915,
+        523,
+        19,
+        36
+      ],
+      "area": 684,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 1.47
+    },
+    {
+      "id": 400,
+      "image_id": 23,
+      "category_id": 2,
+      "bbox": [
+        694,
+        521,
+        96,
+        75
+      ],
+      "area": 7200,
+      "iscrowd": 0,
+      "source_label": "car",
+      "occlusion_percentage": 7.32
+    },
+    {
+      "id": 401,
+      "image_id": 24,
+      "category_id": 2,
+      "bbox": [
+        1935,
+        556,
+        112,
+        92
+      ],
+      "area": 10304,
+      "iscrowd": 0,
+      "source_label": "car",
+      "occlusion_percentage": 7.44
+    },
+    {
+      "id": 402,
+      "image_id": 24,
+      "category_id": 0,
+      "bbox": [
+        657,
+        521,
+        14,
+        50
+      ],
+      "area": 700,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 34.71
+    },
+    {
+      "id": 403,
+      "image_id": 24,
+      "category_id": 2,
+      "bbox": [
+        818,
+        425,
+        606,
+        246
+      ],
+      "area": 149076,
+      "iscrowd": 0,
+      "source_label": "car",
+      "occlusion_percentage": 9.02
+    },
+    {
+      "id": 404,
+      "image_id": 24,
+      "category_id": 2,
+      "bbox": [
+        1327,
+        541,
+        155,
+        68
+      ],
+      "area": 10540,
+      "iscrowd": 0,
+      "source_label": "car",
+      "occlusion_percentage": 81.94
+    },
+    {
+      "id": 405,
+      "image_id": 24,
+      "category_id": 2,
+      "bbox": [
+        243,
+        512,
+        168,
+        72
+      ],
+      "area": 12096,
+      "iscrowd": 0,
+      "source_label": "car",
+      "occlusion_percentage": 76.73
+    },
+    {
+      "id": 406,
+      "image_id": 24,
+      "category_id": 2,
+      "bbox": [
+        1669,
+        543,
+        152,
+        111
+      ],
+      "area": 16872,
+      "iscrowd": 0,
+      "source_label": "car",
+      "occlusion_percentage": 0.0
+    },
+    {
+      "id": 407,
+      "image_id": 24,
+      "category_id": 7,
+      "bbox": [
+        487,
+        537,
+        63,
+        39
+      ],
+      "area": 2457,
+      "iscrowd": 0,
+      "source_label": "bicycle",
+      "occlusion_percentage": 25.07
+    },
+    {
+      "id": 408,
+      "image_id": 24,
+      "category_id": 1,
+      "bbox": [
+        503,
+        510,
+        33,
+        56
+      ],
+      "area": 1848,
+      "iscrowd": 0,
+      "source_label": "rider",
+      "occlusion_percentage": 7.17
+    },
+    {
+      "id": 409,
+      "image_id": 24,
+      "category_id": 0,
+      "bbox": [
+        801,
+        517,
+        21,
+        77
+      ],
+      "area": 1617,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 72.86
+    },
+    {
+      "id": 410,
+      "image_id": 24,
+      "category_id": 0,
+      "bbox": [
+        246,
+        490,
+        48,
+        102
+      ],
+      "area": 4896,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 1.06
+    },
+    {
+      "id": 411,
+      "image_id": 24,
+      "category_id": 0,
+      "bbox": [
+        206,
+        424,
+        236,
+        372
+      ],
+      "area": 87792,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 0.14
+    },
+    {
+      "id": 412,
+      "image_id": 24,
+      "category_id": 0,
+      "bbox": [
+        843,
+        436,
+        100,
+        319
+      ],
+      "area": 31900,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 0.0
+    },
+    {
+      "id": 413,
+      "image_id": 24,
+      "category_id": 2,
+      "bbox": [
+        0,
+        480,
+        246,
+        178
+      ],
+      "area": 43788,
+      "iscrowd": 0,
+      "source_label": "car",
+      "occlusion_percentage": 0.06
+    },
+    {
+      "id": 414,
+      "image_id": 24,
+      "category_id": 0,
+      "bbox": [
+        537,
+        516,
+        17,
+        56
+      ],
+      "area": 952,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 27.65
+    },
+    {
+      "id": 415,
+      "image_id": 24,
+      "category_id": 0,
+      "bbox": [
+        1464,
+        532,
+        41,
+        89
+      ],
+      "area": 3649,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 47.13
+    },
+    {
+      "id": 416,
+      "image_id": 24,
+      "category_id": 0,
+      "bbox": [
+        1440,
+        474,
+        141,
+        291
+      ],
+      "area": 41031,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 0.04
+    },
+    {
+      "id": 417,
+      "image_id": 24,
+      "category_id": 0,
+      "bbox": [
+        637,
+        429,
+        222,
+        346
+      ],
+      "area": 76812,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 0.25
+    },
+    {
+      "id": 418,
+      "image_id": 24,
+      "category_id": 0,
+      "bbox": [
+        552,
+        507,
+        39,
+        87
+      ],
+      "area": 3393,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 1.08
+    },
+    {
+      "id": 419,
+      "image_id": 24,
+      "category_id": 0,
+      "bbox": [
+        1543,
+        540,
+        24,
+        65
+      ],
+      "area": 1560,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 20.67
+    },
+    {
+      "id": 420,
+      "image_id": 25,
+      "category_id": 2,
+      "bbox": [
+        1749,
+        406,
+        97,
+        66
+      ],
+      "area": 6402,
+      "iscrowd": 0,
+      "source_label": "car",
+      "occlusion_percentage": 0.11
+    },
+    {
+      "id": 421,
+      "image_id": 25,
+      "category_id": 6,
+      "bbox": [
+        802,
+        492,
+        49,
+        66
+      ],
+      "area": 3234,
+      "iscrowd": 0,
+      "source_label": "motorcycle",
+      "occlusion_percentage": 3.44
+    },
+    {
+      "id": 422,
+      "image_id": 25,
+      "category_id": 0,
+      "bbox": [
+        1868,
+        376,
+        51,
+        99
+      ],
+      "area": 5049,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 59.63
+    },
+    {
+      "id": 423,
+      "image_id": 25,
+      "category_id": 0,
+      "bbox": [
+        1373,
+        434,
+        25,
+        64
+      ],
+      "area": 1600,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 35.51
+    },
+    {
+      "id": 424,
+      "image_id": 25,
+      "category_id": 2,
+      "bbox": [
+        1030,
+        439,
+        169,
+        73
+      ],
+      "area": 12337,
+      "iscrowd": 0,
+      "source_label": "car",
+      "occlusion_percentage": 57.95
+    },
+    {
+      "id": 425,
+      "image_id": 25,
+      "category_id": 2,
+      "bbox": [
+        1349,
+        440,
+        118,
+        49
+      ],
+      "area": 5782,
+      "iscrowd": 0,
+      "source_label": "car",
+      "occlusion_percentage": 62.75
+    },
+    {
+      "id": 426,
+      "image_id": 25,
+      "category_id": 2,
+      "bbox": [
+        1622,
+        418,
+        116,
+        72
+      ],
+      "area": 8352,
+      "iscrowd": 0,
+      "source_label": "car",
+      "occlusion_percentage": 63.88
+    },
+    {
+      "id": 427,
+      "image_id": 25,
+      "category_id": 0,
+      "bbox": [
+        1868,
+        402,
+        16,
+        53
+      ],
+      "area": 848,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 47.1
+    },
+    {
+      "id": 428,
+      "image_id": 25,
+      "category_id": 0,
+      "bbox": [
+        869,
+        453,
+        39,
+        101
+      ],
+      "area": 3939,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 6.04
+    },
+    {
+      "id": 429,
+      "image_id": 25,
+      "category_id": 0,
+      "bbox": [
+        1706,
+        409,
+        30,
+        63
+      ],
+      "area": 1890,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 76.89
+    },
+    {
+      "id": 430,
+      "image_id": 25,
+      "category_id": 0,
+      "bbox": [
+        106,
+        424,
+        137,
+        315
+      ],
+      "area": 43155,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 0.0
+    },
+    {
+      "id": 431,
+      "image_id": 25,
+      "category_id": 7,
+      "bbox": [
+        833,
+        493,
+        65,
+        54
+      ],
+      "area": 3510,
+      "iscrowd": 0,
+      "source_label": "bicycle",
+      "occlusion_percentage": 49.51
+    },
+    {
+      "id": 432,
+      "image_id": 25,
+      "category_id": 1,
+      "bbox": [
+        843,
+        460,
+        32,
+        72
+      ],
+      "area": 2304,
+      "iscrowd": 0,
+      "source_label": "rider",
+      "occlusion_percentage": 9.55
+    },
+    {
+      "id": 433,
+      "image_id": 25,
+      "category_id": 2,
+      "bbox": [
+        743,
+        486,
+        104,
+        49
+      ],
+      "area": 5096,
+      "iscrowd": 0,
+      "source_label": "car",
+      "occlusion_percentage": 77.22
+    },
+    {
+      "id": 434,
+      "image_id": 25,
+      "category_id": 0,
+      "bbox": [
+        630,
+        461,
+        55,
+        142
+      ],
+      "area": 7810,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 26.17
+    },
+    {
+      "id": 435,
+      "image_id": 25,
+      "category_id": 0,
+      "bbox": [
+        1207,
+        447,
+        18,
+        63
+      ],
+      "area": 1134,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 76.77
+    },
+    {
+      "id": 436,
+      "image_id": 25,
+      "category_id": 0,
+      "bbox": [
+        1598,
+        399,
+        36,
+        121
+      ],
+      "area": 4356,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 25.91
+    },
+    {
+      "id": 437,
+      "image_id": 25,
+      "category_id": 0,
+      "bbox": [
+        1240,
+        453,
+        23,
+        40
+      ],
+      "area": 920,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 47.59
+    },
+    {
+      "id": 438,
+      "image_id": 25,
+      "category_id": 0,
+      "bbox": [
+        1266,
+        456,
+        13,
+        29
+      ],
+      "area": 377,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 42.6
+    },
+    {
+      "id": 439,
+      "image_id": 25,
+      "category_id": 0,
+      "bbox": [
+        1662,
+        403,
+        30,
+        94
+      ],
+      "area": 2820,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 47.17
+    },
+    {
+      "id": 440,
+      "image_id": 25,
+      "category_id": 6,
+      "bbox": [
+        1175,
+        474,
+        67,
+        94
+      ],
+      "area": 6298,
+      "iscrowd": 0,
+      "source_label": "motorcycle",
+      "occlusion_percentage": 4.62
+    },
+    {
+      "id": 441,
+      "image_id": 25,
+      "category_id": 1,
+      "bbox": [
+        1180,
+        434,
+        55,
+        112
+      ],
+      "area": 6160,
+      "iscrowd": 0,
+      "source_label": "rider",
+      "occlusion_percentage": 41.92
+    },
+    {
+      "id": 442,
+      "image_id": 25,
+      "category_id": 2,
+      "bbox": [
+        1595,
+        417,
+        164,
+        58
+      ],
+      "area": 9512,
+      "iscrowd": 0,
+      "source_label": "car",
+      "occlusion_percentage": 90.08
+    },
+    {
+      "id": 443,
+      "image_id": 25,
+      "category_id": 7,
+      "bbox": [
+        1575,
+        442,
+        63,
+        53
+      ],
+      "area": 3339,
+      "iscrowd": 0,
+      "source_label": "bicycle",
+      "occlusion_percentage": 53.95
+    },
+    {
+      "id": 444,
+      "image_id": 25,
+      "category_id": 1,
+      "bbox": [
+        1573,
+        408,
+        54,
+        73
+      ],
+      "area": 3942,
+      "iscrowd": 0,
+      "source_label": "rider",
+      "occlusion_percentage": 63.29
+    },
+    {
+      "id": 445,
+      "image_id": 25,
+      "category_id": 0,
+      "bbox": [
+        1541,
+        419,
+        31,
+        65
+      ],
+      "area": 2015,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 85.34
+    },
+    {
+      "id": 446,
+      "image_id": 25,
+      "category_id": 7,
+      "bbox": [
+        1086,
+        486,
+        24,
+        62
+      ],
+      "area": 1488,
+      "iscrowd": 0,
+      "source_label": "bicycle",
+      "occlusion_percentage": 13.49
+    },
+    {
+      "id": 447,
+      "image_id": 25,
+      "category_id": 1,
+      "bbox": [
+        1076,
+        430,
+        39,
+        101
+      ],
+      "area": 3939,
+      "iscrowd": 0,
+      "source_label": "rider",
+      "occlusion_percentage": 5.04
+    },
+    {
+      "id": 448,
+      "image_id": 26,
+      "category_id": 2,
+      "bbox": [
+        1323,
+        531,
+        134,
+        56
+      ],
+      "area": 7504,
+      "iscrowd": 0,
+      "source_label": "car",
+      "occlusion_percentage": 88.63
+    },
+    {
+      "id": 449,
+      "image_id": 26,
+      "category_id": 0,
+      "bbox": [
+        897,
+        512,
+        12,
+        56
+      ],
+      "area": 672,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 63.45
+    },
+    {
+      "id": 450,
+      "image_id": 26,
+      "category_id": 0,
+      "bbox": [
+        1251,
+        518,
+        25,
+        65
+      ],
+      "area": 1625,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 61.32
+    },
+    {
+      "id": 451,
+      "image_id": 26,
+      "category_id": 2,
+      "bbox": [
+        368,
+        438,
+        189,
+        152
+      ],
+      "area": 28728,
+      "iscrowd": 0,
+      "source_label": "car",
+      "occlusion_percentage": 15.07
+    },
+    {
+      "id": 452,
+      "image_id": 26,
+      "category_id": 2,
+      "bbox": [
+        552,
+        502,
+        177,
+        72
+      ],
+      "area": 12744,
+      "iscrowd": 0,
+      "source_label": "car",
+      "occlusion_percentage": 73.26
+    },
+    {
+      "id": 453,
+      "image_id": 26,
+      "category_id": 2,
+      "bbox": [
+        1489,
+        533,
+        154,
+        68
+      ],
+      "area": 10472,
+      "iscrowd": 0,
+      "source_label": "car",
+      "occlusion_percentage": 50.22
+    },
+    {
+      "id": 454,
+      "image_id": 26,
+      "category_id": 0,
+      "bbox": [
+        1301,
+        529,
+        21,
+        53
+      ],
+      "area": 1113,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 0.23
+    },
+    {
+      "id": 455,
+      "image_id": 26,
+      "category_id": 0,
+      "bbox": [
+        890,
+        517,
+        13,
+        42
+      ],
+      "area": 546,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 61.07
+    },
+    {
+      "id": 456,
+      "image_id": 26,
+      "category_id": 0,
+      "bbox": [
+        1788,
+        525,
+        45,
+        74
+      ],
+      "area": 3330,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 21.03
+    },
+    {
+      "id": 457,
+      "image_id": 26,
+      "category_id": 0,
+      "bbox": [
+        905,
+        513,
+        15,
+        52
+      ],
+      "area": 780,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 88.37
+    },
+    {
+      "id": 458,
+      "image_id": 26,
+      "category_id": 2,
+      "bbox": [
+        609,
+        478,
+        323,
+        157
+      ],
+      "area": 50711,
+      "iscrowd": 0,
+      "source_label": "car",
+      "occlusion_percentage": 24.04
+    },
+    {
+      "id": 459,
+      "image_id": 26,
+      "category_id": 7,
+      "bbox": [
+        1831,
+        560,
+        69,
+        46
+      ],
+      "area": 3174,
+      "iscrowd": 0,
+      "source_label": "bicycle",
+      "occlusion_percentage": 77.29
+    },
+    {
+      "id": 460,
+      "image_id": 26,
+      "category_id": 1,
+      "bbox": [
+        1848,
+        530,
+        35,
+        64
+      ],
+      "area": 2240,
+      "iscrowd": 0,
+      "source_label": "rider",
+      "occlusion_percentage": 6.42
+    },
+    {
+      "id": 461,
+      "image_id": 26,
+      "category_id": 0,
+      "bbox": [
+        1558,
+        518,
+        19,
+        88
+      ],
+      "area": 1672,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 22.1
+    },
+    {
+      "id": 462,
+      "image_id": 26,
+      "category_id": 0,
+      "bbox": [
+        1248,
+        511,
+        23,
+        75
+      ],
+      "area": 1725,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 0.0
+    },
+    {
+      "id": 463,
+      "image_id": 26,
+      "category_id": 0,
+      "bbox": [
+        1375,
+        488,
+        57,
+        146
+      ],
+      "area": 8322,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 64.33
+    },
+    {
+      "id": 464,
+      "image_id": 26,
+      "category_id": 0,
+      "bbox": [
+        880,
+        362,
+        144,
+        502
+      ],
+      "area": 72288,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 0.2
+    },
+    {
+      "id": 465,
+      "image_id": 26,
+      "category_id": 0,
+      "bbox": [
+        91,
+        476,
+        34,
+        87
+      ],
+      "area": 2958,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 8.96
+    },
+    {
+      "id": 466,
+      "image_id": 26,
+      "category_id": 0,
+      "bbox": [
+        1192,
+        519,
+        23,
+        57
+      ],
+      "area": 1311,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 63.44
+    },
+    {
+      "id": 467,
+      "image_id": 26,
+      "category_id": 2,
+      "bbox": [
+        840,
+        461,
+        393,
+        273
+      ],
+      "area": 107289,
+      "iscrowd": 0,
+      "source_label": "car",
+      "occlusion_percentage": 22.42
+    },
+    {
+      "id": 468,
+      "image_id": 26,
+      "category_id": 2,
+      "bbox": [
+        1186,
+        517,
+        51,
+        48
+      ],
+      "area": 2448,
+      "iscrowd": 0,
+      "source_label": "car",
+      "occlusion_percentage": 65.58
+    },
+    {
+      "id": 469,
+      "image_id": 26,
+      "category_id": 2,
+      "bbox": [
+        1259,
+        534,
+        58,
+        40
+      ],
+      "area": 2320,
+      "iscrowd": 0,
+      "source_label": "car",
+      "occlusion_percentage": 62.65
+    },
+    {
+      "id": 470,
+      "image_id": 26,
+      "category_id": 0,
+      "bbox": [
+        51,
+        467,
+        34,
+        92
+      ],
+      "area": 3128,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 20.86
+    },
+    {
+      "id": 471,
+      "image_id": 27,
+      "category_id": 0,
+      "bbox": [
+        1135,
+        512,
+        11,
+        40
+      ],
+      "area": 440,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 8.52
+    },
+    {
+      "id": 472,
+      "image_id": 27,
+      "category_id": 6,
+      "bbox": [
+        626,
+        562,
+        164,
+        259
+      ],
+      "area": 42476,
+      "iscrowd": 0,
+      "source_label": "motorcycle",
+      "occlusion_percentage": 21.63
+    },
+    {
+      "id": 473,
+      "image_id": 27,
+      "category_id": 6,
+      "bbox": [
+        841,
+        545,
+        19,
+        29
+      ],
+      "area": 551,
+      "iscrowd": 0,
+      "source_label": "motorcycle",
+      "occlusion_percentage": 4.79
+    },
+    {
+      "id": 474,
+      "image_id": 27,
+      "category_id": 1,
+      "bbox": [
+        632,
+        449,
+        149,
+        315
+      ],
+      "area": 46935,
+      "iscrowd": 0,
+      "source_label": "rider",
+      "occlusion_percentage": 17.78
+    },
+    {
+      "id": 475,
+      "image_id": 27,
+      "category_id": 1,
+      "bbox": [
+        842,
+        531,
+        18,
+        38
+      ],
+      "area": 684,
+      "iscrowd": 0,
+      "source_label": "rider",
+      "occlusion_percentage": 46.1
+    },
+    {
+      "id": 476,
+      "image_id": 27,
+      "category_id": 2,
+      "bbox": [
+        0,
+        504,
+        243,
+        300
+      ],
+      "area": 72900,
+      "iscrowd": 0,
+      "source_label": "car",
+      "occlusion_percentage": 0.08
+    },
+    {
+      "id": 477,
+      "image_id": 27,
+      "category_id": 2,
+      "bbox": [
+        949,
+        520,
+        55,
+        48
+      ],
+      "area": 2640,
+      "iscrowd": 0,
+      "source_label": "car",
+      "occlusion_percentage": 83.33
+    },
+    {
+      "id": 478,
+      "image_id": 27,
+      "category_id": 0,
+      "bbox": [
+        1113,
+        501,
+        26,
+        63
+      ],
+      "area": 1638,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 4.09
+    },
+    {
+      "id": 479,
+      "image_id": 27,
+      "category_id": 0,
+      "bbox": [
+        1122,
+        508,
+        15,
+        47
+      ],
+      "area": 705,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 70.79
+    },
+    {
+      "id": 480,
+      "image_id": 27,
+      "category_id": 2,
+      "bbox": [
+        950,
+        518,
+        54,
+        39
+      ],
+      "area": 2106,
+      "iscrowd": 0,
+      "source_label": "car",
+      "occlusion_percentage": 92.03
+    },
+    {
+      "id": 481,
+      "image_id": 27,
+      "category_id": 0,
+      "bbox": [
+        779,
+        532,
+        12,
+        40
+      ],
+      "area": 480,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 1.92
+    },
+    {
+      "id": 482,
+      "image_id": 27,
+      "category_id": 2,
+      "bbox": [
+        976,
+        498,
+        125,
+        116
+      ],
+      "area": 14500,
+      "iscrowd": 0,
+      "source_label": "car",
+      "occlusion_percentage": 0.04
+    },
+    {
+      "id": 483,
+      "image_id": 27,
+      "category_id": 2,
+      "bbox": [
+        670,
+        536,
+        91,
+        66
+      ],
+      "area": 6006,
+      "iscrowd": 0,
+      "source_label": "car",
+      "occlusion_percentage": 88.07
+    },
+    {
+      "id": 484,
+      "image_id": 27,
+      "category_id": 0,
+      "bbox": [
+        759,
+        535,
+        14,
+        38
+      ],
+      "area": 532,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 11.72
+    },
+    {
+      "id": 485,
+      "image_id": 27,
+      "category_id": 2,
+      "bbox": [
+        814,
+        530,
+        56,
+        45
+      ],
+      "area": 2520,
+      "iscrowd": 0,
+      "source_label": "car",
+      "occlusion_percentage": 48.32
+    },
+    {
+      "id": 486,
+      "image_id": 27,
+      "category_id": 0,
+      "bbox": [
+        1158,
+        484,
+        37,
+        117
+      ],
+      "area": 4329,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 9.62
+    },
+    {
+      "id": 487,
+      "image_id": 27,
+      "category_id": 0,
+      "bbox": [
+        638,
+        535,
+        26,
+        62
+      ],
+      "area": 1612,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 82.28
+    },
+    {
+      "id": 488,
+      "image_id": 27,
+      "category_id": 0,
+      "bbox": [
+        205,
+        533,
+        52,
+        126
+      ],
+      "area": 6552,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 17.0
+    },
+    {
+      "id": 489,
+      "image_id": 27,
+      "category_id": 0,
+      "bbox": [
+        1158,
+        498,
+        28,
+        68
+      ],
+      "area": 1904,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 90.1
+    },
+    {
+      "id": 490,
+      "image_id": 28,
+      "category_id": 2,
+      "bbox": [
+        1292,
+        252,
+        755,
+        771
+      ],
+      "area": 582105,
+      "iscrowd": 0,
+      "source_label": "car",
+      "occlusion_percentage": 0.01
+    },
+    {
+      "id": 491,
+      "image_id": 28,
+      "category_id": 2,
+      "bbox": [
+        869,
+        489,
+        49,
+        39
+      ],
+      "area": 1911,
+      "iscrowd": 0,
+      "source_label": "car",
+      "occlusion_percentage": 36.71
+    },
+    {
+      "id": 492,
+      "image_id": 28,
+      "category_id": 0,
+      "bbox": [
+        917,
+        491,
+        7,
+        28
+      ],
+      "area": 196,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 16.03
+    },
+    {
+      "id": 493,
+      "image_id": 28,
+      "category_id": 2,
+      "bbox": [
+        922,
+        487,
+        43,
+        35
+      ],
+      "area": 1505,
+      "iscrowd": 0,
+      "source_label": "car",
+      "occlusion_percentage": 0.58
+    },
+    {
+      "id": 494,
+      "image_id": 28,
+      "category_id": 2,
+      "bbox": [
+        987,
+        482,
+        49,
+        36
+      ],
+      "area": 1764,
+      "iscrowd": 0,
+      "source_label": "car",
+      "occlusion_percentage": 60.97
+    },
+    {
+      "id": 495,
+      "image_id": 28,
+      "category_id": 2,
+      "bbox": [
+        505,
+        464,
+        219,
+        179
+      ],
+      "area": 39201,
+      "iscrowd": 0,
+      "source_label": "car",
+      "occlusion_percentage": 0.27
+    },
+    {
+      "id": 496,
+      "image_id": 28,
+      "category_id": 2,
+      "bbox": [
+        999,
+        488,
+        52,
+        40
+      ],
+      "area": 2080,
+      "iscrowd": 0,
+      "source_label": "car",
+      "occlusion_percentage": 1.53
+    },
+    {
+      "id": 497,
+      "image_id": 28,
+      "category_id": 2,
+      "bbox": [
+        1039,
+        488,
+        36,
+        30
+      ],
+      "area": 1080,
+      "iscrowd": 0,
+      "source_label": "car",
+      "occlusion_percentage": 70.9
+    },
+    {
+      "id": 498,
+      "image_id": 28,
+      "category_id": 0,
+      "bbox": [
+        490,
+        477,
+        38,
+        96
+      ],
+      "area": 3648,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 17.22
+    },
+    {
+      "id": 499,
+      "image_id": 28,
+      "category_id": 0,
+      "bbox": [
+        1198,
+        473,
+        23,
+        59
+      ],
+      "area": 1357,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 93.86
+    },
+    {
+      "id": 500,
+      "image_id": 28,
+      "category_id": 2,
+      "bbox": [
+        1085,
+        474,
+        99,
+        90
+      ],
+      "area": 8910,
+      "iscrowd": 0,
+      "source_label": "car",
+      "occlusion_percentage": 19.49
+    },
+    {
+      "id": 501,
+      "image_id": 28,
+      "category_id": 2,
+      "bbox": [
+        784,
+        488,
+        71,
+        58
+      ],
+      "area": 4118,
+      "iscrowd": 0,
+      "source_label": "car",
+      "occlusion_percentage": 0.21
+    },
+    {
+      "id": 502,
+      "image_id": 28,
+      "category_id": 0,
+      "bbox": [
+        424,
+        467,
+        60,
+        122
+      ],
+      "area": 7320,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 7.46
+    },
+    {
+      "id": 503,
+      "image_id": 28,
+      "category_id": 0,
+      "bbox": [
+        1155,
+        474,
+        22,
+        55
+      ],
+      "area": 1210,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 73.06
+    },
+    {
+      "id": 504,
+      "image_id": 28,
+      "category_id": 0,
+      "bbox": [
+        768,
+        489,
+        15,
+        40
+      ],
+      "area": 600,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 43.03
+    },
+    {
+      "id": 505,
+      "image_id": 28,
+      "category_id": 0,
+      "bbox": [
+        1229,
+        468,
+        28,
+        89
+      ],
+      "area": 2492,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 97.9
+    },
+    {
+      "id": 506,
+      "image_id": 28,
+      "category_id": 0,
+      "bbox": [
+        750,
+        487,
+        20,
+        54
+      ],
+      "area": 1080,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 7.53
+    },
+    {
+      "id": 507,
+      "image_id": 28,
+      "category_id": 6,
+      "bbox": [
+        1043,
+        515,
+        80,
+        125
+      ],
+      "area": 10000,
+      "iscrowd": 0,
+      "source_label": "motorcycle",
+      "occlusion_percentage": 30.47
+    },
+    {
+      "id": 508,
+      "image_id": 28,
+      "category_id": 6,
+      "bbox": [
+        903,
+        503,
+        16,
+        25
+      ],
+      "area": 400,
+      "iscrowd": 0,
+      "source_label": "motorcycle",
+      "occlusion_percentage": 1.49
+    },
+    {
+      "id": 509,
+      "image_id": 28,
+      "category_id": 1,
+      "bbox": [
+        1043,
+        456,
+        77,
+        160
+      ],
+      "area": 12320,
+      "iscrowd": 0,
+      "source_label": "rider",
+      "occlusion_percentage": 20.23
+    },
+    {
+      "id": 510,
+      "image_id": 28,
+      "category_id": 1,
+      "bbox": [
+        904,
+        490,
+        15,
+        34
+      ],
+      "area": 510,
+      "iscrowd": 0,
+      "source_label": "rider",
+      "occlusion_percentage": 50.22
+    },
+    {
+      "id": 511,
+      "image_id": 29,
+      "category_id": 0,
+      "bbox": [
+        80,
+        536,
+        28,
+        68
+      ],
+      "area": 1904,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 81.69
+    },
+    {
+      "id": 512,
+      "image_id": 29,
+      "category_id": 0,
+      "bbox": [
+        1826,
+        447,
+        41,
+        85
+      ],
+      "area": 3485,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 64.37
+    },
+    {
+      "id": 513,
+      "image_id": 29,
+      "category_id": 2,
+      "bbox": [
+        752,
+        471,
+        259,
+        176
+      ],
+      "area": 45584,
+      "iscrowd": 0,
+      "source_label": "car",
+      "occlusion_percentage": 0.19
+    },
+    {
+      "id": 514,
+      "image_id": 29,
+      "category_id": 0,
+      "bbox": [
+        1401,
+        427,
+        96,
+        237
+      ],
+      "area": 22752,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 0.77
+    },
+    {
+      "id": 515,
+      "image_id": 29,
+      "category_id": 0,
+      "bbox": [
+        1593,
+        454,
+        32,
+        82
+      ],
+      "area": 2624,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 3.76
+    },
+    {
+      "id": 516,
+      "image_id": 29,
+      "category_id": 0,
+      "bbox": [
+        1181,
+        486,
+        25,
+        50
+      ],
+      "area": 1250,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 76.8
+    },
+    {
+      "id": 517,
+      "image_id": 29,
+      "category_id": 0,
+      "bbox": [
+        321,
+        485,
+        87,
+        251
+      ],
+      "area": 21837,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 0.15
+    },
+    {
+      "id": 518,
+      "image_id": 29,
+      "category_id": 0,
+      "bbox": [
+        991,
+        494,
+        13,
+        46
+      ],
+      "area": 598,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 49.87
+    },
+    {
+      "id": 519,
+      "image_id": 29,
+      "category_id": 0,
+      "bbox": [
+        791,
+        498,
+        23,
+        81
+      ],
+      "area": 1863,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 87.0
+    },
+    {
+      "id": 520,
+      "image_id": 29,
+      "category_id": 0,
+      "bbox": [
+        1228,
+        464,
+        71,
+        198
+      ],
+      "area": 14058,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 55.65
+    },
+    {
+      "id": 521,
+      "image_id": 29,
+      "category_id": 2,
+      "bbox": [
+        1523,
+        461,
+        157,
+        65
+      ],
+      "area": 10205,
+      "iscrowd": 0,
+      "source_label": "car",
+      "occlusion_percentage": 55.46
+    },
+    {
+      "id": 522,
+      "image_id": 29,
+      "category_id": 2,
+      "bbox": [
+        1040,
+        485,
+        161,
+        61
+      ],
+      "area": 9821,
+      "iscrowd": 0,
+      "source_label": "car",
+      "occlusion_percentage": 40.19
+    },
+    {
+      "id": 523,
+      "image_id": 29,
+      "category_id": 0,
+      "bbox": [
+        579,
+        512,
+        25,
+        74
+      ],
+      "area": 1850,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 0.79
+    },
+    {
+      "id": 524,
+      "image_id": 29,
+      "category_id": 6,
+      "bbox": [
+        1376,
+        494,
+        34,
+        37
+      ],
+      "area": 1258,
+      "iscrowd": 0,
+      "source_label": "motorcycle",
+      "occlusion_percentage": 29.18
+    },
+    {
+      "id": 525,
+      "image_id": 29,
+      "category_id": 0,
+      "bbox": [
+        507,
+        470,
+        67,
+        236
+      ],
+      "area": 15812,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 0.15
+    },
+    {
+      "id": 526,
+      "image_id": 29,
+      "category_id": 0,
+      "bbox": [
+        14,
+        537,
+        40,
+        79
+      ],
+      "area": 3160,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 5.82
+    },
+    {
+      "id": 527,
+      "image_id": 29,
+      "category_id": 6,
+      "bbox": [
+        1296,
+        510,
+        118,
+        99
+      ],
+      "area": 11682,
+      "iscrowd": 0,
+      "source_label": "motorcycle",
+      "occlusion_percentage": 9.62
+    },
+    {
+      "id": 528,
+      "image_id": 29,
+      "category_id": 1,
+      "bbox": [
+        1316,
+        458,
+        74,
+        133
+      ],
+      "area": 9842,
+      "iscrowd": 0,
+      "source_label": "rider",
+      "occlusion_percentage": 15.39
+    },
+    {
+      "id": 529,
+      "image_id": 29,
+      "category_id": 2,
+      "bbox": [
+        1740,
+        390,
+        307,
+        575
+      ],
+      "area": 176525,
+      "iscrowd": 0,
+      "source_label": "car",
+      "occlusion_percentage": 0.01
+    },
+    {
+      "id": 530,
+      "image_id": 29,
+      "category_id": 0,
+      "bbox": [
+        1227,
+        438,
+        68,
+        226
+      ],
+      "area": 15368,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 0.11
+    },
+    {
+      "id": 531,
+      "image_id": 29,
+      "category_id": 0,
+      "bbox": [
+        1081,
+        495,
+        11,
+        37
+      ],
+      "area": 407,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 81.14
+    },
+    {
+      "id": 532,
+      "image_id": 29,
+      "category_id": 6,
+      "bbox": [
+        31,
+        562,
+        113,
+        84
+      ],
+      "area": 9492,
+      "iscrowd": 0,
+      "source_label": "motorcycle",
+      "occlusion_percentage": 3.51
+    },
+    {
+      "id": 533,
+      "image_id": 29,
+      "category_id": 2,
+      "bbox": [
+        298,
+        508,
+        281,
+        136
+      ],
+      "area": 38216,
+      "iscrowd": 0,
+      "source_label": "car",
+      "occlusion_percentage": 52.6
+    },
+    {
+      "id": 534,
+      "image_id": 29,
+      "category_id": 0,
+      "bbox": [
+        608,
+        504,
+        21,
+        79
+      ],
+      "area": 1659,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 91.31
+    },
+    {
+      "id": 535,
+      "image_id": 29,
+      "category_id": 0,
+      "bbox": [
+        1532,
+        466,
+        19,
+        56
+      ],
+      "area": 1064,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 63.91
+    },
+    {
+      "id": 536,
+      "image_id": 29,
+      "category_id": 6,
+      "bbox": [
+        1760,
+        473,
+        43,
+        46
+      ],
+      "area": 1978,
+      "iscrowd": 0,
+      "source_label": "motorcycle",
+      "occlusion_percentage": 78.13
+    },
+    {
+      "id": 537,
+      "image_id": 29,
+      "category_id": 6,
+      "bbox": [
+        1458,
+        488,
+        26,
+        41
+      ],
+      "area": 1066,
+      "iscrowd": 0,
+      "source_label": "motorcycle",
+      "occlusion_percentage": 67.28
+    },
+    {
+      "id": 538,
+      "image_id": 29,
+      "category_id": 0,
+      "bbox": [
+        184,
+        528,
+        22,
+        81
+      ],
+      "area": 1782,
+      "iscrowd": 0,
+      "source_label": "person",
+      "occlusion_percentage": 0.0
+    }
+  ]
+}

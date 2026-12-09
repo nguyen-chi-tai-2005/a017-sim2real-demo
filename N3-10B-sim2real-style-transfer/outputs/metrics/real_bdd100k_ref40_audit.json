@@ -1,0 +1,84 @@
+{
+  "audited_at_utc": "2026-12-07T09:48:52.197813+00:00",
+  "real_image_dir": "data/raw/bdd100k_fda_ref40",
+  "detector_weights": "weights/yolov8m.pt",
+  "mapping_mode": "auto",
+  "infer_coco_rider": true,
+  "num_real_images": 40,
+  "num_predictions_total": 559,
+  "retention_conf_threshold": 0.4,
+  "num_cvat_ready_prelabels": 431,
+  "avg_cvat_ready_boxes_per_image": 10.78,
+  "images_with_cvat_ready_boxes": 40,
+  "active_detected_classes": [
+    "pedestrian",
+    "rider",
+    "car",
+    "truck",
+    "bus",
+    "bicycle",
+    "traffic light"
+  ],
+  "per_class_10_bdd100k": {
+    "pedestrian": {
+      "category_id": 0,
+      "num_preds_total": 88,
+      "num_preds_cvat_ready": 73,
+      "mean_confidence": 0.5864
+    },
+    "rider": {
+      "category_id": 1,
+      "num_preds_total": 5,
+      "num_preds_cvat_ready": 5,
+      "mean_confidence": 0.7142
+    },
+    "car": {
+      "category_id": 2,
+      "num_preds_total": 330,
+      "num_preds_cvat_ready": 255,
+      "mean_confidence": 0.6332
+    },
+    "truck": {
+      "category_id": 3,
+      "num_preds_total": 33,
+      "num_preds_cvat_ready": 27,
+      "mean_confidence": 0.6503
+    },
+    "bus": {
+      "category_id": 4,
+      "num_preds_total": 7,
+      "num_preds_cvat_ready": 6,
+      "mean_confidence": 0.7344
+    },
+    "train": {
+      "category_id": 5,
+      "num_preds_total": 0,
+      "num_preds_cvat_ready": 0,
+      "mean_confidence": null
+    },
+    "motorcycle": {
+      "category_id": 6,
+      "num_preds_total": 0,
+      "num_preds_cvat_ready": 0,
+      "mean_confidence": null
+    },
+    "bicycle": {
+      "category_id": 7,
+      "num_preds_total": 10,
+      "num_preds_cvat_ready": 7,
+      "mean_confidence": 0.5202
+    },
+    "traffic light": {
+      "category_id": 8,
+      "num_preds_total": 86,
+      "num_preds_cvat_ready": 58,
+      "mean_confidence": 0.48
+    },
+    "traffic sign": {
+      "category_id": 9,
+      "num_preds_total": 0,
+      "num_preds_cvat_ready": 0,
+      "mean_confidence": null
+    }
+  }
+}

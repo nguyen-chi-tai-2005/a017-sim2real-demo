@@ -155,10 +155,25 @@ def build_spatial_condition_image(
     raise ValueError(f"Unsupported condition_type: {condition_type!r}")
 
 
+def discover_sim_input_images(sim_dir: str | Path) -> tuple[Path, list[tuple[str, Path]]]:
+    """Discover input images in flat or nested (`images/...`) folders while preserving relative paths."""
+    root = Path(sim_dir)
+    if not root.is_dir():
+        raise ValueError(f"Input directory does not exist: {root}")
+    valid_exts = {".jpg", ".jpeg", ".png"}
+    entries = [
+        (p.relative_to(root).as_posix(), p)
+        for p in sorted(root.rglob("*"))
+        if p.is_file() and p.suffix.lower() in valid_exts
+    ]
+    return root, entries
+
+
 def run_controlnet_img2img_batch(
     sim_dir: str | Path,
     out_dir: str | Path,
     coco_gt_path: str | Path | None = None,
+    raw_sim_dir: str | Path | None = None,
     sd_model_id: str = "runwayml/stable-diffusion-v1-5",
     controlnet_id: str | None = None,
     condition_type: str = "canny",
@@ -192,15 +207,19 @@ def run_controlnet_img2img_batch(
         raise ValueError(f"condition_type must be one of {tuple(DEFAULT_CONTROLNET_BY_TYPE)}")
     resolved_controlnet_id = controlnet_id or DEFAULT_CONTROLNET_BY_TYPE[ctype]
 
-    sim_files = sorted(
-        p for p in Path(sim_dir).iterdir() if p.suffix.lower() in {".jpg", ".jpeg", ".png"}
-    )
+    _, sim_entries = discover_sim_input_images(sim_dir)
     if max_images is not None:
         if max_images < 1:
             raise ValueError("max_images must be positive")
-        sim_files = sim_files[:max_images]
-    if not sim_files:
+        sim_entries = sim_entries[:max_images]
+    if not sim_entries:
         raise ValueError(f"No input images in {sim_dir}")
+    raw_lookup: dict[str, Path] = {}
+    if raw_sim_dir is not None:
+        _, raw_entries = discover_sim_input_images(raw_sim_dir)
+        for rel_n, raw_p in raw_entries:
+            raw_lookup[rel_n] = raw_p
+            raw_lookup.setdefault(Path(rel_n).name, raw_p)
     if protect_small and not coco_gt_path:
         raise ValueError("--protect-small requires --coco-gt")
     is_cuda = torch.device(device).type == "cuda"
@@ -238,11 +257,15 @@ def run_controlnet_img2img_batch(
         pipe.to(device)
 
     anns_by_filename: dict[str, list[dict[str, Any]]] = {}
+    img_id_by_filename: dict[str, int] = {}
     if coco_gt_path:
         with open(coco_gt_path, "r", encoding="utf-8") as f:
             raw_coco = json.load(f)
         coco, _ = normalize_coco_gt(raw_coco, van_policy="car", min_box_side_px=4.0)
         id_to_name = {img["id"]: img["file_name"] for img in coco["images"]}
+        for iid, fname in id_to_name.items():
+            img_id_by_filename[fname] = int(iid)
+            img_id_by_filename.setdefault(Path(fname).name, int(iid))
         for ann in coco["annotations"]:
             fname = id_to_name.get(ann["image_id"])
             if fname:
@@ -253,11 +276,13 @@ def run_controlnet_img2img_batch(
 
     out_path = Path(out_dir)
     out_path.mkdir(parents=True, exist_ok=True)
+    output_manifest_rows: list[dict[str, Any]] = []
     metadata = {
         "sd_model_id": sd_model_id,
         "controlnet_id": resolved_controlnet_id,
         "condition_type": ctype,
         "condition_dir": str(condition_dir) if condition_dir is not None else None,
+        "raw_sim_dir": str(raw_sim_dir) if raw_sim_dir is not None else None,
         "lora_weights": lora_weights,
         "prompt": prompt,
         "negative_prompt": negative_prompt,
@@ -284,9 +309,16 @@ def run_controlnet_img2img_batch(
         else None,
         "images": [],
     }
-    for img_path in sim_files:
+    for rel_name, img_path in sim_entries:
         orig_pil = Image.open(img_path).convert("RGB")
         orig_np = np.asarray(orig_pil)
+        blend_source_np = orig_np
+        if raw_lookup:
+            raw_match = raw_lookup.get(rel_name) or raw_lookup.get(img_path.name)
+            if raw_match is not None:
+                raw_pil = Image.open(raw_match).convert("RGB")
+                if raw_pil.size == orig_pil.size:
+                    blend_source_np = np.asarray(raw_pil)
         cond_pil = build_spatial_condition_image(
             orig_pil=orig_pil,
             orig_np=orig_np,
@@ -311,15 +343,16 @@ def run_controlnet_img2img_batch(
         ).images[0]
 
         stylized_np = np.asarray(result_pil.resize(orig_pil.size, Image.Resampling.LANCZOS))
-        if protect_small and img_path.name in anns_by_filename:
-            stylized_np = blend_small_instances(
-                orig_np, stylized_np, anns_by_filename[img_path.name]
-            )
-        Image.fromarray(stylized_np).save(out_path / img_path.name)
+        anns_for_img = anns_by_filename.get(rel_name) or anns_by_filename.get(img_path.name)
+        if protect_small and anns_for_img:
+            stylized_np = blend_small_instances(blend_source_np, stylized_np, anns_for_img)
+        dest_file = out_path / rel_name
+        dest_file.parent.mkdir(parents=True, exist_ok=True)
+        Image.fromarray(stylized_np).save(dest_file)
         if is_cuda:
             torch.cuda.synchronize(device)
         record = {
-            "file_name": img_path.name,
+            "file_name": rel_name,
             "size": list(orig_pil.size),
             "seed": seed,
             "seconds": round(time.perf_counter() - started, 3),
@@ -328,8 +361,19 @@ def run_controlnet_img2img_batch(
             else None,
         }
         metadata["images"].append(record)
+        manifest_entry: dict[str, Any] = {
+            "file_name": rel_name,
+            "source_file_name": rel_name,
+        }
+        matched_iid = img_id_by_filename.get(rel_name) or img_id_by_filename.get(img_path.name)
+        if matched_iid is not None:
+            manifest_entry["image_id"] = matched_iid
+        output_manifest_rows.append(manifest_entry)
         (out_path / "run_metadata.json").write_text(
             json.dumps(metadata, indent=2, ensure_ascii=False), encoding="utf-8"
+        )
+        (out_path / "output_manifest.json").write_text(
+            json.dumps(output_manifest_rows, indent=2, ensure_ascii=False), encoding="utf-8"
         )
         print(json.dumps(record), flush=True)
 
@@ -342,6 +386,11 @@ def main() -> None:
     parser.add_argument("--out-dir", required=True)
     parser.add_argument(
         "--coco-gt", default=None, help="Optional Sim COCO GT JSON to protect small objects."
+    )
+    parser.add_argument(
+        "--raw-sim-dir",
+        default=None,
+        help="Optional original raw Sim folder so Hybrid FDA->ControlNet --protect-small blends sharp raw pixels.",
     )
     parser.add_argument(
         "--strength", type=float, default=0.40, help="Denoising strength t0 in (0, 1)."
@@ -385,6 +434,7 @@ def main() -> None:
         sim_dir=args.sim_dir,
         out_dir=args.out_dir,
         coco_gt_path=args.coco_gt,
+        raw_sim_dir=args.raw_sim_dir,
         lora_weights=args.lora_weights,
         strength=args.strength,
         device=args.device,

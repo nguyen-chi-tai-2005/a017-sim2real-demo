@@ -29,6 +29,23 @@ def list_fid_images(root: Path, extensions: set[str]) -> dict[str, Path]:
     return paths
 
 
+def align_method_keys_to_original(
+    original: dict[str, Path], candidate: dict[str, Path], label: str,
+) -> dict[str, Path]:
+    """Align flat (`Scene01...jpg`) and nested (`images/Scene01...jpg`) method folders safely by basename."""
+    if candidate.keys() == original.keys():
+        return candidate
+    orig_by_base = {Path(k).name: k for k in original}
+    cand_by_base = {Path(k).name: v for k, v in candidate.items()}
+    if (
+        len(orig_by_base) == len(original)
+        and len(cand_by_base) == len(candidate)
+        and orig_by_base.keys() == cand_by_base.keys()
+    ):
+        return {orig_by_base[bname]: path for bname, path in cand_by_base.items()}
+    return candidate
+
+
 def validate_matched(
     original: dict[str, Path], methods: dict[str, dict[str, Path]],
 ) -> None:
@@ -54,6 +71,10 @@ def evaluate(
     paths = {key: list_fid_images(root, extensions) for key, root in folders.items()}
     real = list_fid_images(args.real_dir, extensions)
     original = paths["Original Synthetic"]
+    paths = {
+        key: (val if key == "Original Synthetic" else align_method_keys_to_original(original, val, key))
+        for key, val in paths.items()
+    }
     validate_matched(original, paths)
     rng = random.Random(args.seed)
 
@@ -157,6 +178,13 @@ def main() -> None:
     parser.add_argument("--real-dir", required=True, type=Path)
     parser.add_argument("--fda-root", type=Path, help="Root from the FDA --sweep command")
     parser.add_argument("--cycle-dir", type=Path)
+    parser.add_argument(
+        "--extra-method",
+        action="append",
+        default=[],
+        metavar="LABEL=DIR",
+        help="Additional method directory to evaluate (e.g. --extra-method 'ControlNet=outputs/local_tv3_demo40').",
+    )
     parser.add_argument("--fda-report", type=Path)
     parser.add_argument("--cycle-report", type=Path)
     parser.add_argument("--weights-dir", type=Path)
@@ -174,6 +202,15 @@ def main() -> None:
         folders.update({f"FDA {beta:g}": args.fda_root / beta_folder(beta) / "images" for beta in BETAS})
     if args.cycle_dir:
         folders["CycleGAN"] = args.cycle_dir
+    for spec in args.extra_method:
+        if "=" not in spec:
+            raise ValueError(f"Expected LABEL=DIR for --extra-method, got: {spec!r}")
+        label, dir_str = spec.split("=", 1)
+        label = label.strip()
+        if not label:
+            raise ValueError(f"Empty method label in --extra-method: {spec!r}")
+        folders[label] = Path(dir_str.strip())
+        expected[label] = None
     csv_path = args.out_csv or args.out_json.with_suffix(".csv")
     sources = [*folders.values(), args.real_dir]
     sources.extend(path for path in (args.fda_report, args.cycle_report) if path)

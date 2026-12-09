@@ -1,0 +1,2671 @@
+{
+  "seed": 42,
+  "pairing_mode": "condition_matched",
+  "pairs_manifest": "/content/tv3_week2_official/data/splits/week2_condition_pairs.json",
+  "sim_dir": "/content/tv3_week2_official/data/processed/sim_week2_merged",
+  "real_reference_dir": "/content/tv3_week2_official/data/raw/bdd100k_style_ref",
+  "total_seconds": 179.91757900599987,
+  "comparisons": 0,
+  "methods": {
+    "fda_0.01": {
+      "beta": 0.01,
+      "image_dir": "/content/tv3_week2_fda_329",
+      "success": 329,
+      "failed": 0,
+      "resolutions": [
+        [
+          1242,
+          375
+        ],
+        [
+          1280,
+          720
+        ],
+        [
+          1280,
+          800
+        ],
+        [
+          2048,
+          1024
+        ]
+      ],
+      "seconds": 160.9974272000145,
+      "seconds_per_image": 0.4893538820669134,
+      "images": [
+        {
+          "file_name": "images/5f10-cded/00000000_img_front.jpg",
+          "reference": "images/ad22a2a2-76532df2.jpg",
+          "status": "ok",
+          "width": 1280,
+          "height": 800,
+          "seconds": 0.7441697899994324
+        },
+        {
+          "file_name": "images/5f10-cded/00000017_img_front.jpg",
+          "reference": "images/ad22a2a2-76532df2.jpg",
+          "status": "ok",
+          "width": 1280,
+          "height": 800,
+          "seconds": 0.5057045049979934
+        },
+        {
+          "file_name": "images/5f10-cded/00000033_img_front.jpg",
+          "reference": "images/ad22a2a2-76532df2.jpg",
+          "status": "ok",
+          "width": 1280,
+          "height": 800,
+          "seconds": 0.40490940300151124
+        },
+        {
+          "file_name": "images/5f10-cded/00000057_img_front.jpg",
+          "reference": "images/ad22a2a2-76532df2.jpg",
+          "status": "ok",
+          "width": 1280,
+          "height": 800,
+          "seconds": 0.4048833660017408
+        },
+        {
+          "file_name": "images/5f10-cded/00000072_img_front.jpg",
+          "reference": "images/ad22a2a2-76532df2.jpg",
+          "status": "ok",
+          "width": 1280,
+          "height": 800,
+          "seconds": 0.4401725419993454
+        },
+        {
+          "file_name": "images/5f10-cded/00000087_img_front.jpg",
+          "reference": "images/ad22a2a2-76532df2.jpg",
+          "status": "ok",
+          "width": 1280,
+          "height": 800,
+          "seconds": 0.42737646300156484
+        },
+        {
+          "file_name": "images/5f10-cded/00000102_img_front.jpg",
+          "reference": "images/ad22a2a2-76532df2.jpg",
+          "status": "ok",
+          "width": 1280,
+          "height": 800,
+          "seconds": 0.4060496060010337
+        },
+        {
+          "file_name": "images/5f10-cded/00000117_img_front.jpg",
+          "reference": "images/ad22a2a2-76532df2.jpg",
+          "status": "ok",
+          "width": 1280,
+          "height": 800,
+          "seconds": 0.39798989900009474
+        },
+        {
+          "file_name": "images/5f10-cded/00000132_img_front.jpg",
+          "reference": "images/ad22a2a2-76532df2.jpg",
+          "status": "ok",
+          "width": 1280,
+          "height": 800,
+          "seconds": 0.3924021700004232
+        },
+        {
+          "file_name": "images/5f10-cded/00000147_img_front.jpg",
+          "reference": "images/ad22a2a2-76532df2.jpg",
+          "status": "ok",
+          "width": 1280,
+          "height": 800,
+          "seconds": 0.4797379500014358
+        },
+        {
+          "file_name": "images/5f10-cded/00000162_img_front.jpg",
+          "reference": "images/ad22a2a2-76532df2.jpg",
+          "status": "ok",
+          "width": 1280,
+          "height": 800,
+          "seconds": 0.4599605100011104
+        },
+        {
+          "file_name": "images/5f10-cded/00000180_img_front.jpg",
+          "reference": "images/ad22a2a2-76532df2.jpg",
+          "status": "ok",
+          "width": 1280,
+          "height": 800,
+          "seconds": 0.496196553001937
+        },
+        {
+          "file_name": "images/5f10-cded/00000251_img_front.jpg",
+          "reference": "images/ad22a2a2-76532df2.jpg",
+          "status": "ok",
+          "width": 1280,
+          "height": 800,
+          "seconds": 0.49838767500114045
+        },
+        {
+          "file_name": "images/5f10-cded/00000266_img_front.jpg",
+          "reference": "images/ad22a2a2-76532df2.jpg",
+          "status": "ok",
+          "width": 1280,
+          "height": 800,
+          "seconds": 0.43110354199961876
+        },
+        {
+          "file_name": "images/5f10-cded/00000298_img_front.jpg",
+          "reference": "images/ad22a2a2-76532df2.jpg",
+          "status": "ok",
+          "width": 1280,
+          "height": 800,
+          "seconds": 0.4089722820026509
+        },
+        {
+          "file_name": "images/5f10-cded/00000313_img_front.jpg",
+          "reference": "images/ad22a2a2-76532df2.jpg",
+          "status": "ok",
+          "width": 1280,
+          "height": 800,
+          "seconds": 0.43410656899868627
+        },
+        {
+          "file_name": "images/67a8-fc7d/00000000_img_front.jpg",
+          "reference": "images/2f30d082-ae751abd.jpg",
+          "status": "ok",
+          "width": 1280,
+          "height": 800,
+          "seconds": 0.4064202480003587
+        },
+        {
+          "file_name": "images/67a8-fc7d/00000015_img_front.jpg",
+          "reference": "images/2f30d082-ae751abd.jpg",
+          "status": "ok",
+          "width": 1280,
+          "height": 800,
+          "seconds": 0.43094669099809835
+        },
+        {
+          "file_name": "images/67a8-fc7d/00000036_img_front.jpg",
+          "reference": "images/2f30d082-ae751abd.jpg",
+          "status": "ok",
+          "width": 1280,
+          "height": 800,
+          "seconds": 0.5182108859989967
+        },
+        {
+          "file_name": "images/67a8-fc7d/00000051_img_front.jpg",
+          "reference": "images/2f30d082-ae751abd.jpg",
+          "status": "ok",
+          "width": 1280,
+          "height": 800,
+          "seconds": 0.46317138799713575
+        },
+        {
+          "file_name": "images/67a8-fc7d/00000066_img_front.jpg",
+          "reference": "images/2f30d082-ae751abd.jpg",
+          "status": "ok",
+          "width": 1280,
+          "height": 800,
+          "seconds": 0.3969581509991258
+        },
+        {
+          "file_name": "images/67a8-fc7d/00000081_img_front.jpg",
+          "reference": "images/2f30d082-ae751abd.jpg",
+          "status": "ok",
+          "width": 1280,
+          "height": 800,
+          "seconds": 0.386555621997104
+        },
+        {
+          "file_name": "images/67a8-fc7d/00000096_img_front.jpg",
+          "reference": "images/2f30d082-ae751abd.jpg",
+          "status": "ok",
+          "width": 1280,
+          "height": 800,
+          "seconds": 0.4017279530016822
+        },
+        {
+          "file_name": "images/67a8-fc7d/00000111_img_front.jpg",
+          "reference": "images/2f30d082-ae751abd.jpg",
+          "status": "ok",
+          "width": 1280,
+          "height": 800,
+          "seconds": 0.5176436649999232
+        },
+        {
+          "file_name": "images/67a8-fc7d/00000126_img_front.jpg",
+          "reference": "images/4e0661c5-65dc5557.jpg",
+          "status": "ok",
+          "width": 1280,
+          "height": 800,
+          "seconds": 0.5050500150027801
+        },
+        {
+          "file_name": "images/67a8-fc7d/00000141_img_front.jpg",
+          "reference": "images/2f30d082-ae751abd.jpg",
+          "status": "ok",
+          "width": 1280,
+          "height": 800,
+          "seconds": 0.40612174099806
+        },
+        {
+          "file_name": "images/67a8-fc7d/00000156_img_front.jpg",
+          "reference": "images/4e0661c5-65dc5557.jpg",
+          "status": "ok",
+          "width": 1280,
+          "height": 800,
+          "seconds": 0.3981087989996013
+        },
+        {
+          "file_name": "images/67a8-fc7d/00000171_img_front.jpg",
+          "reference": "images/4e0661c5-65dc5557.jpg",
+          "status": "ok",
+          "width": 1280,
+          "height": 800,
+          "seconds": 0.4390585699984513
+        },
+        {
+          "file_name": "images/67a8-fc7d/00000186_img_front.jpg",
+          "reference": "images/4e0661c5-65dc5557.jpg",
+          "status": "ok",
+          "width": 1280,
+          "height": 800,
+          "seconds": 0.5056706960021984
+        },
+        {
+          "file_name": "images/67a8-fc7d/00000201_img_front.jpg",
+          "reference": "images/4e0661c5-65dc5557.jpg",
+          "status": "ok",
+          "width": 1280,
+          "height": 800,
+          "seconds": 0.38024905500060413
+        },
+        {
+          "file_name": "images/67a8-fc7d/00000216_img_front.jpg",
+          "reference": "images/4e0661c5-65dc5557.jpg",
+          "status": "ok",
+          "width": 1280,
+          "height": 800,
+          "seconds": 0.42238298800293705
+        },
+        {
+          "file_name": "images/67a8-fc7d/00000231_img_front.jpg",
+          "reference": "images/2f30d082-ae751abd.jpg",
+          "status": "ok",
+          "width": 1280,
+          "height": 800,
+          "seconds": 0.38824613399992813
+        },
+        {
+          "file_name": "images/7fa4-4737/00000002_img_front.jpg",
+          "reference": "images/a1a148cd-3650fac9.jpg",
+          "status": "ok",
+          "width": 1280,
+          "height": 800,
+          "seconds": 0.40077810200091335
+        },
+        {
+          "file_name": "images/7fa4-4737/00000017_img_front.jpg",
+          "reference": "images/5f9bc32c-e2671909.jpg",
+          "status": "ok",
+          "width": 1280,
+          "height": 800,
+          "seconds": 0.4535467560017423
+        },
+        {
+          "file_name": "images/7fa4-4737/00000032_img_front.jpg",
+          "reference": "images/a1a148cd-3650fac9.jpg",
+          "status": "ok",
+          "width": 1280,
+          "height": 800,
+          "seconds": 0.4035033919972193
+        },
+        {
+          "file_name": "images/7fa4-4737/00000047_img_front.jpg",
+          "reference": "images/5f9bc32c-e2671909.jpg",
+          "status": "ok",
+          "width": 1280,
+          "height": 800,
+          "seconds": 0.3873764009986189
+        },
+        {
+          "file_name": "images/7fa4-4737/00000062_img_front.jpg",
+          "reference": "images/a1a148cd-3650fac9.jpg",
+          "status": "ok",
+          "width": 1280,
+          "height": 800,
+          "seconds": 0.4577933770015079
+        },
+        {
+          "file_name": "images/7fa4-4737/00000077_img_front.jpg",
+          "reference": "images/5f9bc32c-e2671909.jpg",
+          "status": "ok",
+          "width": 1280,
+          "height": 800,
+          "seconds": 0.5419691349998175
+        },
+        {
+          "file_name": "images/7fa4-4737/00000092_img_front.jpg",
+          "reference": "images/6a42c0ab-854e7b91.jpg",
+          "status": "ok",
+          "width": 1280,
+          "height": 800,
+          "seconds": 0.579093678999925
+        },
+        {
+          "file_name": "images/7fa4-4737/00000107_img_front.jpg",
+          "reference": "images/6be19163-4e041874.jpg",
+          "status": "ok",
+          "width": 1280,
+          "height": 800,
+          "seconds": 0.3928511450030783
+        },
+        {
+          "file_name": "images/7fa4-4737/00000122_img_front.jpg",
+          "reference": "images/a1a148cd-3650fac9.jpg",
+          "status": "ok",
+          "width": 1280,
+          "height": 800,
+          "seconds": 0.3973096709996753
+        },
+        {
+          "file_name": "images/7fa4-4737/00000143_img_front.jpg",
+          "reference": "images/5f9bc32c-e2671909.jpg",
+          "status": "ok",
+          "width": 1280,
+          "height": 800,
+          "seconds": 0.403310687001067
+        },
+        {
+          "file_name": "images/7fa4-4737/00000158_img_front.jpg",
+          "reference": "images/6a42c0ab-854e7b91.jpg",
+          "status": "ok",
+          "width": 1280,
+          "height": 800,
+          "seconds": 0.4274401129987382
+        },
+        {
+          "file_name": "images/7fa4-4737/00000173_img_front.jpg",
+          "reference": "images/6be19163-4e041874.jpg",
+          "status": "ok",
+          "width": 1280,
+          "height": 800,
+          "seconds": 0.47012835500208894
+        },
+        {
+          "file_name": "images/7fa4-4737/00000188_img_front.jpg",
+          "reference": "images/a1a148cd-3650fac9.jpg",
+          "status": "ok",
+          "width": 1280,
+          "height": 800,
+          "seconds": 0.38091350800095825
+        },
+        {
+          "file_name": "images/7fa4-4737/00000445_img_front.jpg",
+          "reference": "images/6a42c0ab-854e7b91.jpg",
+          "status": "ok",
+          "width": 1280,
+          "height": 800,
+          "seconds": 0.38737235499866074
+        },
+        {
+          "file_name": "images/7fa4-4737/00000464_img_front.jpg",
+          "reference": "images/5f9bc32c-e2671909.jpg",
+          "status": "ok",
+          "width": 1280,
+          "height": 800,
+          "seconds": 0.49140748499848996
+        },
+        {
+          "file_name": "images/7fa4-4737/00000487_img_front.jpg",
+          "reference": "images/6be19163-4e041874.jpg",
+          "status": "ok",
+          "width": 1280,
+          "height": 800,
+          "seconds": 0.4086367540003266
+        },
+        {
+          "file_name": "images/9590-c27a/00000216_img_front.jpg",
+          "reference": "images/071a83ae-e31d79e0.jpg",
+          "status": "ok",
+          "width": 1280,
+          "height": 800,
+          "seconds": 0.5869338900010916
+        },
+        {
+          "file_name": "images/9590-c27a/00000231_img_front.jpg",
+          "reference": "images/028b5d16-be6486a6.jpg",
+          "status": "ok",
+          "width": 1280,
+          "height": 800,
+          "seconds": 0.4171377790007682
+        },
+        {
+          "file_name": "images/9590-c27a/00000247_img_front.jpg",
+          "reference": "images/7d574ecb-97d22a3c.jpg",
+          "status": "ok",
+          "width": 1280,
+          "height": 800,
+          "seconds": 0.48586894999971264
+        },
+        {
+          "file_name": "images/9590-c27a/00000263_img_front.jpg",
+          "reference": "images/553c3b79-62b93993.jpg",
+          "status": "ok",
+          "width": 1280,
+          "height": 800,
+          "seconds": 0.40130400500129326
+        },
+        {
+          "file_name": "images/9590-c27a/00000278_img_front.jpg",
+          "reference": "images/071a83ae-e31d79e0.jpg",
+          "status": "ok",
+          "width": 1280,
+          "height": 800,
+          "seconds": 0.41034987500097486
+        },
+        {
+          "file_name": "images/9590-c27a/00000296_img_front.jpg",
+          "reference": "images/7d574ecb-97d22a3c.jpg",
+          "status": "ok",
+          "width": 1280,
+          "height": 800,
+          "seconds": 0.5034408390019962
+        },
+        {
+          "file_name": "images/9590-c27a/00000311_img_front.jpg",
+          "reference": "images/553c3b79-62b93993.jpg",
+          "status": "ok",
+          "width": 1280,
+          "height": 800,
+          "seconds": 0.4182869579999533
+        },
+        {
+          "file_name": "images/9590-c27a/00000332_img_front.jpg",
+          "reference": "images/071a83ae-e31d79e0.jpg",
+          "status": "ok",
+          "width": 1280,
+          "height": 800,
+          "seconds": 0.3952526499997475
+        },
+        {
+          "file_name": "images/9590-c27a/00000357_img_front.jpg",
+          "reference": "images/7d574ecb-97d22a3c.jpg",
+          "status": "ok",
+          "width": 1280,
+          "height": 800,
+          "seconds": 0.39970304400048917
+        },
+        {
+          "file_name": "images/9590-c27a/00000380_img_front.jpg",
+          "reference": "images/553c3b79-62b93993.jpg",
+          "status": "ok",
+          "width": 1280,
+          "height": 800,
+          "seconds": 0.37880907699945965
+        },
+        {
+          "file_name": "images/9590-c27a/00000396_img_front.jpg",
+          "reference": "images/071a83ae-e31d79e0.jpg",
+          "status": "ok",
+          "width": 1280,
+          "height": 800,
+          "seconds": 0.4881553650011483
+        },
+        {
+          "file_name": "images/9590-c27a/00000418_img_front.jpg",
+          "reference": "images/028b5d16-be6486a6.jpg",
+          "status": "ok",
+          "width": 1280,
+          "height": 800,
+          "seconds": 0.4387294739972276
+        },
+        {
+          "file_name": "images/9590-c27a/00000440_img_front.jpg",
+          "reference": "images/7d574ecb-97d22a3c.jpg",
+          "status": "ok",
+          "width": 1280,
+          "height": 800,
+          "seconds": 0.40489509899998666
+        },
+        {
+          "file_name": "images/9590-c27a/00000455_img_front.jpg",
+          "reference": "images/553c3b79-62b93993.jpg",
+          "status": "ok",
+          "width": 1280,
+          "height": 800,
+          "seconds": 0.3579695489970618
+        },
+        {
+          "file_name": "images/9590-c27a/00000473_img_front.jpg",
+          "reference": "images/6c03a466-c8b85f7d.jpg",
+          "status": "ok",
+          "width": 1280,
+          "height": 800,
+          "seconds": 0.27086235500246403
+        },
+        {
+          "file_name": "images/9590-c27a/00000488_img_front.jpg",
+          "reference": "images/071a83ae-e31d79e0.jpg",
+          "status": "ok",
+          "width": 1280,
+          "height": 800,
+          "seconds": 0.3993533840002783
+        },
+        {
+          "file_name": "images/Scene01/clone/rgb_00008.jpg",
+          "reference": "images/5329e7d9-72dd5751.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.14730338899971684
+        },
+        {
+          "file_name": "images/Scene01/clone/rgb_00013.jpg",
+          "reference": "images/7486e8bf-f3bb0a25.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.13262040100016748
+        },
+        {
+          "file_name": "images/Scene01/clone/rgb_00119.jpg",
+          "reference": "images/5329e7d9-72dd5751.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.18227238600229612
+        },
+        {
+          "file_name": "images/Scene01/clone/rgb_00122.jpg",
+          "reference": "images/13838cf7-e6449430.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.2090577349990781
+        },
+        {
+          "file_name": "images/Scene01/clone/rgb_00178.jpg",
+          "reference": "images/2577e0bf-e1619731.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.17967570700056967
+        },
+        {
+          "file_name": "images/Scene01/clone/rgb_00259.jpg",
+          "reference": "images/ab728c55-91389407.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.19277425600012066
+        },
+        {
+          "file_name": "images/Scene01/fog/rgb_00008.jpg",
+          "reference": "images/56893e8f-406555bb.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.19188300799942226
+        },
+        {
+          "file_name": "images/Scene01/fog/rgb_00013.jpg",
+          "reference": "images/56893e8f-406555bb.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.19465513800241752
+        },
+        {
+          "file_name": "images/Scene01/fog/rgb_00119.jpg",
+          "reference": "images/56893e8f-406555bb.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.22973400200135075
+        },
+        {
+          "file_name": "images/Scene01/fog/rgb_00122.jpg",
+          "reference": "images/56893e8f-406555bb.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.2202047950013366
+        },
+        {
+          "file_name": "images/Scene01/fog/rgb_00178.jpg",
+          "reference": "images/56893e8f-406555bb.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.18396862300141947
+        },
+        {
+          "file_name": "images/Scene01/fog/rgb_00259.jpg",
+          "reference": "images/56893e8f-406555bb.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.1993365910020657
+        },
+        {
+          "file_name": "images/Scene01/morning/rgb_00008.jpg",
+          "reference": "images/146b8d6e-8f069566.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.17974972799856914
+        },
+        {
+          "file_name": "images/Scene01/morning/rgb_00013.jpg",
+          "reference": "images/146b8d6e-8f069566.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.1667184889993223
+        },
+        {
+          "file_name": "images/Scene01/morning/rgb_00119.jpg",
+          "reference": "images/7e8b11fe-da4162ed.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.18208668800070882
+        },
+        {
+          "file_name": "images/Scene01/morning/rgb_00122.jpg",
+          "reference": "images/7e8b11fe-da4162ed.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.18553084800078068
+        },
+        {
+          "file_name": "images/Scene01/morning/rgb_00178.jpg",
+          "reference": "images/3b2a602d-a8a15eea.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.18014498000047752
+        },
+        {
+          "file_name": "images/Scene01/morning/rgb_00259.jpg",
+          "reference": "images/881f34f9-d0c56854.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.18274553199807997
+        },
+        {
+          "file_name": "images/Scene01/overcast/rgb_00008.jpg",
+          "reference": "images/09da03ba-9573e687.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.24571517900039908
+        },
+        {
+          "file_name": "images/Scene01/overcast/rgb_00013.jpg",
+          "reference": "images/09da03ba-9573e687.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.2001368069977616
+        },
+        {
+          "file_name": "images/Scene01/overcast/rgb_00119.jpg",
+          "reference": "images/09da03ba-9573e687.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.2013891850001528
+        },
+        {
+          "file_name": "images/Scene01/overcast/rgb_00122.jpg",
+          "reference": "images/6974a887-2051d49d.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.27936463199876016
+        },
+        {
+          "file_name": "images/Scene01/overcast/rgb_00178.jpg",
+          "reference": "images/06ce2498-6092fb43.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.17908634699779213
+        },
+        {
+          "file_name": "images/Scene01/overcast/rgb_00259.jpg",
+          "reference": "images/6974a887-2051d49d.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.18595389799884288
+        },
+        {
+          "file_name": "images/Scene01/rain/rgb_00008.jpg",
+          "reference": "images/8ab12dec-3b170891.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.17695003999688197
+        },
+        {
+          "file_name": "images/Scene01/rain/rgb_00013.jpg",
+          "reference": "images/8ab12dec-3b170891.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.18295193099766038
+        },
+        {
+          "file_name": "images/Scene01/rain/rgb_00119.jpg",
+          "reference": "images/8ab12dec-3b170891.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.2330059279993293
+        },
+        {
+          "file_name": "images/Scene01/rain/rgb_00122.jpg",
+          "reference": "images/8ab12dec-3b170891.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.17770100300185732
+        },
+        {
+          "file_name": "images/Scene01/rain/rgb_00178.jpg",
+          "reference": "images/3da75143-61d3a98e.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.19402340300075593
+        },
+        {
+          "file_name": "images/Scene01/rain/rgb_00259.jpg",
+          "reference": "images/8ab12dec-3b170891.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.19166969900106778
+        },
+        {
+          "file_name": "images/Scene01/sunset/rgb_00008.jpg",
+          "reference": "images/2245f7ec-5c601138.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.22498462200019276
+        },
+        {
+          "file_name": "images/Scene01/sunset/rgb_00013.jpg",
+          "reference": "images/5b2b4881-69718982.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.21545521000007284
+        },
+        {
+          "file_name": "images/Scene01/sunset/rgb_00119.jpg",
+          "reference": "images/88fce8bc-4aacc872.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.1915058800004772
+        },
+        {
+          "file_name": "images/Scene01/sunset/rgb_00122.jpg",
+          "reference": "images/58ba6799-a0993d63.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.17997053699946264
+        },
+        {
+          "file_name": "images/Scene01/sunset/rgb_00178.jpg",
+          "reference": "images/556fc734-3129df53.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.18281691799711552
+        },
+        {
+          "file_name": "images/Scene01/sunset/rgb_00259.jpg",
+          "reference": "images/5b2b4881-69718982.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.19935612100016442
+        },
+        {
+          "file_name": "images/Scene02/clone/rgb_00008.jpg",
+          "reference": "images/1bd96244-d771c1e6.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.35201683699779096
+        },
+        {
+          "file_name": "images/Scene02/clone/rgb_00029.jpg",
+          "reference": "images/41615a34-051563bf.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.24284480800270103
+        },
+        {
+          "file_name": "images/Scene02/clone/rgb_00117.jpg",
+          "reference": "images/505530df-8daf345f.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.18313589299941668
+        },
+        {
+          "file_name": "images/Scene02/clone/rgb_00119.jpg",
+          "reference": "images/ab728c55-91389407.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.19416147000083583
+        },
+        {
+          "file_name": "images/Scene02/clone/rgb_00122.jpg",
+          "reference": "images/505530df-8daf345f.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.18996101200173143
+        },
+        {
+          "file_name": "images/Scene02/clone/rgb_00132.jpg",
+          "reference": "images/ab728c55-91389407.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.18337511799836648
+        },
+        {
+          "file_name": "images/Scene02/fog/rgb_00008.jpg",
+          "reference": "images/56893e8f-406555bb.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.4427227870000934
+        },
+        {
+          "file_name": "images/Scene02/fog/rgb_00029.jpg",
+          "reference": "images/56893e8f-406555bb.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.6684391510025307
+        },
+        {
+          "file_name": "images/Scene02/fog/rgb_00117.jpg",
+          "reference": "images/56893e8f-406555bb.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.4060610070009716
+        },
+        {
+          "file_name": "images/Scene02/fog/rgb_00119.jpg",
+          "reference": "images/56893e8f-406555bb.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.2317409890019917
+        },
+        {
+          "file_name": "images/Scene02/fog/rgb_00122.jpg",
+          "reference": "images/37a97f4e-224b071e.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.1540805469994666
+        },
+        {
+          "file_name": "images/Scene02/fog/rgb_00132.jpg",
+          "reference": "images/56893e8f-406555bb.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.1588195149997773
+        },
+        {
+          "file_name": "images/Scene02/morning/rgb_00008.jpg",
+          "reference": "images/3b1b6880-1e006f29.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.17005674800020643
+        },
+        {
+          "file_name": "images/Scene02/morning/rgb_00029.jpg",
+          "reference": "images/84a5edea-7ad40412.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.18075183800101513
+        },
+        {
+          "file_name": "images/Scene02/morning/rgb_00117.jpg",
+          "reference": "images/84a5edea-7ad40412.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.16760673099997803
+        },
+        {
+          "file_name": "images/Scene02/morning/rgb_00119.jpg",
+          "reference": "images/84a5edea-7ad40412.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.1977578749974782
+        },
+        {
+          "file_name": "images/Scene02/morning/rgb_00122.jpg",
+          "reference": "images/1bdaad84-d18200c2.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.3482277030016121
+        },
+        {
+          "file_name": "images/Scene02/morning/rgb_00132.jpg",
+          "reference": "images/3b1b6880-1e006f29.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.22426672500296263
+        },
+        {
+          "file_name": "images/Scene02/overcast/rgb_00008.jpg",
+          "reference": "images/09da03ba-9573e687.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.17287748299713712
+        },
+        {
+          "file_name": "images/Scene02/overcast/rgb_00029.jpg",
+          "reference": "images/06ce2498-6092fb43.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.16074507099983748
+        },
+        {
+          "file_name": "images/Scene02/overcast/rgb_00117.jpg",
+          "reference": "images/74ca0bb8-67db7324.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.16799800300213974
+        },
+        {
+          "file_name": "images/Scene02/overcast/rgb_00119.jpg",
+          "reference": "images/6974a887-2051d49d.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.17069248499683454
+        },
+        {
+          "file_name": "images/Scene02/overcast/rgb_00122.jpg",
+          "reference": "images/09da03ba-9573e687.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.3022805500004324
+        },
+        {
+          "file_name": "images/Scene02/overcast/rgb_00132.jpg",
+          "reference": "images/06ce2498-6092fb43.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.24121678200026508
+        },
+        {
+          "file_name": "images/Scene02/rain/rgb_00008.jpg",
+          "reference": "images/3da75143-61d3a98e.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.19096794500001124
+        },
+        {
+          "file_name": "images/Scene02/rain/rgb_00029.jpg",
+          "reference": "images/8ab12dec-3b170891.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.17412344699914684
+        },
+        {
+          "file_name": "images/Scene02/rain/rgb_00117.jpg",
+          "reference": "images/9001e18b-05a33de6.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.2911673269991297
+        },
+        {
+          "file_name": "images/Scene02/rain/rgb_00119.jpg",
+          "reference": "images/5f5708a9-e86a2af4.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.41529691499818
+        },
+        {
+          "file_name": "images/Scene02/rain/rgb_00122.jpg",
+          "reference": "images/59353d91-61cf16ad.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.9228864630022144
+        },
+        {
+          "file_name": "images/Scene02/rain/rgb_00132.jpg",
+          "reference": "images/3da75143-61d3a98e.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.2793081579984573
+        },
+        {
+          "file_name": "images/Scene02/sunset/rgb_00008.jpg",
+          "reference": "images/20b3a77d-7183ccec.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.5670992839986866
+        },
+        {
+          "file_name": "images/Scene02/sunset/rgb_00029.jpg",
+          "reference": "images/a020b64b-e7bc2ecc.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.4392869529983727
+        },
+        {
+          "file_name": "images/Scene02/sunset/rgb_00117.jpg",
+          "reference": "images/64b3eb25-eac03b0f.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.22236609399988083
+        },
+        {
+          "file_name": "images/Scene02/sunset/rgb_00119.jpg",
+          "reference": "images/1bdaad84-d18200c2.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.17623355999967316
+        },
+        {
+          "file_name": "images/Scene02/sunset/rgb_00122.jpg",
+          "reference": "images/1bdaad84-d18200c2.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.1445843750007043
+        },
+        {
+          "file_name": "images/Scene02/sunset/rgb_00132.jpg",
+          "reference": "images/3b1b6880-1e006f29.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.2262402669985022
+        },
+        {
+          "file_name": "images/Scene06/clone/rgb_00008.jpg",
+          "reference": "images/4c43d545-c5c7cc2c.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.22739863700189744
+        },
+        {
+          "file_name": "images/Scene06/clone/rgb_00013.jpg",
+          "reference": "images/27153dc1-1efc323b.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.34009449500081246
+        },
+        {
+          "file_name": "images/Scene06/clone/rgb_00029.jpg",
+          "reference": "images/41615a34-051563bf.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.41430285699971137
+        },
+        {
+          "file_name": "images/Scene06/clone/rgb_00119.jpg",
+          "reference": "images/4c43d545-c5c7cc2c.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.2779708929992921
+        },
+        {
+          "file_name": "images/Scene06/clone/rgb_00122.jpg",
+          "reference": "images/af8ff0db-9f1462ae.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.1639748449997569
+        },
+        {
+          "file_name": "images/Scene06/clone/rgb_00178.jpg",
+          "reference": "images/27153dc1-1efc323b.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.18832944400128326
+        },
+        {
+          "file_name": "images/Scene06/fog/rgb_00008.jpg",
+          "reference": "images/37a97f4e-224b071e.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.17536930799906258
+        },
+        {
+          "file_name": "images/Scene06/fog/rgb_00013.jpg",
+          "reference": "images/56893e8f-406555bb.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.25938789499923587
+        },
+        {
+          "file_name": "images/Scene06/fog/rgb_00029.jpg",
+          "reference": "images/37a97f4e-224b071e.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.2529997750025359
+        },
+        {
+          "file_name": "images/Scene06/fog/rgb_00119.jpg",
+          "reference": "images/a9f29bc0-2b26a78c.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.21602547200018307
+        },
+        {
+          "file_name": "images/Scene06/fog/rgb_00122.jpg",
+          "reference": "images/56893e8f-406555bb.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.23868976499943528
+        },
+        {
+          "file_name": "images/Scene06/fog/rgb_00178.jpg",
+          "reference": "images/37a97f4e-224b071e.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.2126644589989155
+        },
+        {
+          "file_name": "images/Scene06/morning/rgb_00008.jpg",
+          "reference": "images/146b8d6e-8f069566.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.18534313200143515
+        },
+        {
+          "file_name": "images/Scene06/morning/rgb_00013.jpg",
+          "reference": "images/146b8d6e-8f069566.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.16974151100293966
+        },
+        {
+          "file_name": "images/Scene06/morning/rgb_00029.jpg",
+          "reference": "images/95168a4b-e017ba40.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.1998440710012801
+        },
+        {
+          "file_name": "images/Scene06/morning/rgb_00119.jpg",
+          "reference": "images/6c85b7d6-2ee3c538.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.18362388199966517
+        },
+        {
+          "file_name": "images/Scene06/morning/rgb_00122.jpg",
+          "reference": "images/5b2b4881-69718982.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.19115800300278352
+        },
+        {
+          "file_name": "images/Scene06/morning/rgb_00178.jpg",
+          "reference": "images/a020b64b-e7bc2ecc.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.2213899369999126
+        },
+        {
+          "file_name": "images/Scene06/overcast/rgb_00008.jpg",
+          "reference": "images/63e2e460-27acd1a3.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.17350911899848143
+        },
+        {
+          "file_name": "images/Scene06/overcast/rgb_00013.jpg",
+          "reference": "images/7ef30b99-57eaf22f.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.18795199299711385
+        },
+        {
+          "file_name": "images/Scene06/overcast/rgb_00029.jpg",
+          "reference": "images/a3cfa20f-0c124d81.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.1856301860025269
+        },
+        {
+          "file_name": "images/Scene06/overcast/rgb_00119.jpg",
+          "reference": "images/74ca0bb8-67db7324.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.18296198100142647
+        },
+        {
+          "file_name": "images/Scene06/overcast/rgb_00122.jpg",
+          "reference": "images/1d3c9b96-bec80cca.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.1805778369998734
+        },
+        {
+          "file_name": "images/Scene06/overcast/rgb_00178.jpg",
+          "reference": "images/6974a887-2051d49d.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.18828299499728018
+        },
+        {
+          "file_name": "images/Scene06/rain/rgb_00008.jpg",
+          "reference": "images/5861c948-a2de6f43.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.19621078700220096
+        },
+        {
+          "file_name": "images/Scene06/rain/rgb_00013.jpg",
+          "reference": "images/19defcb1-5d9d3f84.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.2293398630026786
+        },
+        {
+          "file_name": "images/Scene06/rain/rgb_00029.jpg",
+          "reference": "images/8ab12dec-3b170891.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.19670858199970098
+        },
+        {
+          "file_name": "images/Scene06/rain/rgb_00119.jpg",
+          "reference": "images/9001e18b-05a33de6.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.1777919349988224
+        },
+        {
+          "file_name": "images/Scene06/rain/rgb_00122.jpg",
+          "reference": "images/5f5708a9-e86a2af4.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.18632434400205966
+        },
+        {
+          "file_name": "images/Scene06/rain/rgb_00178.jpg",
+          "reference": "images/59353d91-61cf16ad.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.18826479600102175
+        },
+        {
+          "file_name": "images/Scene06/sunset/rgb_00008.jpg",
+          "reference": "images/3b2a602d-a8a15eea.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.24155780100045376
+        },
+        {
+          "file_name": "images/Scene06/sunset/rgb_00013.jpg",
+          "reference": "images/443a6eec-790ee8e9.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.17752283300069394
+        },
+        {
+          "file_name": "images/Scene06/sunset/rgb_00029.jpg",
+          "reference": "images/20b3a77d-7183ccec.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.18991873399863834
+        },
+        {
+          "file_name": "images/Scene06/sunset/rgb_00119.jpg",
+          "reference": "images/3b2a602d-a8a15eea.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.2850571380004112
+        },
+        {
+          "file_name": "images/Scene06/sunset/rgb_00122.jpg",
+          "reference": "images/443a6eec-790ee8e9.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.18759989400132326
+        },
+        {
+          "file_name": "images/Scene06/sunset/rgb_00178.jpg",
+          "reference": "images/20b3a77d-7183ccec.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.1865542719970108
+        },
+        {
+          "file_name": "images/Scene18/clone/rgb_00008.jpg",
+          "reference": "images/896a625b-1177730f.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.17949126300300122
+        },
+        {
+          "file_name": "images/Scene18/clone/rgb_00119.jpg",
+          "reference": "images/1f416cf1-54b92549.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.19407836399841472
+        },
+        {
+          "file_name": "images/Scene18/clone/rgb_00122.jpg",
+          "reference": "images/77e31dd7-f20213c0.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.18889759800003958
+        },
+        {
+          "file_name": "images/Scene18/clone/rgb_00178.jpg",
+          "reference": "images/1101f6e5-35860f20.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.20510332200137782
+        },
+        {
+          "file_name": "images/Scene18/clone/rgb_00239.jpg",
+          "reference": "images/a212dd07-4d9d54c1.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.18846963000032702
+        },
+        {
+          "file_name": "images/Scene18/clone/rgb_00259.jpg",
+          "reference": "images/41615a34-051563bf.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.1834672689983563
+        },
+        {
+          "file_name": "images/Scene18/fog/rgb_00008.jpg",
+          "reference": "images/a9f29bc0-2b26a78c.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.18961017100082245
+        },
+        {
+          "file_name": "images/Scene18/fog/rgb_00119.jpg",
+          "reference": "images/56893e8f-406555bb.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.18717227800152614
+        },
+        {
+          "file_name": "images/Scene18/fog/rgb_00122.jpg",
+          "reference": "images/37a97f4e-224b071e.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.21635888499804423
+        },
+        {
+          "file_name": "images/Scene18/fog/rgb_00178.jpg",
+          "reference": "images/56893e8f-406555bb.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.2110494579974329
+        },
+        {
+          "file_name": "images/Scene18/fog/rgb_00239.jpg",
+          "reference": "images/a9f29bc0-2b26a78c.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.18024348899780307
+        },
+        {
+          "file_name": "images/Scene18/fog/rgb_00259.jpg",
+          "reference": "images/37a97f4e-224b071e.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.18584828700113576
+        },
+        {
+          "file_name": "images/Scene18/morning/rgb_00008.jpg",
+          "reference": "images/2245f7ec-5c601138.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.17277670800103806
+        },
+        {
+          "file_name": "images/Scene18/morning/rgb_00119.jpg",
+          "reference": "images/4dfa9179-7bc1628c.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.1924050410016207
+        },
+        {
+          "file_name": "images/Scene18/morning/rgb_00122.jpg",
+          "reference": "images/556fc734-3129df53.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.2311130880007113
+        },
+        {
+          "file_name": "images/Scene18/morning/rgb_00178.jpg",
+          "reference": "images/5f9b5090-1c490a29.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.1932967609973275
+        },
+        {
+          "file_name": "images/Scene18/morning/rgb_00239.jpg",
+          "reference": "images/64b3eb25-eac03b0f.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.20112275599967688
+        },
+        {
+          "file_name": "images/Scene18/morning/rgb_00259.jpg",
+          "reference": "images/95168a4b-e017ba40.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.18432610099989688
+        },
+        {
+          "file_name": "images/Scene18/overcast/rgb_00008.jpg",
+          "reference": "images/73cf6448-4b7e3d4e.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.1913245760006248
+        },
+        {
+          "file_name": "images/Scene18/overcast/rgb_00119.jpg",
+          "reference": "images/a84d613e-da34b20c.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.23357517600015854
+        },
+        {
+          "file_name": "images/Scene18/overcast/rgb_00122.jpg",
+          "reference": "images/042d4997-65f5d3e0.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.20022759299899917
+        },
+        {
+          "file_name": "images/Scene18/overcast/rgb_00178.jpg",
+          "reference": "images/63e2e460-27acd1a3.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.1815597950007941
+        },
+        {
+          "file_name": "images/Scene18/overcast/rgb_00239.jpg",
+          "reference": "images/39718907-939f9664.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.18669929099996807
+        },
+        {
+          "file_name": "images/Scene18/overcast/rgb_00259.jpg",
+          "reference": "images/6646a57f-5db554ac.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.18721511799958535
+        },
+        {
+          "file_name": "images/Scene18/rain/rgb_00008.jpg",
+          "reference": "images/855390c9-1c085e9b.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.23341326999798184
+        },
+        {
+          "file_name": "images/Scene18/rain/rgb_00119.jpg",
+          "reference": "images/3da75143-61d3a98e.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.20221361799849547
+        },
+        {
+          "file_name": "images/Scene18/rain/rgb_00122.jpg",
+          "reference": "images/19defcb1-5d9d3f84.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.20007217600141303
+        },
+        {
+          "file_name": "images/Scene18/rain/rgb_00178.jpg",
+          "reference": "images/5861c948-a2de6f43.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.21037127100134967
+        },
+        {
+          "file_name": "images/Scene18/rain/rgb_00239.jpg",
+          "reference": "images/5f6e1cb5-0a15253b.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.21323557700088713
+        },
+        {
+          "file_name": "images/Scene18/rain/rgb_00259.jpg",
+          "reference": "images/9001e18b-05a33de6.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.1665209330021753
+        },
+        {
+          "file_name": "images/Scene18/sunset/rgb_00008.jpg",
+          "reference": "images/881f34f9-d0c56854.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.18324200300048687
+        },
+        {
+          "file_name": "images/Scene18/sunset/rgb_00119.jpg",
+          "reference": "images/2245f7ec-5c601138.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.20962389099804568
+        },
+        {
+          "file_name": "images/Scene18/sunset/rgb_00122.jpg",
+          "reference": "images/2245f7ec-5c601138.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.20814999800131773
+        },
+        {
+          "file_name": "images/Scene18/sunset/rgb_00178.jpg",
+          "reference": "images/146b8d6e-8f069566.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.22585391600296134
+        },
+        {
+          "file_name": "images/Scene18/sunset/rgb_00239.jpg",
+          "reference": "images/6c85b7d6-2ee3c538.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.25252899100087234
+        },
+        {
+          "file_name": "images/Scene18/sunset/rgb_00259.jpg",
+          "reference": "images/4766b490-3b00155c.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.18789829700108385
+        },
+        {
+          "file_name": "images/Scene20/clone/rgb_00008.jpg",
+          "reference": "images/ab4969b2-aa464d45.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.17035453000062262
+        },
+        {
+          "file_name": "images/Scene20/clone/rgb_00119.jpg",
+          "reference": "images/5c558525-14e73cb6.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.18118580999725964
+        },
+        {
+          "file_name": "images/Scene20/clone/rgb_00122.jpg",
+          "reference": "images/09e105a1-3b70cb81.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.17240300800040131
+        },
+        {
+          "file_name": "images/Scene20/clone/rgb_00178.jpg",
+          "reference": "images/689da8a1-c242c6b0.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.18279745600011665
+        },
+        {
+          "file_name": "images/Scene20/clone/rgb_00259.jpg",
+          "reference": "images/7b92494d-ef633f39.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.1891144399996847
+        },
+        {
+          "file_name": "images/Scene20/clone/rgb_00331.jpg",
+          "reference": "images/77d99bd6-4d9b300e.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.1910074949992122
+        },
+        {
+          "file_name": "images/Scene20/fog/rgb_00008.jpg",
+          "reference": "images/a9f29bc0-2b26a78c.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.18229537099978188
+        },
+        {
+          "file_name": "images/Scene20/fog/rgb_00119.jpg",
+          "reference": "images/56893e8f-406555bb.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.17868580900176312
+        },
+        {
+          "file_name": "images/Scene20/fog/rgb_00122.jpg",
+          "reference": "images/3baf2f0e-8e22016d.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.21448787799818092
+        },
+        {
+          "file_name": "images/Scene20/fog/rgb_00178.jpg",
+          "reference": "images/7a07fe5a-1528c659.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.1731774870022491
+        },
+        {
+          "file_name": "images/Scene20/fog/rgb_00259.jpg",
+          "reference": "images/37a97f4e-224b071e.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.17972589599958155
+        },
+        {
+          "file_name": "images/Scene20/fog/rgb_00331.jpg",
+          "reference": "images/56893e8f-406555bb.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.18261668199920678
+        },
+        {
+          "file_name": "images/Scene20/morning/rgb_00008.jpg",
+          "reference": "images/3b1b6880-1e006f29.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.2708946079983434
+        },
+        {
+          "file_name": "images/Scene20/morning/rgb_00119.jpg",
+          "reference": "images/1bdaad84-d18200c2.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.19677942099951906
+        },
+        {
+          "file_name": "images/Scene20/morning/rgb_00122.jpg",
+          "reference": "images/3b1b6880-1e006f29.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.18031271400104742
+        },
+        {
+          "file_name": "images/Scene20/morning/rgb_00178.jpg",
+          "reference": "images/64b3eb25-eac03b0f.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.19583914000031655
+        },
+        {
+          "file_name": "images/Scene20/morning/rgb_00259.jpg",
+          "reference": "images/84a5edea-7ad40412.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.1954306949992315
+        },
+        {
+          "file_name": "images/Scene20/morning/rgb_00331.jpg",
+          "reference": "images/a020b64b-e7bc2ecc.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.20760566199896857
+        },
+        {
+          "file_name": "images/Scene20/overcast/rgb_00008.jpg",
+          "reference": "images/41d6833c-26000e32.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.19477580099919578
+        },
+        {
+          "file_name": "images/Scene20/overcast/rgb_00119.jpg",
+          "reference": "images/7ef30b99-57eaf22f.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.19437412100160145
+        },
+        {
+          "file_name": "images/Scene20/overcast/rgb_00122.jpg",
+          "reference": "images/a3cfa20f-0c124d81.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.18350070300220978
+        },
+        {
+          "file_name": "images/Scene20/overcast/rgb_00178.jpg",
+          "reference": "images/1d3c9b96-bec80cca.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.1957408710004529
+        },
+        {
+          "file_name": "images/Scene20/overcast/rgb_00259.jpg",
+          "reference": "images/06ce2498-6092fb43.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.17768234300092445
+        },
+        {
+          "file_name": "images/Scene20/overcast/rgb_00331.jpg",
+          "reference": "images/09da03ba-9573e687.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.18530616700081737
+        },
+        {
+          "file_name": "images/Scene20/rain/rgb_00008.jpg",
+          "reference": "images/8ab12dec-3b170891.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.18070223800168606
+        },
+        {
+          "file_name": "images/Scene20/rain/rgb_00119.jpg",
+          "reference": "images/5f5708a9-e86a2af4.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.21417457899951842
+        },
+        {
+          "file_name": "images/Scene20/rain/rgb_00122.jpg",
+          "reference": "images/59353d91-61cf16ad.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.20936772799905157
+        },
+        {
+          "file_name": "images/Scene20/rain/rgb_00178.jpg",
+          "reference": "images/3da75143-61d3a98e.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.13644143500278005
+        },
+        {
+          "file_name": "images/Scene20/rain/rgb_00259.jpg",
+          "reference": "images/855390c9-1c085e9b.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.12200351399951614
+        },
+        {
+          "file_name": "images/Scene20/rain/rgb_00331.jpg",
+          "reference": "images/5861c948-a2de6f43.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.11853397699815105
+        },
+        {
+          "file_name": "images/Scene20/sunset/rgb_00008.jpg",
+          "reference": "images/5b2b4881-69718982.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.12010841300070751
+        },
+        {
+          "file_name": "images/Scene20/sunset/rgb_00119.jpg",
+          "reference": "images/881f34f9-d0c56854.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.12441751000005752
+        },
+        {
+          "file_name": "images/Scene20/sunset/rgb_00122.jpg",
+          "reference": "images/2245f7ec-5c601138.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.1213934209990839
+        },
+        {
+          "file_name": "images/Scene20/sunset/rgb_00178.jpg",
+          "reference": "images/881f34f9-d0c56854.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.1443526209986885
+        },
+        {
+          "file_name": "images/Scene20/sunset/rgb_00259.jpg",
+          "reference": "images/881f34f9-d0c56854.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.12052555099944584
+        },
+        {
+          "file_name": "images/Scene20/sunset/rgb_00331.jpg",
+          "reference": "images/7565a05c-c6b3a34a.jpg",
+          "status": "ok",
+          "width": 1242,
+          "height": 375,
+          "seconds": 0.1210484750008618
+        },
+        {
+          "file_name": "images/carla_val/000000.jpg",
+          "reference": "images/1f2ccb3c-032feba5.jpg",
+          "status": "ok",
+          "width": 1280,
+          "height": 720,
+          "seconds": 0.3318803179972747
+        },
+        {
+          "file_name": "images/carla_val/000005.jpg",
+          "reference": "images/896a625b-1177730f.jpg",
+          "status": "ok",
+          "width": 1280,
+          "height": 720,
+          "seconds": 0.2811885139999504
+        },
+        {
+          "file_name": "images/carla_val/000009.jpg",
+          "reference": "images/5c5b0072-3553b39f.jpg",
+          "status": "ok",
+          "width": 1280,
+          "height": 720,
+          "seconds": 0.3659228720025567
+        },
+        {
+          "file_name": "images/carla_val/000109.jpg",
+          "reference": "images/505530df-8daf345f.jpg",
+          "status": "ok",
+          "width": 1280,
+          "height": 720,
+          "seconds": 0.24314225499983877
+        },
+        {
+          "file_name": "images/carla_val/000113.jpg",
+          "reference": "images/ab728c55-91389407.jpg",
+          "status": "ok",
+          "width": 1280,
+          "height": 720,
+          "seconds": 0.17046533900065697
+        },
+        {
+          "file_name": "images/carla_val/000163.jpg",
+          "reference": "images/505530df-8daf345f.jpg",
+          "status": "ok",
+          "width": 1280,
+          "height": 720,
+          "seconds": 0.15711947300223983
+        },
+        {
+          "file_name": "images/carla_val/000167.jpg",
+          "reference": "images/ab728c55-91389407.jpg",
+          "status": "ok",
+          "width": 1280,
+          "height": 720,
+          "seconds": 0.164816611999413
+        },
+        {
+          "file_name": "images/carla_val/000172.jpg",
+          "reference": "images/505530df-8daf345f.jpg",
+          "status": "ok",
+          "width": 1280,
+          "height": 720,
+          "seconds": 0.16340656299871625
+        },
+        {
+          "file_name": "images/carla_val/000176.jpg",
+          "reference": "images/4118dd6e-af80b775.jpg",
+          "status": "ok",
+          "width": 1280,
+          "height": 720,
+          "seconds": 0.16399332099899766
+        },
+        {
+          "file_name": "images/carla_val/000231.jpg",
+          "reference": "images/7d89edba-1de19dcf.jpg",
+          "status": "ok",
+          "width": 1280,
+          "height": 720,
+          "seconds": 0.18408794700008002
+        },
+        {
+          "file_name": "images/carla_val/000235.jpg",
+          "reference": "images/85a1f1de-a7e198ef.jpg",
+          "status": "ok",
+          "width": 1280,
+          "height": 720,
+          "seconds": 0.1604404230020009
+        },
+        {
+          "file_name": "images/carla_val/000243.jpg",
+          "reference": "images/4c43d545-c5c7cc2c.jpg",
+          "status": "ok",
+          "width": 1280,
+          "height": 720,
+          "seconds": 0.15767449799750466
+        },
+        {
+          "file_name": "images/carla_val/000247.jpg",
+          "reference": "images/af8ff0db-9f1462ae.jpg",
+          "status": "ok",
+          "width": 1280,
+          "height": 720,
+          "seconds": 0.18202273000133573
+        },
+        {
+          "file_name": "images/carla_val/000262.jpg",
+          "reference": "images/74ca0bb8-67db7324.jpg",
+          "status": "ok",
+          "width": 1280,
+          "height": 720,
+          "seconds": 0.155342076002853
+        },
+        {
+          "file_name": "images/carla_val/000269.jpg",
+          "reference": "images/368cd624-10119420.jpg",
+          "status": "ok",
+          "width": 1280,
+          "height": 720,
+          "seconds": 0.1602112920008949
+        },
+        {
+          "file_name": "images/carla_val/000275.jpg",
+          "reference": "images/7be756c1-81c4838d.jpg",
+          "status": "ok",
+          "width": 1280,
+          "height": 720,
+          "seconds": 0.16087126699858345
+        },
+        {
+          "file_name": "images/carla_val/000295.jpg",
+          "reference": "images/a84d613e-da34b20c.jpg",
+          "status": "ok",
+          "width": 1280,
+          "height": 720,
+          "seconds": 0.1606519329980074
+        },
+        {
+          "file_name": "images/carla_val/000299.jpg",
+          "reference": "images/ab728c55-91389407.jpg",
+          "status": "ok",
+          "width": 1280,
+          "height": 720,
+          "seconds": 0.1583773439997458
+        },
+        {
+          "file_name": "images/carla_val/000303.jpg",
+          "reference": "images/505530df-8daf345f.jpg",
+          "status": "ok",
+          "width": 1280,
+          "height": 720,
+          "seconds": 0.17446466999899712
+        },
+        {
+          "file_name": "images/carla_val/000307.jpg",
+          "reference": "images/ab728c55-91389407.jpg",
+          "status": "ok",
+          "width": 1280,
+          "height": 720,
+          "seconds": 0.15808789099901333
+        },
+        {
+          "file_name": "images/carla_val/000311.jpg",
+          "reference": "images/4118dd6e-af80b775.jpg",
+          "status": "ok",
+          "width": 1280,
+          "height": 720,
+          "seconds": 0.16375804000199423
+        },
+        {
+          "file_name": "images/carla_val/000363.jpg",
+          "reference": "images/a7c4fa8d-8087f7d3.jpg",
+          "status": "ok",
+          "width": 1280,
+          "height": 720,
+          "seconds": 0.21251067200137186
+        },
+        {
+          "file_name": "images/carla_val/000400.jpg",
+          "reference": "images/73cf6448-4b7e3d4e.jpg",
+          "status": "ok",
+          "width": 1280,
+          "height": 720,
+          "seconds": 0.16196860300260596
+        },
+        {
+          "file_name": "images/carla_val/000404.jpg",
+          "reference": "images/aba44c9e-f15be692.jpg",
+          "status": "ok",
+          "width": 1280,
+          "height": 720,
+          "seconds": 0.16208502699737437
+        },
+        {
+          "file_name": "images/carla_val/000408.jpg",
+          "reference": "images/48670733-f815d50d.jpg",
+          "status": "ok",
+          "width": 1280,
+          "height": 720,
+          "seconds": 0.18732407999777934
+        },
+        {
+          "file_name": "images/carla_val/000412.jpg",
+          "reference": "images/945c998d-e4de5eef.jpg",
+          "status": "ok",
+          "width": 1280,
+          "height": 720,
+          "seconds": 0.16465960600180551
+        },
+        {
+          "file_name": "images/carla_val/000416.jpg",
+          "reference": "images/505530df-8daf345f.jpg",
+          "status": "ok",
+          "width": 1280,
+          "height": 720,
+          "seconds": 0.1670205909977085
+        },
+        {
+          "file_name": "images/carla_val/000420.jpg",
+          "reference": "images/4118dd6e-af80b775.jpg",
+          "status": "ok",
+          "width": 1280,
+          "height": 720,
+          "seconds": 0.15923512700101128
+        },
+        {
+          "file_name": "images/carla_val/000424.jpg",
+          "reference": "images/ab728c55-91389407.jpg",
+          "status": "ok",
+          "width": 1280,
+          "height": 720,
+          "seconds": 0.16287733299759566
+        },
+        {
+          "file_name": "images/carla_val/000428.jpg",
+          "reference": "images/505530df-8daf345f.jpg",
+          "status": "ok",
+          "width": 1280,
+          "height": 720,
+          "seconds": 0.170547796999017
+        },
+        {
+          "file_name": "images/carla_val/000432.jpg",
+          "reference": "images/4118dd6e-af80b775.jpg",
+          "status": "ok",
+          "width": 1280,
+          "height": 720,
+          "seconds": 0.16421820200048387
+        },
+        {
+          "file_name": "images/carla_val/000555.jpg",
+          "reference": "images/5d7d27f1-ccd8413a.jpg",
+          "status": "ok",
+          "width": 1280,
+          "height": 720,
+          "seconds": 0.16245323000111966
+        },
+        {
+          "file_name": "images/carla_val/000576.jpg",
+          "reference": "images/188c58f3-792afc71.jpg",
+          "status": "ok",
+          "width": 1280,
+          "height": 720,
+          "seconds": 0.16197461800038582
+        },
+        {
+          "file_name": "images/carla_val/000580.jpg",
+          "reference": "images/2577e0bf-e1619731.jpg",
+          "status": "ok",
+          "width": 1280,
+          "height": 720,
+          "seconds": 0.20428228300079354
+        },
+        {
+          "file_name": "images/carla_val/000584.jpg",
+          "reference": "images/951afd53-32e8ba6c.jpg",
+          "status": "ok",
+          "width": 1280,
+          "height": 720,
+          "seconds": 0.16367627500221715
+        },
+        {
+          "file_name": "images/carla_val/000588.jpg",
+          "reference": "images/569d591a-0dce276c.jpg",
+          "status": "ok",
+          "width": 1280,
+          "height": 720,
+          "seconds": 0.16628606599988416
+        },
+        {
+          "file_name": "images/carla_val/000766.jpg",
+          "reference": "images/0fb26cb0-1e84cb8e.jpg",
+          "status": "ok",
+          "width": 1280,
+          "height": 720,
+          "seconds": 0.16215305700097815
+        },
+        {
+          "file_name": "images/carla_val/000770.jpg",
+          "reference": "images/7be756c1-81c4838d.jpg",
+          "status": "ok",
+          "width": 1280,
+          "height": 720,
+          "seconds": 0.15851437099991017
+        },
+        {
+          "file_name": "images/carla_val/000774.jpg",
+          "reference": "images/042d4997-65f5d3e0.jpg",
+          "status": "ok",
+          "width": 1280,
+          "height": 720,
+          "seconds": 0.15763240500018583
+        },
+        {
+          "file_name": "images/carla_val/000778.jpg",
+          "reference": "images/48670733-f815d50d.jpg",
+          "status": "ok",
+          "width": 1280,
+          "height": 720,
+          "seconds": 0.16118577000088408
+        },
+        {
+          "file_name": "images/eba5-a5bd/00000000_img_front.jpg",
+          "reference": "images/280e2f09-f4211b6b.jpg",
+          "status": "ok",
+          "width": 1280,
+          "height": 800,
+          "seconds": 0.20005027500155848
+        },
+        {
+          "file_name": "images/eba5-a5bd/00000015_img_front.jpg",
+          "reference": "images/280e2f09-f4211b6b.jpg",
+          "status": "ok",
+          "width": 1280,
+          "height": 800,
+          "seconds": 0.17825210499722743
+        },
+        {
+          "file_name": "images/eba5-a5bd/00000030_img_front.jpg",
+          "reference": "images/ae99cb2e-33189b45.jpg",
+          "status": "ok",
+          "width": 1280,
+          "height": 800,
+          "seconds": 0.1778704469979857
+        },
+        {
+          "file_name": "images/eba5-a5bd/00000045_img_front.jpg",
+          "reference": "images/280e2f09-f4211b6b.jpg",
+          "status": "ok",
+          "width": 1280,
+          "height": 800,
+          "seconds": 0.17313368800023454
+        },
+        {
+          "file_name": "images/eba5-a5bd/00000060_img_front.jpg",
+          "reference": "images/ae99cb2e-33189b45.jpg",
+          "status": "ok",
+          "width": 1280,
+          "height": 800,
+          "seconds": 0.18251448599767173
+        },
+        {
+          "file_name": "images/eba5-a5bd/00000075_img_front.jpg",
+          "reference": "images/280e2f09-f4211b6b.jpg",
+          "status": "ok",
+          "width": 1280,
+          "height": 800,
+          "seconds": 0.18019694599934155
+        },
+        {
+          "file_name": "images/eba5-a5bd/00000277_img_front.jpg",
+          "reference": "images/ae99cb2e-33189b45.jpg",
+          "status": "ok",
+          "width": 1280,
+          "height": 800,
+          "seconds": 0.1765992799992091
+        },
+        {
+          "file_name": "images/eba5-a5bd/00000303_img_front.jpg",
+          "reference": "images/280e2f09-f4211b6b.jpg",
+          "status": "ok",
+          "width": 1280,
+          "height": 800,
+          "seconds": 0.17629114000010304
+        },
+        {
+          "file_name": "images/eba5-a5bd/00000336_img_front.jpg",
+          "reference": "images/ae99cb2e-33189b45.jpg",
+          "status": "ok",
+          "width": 1280,
+          "height": 800,
+          "seconds": 0.17203671300012502
+        },
+        {
+          "file_name": "images/eba5-a5bd/00000374_img_front.jpg",
+          "reference": "images/280e2f09-f4211b6b.jpg",
+          "status": "ok",
+          "width": 1280,
+          "height": 800,
+          "seconds": 0.1757300649987883
+        },
+        {
+          "file_name": "images/eba5-a5bd/00000393_img_front.jpg",
+          "reference": "images/ae99cb2e-33189b45.jpg",
+          "status": "ok",
+          "width": 1280,
+          "height": 800,
+          "seconds": 0.17607049099751748
+        },
+        {
+          "file_name": "images/eba5-a5bd/00000413_img_front.jpg",
+          "reference": "images/280e2f09-f4211b6b.jpg",
+          "status": "ok",
+          "width": 1280,
+          "height": 800,
+          "seconds": 0.1897041439988243
+        },
+        {
+          "file_name": "images/eba5-a5bd/00000445_img_front.jpg",
+          "reference": "images/ae99cb2e-33189b45.jpg",
+          "status": "ok",
+          "width": 1280,
+          "height": 800,
+          "seconds": 0.17553183900236036
+        },
+        {
+          "file_name": "images/eba5-a5bd/00000463_img_front.jpg",
+          "reference": "images/280e2f09-f4211b6b.jpg",
+          "status": "ok",
+          "width": 1280,
+          "height": 800,
+          "seconds": 0.1754425099970831
+        },
+        {
+          "file_name": "images/eba5-a5bd/00000480_img_front.jpg",
+          "reference": "images/ae99cb2e-33189b45.jpg",
+          "status": "ok",
+          "width": 1280,
+          "height": 800,
+          "seconds": 0.17535099700035062
+        },
+        {
+          "file_name": "images/eba5-a5bd/00000495_img_front.jpg",
+          "reference": "images/280e2f09-f4211b6b.jpg",
+          "status": "ok",
+          "width": 1280,
+          "height": 800,
+          "seconds": 0.21192658899963135
+        },
+        {
+          "file_name": "images/urbansyn/rgb_0002.png",
+          "reference": "images/6974a887-2051d49d.jpg",
+          "status": "ok",
+          "width": 2048,
+          "height": 1024,
+          "seconds": 1.9817780789999233
+        },
+        {
+          "file_name": "images/urbansyn/rgb_0003.png",
+          "reference": "images/41d6833c-26000e32.jpg",
+          "status": "ok",
+          "width": 2048,
+          "height": 1024,
+          "seconds": 1.9708829219998734
+        },
+        {
+          "file_name": "images/urbansyn/rgb_0004.png",
+          "reference": "images/7c6fa554-bd120b42.jpg",
+          "status": "ok",
+          "width": 2048,
+          "height": 1024,
+          "seconds": 2.535219296998548
+        },
+        {
+          "file_name": "images/urbansyn/rgb_0005.png",
+          "reference": "images/0cfd4cb3-ab95b0f3.jpg",
+          "status": "ok",
+          "width": 2048,
+          "height": 1024,
+          "seconds": 3.125341433998983
+        },
+        {
+          "file_name": "images/urbansyn/rgb_0014.png",
+          "reference": "images/4b4c3717-7b74b74c.jpg",
+          "status": "ok",
+          "width": 2048,
+          "height": 1024,
+          "seconds": 2.8597666650020983
+        },
+        {
+          "file_name": "images/urbansyn/rgb_0023.png",
+          "reference": "images/39718907-939f9664.jpg",
+          "status": "ok",
+          "width": 2048,
+          "height": 1024,
+          "seconds": 3.039478655999119
+        },
+        {
+          "file_name": "images/urbansyn/rgb_0027.png",
+          "reference": "images/a3cfa20f-0c124d81.jpg",
+          "status": "ok",
+          "width": 2048,
+          "height": 1024,
+          "seconds": 3.0535927829987486
+        },
+        {
+          "file_name": "images/urbansyn/rgb_0028.png",
+          "reference": "images/65b1d6e5-5eb86021.jpg",
+          "status": "ok",
+          "width": 2048,
+          "height": 1024,
+          "seconds": 2.9526403509989905
+        },
+        {
+          "file_name": "images/urbansyn/rgb_0030.png",
+          "reference": "images/7ef30b99-57eaf22f.jpg",
+          "status": "ok",
+          "width": 2048,
+          "height": 1024,
+          "seconds": 3.0738361069998064
+        },
+        {
+          "file_name": "images/urbansyn/rgb_0033.png",
+          "reference": "images/73b37c24-a864575b.jpg",
+          "status": "ok",
+          "width": 2048,
+          "height": 1024,
+          "seconds": 3.0323276730014186
+        },
+        {
+          "file_name": "images/urbansyn/rgb_0035.png",
+          "reference": "images/7b426bf3-fe11ad9d.jpg",
+          "status": "ok",
+          "width": 2048,
+          "height": 1024,
+          "seconds": 3.1300608730016393
+        },
+        {
+          "file_name": "images/urbansyn/rgb_0036.png",
+          "reference": "images/23827978-c5b24754.jpg",
+          "status": "ok",
+          "width": 2048,
+          "height": 1024,
+          "seconds": 3.0530707690013514
+        },
+        {
+          "file_name": "images/urbansyn/rgb_0037.png",
+          "reference": "images/459a2b2f-a08dec93.jpg",
+          "status": "ok",
+          "width": 2048,
+          "height": 1024,
+          "seconds": 3.126779129001079
+        },
+        {
+          "file_name": "images/urbansyn/rgb_0038.png",
+          "reference": "images/a87ad477-37d56b14.jpg",
+          "status": "ok",
+          "width": 2048,
+          "height": 1024,
+          "seconds": 2.9449452120024944
+        },
+        {
+          "file_name": "images/urbansyn/rgb_0041.png",
+          "reference": "images/7c6fa554-bd120b42.jpg",
+          "status": "ok",
+          "width": 2048,
+          "height": 1024,
+          "seconds": 3.12222704099986
+        },
+        {
+          "file_name": "images/urbansyn/rgb_0042.png",
+          "reference": "images/6646a57f-5db554ac.jpg",
+          "status": "ok",
+          "width": 2048,
+          "height": 1024,
+          "seconds": 3.0839828989992384
+        },
+        {
+          "file_name": "images/urbansyn/rgb_0043.png",
+          "reference": "images/23827978-c5b24754.jpg",
+          "status": "ok",
+          "width": 2048,
+          "height": 1024,
+          "seconds": 3.089820511999278
+        },
+        {
+          "file_name": "images/urbansyn/rgb_0045.png",
+          "reference": "images/7c6fa554-bd120b42.jpg",
+          "status": "ok",
+          "width": 2048,
+          "height": 1024,
+          "seconds": 2.873265468999307
+        },
+        {
+          "file_name": "images/urbansyn/rgb_0048.png",
+          "reference": "images/a87ad477-37d56b14.jpg",
+          "status": "ok",
+          "width": 2048,
+          "height": 1024,
+          "seconds": 2.9142561519984156
+        },
+        {
+          "file_name": "images/urbansyn/rgb_0055.png",
+          "reference": "images/76054497-fcbbddfe.jpg",
+          "status": "ok",
+          "width": 2048,
+          "height": 1024,
+          "seconds": 3.052655147999758
+        },
+        {
+          "file_name": "images/urbansyn/rgb_0062.png",
+          "reference": "images/6f24ee8a-c6f42afe.jpg",
+          "status": "ok",
+          "width": 2048,
+          "height": 1024,
+          "seconds": 3.0313716999989992
+        },
+        {
+          "file_name": "images/urbansyn/rgb_0068.png",
+          "reference": "images/06ce2498-6092fb43.jpg",
+          "status": "ok",
+          "width": 2048,
+          "height": 1024,
+          "seconds": 2.929569074000028
+        },
+        {
+          "file_name": "images/urbansyn/rgb_0071.png",
+          "reference": "images/1101f6e5-35860f20.jpg",
+          "status": "ok",
+          "width": 2048,
+          "height": 1024,
+          "seconds": 2.972364319997723
+        },
+        {
+          "file_name": "images/urbansyn/rgb_0077.png",
+          "reference": "images/30ccac90-7ab9b0ae.jpg",
+          "status": "ok",
+          "width": 2048,
+          "height": 1024,
+          "seconds": 2.9568527419978636
+        },
+        {
+          "file_name": "images/urbansyn/rgb_0086.png",
+          "reference": "images/65b1d6e5-5eb86021.jpg",
+          "status": "ok",
+          "width": 2048,
+          "height": 1024,
+          "seconds": 2.7891226220017415
+        },
+        {
+          "file_name": "images/urbansyn/rgb_0090.png",
+          "reference": "images/0906211b-4614f770.jpg",
+          "status": "ok",
+          "width": 2048,
+          "height": 1024,
+          "seconds": 2.89654139400227
+        },
+        {
+          "file_name": "images/urbansyn/rgb_0094.png",
+          "reference": "images/74ca0bb8-67db7324.jpg",
+          "status": "ok",
+          "width": 2048,
+          "height": 1024,
+          "seconds": 3.12161744200057
+        },
+        {
+          "file_name": "images/urbansyn/rgb_0097.png",
+          "reference": "images/459a2b2f-a08dec93.jpg",
+          "status": "ok",
+          "width": 2048,
+          "height": 1024,
+          "seconds": 3.031288351998228
+        },
+        {
+          "file_name": "images/urbansyn/rgb_0100.png",
+          "reference": "images/73b37c24-a864575b.jpg",
+          "status": "ok",
+          "width": 2048,
+          "height": 1024,
+          "seconds": 3.0167209899991576
+        }
+      ]
+    }
+  }
+}

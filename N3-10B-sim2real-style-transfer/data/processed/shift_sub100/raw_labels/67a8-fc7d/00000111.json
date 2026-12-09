@@ -1,0 +1,74 @@
+{
+  "name": "00000111_img_front.jpg",
+  "videoName": "67a8-fc7d",
+  "intrinsics": {
+    "focal": [
+      640.0,
+      640.0
+    ],
+    "center": [
+      640.0,
+      400.0
+    ],
+    "skew": 0
+  },
+  "extrinsics": {
+    "location": [
+      24.556283950805664,
+      138.75025939941406,
+      1.5929445028305054
+    ],
+    "rotation": [
+      -0.0007304631010635445,
+      -0.06556298616397215,
+      90.03398968719317
+    ]
+  },
+  "attributes": {
+    "weather_coarse": "rainy",
+    "timeofday_coarse": "dawn/dusk",
+    "weather_fine": "heavy rain",
+    "timeofday_fine": "dawn/dusk",
+    "view": "front",
+    "town": "05",
+    "sun_altitude_angle": "3",
+    "cloudiness": "100.0",
+    "precipitation": "100.0",
+    "precipitation_deposits": "100.0",
+    "wind_intensity": "100.0",
+    "sun_azimuth_angle": "0.0",
+    "fog_density": "7.0",
+    "fog_distance": "0.75",
+    "wetness": "0.0",
+    "fog_falloff": "0.1"
+  },
+  "frameIndex": 111,
+  "labels": [
+    {
+      "id": "251",
+      "attributes": {
+        "type": "vehicle.kawasaki.ninja"
+      },
+      "category": "motorcycle",
+      "box2d": {
+        "x1": 348.0,
+        "y1": 406.0,
+        "x2": 431.0,
+        "y2": 525.0
+      }
+    },
+    {
+      "id": "246",
+      "attributes": {
+        "type": "vehicle.nissan.micra"
+      },
+      "category": "car",
+      "box2d": {
+        "x1": 379.0,
+        "y1": 402.0,
+        "x2": 403.0,
+        "y2": 418.0
+      }
+    }
+  ]
+}

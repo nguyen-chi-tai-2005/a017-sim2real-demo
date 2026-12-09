@@ -1,0 +1,204 @@
+{
+  "name": "00000445_img_front.jpg",
+  "videoName": "eba5-a5bd",
+  "intrinsics": {
+    "focal": [
+      640.0,
+      640.0
+    ],
+    "center": [
+      640.0,
+      400.0
+    ],
+    "skew": 0
+  },
+  "extrinsics": {
+    "location": [
+      -4.74459171295166,
+      -22.506681442260742,
+      1.5927870273590088
+    ],
+    "rotation": [
+      -0.7961972129367719,
+      -0.04745615508186278,
+      172.3885237260808
+    ]
+  },
+  "attributes": {
+    "weather_coarse": "foggy",
+    "timeofday_coarse": "dawn/dusk",
+    "weather_fine": "small fog",
+    "timeofday_fine": "sunrise/sunset",
+    "view": "front",
+    "town": "03",
+    "sun_altitude_angle": "0",
+    "cloudiness": "60.0",
+    "precipitation": "0",
+    "precipitation_deposits": "10.0",
+    "wind_intensity": "10.0",
+    "sun_azimuth_angle": "0.0",
+    "fog_density": "30.0",
+    "fog_distance": "15.0",
+    "wetness": "0.0",
+    "fog_falloff": "0.2"
+  },
+  "frameIndex": 445,
+  "labels": [
+    {
+      "id": "1152",
+      "attributes": {
+        "type": "vehicle.bmw.grandtourer"
+      },
+      "category": "car",
+      "box2d": {
+        "x1": 411.0,
+        "y1": 403.0,
+        "x2": 438.0,
+        "y2": 423.0
+      }
+    },
+    {
+      "id": "1125",
+      "attributes": {
+        "type": "vehicle.toyota.prius"
+      },
+      "category": "car",
+      "box2d": {
+        "x1": 373.0,
+        "y1": 404.0,
+        "x2": 412.0,
+        "y2": 416.0
+      }
+    },
+    {
+      "id": "1113",
+      "attributes": {
+        "type": "vehicle.nissan.micra"
+      },
+      "category": "car",
+      "box2d": {
+        "x1": 484.0,
+        "y1": 404.0,
+        "x2": 502.0,
+        "y2": 415.0
+      }
+    },
+    {
+      "id": "1111",
+      "attributes": {
+        "type": "vehicle.volkswagen.t2"
+      },
+      "category": "bus",
+      "box2d": {
+        "x1": 482.0,
+        "y1": 399.0,
+        "x2": 509.0,
+        "y2": 406.0
+      }
+    },
+    {
+      "id": "1106",
+      "attributes": {
+        "type": "vehicle.ford.ambulance"
+      },
+      "category": "truck",
+      "box2d": {
+        "x1": 430.0,
+        "y1": 391.0,
+        "x2": 487.0,
+        "y2": 424.0
+      }
+    },
+    {
+      "id": "1089",
+      "attributes": {
+        "type": "vehicle.micro.microlino"
+      },
+      "category": "car",
+      "box2d": {
+        "x1": 499.0,
+        "y1": 405.0,
+        "x2": 516.0,
+        "y2": 419.0
+      }
+    },
+    {
+      "id": "1087",
+      "attributes": {
+        "type": "vehicle.audi.etron"
+      },
+      "category": "car",
+      "box2d": {
+        "x1": 589.0,
+        "y1": 401.0,
+        "x2": 600.0,
+        "y2": 409.0
+      }
+    },
+    {
+      "id": "1084",
+      "attributes": {
+        "type": "vehicle.tesla.model3"
+      },
+      "category": "car",
+      "box2d": {
+        "x1": 572.0,
+        "y1": 402.0,
+        "x2": 586.0,
+        "y2": 410.0
+      }
+    },
+    {
+      "id": "1318",
+      "attributes": {
+        "type": "walker.pedestrian.0046"
+      },
+      "category": "pedestrian",
+      "box2d": {
+        "x1": 595.0,
+        "y1": 400.0,
+        "x2": 600.0,
+        "y2": 414.0
+      }
+    },
+    {
+      "id": "1246",
+      "attributes": {
+        "type": "walker.pedestrian.0010"
+      },
+      "category": "pedestrian",
+      "box2d": {
+        "x1": 23.0,
+        "y1": 418.0,
+        "x2": 31.0,
+        "y2": 441.0
+      }
+    },
+    {
+      "id": "1218",
+      "attributes": {
+        "type": "walker.pedestrian.0027"
+      },
+      "category": "pedestrian",
+      "box2d": {
+        "x1": 925.0,
+        "y1": 385.0,
+        "x2": 941.0,
+        "y2": 428.0
+      }
+    },
+    {
+      "id": "1214",
+      "attributes": {
+        "type": "walker.pedestrian.0049"
+      },
+      "category": "pedestrian",
+      "box2d": {
+        "x1": 885.0,
+        "y1": 410.0,
+        "x2": 902.0,
+        "y2": 452.0
+      }
+    }
+  ]
+}

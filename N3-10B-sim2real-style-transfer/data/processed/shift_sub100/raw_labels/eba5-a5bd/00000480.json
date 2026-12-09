@@ -1,0 +1,256 @@
+{
+  "name": "00000480_img_front.jpg",
+  "videoName": "eba5-a5bd",
+  "intrinsics": {
+    "focal": [
+      640.0,
+      640.0
+    ],
+    "center": [
+      640.0,
+      400.0
+    ],
+    "skew": 0
+  },
+  "extrinsics": {
+    "location": [
+      -16.811399459838867,
+      -16.026123046875,
+      1.5928436517715454
+    ],
+    "rotation": [
+      -0.6183679970991416,
+      -0.0559870638205457,
+      137.73161077963772
+    ]
+  },
+  "attributes": {
+    "weather_coarse": "foggy",
+    "timeofday_coarse": "dawn/dusk",
+    "weather_fine": "small fog",
+    "timeofday_fine": "sunrise/sunset",
+    "view": "front",
+    "town": "03",
+    "sun_altitude_angle": "0",
+    "cloudiness": "60.0",
+    "precipitation": "0",
+    "precipitation_deposits": "10.0",
+    "wind_intensity": "10.0",
+    "sun_azimuth_angle": "0.0",
+    "fog_density": "30.0",
+    "fog_distance": "15.0",
+    "wetness": "0.0",
+    "fog_falloff": "0.2"
+  },
+  "frameIndex": 480,
+  "labels": [
+    {
+      "id": "1166",
+      "attributes": {
+        "type": "vehicle.ford.crown"
+      },
+      "category": "car",
+      "box2d": {
+        "x1": 1179.0,
+        "y1": 396.0,
+        "x2": 1240.0,
+        "y2": 415.0
+      }
+    },
+    {
+      "id": "1152",
+      "attributes": {
+        "type": "vehicle.bmw.grandtourer"
+      },
+      "category": "car",
+      "box2d": {
+        "x1": 654.0,
+        "y1": 398.0,
+        "x2": 747.0,
+        "y2": 438.0
+      }
+    },
+    {
+      "id": "1125",
+      "attributes": {
+        "type": "vehicle.toyota.prius"
+      },
+      "category": "car",
+      "box2d": {
+        "x1": 833.0,
+        "y1": 401.0,
+        "x2": 842.0,
+        "y2": 414.0
+      }
+    },
+    {
+      "id": "1119",
+      "attributes": {
+        "type": "vehicle.dodge.charger_police"
+      },
+      "category": "car",
+      "box2d": {
+        "x1": 795.0,
+        "y1": 399.0,
+        "x2": 813.0,
+        "y2": 407.0
+      }
+    },
+    {
+      "id": "1117",
+      "attributes": {
+        "type": "vehicle.kawasaki.ninja"
+      },
+      "category": "motorcycle",
+      "box2d": {
+        "x1": 1198.0,
+        "y1": 397.0,
+        "x2": 1223.0,
+        "y2": 414.0
+      }
+    },
+    {
+      "id": "1113",
+      "attributes": {
+        "type": "vehicle.nissan.micra"
+      },
+      "category": "car",
+      "box2d": {
+        "x1": 917.0,
+        "y1": 399.0,
+        "x2": 947.0,
+        "y2": 422.0
+      }
+    },
+    {
+      "id": "1111",
+      "attributes": {
+        "type": "vehicle.volkswagen.t2"
+      },
+      "category": "bus",
+      "box2d": {
+        "x1": 961.0,
+        "y1": 392.0,
+        "x2": 1020.0,
+        "y2": 413.0
+      }
+    },
+    {
+      "id": "1106",
+      "attributes": {
+        "type": "vehicle.ford.ambulance"
+      },
+      "category": "truck",
+      "box2d": {
+        "x1": 841.0,
+        "y1": 381.0,
+        "x2": 924.0,
+        "y2": 428.0
+      }
+    },
+    {
+      "id": "1089",
+      "attributes": {
+        "type": "vehicle.micro.microlino"
+      },
+      "category": "car",
+      "box2d": {
+        "x1": 935.0,
+        "y1": 401.0,
+        "x2": 960.0,
+        "y2": 422.0
+      }
+    },
+    {
+      "id": "1087",
+      "attributes": {
+        "type": "vehicle.audi.etron"
+      },
+      "category": "car",
+      "box2d": {
+        "x1": 1040.0,
+        "y1": 396.0,
+        "x2": 1056.0,
+        "y2": 405.0
+      }
+    },
+    {
+      "id": "1084",
+      "attributes": {
+        "type": "vehicle.tesla.model3"
+      },
+      "category": "car",
+      "box2d": {
+        "x1": 1020.0,
+        "y1": 397.0,
+        "x2": 1043.0,
+        "y2": 408.0
+      }
+    },
+    {
+      "id": "1318",
+      "attributes": {
+        "type": "walker.pedestrian.0046"
+      },
+      "category": "pedestrian",
+      "box2d": {
+        "x1": 1081.0,
+        "y1": 394.0,
+        "x2": 1089.0,
+        "y2": 416.0
+      }
+    },
+    {
+      "id": "1246",
+      "attributes": {
+        "type": "walker.pedestrian.0010"
+      },
+      "category": "pedestrian",
+      "box2d": {
+        "x1": 445.0,
+        "y1": 412.0,
+        "x2": 453.0,
+        "y2": 437.0
+      }
+    },
+    {
+      "id": "1222",
+      "attributes": {
+        "type": "walker.pedestrian.0039"
+      },
+      "category": "pedestrian",
+      "box2d": {
+        "x1": 955.0,
+        "y1": 394.0,
+        "x2": 961.0,
+        "y2": 405.0
+      }
+    },
+    {
+      "id": "1216",
+      "attributes": {
+        "type": "walker.pedestrian.0012"
+      },
+      "category": "pedestrian",
+      "box2d": {
+        "x1": 1204.0,
+        "y1": 403.0,
+        "x2": 1219.0,
+        "y2": 436.0
+      }
+    },
+    {
+      "id": "1189",
+      "attributes": {
+        "type": "walker.pedestrian.0015"
+      },
+      "category": "pedestrian",
+      "box2d": {
+        "x1": 0.0,
+        "y1": 402.0,
+        "x2": 7.0,
+        "y2": 424.0
+      }
+    }
+  ]
+}

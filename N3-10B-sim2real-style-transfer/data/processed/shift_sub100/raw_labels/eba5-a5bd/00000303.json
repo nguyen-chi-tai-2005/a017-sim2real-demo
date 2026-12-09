@@ -1,0 +1,178 @@
+{
+  "name": "00000303_img_front.jpg",
+  "videoName": "eba5-a5bd",
+  "intrinsics": {
+    "focal": [
+      640.0,
+      640.0
+    ],
+    "center": [
+      640.0,
+      400.0
+    ],
+    "skew": 0
+  },
+  "extrinsics": {
+    "location": [
+      17.450735092163086,
+      14.777542114257812,
+      1.5928815603256226
+    ],
+    "rotation": [
+      -0.40392187291169074,
+      -0.06613671180094642,
+      -50.24317603974855
+    ]
+  },
+  "attributes": {
+    "weather_coarse": "foggy",
+    "timeofday_coarse": "dawn/dusk",
+    "weather_fine": "small fog",
+    "timeofday_fine": "sunrise/sunset",
+    "view": "front",
+    "town": "03",
+    "sun_altitude_angle": "0",
+    "cloudiness": "60.0",
+    "precipitation": "0",
+    "precipitation_deposits": "10.0",
+    "wind_intensity": "10.0",
+    "sun_azimuth_angle": "0.0",
+    "fog_density": "30.0",
+    "fog_distance": "15.0",
+    "wetness": "0.0",
+    "fog_falloff": "0.2"
+  },
+  "frameIndex": 303,
+  "labels": [
+    {
+      "id": "1170",
+      "attributes": {
+        "type": "vehicle.tesla.cybertruck"
+      },
+      "category": "truck",
+      "box2d": {
+        "x1": 133.0,
+        "y1": 386.0,
+        "x2": 385.0,
+        "y2": 463.0
+      }
+    },
+    {
+      "id": "1148",
+      "attributes": {
+        "type": "vehicle.carlamotors.carlacola"
+      },
+      "category": "truck",
+      "box2d": {
+        "x1": 994.0,
+        "y1": 386.0,
+        "x2": 1052.0,
+        "y2": 404.0
+      }
+    },
+    {
+      "id": "1110",
+      "attributes": {
+        "type": "vehicle.lincoln.mkz_2017"
+      },
+      "category": "car",
+      "box2d": {
+        "x1": 1067.0,
+        "y1": 399.0,
+        "x2": 1098.0,
+        "y2": 412.0
+      }
+    },
+    {
+      "id": "1092",
+      "attributes": {
+        "type": "vehicle.mercedes.sprinter"
+      },
+      "category": "car",
+      "box2d": {
+        "x1": 0.0,
+        "y1": 399.0,
+        "x2": 18.0,
+        "y2": 415.0
+      }
+    },
+    {
+      "id": "1091",
+      "attributes": {
+        "type": "vehicle.lincoln.mkz_2020"
+      },
+      "category": "car",
+      "box2d": {
+        "x1": 876.0,
+        "y1": 391.0,
+        "x2": 890.0,
+        "y2": 404.0
+      }
+    },
+    {
+      "id": "1085",
+      "attributes": {
+        "type": "vehicle.dodge.charger_police_2020"
+      },
+      "category": "car",
+      "box2d": {
+        "x1": 976.0,
+        "y1": 396.0,
+        "x2": 1088.0,
+        "y2": 451.0
+      }
+    },
+    {
+      "id": "1375",
+      "attributes": {
+        "type": "walker.pedestrian.0010"
+      },
+      "category": "pedestrian",
+      "box2d": {
+        "x1": 0.0,
+        "y1": 413.0,
+        "x2": 5.0,
+        "y2": 433.0
+      }
+    },
+    {
+      "id": "1284",
+      "attributes": {
+        "type": "walker.pedestrian.0011"
+      },
+      "category": "pedestrian",
+      "box2d": {
+        "x1": 2.0,
+        "y1": 413.0,
+        "x2": 9.0,
+        "y2": 432.0
+      }
+    },
+    {
+      "id": "1255",
+      "attributes": {
+        "type": "walker.pedestrian.0022"
+      },
+      "category": "pedestrian",
+      "box2d": {
+        "x1": 1271.0,
+        "y1": 384.0,
+        "x2": 1279.0,
+        "y2": 393.0
+      }
+    },
+    {
+      "id": "1237",
+      "attributes": {
+        "type": "walker.pedestrian.0046"
+      },
+      "category": "pedestrian",
+      "box2d": {
+        "x1": 883.0,
+        "y1": 394.0,
+        "x2": 890.0,
+        "y2": 415.0
+      }
+    }
+  ]
+}

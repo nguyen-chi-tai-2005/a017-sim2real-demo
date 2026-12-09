@@ -21,6 +21,10 @@ from typing import Any
 import numpy as np
 from PIL import Image
 
+from src.data.condition_matching import (
+    match_sim_to_real_by_condition,
+    merge_coco_datasets,
+)
 from src.data.prepare_datasets import build_coco_categories
 from src.data.taxonomy import UNIFIED_CLASSES, load_taxonomy_config, map_raw_objects_to_bdd100k
 from src.evaluation.consistency_gate import filter_corrupted_gt_annotations
@@ -46,7 +50,12 @@ from src.prelabeling.run_prelabeler import (
     run_yolo_prelabeler,
 )
 from src.qa.visualize_comparison import render_comparison_panels
-from src.style_transfer.diffusion_controlnet import build_spatial_condition_image
+from src.style_transfer.diffusion_controlnet import (
+    build_spatial_condition_image,
+    discover_sim_input_images,
+)
+from src.style_transfer.fda import run_fda_batch
+from src.style_transfer.measure_fid import align_method_keys_to_original
 
 
 def _sample_coco_gt() -> dict[str, Any]:
@@ -533,5 +542,113 @@ def test_luong2_downstream_real_target_and_qa_visualizer(tmp_path: Path) -> None
     assert audit["num_real_images"] == 1
     assert audit["num_cvat_ready_prelabels"] == 2
     assert set(audit["active_detected_classes"]) == {"rider", "car"}
+
+
+def test_condition_matched_retrieval_fda_pairing_and_multi_source_merge(tmp_path: Path) -> None:
+    """Verify Week 2 Condition-Matched Sim->Real search, leakage exclusion, FDA pairing, and VKITTI2+SHIFT merge."""
+    sim_dir = tmp_path / "sim_multi" / "images"
+    real_ref_dir = tmp_path / "real_ref"
+    real_eval_dir = tmp_path / "real_eval_val"
+    for d in (sim_dir, real_ref_dir, real_eval_dir):
+        d.mkdir(parents=True)
+
+    # 1 bright daytime clone Sim frame (~180 luma) and 1 darker sunset Sim frame (~65 luma)
+    Image.fromarray(np.full((32, 48, 3), 180, dtype=np.uint8)).save(
+        sim_dir / "Scene01_clone_Camera_0_rgb_00008.jpg"
+    )
+    Image.fromarray(np.full((32, 48, 3), 65, dtype=np.uint8)).save(
+        sim_dir / "Scene01_sunset_Camera_0_rgb_00013.jpg"
+    )
+
+    # Real candidates:
+    # - video b1111111-11111111: bright daytime (~175 luma)
+    # - video b2222222-22222222: twilight/dawn_dusk (~68 luma)
+    # - video b9999999-99999999: also in real_eval_dir -> MUST be excluded for video leakage!
+    Image.fromarray(np.full((36, 64, 3), 175, dtype=np.uint8)).save(
+        real_ref_dir / "b1111111-11111111-0000001.jpg"
+    )
+    Image.fromarray(np.full((36, 64, 3), 68, dtype=np.uint8)).save(
+        real_ref_dir / "b2222222-22222222-0000001.jpg"
+    )
+    Image.fromarray(np.full((36, 64, 3), 179, dtype=np.uint8)).save(
+        real_ref_dir / "b9999999-99999999-0000001.jpg"
+    )
+    # Different frame from same video b9999999-99999999 in held-out Real eval set
+    Image.fromarray(np.full((36, 64, 3), 150, dtype=np.uint8)).save(
+        real_eval_dir / "b9999999-99999999-0000009.jpg"
+    )
+
+    manifest = match_sim_to_real_by_condition(
+        sim_dir=tmp_path / "sim_multi",
+        real_ref_dir=real_ref_dir,
+        exclude_real_dir=real_eval_dir,
+    )
+    assert manifest["summary"]["num_real_filtered_for_leakage"] == 1
+    assert manifest["summary"]["num_real_eligible"] == 2
+    pairs = manifest["pairs"]
+    assert pairs["images/Scene01_clone_Camera_0_rgb_00008.jpg"] == "b1111111-11111111-0000001.jpg"
+    assert pairs["images/Scene01_sunset_Camera_0_rgb_00013.jpg"] == "b2222222-22222222-0000001.jpg"
+
+    pairs_json = tmp_path / "condition_pairs.json"
+    pairs_json.write_text(json.dumps(manifest), encoding="utf-8")
+
+    # Feed condition_pairs.json directly into FDA batch runner
+    fda_out = tmp_path / "fda_cond_b001"
+    fda_report = run_fda_batch(
+        sim_dir=tmp_path / "sim_multi",
+        real_dir=real_ref_dir,
+        outputs={0.01: fda_out},
+        pairs_manifest=pairs_json,
+    )
+    assert fda_report["pairing_mode"] == "condition_matched"
+    recorded = {
+        row["file_name"]: row["reference"] for row in fda_report["methods"]["fda_0.01"]["images"]
+    }
+    assert recorded == pairs
+
+    # Verify nested FDA output discovery for Hybrid FDA -> ControlNet and flat/nested Clean-FID key alignment
+    _, discovered = discover_sim_input_images(fda_out)
+    assert [rel for rel, _ in discovered] == sorted(pairs.keys())
+
+    nested_orig = {k: Path(k) for k in pairs}
+    flat_controlnet = {Path(k).name: Path(Path(k).name) for k in pairs}
+    aligned = align_method_keys_to_original(nested_orig, flat_controlnet, "ControlNet")
+    assert aligned.keys() == nested_orig.keys()
+
+    # Verify multi-source VKITTI2 (1-indexed) + SHIFT (0-indexed) COCO merger covers >= 7 classes cleanly
+    vk_coco = {
+        "categories": [
+            {"id": i + 1, "name": n} for i, n in UNIFIED_CLASSES.items()
+        ],
+        "images": [
+            {"id": 100008, "file_name": "images/Scene01_clone_Camera_0_rgb_00008.jpg", "width": 1242, "height": 375, "split": "train"}
+        ],
+        "annotations": [
+            {"id": 1, "image_id": 100008, "category_id": 3, "bbox": [10, 10, 80, 50], "area": 4000, "source_label": "Car"},
+            {"id": 2, "image_id": 100008, "category_id": 4, "bbox": [120, 10, 90, 60], "area": 5400, "source_label": "Truck"},
+        ],
+    }
+    shift_coco = {
+        "categories": build_coco_categories(),
+        "images": [
+            {"id": 1, "file_name": "images/shift_clear_0001.jpg", "width": 1280, "height": 720, "split": "train"}
+        ],
+        "annotations": [
+            {"id": 1, "image_id": 1, "category_id": cid, "bbox": [10 * (cid + 1), 20, 24, 24], "area": 576}
+            for cid in (0, 1, 6, 7, 8, 9)
+        ],
+    }
+    vk_path = tmp_path / "vk.json"
+    sh_path = tmp_path / "sh.json"
+    vk_path.write_text(json.dumps(vk_coco), encoding="utf-8")
+    sh_path.write_text(json.dumps(shift_coco), encoding="utf-8")
+
+    merged = merge_coco_datasets([("vkitti2", vk_path), ("shift", sh_path)], tmp_path / "merged.json")
+    assert merged["info"]["num_images"] == 2
+    assert merged["info"]["num_annotations"] == 8
+    assert merged["info"]["num_active_classes"] == 8
+    assert len({im["id"] for im in merged["images"]}) == 2
+    assert len({an["id"] for an in merged["annotations"]}) == 8
+
 
 

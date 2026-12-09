@@ -9,7 +9,18 @@ CANDIDATE_VIS_DIRS = [
     Path("docs/qa_samples"),
     Path("docs/qa_samples_fda"),
 ]
-AVAILABLE_VIS_DIRS = [d for d in CANDIDATE_VIS_DIRS if d.exists() and any(d.glob("*.jpg"))]
+EXTRA_VIS_DIRS = (
+    sorted(
+        d
+        for d in Path("outputs/visualizations").iterdir()
+        if d.is_dir() and d not in CANDIDATE_VIS_DIRS and any(d.glob("*.jpg"))
+    )
+    if Path("outputs/visualizations").is_dir()
+    else []
+)
+AVAILABLE_VIS_DIRS = [
+    d for d in [*CANDIDATE_VIS_DIRS, *EXTRA_VIS_DIRS] if d.exists() and any(d.glob("*.jpg"))
+]
 METRICS_DIR = Path("outputs/metrics")
 
 st.set_page_config(page_title="Sim2Real QA Demo", layout="wide")

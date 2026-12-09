@@ -127,6 +127,17 @@ Tiến độ giữa tuần ở giai đoạn nghiên cứu và chuẩn bị tri�
 
 Chi tiết tại [Nhật ký tuần 04](nhat-ky-tuan/tuan-04.md) và [kế hoạch triển khai Sim2Real](N3-10B-sim2real-style-transfer/docs/02_week1_team_plan.md).
 
+## Cập nhật Tích hợp MVP & Phân công Tuần 2 Đề tài Sim2Real · 08–09/12/2026
+
+Tính đến ngày **09/12/2026**, toàn bộ 5 nhánh thành viên đã được tích hợp lên `main` cho đợt bàn giao MVP (`demo-v1`) và sẵn sàng hạ tầng code cho giai đoạn hoàn thiện Tuần 2 (`10/12 – 14/12/2026`):
+
+- **Kết quả tích hợp Tuần 1 (MVP `demo40`):**
+  - Chuẩn hóa pipeline đánh giá **2D BBox 10 lớp `BDD100K`**, khóa mã băm SHA-256 của checkpoint `yolov8m.pt`.
+  - Hoàn thành đối sánh 2 nhánh Style Transfer trên bộ 40 ảnh `VKITTI2` (`24 train / 8 val / 8 test`) + 40 ảnh tham chiếu `BDD100K`: **`FDA (beta=0.01)`** đạt `ΔmAP@[50:95] = +0.28%`, `ΔmAP@50 = +1.20%`, giảm `Clean-FID` `-19.54` điểm (`beta=0.005`); **`SD1.5 + ControlNet Canny (s=0.40)`** giữ tốt nhóm vật thể lớn `AP_large` nhưng làm rõ hiện tượng *Realism–Faithfulness Trade-off* trên 242 vật thể nhỏ.
+  - Hoàn thành Dashboard offline (`streamlit run app/demo.py`), lưới đối chiếu 3 cột `TP/FP/FN`, xuất gói Pre-label `COCO 1.0` nạp lên Project CVAT `TrafficDet-sim2real`.
+- **Sẵn sàng kỹ thuật cho Tuần 2 (`10/12 – 14/12/2026`):** Đã vá xong toàn bộ cầu nối dữ liệu & mô hình trên `main` (`condition_matching.py` tìm/ghép cặp điều kiện Sim–Real & gộp `VKITTI2 + SHIFT`, `fda.py --pairs-manifest`, `diffusion_controlnet.py --raw-sim-dir` cho chuỗi Hybrid `FDA → ControlNet + --protect-small`, `measure_fid.py --extra-method`, và `sim2real_downstream.py` cho huấn luyện đối chứng Detector Luồng 2 trên `BDD100K val` thật).
+- Kế hoạch phân việc chi tiết và lệnh chạy cho 5 thành viên xem tại **[Kế hoạch Tuần 2 & Sprint Hoàn thiện Đề tài](N3-10B-sim2real-style-transfer/docs/09_week2_mvp_and_completion_plan.md)**.
+
 ## Cách ghi nhận và cập nhật
 
 Gặp trường hợp guideline chưa rõ thì ghi `P-NNN`, kèm job/frame nếu có; khi thống nhất cách xử lý thì ghi `QĐ-NNN` và liên kết hai mục. Quyết định đã ban hành được giữ nguyên nội dung; nếu đổi cách xử lý thì tạo quyết định mới thay thế. Các mục chưa có frame minh họa cụ thể (`P-001`, `P-002`) được ghi đúng theo thông tin đội cung cấp; không dùng link hoặc số liệu giả để thay thế.

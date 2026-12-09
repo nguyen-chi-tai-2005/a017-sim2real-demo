@@ -1,6 +1,11 @@
-from pathlib import Path
+import argparse
+import csv
+import hashlib
+import json
+import shutil
 from collections import Counter, defaultdict
-import csv, json, shutil, argparse, hashlib
+from pathlib import Path
+
 from PIL import Image, ImageDraw
 
 CLASSES = ['pedestrian','rider','car','truck','bus','train','motorcycle','bicycle','traffic light','traffic sign']
@@ -50,7 +55,7 @@ def build(root,out):
                 if x2<=x1 or y2<=y1: audit['degenerate_box']+=1; continue
                 seen.add(track); bw,bh=x2-x1,y2-y1
                 anns.append({'id':len(anns)+1,'image_id':iid,'category_id':CID[target],'bbox':[x1,y1,bw,bh],'area':bw*bh,'iscrowd':0,'track_id':track,'source_label':label,'visible_pixels':int(r['number_pixels']),'truncation_ratio':float(r['truncation_ratio']),'occupancy_ratio':float(r['occupancy_ratio'])})
-    assert len(images)==40 and len(set(i['id'] for i in images))==40
+    assert len(images) == 40 and len({i['id'] for i in images}) == 40
     out.mkdir(parents=True,exist_ok=True)
     def package(name,ims):
         folder=out/'data'/'processed'/name; ids={i['id'] for i in ims}; aa=[a for a in anns if a['image_id'] in ids]
@@ -68,7 +73,8 @@ def build(root,out):
     splits=out/'data'/'splits'; groups={s:[i['id'] for i in images if i['split']==s] for s in ['train','val','test']}
     for s,ids in groups.items(): dump(splits/f'{s}.json',{'split':s,'image_ids':ids,'images':[r for r in records if r['split']==s]})
     dump(splits/'manifest.json',{'selection':'fixed frame IDs; clone Camera_0; 8 per scene; selected from available Drive files','scene_assignment':{k:v[0] for k,v in SCENES.items()},'integration_image_ids':[i['id'] for i in integ],'images':records})
-    assert sum(map(len,groups.values()))==len(set(sum(groups.values(),[])))==40
+    all_split_ids = [iid for ids in groups.values() for iid in ids]
+    assert len(all_split_ids) == len(set(all_split_ids)) == 40
     report=out/'data'/'reports'; report.mkdir(parents=True,exist_ok=True)
     counts={s:Counter(a['category_id'] for a in demo if a['image_id'] in ids) for s,ids in groups.items()}; total=Counter(a['category_id'] for a in demo); small=Counter(a['category_id'] for a in smoke)
     with (report/'class_statistics.csv').open('w',newline='',encoding='utf-8') as f:

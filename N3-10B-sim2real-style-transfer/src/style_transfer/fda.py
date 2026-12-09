@@ -13,6 +13,7 @@ import numpy as np
 from PIL import Image, ImageDraw
 from scipy import fft
 
+from src.data.condition_matching import load_pairs_mapping
 from src.style_transfer.images import check_output, image_paths, read_rgb, save_image, write_json
 
 BETAS = (0.005, 0.01, 0.03)
@@ -84,9 +85,31 @@ def comparison_grid(panels: list[tuple[str, Image.Image]], width: int = 320) -> 
     return canvas
 
 
+def _resolve_paired_reference(
+    sim_name: str,
+    explicit_pairs: dict[str, str],
+    real_by_rel: dict[str, Path],
+    real_by_base: dict[str, str],
+) -> str:
+    """Resolve explicit Sim->Real pair by exact relative path or unambiguous basename."""
+    target_key = explicit_pairs.get(sim_name)
+    if target_key is None:
+        target_key = explicit_pairs.get(Path(sim_name).name)
+    if target_key is None:
+        raise ValueError(f"Missing Sim frame in pairs manifest: {sim_name}")
+    norm_target = target_key.replace("\\", "/")
+    if norm_target in real_by_rel:
+        return norm_target
+    base_match = real_by_base.get(Path(norm_target).name)
+    if base_match is not None:
+        return base_match
+    raise ValueError(f"Paired Real reference image not found in real_dir: {target_key}")
+
+
 def run_fda_batch(
     sim_dir: Path, real_dir: Path, outputs: dict[float, Path], seed: int = 42,
     gallery: Path | None = None, samples: int = 12,
+    pairs_manifest: Path | None = None,
 ) -> dict:
     """Process one stable pairing per source and record per-method successes and failures."""
     if not outputs or samples < 0:
@@ -102,6 +125,18 @@ def run_fda_batch(
     if not sim or not real:
         raise ValueError("Both domains must contain images")
 
+    explicit_pairs = load_pairs_mapping(pairs_manifest) if pairs_manifest is not None else None
+    real_by_base: dict[str, str] = {}
+    ambiguous_bases: set[str] = set()
+    for r_rel in real:
+        bname = Path(r_rel).name
+        if bname in real_by_base:
+            ambiguous_bases.add(bname)
+        else:
+            real_by_base[bname] = r_rel
+    for bname in ambiguous_bases:
+        real_by_base.pop(bname, None)
+
     rng = random.Random(seed)
     references = list(real)
     rows: dict[float, list[dict]] = {beta: [] for beta in outputs}
@@ -109,7 +144,10 @@ def run_fda_batch(
     swap_amplitude = any(beta > 0 for beta in outputs)
     start = perf_counter()
     for name, path in sim.items():
-        reference = rng.choice(references)
+        if explicit_pairs is not None:
+            reference = _resolve_paired_reference(name, explicit_pairs, real, real_by_base)
+        else:
+            reference = rng.choice(references)
         panels = []
         common_error = None
         try:
@@ -156,17 +194,24 @@ def run_fda_batch(
             "images": items,
         }
     return {
-        "seed": seed, "sim_dir": str(sim_dir.resolve()), "real_reference_dir": str(real_dir.resolve()),
-        "total_seconds": perf_counter() - start, "comparisons": comparisons, "methods": methods,
+        "seed": seed,
+        "pairing_mode": "condition_matched" if pairs_manifest is not None else "random_seed",
+        "pairs_manifest": str(pairs_manifest.resolve()) if pairs_manifest is not None else None,
+        "sim_dir": str(sim_dir.resolve()),
+        "real_reference_dir": str(real_dir.resolve()),
+        "total_seconds": perf_counter() - start,
+        "comparisons": comparisons,
+        "methods": methods,
     }
 
 
 def run_fda_folder(
     sim_dir: str | Path, real_dir: str | Path, out_dir: str | Path,
-    beta: float = 0.01, seed: int = 42,
+    beta: float = 0.01, seed: int = 42, pairs_manifest: str | Path | None = None,
 ) -> int:
     """Compatibility entry point for a single beta."""
-    result = run_fda_batch(Path(sim_dir), Path(real_dir), {beta: Path(out_dir)}, seed)
+    pm = Path(pairs_manifest) if pairs_manifest is not None else None
+    result = run_fda_batch(Path(sim_dir), Path(real_dir), {beta: Path(out_dir)}, seed, pairs_manifest=pm)
     return result["methods"][beta_folder(beta)]["success"]
 
 
@@ -179,6 +224,12 @@ def main() -> None:
     modes.add_argument("--beta", type=float, default=0.01)
     modes.add_argument("--sweep", action="store_true")
     parser.add_argument("--seed", type=int, default=42)
+    parser.add_argument(
+        "--pairs-manifest",
+        type=Path,
+        default=None,
+        help="Optional Condition-Matched Sim->Real pairs JSON from src.data.condition_matching.",
+    )
     parser.add_argument("--report", type=Path)
     parser.add_argument("--gallery-dir", type=Path)
     parser.add_argument("--samples", type=int, default=12)
@@ -192,7 +243,13 @@ def main() -> None:
         if args.sweep else {args.beta: args.out_dir}
     )
     report = run_fda_batch(
-        args.sim_dir, args.real_dir, outputs, args.seed, args.gallery_dir, args.samples,
+        args.sim_dir,
+        args.real_dir,
+        outputs,
+        args.seed,
+        args.gallery_dir,
+        args.samples,
+        pairs_manifest=args.pairs_manifest,
     )
     if args.report:
         write_json(args.report, report)

@@ -140,7 +140,8 @@ python -m src.qa.visualize_comparison \
   --pred-after outputs/prelabels/demo40_after_sd15_controlnet_yolov8m.json \
   --out-dir outputs/qa_vis --max-samples 40
 
-# Mở màn hình Demo offline (đọc sẵn mẫu FDA & ControlNet ngay cả khi mới clone repo)
+# Mở dashboard offline (cài bộ dependency nhẹ, chép ảnh theo app/README.md)
+pip install -r app/requirements.txt
 streamlit run app/demo.py
 
 # Xuất Pre-labels sang chuẩn COCO 1.0 đầy đủ để upload 1-click vào CVAT
@@ -151,6 +152,8 @@ python -m src.prelabeling.run_prelabeler \
 ```
 
 ---
+
+Hướng dẫn web demo Hybrid, dữ liệu chép riêng và giới hạn kết quả: [app/README.md](app/README.md).
 
 ## 4. Kiểm thử Tự động (Smoke Test)
 ```bash

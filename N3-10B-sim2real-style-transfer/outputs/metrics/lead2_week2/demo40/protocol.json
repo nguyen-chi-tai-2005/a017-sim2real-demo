@@ -1,0 +1,28 @@
+{
+  "created_at_utc": "2026-12-09T12:39:04.328138+00:00",
+  "candidates": [
+    "s0.30_off",
+    "s0.30_gaussian",
+    "s0.30_smoothstep",
+    "s0.40_off",
+    "s0.40_gaussian",
+    "s0.40_smoothstep"
+  ],
+  "selection": "Highest val mAP_50_95; ties prefer off, then Gaussian, then smoothstep; within method prefer strength 0.30. Keep raw if no strict improvement.",
+  "confidence": 0.25,
+  "nms_iou": 0.6,
+  "imgsz": 640,
+  "retention_confidence": 0.4,
+  "retention_iou": [
+    0.5,
+    0.75
+  ],
+  "weights_sha256": "5d4a90cdc7a21786cc59cd19778e9eafff836df9e2da32524737c7ee6efe4fe5",
+  "gt_sha256": "1b7b43bd4051f2f0c794952f0b2c66f2c6d9e54d4b88f89d12bb1d80524c7a4a",
+  "library_versions": {
+    "ultralytics": "8.4.231",
+    "torch": "2.15.0+cu132",
+    "numpy": "2.4.6"
+  },
+  "limits": "Exploratory demo40 only; car/truck GT. Val has only one small GT box. Original test baseline was already reported, so this is not a pristine holdout study."
+}

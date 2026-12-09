@@ -1,0 +1,16 @@
+{
+  "val": {
+    "hybrid_pad_off_minus_resize_off_mAP_pp": 1.07,
+    "hybrid_pad_protected_minus_resize_protected_mAP_pp": 0.84,
+    "vae_pad_sample_minus_fda_mAP_pp": 0.81,
+    "hybrid_pad_off_minus_vae_pad_sample_mAP_pp": -3.6,
+    "note": "Descriptive paired AP differences, not an additive causal decomposition."
+  },
+  "train": {
+    "hybrid_pad_off_minus_resize_off_mAP_pp": 1.68,
+    "hybrid_pad_protected_minus_resize_protected_mAP_pp": 2.11,
+    "vae_pad_sample_minus_fda_mAP_pp": -0.14,
+    "hybrid_pad_off_minus_vae_pad_sample_mAP_pp": -0.75,
+    "note": "Descriptive paired AP differences, not an additive causal decomposition."
+  }
+}

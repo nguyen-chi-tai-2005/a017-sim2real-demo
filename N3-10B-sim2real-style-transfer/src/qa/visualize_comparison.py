@@ -19,52 +19,18 @@ from PIL import Image
 from src.data.taxonomy import UNIFIED_CLASSES
 from src.evaluation.gt_normalization import normalize_coco_gt
 from src.prelabeling.run_prelabeler import load_output_manifest, resolve_image_path
+from src.qa.matching import match_tp_fp_fn
 
 GREEN, RED, YELLOW, BLUE = (50, 200, 80), (230, 50, 50), (255, 210, 0), (60, 160, 255)
-
-
-def _xyxy(b: list[float]) -> tuple[float, float, float, float]:
-    x, y, w, h = b
-    return x, y, x + w, y + h
-
-
-def _iou(a: list[float], b: list[float]) -> float:
-    ax1, ay1, ax2, ay2 = _xyxy(a)
-    bx1, by1, bx2, by2 = _xyxy(b)
-    iw = max(0.0, min(ax2, bx2) - max(ax1, bx1))
-    ih = max(0.0, min(ay2, by2) - max(ay1, by1))
-    inter = iw * ih
-    union = (ax2 - ax1) * (ay2 - ay1) + (bx2 - bx1) * (by2 - by1) - inter
-    return inter / union if union > 0 else 0.0
-
-
-def match_tp_fp_fn(gts, preds, iou_thr=0.5):
-    """Greedy per-class matching by descending score. Boxes are COCO xywh."""
-    preds = sorted(preds, key=lambda p: -float(p.get("score", 1.0)))
-    used: set[int] = set()
-    tp, fp = [], []
-    for p in preds:
-        best, bi = 0.0, -1
-        for i, g in enumerate(gts):
-            if i in used or int(g["category_id"]) != int(p["category_id"]):
-                continue
-            v = _iou(p["bbox"], g["bbox"])
-            if v > best:
-                best, bi = v, i
-        if bi >= 0 and best >= iou_thr:
-            used.add(bi)
-            tp.append(p)
-        else:
-            fp.append(p)
-    fn = [g for i, g in enumerate(gts) if i not in used]
-    return tp, fp, fn
 
 
 def _rect(img, bbox, color, thick, label=None):
     x, y, w, h = [round(v) for v in bbox]
     cv2.rectangle(img, (x, y), (x + w, y + h), color, thick)
     if label:
-        cv2.putText(img, label, (x, max(14, y - 3)), cv2.FONT_HERSHEY_SIMPLEX, 0.4, color, 1, cv2.LINE_AA)
+        cv2.putText(
+            img, label, (x, max(14, y - 3)), cv2.FONT_HERSHEY_SIMPLEX, 0.4, color, 1, cv2.LINE_AA
+        )
 
 
 def _title(img, text):
@@ -195,7 +161,9 @@ def render_comparison_panels(
             }
         )
 
-    csv_target = Path(audit_csv_path) if audit_csv_path is not None else out / "cvat_audit_sheet.csv"
+    csv_target = (
+        Path(audit_csv_path) if audit_csv_path is not None else out / "cvat_audit_sheet.csv"
+    )
     csv_target.parent.mkdir(parents=True, exist_ok=True)
     fieldnames = [
         "image_id",

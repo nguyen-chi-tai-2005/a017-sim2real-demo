@@ -13,6 +13,7 @@ LABELS = {"original": "Sim gốc", "guided": "Ảnh AI",
 
 
 def render(root, comparison):
+    st.sidebar.caption("Demo v2 · Klein / Giữ cấu trúc")
     st.markdown('<div class="eyebrow">SIM2REAL STUDIO</div>', unsafe_allow_html=True)
     st.title("Từ mô phỏng đến ảnh thực")
     mode = st.radio("Nguồn ảnh", ["Ảnh mẫu VAL", "Tải ảnh SIM khác"], horizontal=True, key="structure_source",
@@ -21,7 +22,11 @@ def render(root, comparison):
     if mode == "Ảnh mẫu VAL":
         datasets = {split: rows for split in ("test", "val") if (rows := structure_catalog(root, split))}
         if not datasets:
-            st.info("Chưa có bộ ảnh thử giữ cấu trúc tại máy này.")
+            st.info("Giao diện mới đã sẵn sàng. Máy này chưa có gói ảnh TEST/VAL.")
+            st.write("Nhập gói `sim2real_demo_assets.zip` từ máy nguồn để xem ảnh mẫu; hoặc chọn **Tải ảnh của bạn** sau khi cài model.")
+            with st.expander("Thiết lập máy mới", expanded=True):
+                st.code("python tools/demo_setup.py import --archive /path/to/sim2real_demo_assets.zip --sha256 <SHA256>\npython tools/demo_setup.py doctor", language="bash")
+                st.markdown("[Hướng dẫn cài đặt](https://github.com/AI20K-Build-Phase-Cohort-5/A-017/blob/main/N3-10B-sim2real-style-transfer/docs/09_demo_portable.md)")
             return
         split = st.sidebar.radio("Tập ảnh", list(datasets), format_func=str.upper, key="structure_split")
         records = datasets[split]

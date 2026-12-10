@@ -195,6 +195,7 @@ screens = []
 if klein_records or klein_test_records:
     screens.append("Klein · Sim → ảnh thực")
 if (structure_catalog(ROOT, "test") or structure_catalog(ROOT)
+        or (ROOT / "configs/demo_models.json").is_file()
         or (ROOT / "weights/flux2_klein_4b_nf4/model_index.json").is_file()):
     screens.append("Giữ cấu trúc · thử nghiệm")
 if len(local_paths) >= 2:

@@ -20,11 +20,14 @@ from app.demo_data import (
     evidence,
     image,
     load_gt,
+    luong2_gallery,
     metric_rows,
     overlay,
     predictions,
     qa_panel,
     read_json,
+    tv5_qa_summary,
+    week2_summary,
 )
 
 st.set_page_config(page_title="Sim2Real Studio", page_icon="◈", layout="wide")
@@ -130,7 +133,15 @@ stats[0].metric("Ảnh đủ phương pháp", f"{available} / {len(visible)}")
 stats[1].metric("Nguồn dữ liệu", "VKITTI2")
 stats[2].metric("Detector đánh giá", "YOLOv8m")
 stats[3].metric("Seed sinh ảnh", "42")
-tabs = st.tabs(["Đối chiếu ảnh", "Bảng điểm", "Kiểm tra TP / FP / FN", "Dữ liệu & bàn giao"])
+tabs = st.tabs(
+    [
+        "Đối chiếu ảnh",
+        "Bảng điểm",
+        "Kiểm tra TP / FP / FN",
+        "Dữ liệu & bàn giao",
+        "Luồng 2 · BDD100K & Week 2",
+    ]
+)
 
 with tabs[0]:
     selected = None
@@ -339,6 +350,113 @@ with tabs[3]:
         "**Bàn giao TV5:** kiểm tra demo offline, rà CVAT 10 ảnh MVP → 30–50 ảnh cuối kỳ, "
         "ghi audit, chuẩn bị slide và video dự phòng."
     )
+
+with tabs[4]:
+    st.subheader("Tổng hợp Tuần 2 & Kiểm chứng Luồng 2 trên ảnh thật BDD100K")
+    w2 = week2_summary(ROOT)
+    qa_w2 = tv5_qa_summary(ROOT)
+    if not w2 and not qa_w2:
+        st.info(
+            "Chưa có file tổng hợp Tuần 2 (`outputs/metrics/week2_consolidated_summary.json`). "
+            "Chạy `python -m src.evaluation.week2_consolidate` để tạo bảng tổng hợp."
+        )
+    else:
+        board = w2.get("demo40_leaderboard_all", [])
+        if board:
+            st.markdown("#### 1. Bảng xếp hạng Luồng 1 (`demo40`, 40 ảnh, 451 GT)")
+            st.dataframe(board, hide_index=True, width="stretch")
+
+        tv3 = w2.get("tv3_week2_audit", {})
+        if tv3.get("available"):
+            sim_all = tv3.get("sim_week2", {}).get("splits", {}).get("all", {})
+            real_val = tv3.get("real_bdd100k_val", {})
+            st.markdown("#### 2. Độ phủ 10/10 lớp BDD100K Tuần 2 (TV3)")
+            c1, c2, c3 = st.columns(3)
+            c1.metric(
+                "Sim Week 2 Merged",
+                f"{sim_all.get('num_images', 0)} ảnh · {sim_all.get('active_classes', 0)}/10 lớp",
+            )
+            c2.metric(
+                "Real BDD100K Val",
+                f"{real_val.get('num_images', 0)} ảnh · {real_val.get('active_classes', 0)}/10 lớp",
+            )
+            c3.metric(
+                "Condition Pairs (0 leakage)",
+                f"{tv3.get('condition_pairs', {}).get('num_pairs', 0)} cặp",
+            )
+            sim_cls = sim_all.get("per_class", {})
+            real_cls = real_val.get("per_class", {})
+            if sim_cls or real_cls:
+                cls_rows = [
+                    {
+                        "Lớp BDD100K": cname,
+                        "Sim Week 2 GT": sim_cls.get(cname, 0),
+                        "Real BDD100K Val GT": real_cls.get(cname, 0),
+                    }
+                    for cname in (sim_cls or real_cls)
+                ]
+                st.dataframe(cls_rows, hide_index=True, width="stretch")
+
+        l2_eval = w2.get("luong2_pilot_eval")
+        l2_real = w2.get("luong2_real_transfer_audit")
+        ref40 = w2.get("real_bdd100k_ref40_yolov8m_audit")
+        if l2_eval or l2_real or ref40:
+            st.markdown("#### 3. Luồng 2 Downstream Pilot & Kiểm định ảnh thật BDD100K")
+            cols = st.columns(3)
+            if l2_eval:
+                b_m = l2_eval["before"]["mAP_50_95"]
+                a_m = l2_eval["after"]["mAP_50_95"]
+                cols[0].metric(
+                    "YOLOv8n Held-out Scene20 mAP",
+                    f"{a_m:.2f}%",
+                    f"{a_m - b_m:+.2f} pp vs Sim Raw",
+                )
+            if l2_real:
+                r_raw = l2_real["detector_sim_raw"]["num_cvat_ready_prelabels"]
+                r_fda = l2_real["detector_sim_fda_gated"]["num_cvat_ready_prelabels"]
+                cols[1].metric(
+                    "Real BDD100K ref40 (YOLOv8n)",
+                    f"{r_fda} box CVAT-ready",
+                    f"{r_fda - r_raw:+d} vs Sim Raw",
+                )
+            if ref40:
+                cols[2].metric(
+                    "Trần YOLOv8m (40 ảnh thực)",
+                    f"{ref40['num_cvat_ready_prelabels']} box · {len(ref40['active_detected_classes'])} lớp",
+                )
+
+        gallery = luong2_gallery(ROOT)
+        if gallery:
+            st.markdown("#### 4. Ảnh thực BDD100K — Đối chiếu trực quan Luồng 2")
+            picked_real = st.selectbox(
+                "Chọn ảnh thực BDD100K",
+                gallery,
+                format_func=lambda p: p.name,
+                key="luong2_real_sample",
+            )
+            st.image(str(picked_real), width="stretch")
+
+        if qa_w2:
+            st.markdown("#### 5. Phân tích Lỗi Vật thể Nhỏ & Kiểm định CVAT (TV5)")
+            qa_rows = [
+                {
+                    "Phương pháp": m,
+                    "TP": s["tp"],
+                    "FP": s["fp"],
+                    "FN": s["fn"],
+                    "FN nhỏ (<32²)": s["fn_small"],
+                    "FP nhỏ": s["fp_small"],
+                    "Auto Retention (%)": s["auto_retention_pct"],
+                }
+                for m, s in qa_w2.get("methods", {}).items()
+            ]
+            st.dataframe(qa_rows, hide_index=True, width="stretch")
+            prio = qa_w2.get("priority_counts", {})
+            st.caption(
+                f"Bảng kiểm định CVAT (`outputs/metrics/cvat_audit_sheet.csv`): "
+                f"{qa_w2.get('num_images', 0)} ảnh · Ưu tiên rà tay P1={prio.get('P1_high', 0)}, "
+                f"P2={prio.get('P2_medium', 0)}, P3={prio.get('P3_low', 0)}."
+            )
 
 st.divider()
 st.caption(

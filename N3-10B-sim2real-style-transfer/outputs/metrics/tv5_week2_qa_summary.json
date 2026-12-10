@@ -1,0 +1,120 @@
+{
+  "gt_path": "data/raw/TV3_delivery/data/processed/demo40/vkitti2_demo40_bdd10.json",
+  "conf_threshold": 0.4,
+  "iou_threshold": 0.5,
+  "num_images": 40,
+  "gt_total": 451,
+  "gt_small_total": 242,
+  "priority_counts": {
+    "P1_high": 13,
+    "P2_medium": 5,
+    "P3_low": 22
+  },
+  "methods": {
+    "raw": {
+      "tp": 175,
+      "fp": 20,
+      "fn": 276,
+      "fn_small": 219,
+      "fp_small": 4,
+      "auto_retention_pct": 89.74,
+      "small_fn_rate_pct": 90.5
+    },
+    "fda_0005": {
+      "tp": 172,
+      "fp": 18,
+      "fn": 279,
+      "fn_small": 221,
+      "fp_small": 3,
+      "rescue_imgs": 1,
+      "degraded_imgs": 5,
+      "auto_retention_pct": 90.53,
+      "small_fn_rate_pct": 91.32
+    },
+    "fda_001": {
+      "tp": 172,
+      "fp": 21,
+      "fn": 279,
+      "fn_small": 221,
+      "fp_small": 4,
+      "rescue_imgs": 2,
+      "degraded_imgs": 6,
+      "auto_retention_pct": 89.12,
+      "small_fn_rate_pct": 91.32
+    },
+    "fda_003": {
+      "tp": 171,
+      "fp": 14,
+      "fn": 280,
+      "fn_small": 219,
+      "fp_small": 1,
+      "rescue_imgs": 6,
+      "degraded_imgs": 9,
+      "auto_retention_pct": 92.43,
+      "small_fn_rate_pct": 90.5
+    },
+    "controlnet": {
+      "tp": 157,
+      "fp": 16,
+      "fn": 294,
+      "fn_small": 224,
+      "fp_small": 3,
+      "rescue_imgs": 4,
+      "degraded_imgs": 16,
+      "auto_retention_pct": 90.75,
+      "small_fn_rate_pct": 92.56
+    }
+  },
+  "top_rescue_cases": [
+    {
+      "file_name": "Scene02_clone_Camera_0_rgb_00218.jpg",
+      "split": "train",
+      "gt_small": 4,
+      "tp_raw": 1,
+      "tp_fda_001": 3,
+      "tp_controlnet": 2
+    }
+  ],
+  "top_degradation_cases": [
+    {
+      "file_name": "Scene20_clone_Camera_0_rgb_00119.jpg",
+      "split": "test",
+      "gt_small": 31,
+      "fn_small_raw": 29,
+      "delta_fn_small_controlnet": 1,
+      "delta_fn_small_fda_001": 0
+    },
+    {
+      "file_name": "Scene01_clone_Camera_0_rgb_00008.jpg",
+      "split": "train",
+      "gt_small": 29,
+      "fn_small_raw": 27,
+      "delta_fn_small_controlnet": 1,
+      "delta_fn_small_fda_001": 0
+    },
+    {
+      "file_name": "Scene01_clone_Camera_0_rgb_00013.jpg",
+      "split": "train",
+      "gt_small": 29,
+      "fn_small_raw": 28,
+      "delta_fn_small_controlnet": 1,
+      "delta_fn_small_fda_001": 0
+    },
+    {
+      "file_name": "Scene01_clone_Camera_0_rgb_00259.jpg",
+      "split": "train",
+      "gt_small": 7,
+      "fn_small_raw": 5,
+      "delta_fn_small_controlnet": 1,
+      "delta_fn_small_fda_001": 0
+    },
+    {
+      "file_name": "Scene01_clone_Camera_0_rgb_00285.jpg",
+      "split": "train",
+      "gt_small": 6,
+      "fn_small_raw": 3,
+      "delta_fn_small_controlnet": 1,
+      "delta_fn_small_fda_001": 0
+    }
+  ]
+}

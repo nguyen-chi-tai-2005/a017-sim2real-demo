@@ -174,3 +174,19 @@ def predictions(root: Path, experiment: str, method: str) -> list | None:
         else "lead2_lora_pilot/comparison/prelabels"
     )
     return read_json(root / f"outputs/{folder}/{method}.json")
+
+
+def week2_summary(root: Path) -> dict:
+    """Load Lead 1 Week 2 consolidated cross-member summary JSON if present."""
+    return read_json(root / "outputs/metrics/week2_consolidated_summary.json", {})
+
+
+def tv5_qa_summary(root: Path) -> dict:
+    """Load TV5 Week 2 multi-method small-object & CVAT audit summary JSON if present."""
+    return read_json(root / "outputs/metrics/tv5_week2_qa_summary.json", {})
+
+
+def luong2_gallery(root: Path) -> list[Path]:
+    """List curated Real BDD100K Luồng 2 visual comparison panels shipped in Git."""
+    folder = root / "docs/qa_samples_luong2"
+    return sorted(folder.glob("*.jpg")) if folder.is_dir() else []

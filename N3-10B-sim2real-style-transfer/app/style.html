@@ -1,0 +1,21 @@
+<style>
+:root {--ink:#0f172a;--muted:#475569;--line:#dbe3ee;--blue:#2563eb;}
+.stApp {background:#f8fafc; color:var(--ink);}
+[data-testid="stSidebar"] {background:#eef3fa;border-right:1px solid var(--line);}
+.block-container {max-width:1480px;padding-top:2.5rem;padding-bottom:2rem;}
+h1 {font-weight:750!important;letter-spacing:-.045em;font-size:2.6rem!important;}
+h2,h3 {letter-spacing:-.025em;}
+.eyebrow {color:#2563eb;font-size:.75rem;font-weight:750;letter-spacing:.17em;margin-top:.3rem;}
+[data-testid="stMetric"] {background:white;border:1px solid var(--line);border-radius:12px;
+padding:16px 20px;margin:12px 0 22px;}
+[data-testid="stMetricLabel"] {color:var(--muted);}
+[data-testid="stMetricValue"] {font-size:1.7rem;letter-spacing:-.03em;}
+[data-baseweb="tab-list"] {gap:24px;border-bottom:1px solid var(--line);margin-bottom:22px;}
+button[data-baseweb="tab"] {min-height:48px;}
+.stButton button,.stDownloadButton button {min-height:44px;border-radius:8px;}
+button:focus-visible,input:focus-visible {outline:2px solid var(--blue)!important;outline-offset:3px;}
+[data-testid="stCaptionContainer"] {color:var(--muted);}
+@media(max-width:768px) {.block-container{padding-top:1.5rem;}h1{font-size:2rem!important;}
+ [data-baseweb="tab-list"]{gap:12px;} [data-testid="stMetric"]{padding:12px;}}
+@media(prefers-reduced-motion:reduce) {*{transition:none!important;animation:none!important;}}
+</style>

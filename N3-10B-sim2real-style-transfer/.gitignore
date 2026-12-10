@@ -38,6 +38,9 @@ outputs/qa_vis/*
 outputs/cvat/*
 !outputs/cvat/.gitkeep
 runs/
+outputs/archives/*.zip
+outputs/archives/manifest.json
+outputs/lead2_*/
 wandb/
 lightning_logs/
 

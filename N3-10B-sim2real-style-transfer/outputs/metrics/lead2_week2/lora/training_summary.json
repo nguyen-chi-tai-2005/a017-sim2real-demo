@@ -1,0 +1,24 @@
+{
+  "complete": true,
+  "optimizer_steps_total": 64,
+  "optimizer_steps_this_segment": 56,
+  "resume_from": "outputs/lead2_lora_pilot/checkpoints/step_000008",
+  "segment_initial_validation_loss": 0.22464138484792784,
+  "base_validation_loss": 0.2261018250719644,
+  "best_trained_checkpoint_improves_base": true,
+  "best_validation_checkpoint": {
+    "step": 64,
+    "validation_loss": 0.2229714675922878,
+    "path": "outputs\\lead2_lora_pilot\\checkpoints\\step_000064"
+  },
+  "last_validation_loss": 0.2229714675922878,
+  "frozen_base_sha256_before": "30ba5feedb2c23edcca86b7813f4863932d03aa867181c7ace2002f94cf1071c",
+  "frozen_base_sha256_after": "30ba5feedb2c23edcca86b7813f4863932d03aa867181c7ace2002f94cf1071c",
+  "adapter_sha256_before": "75ed615ac8d8a80dcfa0e821ab01ce37d011901058a71438e079fc400b8ca174",
+  "adapter_sha256_after": "909a18f3439dac0bdf74826ec4c9834932a07c621735c0af7ef110ef844a0061",
+  "adapter_update_l2_this_segment": 1.1061534395219415,
+  "amp_skipped_steps": 0,
+  "runtime_seconds_this_segment": 46.08407869999792,
+  "peak_allocated_vram_mib": 1818.4,
+  "note": "Actual LoRA optimization completed. Denoising loss is not evidence of Sim2Real improvement."
+}

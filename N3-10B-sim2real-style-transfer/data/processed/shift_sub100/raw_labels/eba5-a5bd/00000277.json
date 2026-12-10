@@ -1,0 +1,191 @@
+{
+  "name": "00000277_img_front.jpg",
+  "videoName": "eba5-a5bd",
+  "intrinsics": {
+    "focal": [
+      640.0,
+      640.0
+    ],
+    "center": [
+      640.0,
+      400.0
+    ],
+    "skew": 0
+  },
+  "extrinsics": {
+    "location": [
+      10.392446517944336,
+      22.310182571411133,
+      1.5927159786224365
+    ],
+    "rotation": [
+      0.9433898312388457,
+      -0.041766571476475896,
+      -56.07969404492883
+    ]
+  },
+  "attributes": {
+    "weather_coarse": "foggy",
+    "timeofday_coarse": "dawn/dusk",
+    "weather_fine": "small fog",
+    "timeofday_fine": "sunrise/sunset",
+    "view": "front",
+    "town": "03",
+    "sun_altitude_angle": "0",
+    "cloudiness": "60.0",
+    "precipitation": "0",
+    "precipitation_deposits": "10.0",
+    "wind_intensity": "10.0",
+    "sun_azimuth_angle": "0.0",
+    "fog_density": "30.0",
+    "fog_distance": "15.0",
+    "wetness": "0.0",
+    "fog_falloff": "0.2"
+  },
+  "frameIndex": 277,
+  "labels": [
+    {
+      "id": "1170",
+      "attributes": {
+        "type": "vehicle.tesla.cybertruck"
+      },
+      "category": "truck",
+      "box2d": {
+        "x1": 545.0,
+        "y1": 390.0,
+        "x2": 673.0,
+        "y2": 432.0
+      }
+    },
+    {
+      "id": "1156",
+      "attributes": {
+        "type": "vehicle.seat.leon"
+      },
+      "category": "car",
+      "box2d": {
+        "x1": 92.0,
+        "y1": 393.0,
+        "x2": 124.0,
+        "y2": 413.0
+      }
+    },
+    {
+      "id": "1154",
+      "attributes": {
+        "type": "vehicle.micro.microlino"
+      },
+      "category": "car",
+      "box2d": {
+        "x1": 198.0,
+        "y1": 395.0,
+        "x2": 207.0,
+        "y2": 401.0
+      }
+    },
+    {
+      "id": "1148",
+      "attributes": {
+        "type": "vehicle.carlamotors.carlacola"
+      },
+      "category": "truck",
+      "box2d": {
+        "x1": 1078.0,
+        "y1": 399.0,
+        "x2": 1127.0,
+        "y2": 406.0
+      }
+    },
+    {
+      "id": "1092",
+      "attributes": {
+        "type": "vehicle.mercedes.sprinter"
+      },
+      "category": "car",
+      "box2d": {
+        "x1": 171.0,
+        "y1": 387.0,
+        "x2": 187.0,
+        "y2": 401.0
+      }
+    },
+    {
+      "id": "1085",
+      "attributes": {
+        "type": "vehicle.dodge.charger_police_2020"
+      },
+      "category": "car",
+      "box2d": {
+        "x1": 790.0,
+        "y1": 403.0,
+        "x2": 899.0,
+        "y2": 450.0
+      }
+    },
+    {
+      "id": "1080",
+      "attributes": {
+        "type": "vehicle.yamaha.yzf"
+      },
+      "category": "motorcycle",
+      "box2d": {
+        "x1": 147.0,
+        "y1": 393.0,
+        "x2": 155.0,
+        "y2": 405.0
+      }
+    },
+    {
+      "id": "1375",
+      "attributes": {
+        "type": "walker.pedestrian.0010"
+      },
+      "category": "pedestrian",
+      "box2d": {
+        "x1": 260.0,
+        "y1": 400.0,
+        "x2": 265.0,
+        "y2": 414.0
+      }
+    },
+    {
+      "id": "1255",
+      "attributes": {
+        "type": "walker.pedestrian.0022"
+      },
+      "category": "pedestrian",
+      "box2d": {
+        "x1": 1143.0,
+        "y1": 399.0,
+        "x2": 1155.0,
+        "y2": 407.0
+      }
+    },
+    {
+      "id": "1237",
+      "attributes": {
+        "type": "walker.pedestrian.0046"
+      },
+      "category": "pedestrian",
+      "box2d": {
+        "x1": 931.0,
+        "y1": 401.0,
+        "x2": 938.0,
+        "y2": 418.0
+      }
+    },
+    {
+      "id": "1201",
+      "attributes": {
+        "type": "walker.pedestrian.0023"
+      },
+      "category": "pedestrian",
+      "box2d": {
+        "x1": 233.0,
+        "y1": 391.0,
+        "x2": 238.0,
+        "y2": 402.0
+      }
+    }
+  ]
+}

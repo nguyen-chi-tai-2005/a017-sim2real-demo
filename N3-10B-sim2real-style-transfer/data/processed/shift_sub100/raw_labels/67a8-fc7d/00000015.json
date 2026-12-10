@@ -1,0 +1,139 @@
+{
+  "name": "00000015_img_front.jpg",
+  "videoName": "67a8-fc7d",
+  "intrinsics": {
+    "focal": [
+      640.0,
+      640.0
+    ],
+    "center": [
+      640.0,
+      400.0
+    ],
+    "skew": 0
+  },
+  "extrinsics": {
+    "location": [
+      24.570085525512695,
+      105.07926177978516,
+      1.59280526638031
+    ],
+    "rotation": [
+      3.0505585717929463e-05,
+      -0.38309162704734534,
+      90.02286200197288
+    ]
+  },
+  "attributes": {
+    "weather_coarse": "rainy",
+    "timeofday_coarse": "dawn/dusk",
+    "weather_fine": "heavy rain",
+    "timeofday_fine": "dawn/dusk",
+    "view": "front",
+    "town": "05",
+    "sun_altitude_angle": "3",
+    "cloudiness": "100.0",
+    "precipitation": "100.0",
+    "precipitation_deposits": "100.0",
+    "wind_intensity": "100.0",
+    "sun_azimuth_angle": "0.0",
+    "fog_density": "7.0",
+    "fog_distance": "0.75",
+    "wetness": "0.0",
+    "fog_falloff": "0.1"
+  },
+  "frameIndex": 15,
+  "labels": [
+    {
+      "id": "262",
+      "attributes": {
+        "type": "vehicle.dodge.charger_police"
+      },
+      "category": "car",
+      "box2d": {
+        "x1": 538.0,
+        "y1": 405.0,
+        "x2": 552.0,
+        "y2": 414.0
+      }
+    },
+    {
+      "id": "251",
+      "attributes": {
+        "type": "vehicle.kawasaki.ninja"
+      },
+      "category": "motorcycle",
+      "box2d": {
+        "x1": 487.0,
+        "y1": 407.0,
+        "x2": 521.0,
+        "y2": 469.0
+      }
+    },
+    {
+      "id": "238",
+      "attributes": {
+        "type": "vehicle.ford.ambulance"
+      },
+      "category": "truck",
+      "box2d": {
+        "x1": 474.0,
+        "y1": 388.0,
+        "x2": 538.0,
+        "y2": 436.0
+      }
+    },
+    {
+      "id": "220",
+      "attributes": {
+        "type": "vehicle.nissan.micra"
+      },
+      "category": "car",
+      "box2d": {
+        "x1": 323.0,
+        "y1": 407.0,
+        "x2": 429.0,
+        "y2": 466.0
+      }
+    },
+    {
+      "id": "216",
+      "attributes": {
+        "type": "vehicle.mercedes.coupe_2020"
+      },
+      "category": "car",
+      "box2d": {
+        "x1": 538.0,
+        "y1": 405.0,
+        "x2": 561.0,
+        "y2": 414.0
+      }
+    },
+    {
+      "id": "188",
+      "attributes": {
+        "type": "vehicle.mercedes.coupe"
+      },
+      "category": "car",
+      "box2d": {
+        "x1": 540.0,
+        "y1": 404.0,
+        "x2": 569.0,
+        "y2": 413.0
+      }
+    },
+    {
+      "id": "175",
+      "attributes": {
+        "type": "vehicle.bh.crossbike"
+      },
+      "category": "bicycle",
+      "box2d": {
+        "x1": 199.0,
+        "y1": 404.0,
+        "x2": 241.0,
+        "y2": 468.0
+      }
+    }
+  ]
+}

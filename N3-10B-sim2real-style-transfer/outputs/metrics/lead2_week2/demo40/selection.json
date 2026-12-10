@@ -1,0 +1,8 @@
+{
+  "selected_stylized": "s0.30_off",
+  "val_mAP": 45.3,
+  "raw_val_mAP": 51.97,
+  "deployment_choice": "raw",
+  "rule": "Highest val mAP_50_95; ties prefer off, then Gaussian, then smoothstep; within method prefer strength 0.30. Keep raw if no strict improvement.",
+  "selected_before_test_scoring": true
+}

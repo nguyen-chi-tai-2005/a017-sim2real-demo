@@ -1,0 +1,126 @@
+{
+  "name": "00000002_img_front.jpg",
+  "videoName": "7fa4-4737",
+  "intrinsics": {
+    "focal": [
+      640.0,
+      640.0
+    ],
+    "center": [
+      640.0,
+      400.0
+    ],
+    "skew": 0
+  },
+  "extrinsics": {
+    "location": [
+      269.0850524902344,
+      2.0200822353363037,
+      1.5815292596817017
+    ],
+    "rotation": [
+      0.0,
+      -0.0683292087846409,
+      0.0
+    ]
+  },
+  "attributes": {
+    "weather_coarse": "rainy",
+    "timeofday_coarse": "night",
+    "weather_fine": "mid rain",
+    "timeofday_fine": "night",
+    "view": "front",
+    "town": "01",
+    "sun_altitude_angle": "-2",
+    "cloudiness": "80.0",
+    "precipitation": "50.0",
+    "precipitation_deposits": "80.0",
+    "wind_intensity": "60.0",
+    "sun_azimuth_angle": "0.0",
+    "fog_density": "3.0",
+    "fog_distance": "0.75",
+    "wetness": "0.0",
+    "fog_falloff": "0.1"
+  },
+  "frameIndex": 2,
+  "labels": [
+    {
+      "id": "5453",
+      "attributes": {
+        "type": "vehicle.audi.a2"
+      },
+      "category": "car",
+      "box2d": {
+        "x1": 264.0,
+        "y1": 404.0,
+        "x2": 461.0,
+        "y2": 519.0
+      }
+    },
+    {
+      "id": "5446",
+      "attributes": {
+        "type": "vehicle.mercedes.coupe"
+      },
+      "category": "car",
+      "box2d": {
+        "x1": 555.0,
+        "y1": 397.0,
+        "x2": 724.0,
+        "y2": 525.0
+      }
+    },
+    {
+      "id": "5414",
+      "attributes": {
+        "type": "vehicle.yamaha.yzf"
+      },
+      "category": "motorcycle",
+      "box2d": {
+        "x1": 520.0,
+        "y1": 403.0,
+        "x2": 543.0,
+        "y2": 443.0
+      }
+    },
+    {
+      "id": "5359",
+      "attributes": {
+        "type": "vehicle.mercedes.sprinter"
+      },
+      "category": "car",
+      "box2d": {
+        "x1": 719.0,
+        "y1": 396.0,
+        "x2": 742.0,
+        "y2": 401.0
+      }
+    },
+    {
+      "id": "5304",
+      "attributes": {
+        "type": "vehicle.carlamotors.carlacola"
+      },
+      "category": "truck",
+      "box2d": {
+        "x1": 602.0,
+        "y1": 395.0,
+        "x2": 619.0,
+        "y2": 400.0
+      }
+    },
+    {
+      "id": "5284",
+      "attributes": {
+        "type": "vehicle.carlamotors.firetruck"
+      },
+      "category": "truck",
+      "box2d": {
+        "x1": 629.0,
+        "y1": 383.0,
+        "x2": 653.0,
+        "y2": 396.0
+      }
+    }
+  ]
+}

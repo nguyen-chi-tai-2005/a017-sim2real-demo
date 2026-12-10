@@ -53,6 +53,10 @@ sim2real-style-transfer/
 
 ## 3. Hướng dẫn Chạy Nhanh (Quickstart)
 
+**Demo trên máy khác:** làm theo [hướng dẫn cài demo](docs/09_demo_portable.md).
+Gồm bộ cài nhẹ để xem TEST/VAL, script tải model đúng phiên bản và gói dữ liệu
+demo riêng; không đưa model hoặc ảnh sinh tự động vào Git.
+
 Các lệnh dưới đây chạy các thành phần starter kit theo chuẩn **2D BBox 10 lớp `BDD100K`**. Runner ControlNet hiện dùng SD1.5 + Canny, có blending bảo vệ vật thể nhỏ. Kiểm tra tham số dòng lệnh thực tế hoặc file `configs/experiment.yaml` trước khi chạy.
 
 Trên Windows PowerShell, nếu đã có `uv`, có thể tạo môi trường và chạy kiểm tra cơ bản như sau (chưa xác nhận cài đặt/chạy thành công trên máy hiện tại):

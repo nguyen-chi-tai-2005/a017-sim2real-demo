@@ -1,0 +1,91 @@
+{
+  "schema": 1,
+  "models": {
+    "flux2_klein_4b_nf4": {
+      "provenance": {
+        "repo": "hlhc/FLUX.2-klein-4B-bnb-4bit",
+        "revision": "199c1411ab9dc4111e9fe7e8e3dc3fc4e63c2648",
+        "sha256": {
+          "text_encoder/model.safetensors": "343a6e1fa77194b4fcc9e8a336ea18159c73c54cd223c35d50090c05f827a135",
+          "transformer/diffusion_pytorch_model.safetensors": "cef148dda6860f07a7ffd83b47fb4feec4980c9bc5067f3087fb933a9778ba3b",
+          "vae/diffusion_pytorch_model.safetensors": "ca70d2202afe6415bdbcb8793ba8cd99fd159cfe6192381504d6c4d3036e0f04"
+        }
+      },
+      "files": {
+        "model_index.json": {
+          "sha256": "17272022f05cd2ae570e9b4c060a13f075334a4620fb543e350e35c410598524",
+          "bytes": 493
+        },
+        "scheduler/scheduler_config.json": {
+          "sha256": "846dc37e8947e2d976f2623b8722d52b271e09746bb7f0a2b3abcc8cf2ce9630",
+          "bytes": 481
+        },
+        "text_encoder/config.json": {
+          "sha256": "2852474ab50d0b2e89b0cbf3604212f0894a3e284445cf4d23e0c2f48d18f08b",
+          "bytes": 2074
+        },
+        "text_encoder/generation_config.json": {
+          "sha256": "893b0dccf83626cdfdc498e5b2a255a935b4c3c693350aed18f7003c1a3f3de9",
+          "bytes": 214
+        },
+        "text_encoder/model.safetensors": {
+          "sha256": "343a6e1fa77194b4fcc9e8a336ea18159c73c54cd223c35d50090c05f827a135",
+          "bytes": 2653133899
+        },
+        "tokenizer/chat_template.jinja": {
+          "sha256": "a55ee1b1660128b7098723e0abcd92caa0788061051c62d51cbe87d9cf1974d8",
+          "bytes": 4168
+        },
+        "tokenizer/tokenizer.json": {
+          "sha256": "be75606093db2094d7cd20f3c2f385c212750648bd6ea4fb2bf507a6a4c55506",
+          "bytes": 11422650
+        },
+        "tokenizer/tokenizer_config.json": {
+          "sha256": "1689852cc9c45010de040c8302a8acdc0d2c4c6c740dd7e9dd0a8c704e16eada",
+          "bytes": 377
+        },
+        "transformer/config.json": {
+          "sha256": "f2400a4d74d68c4808c0ef0934a2b0fe74b8c9e26011fbdba53b553ea9d270e3",
+          "bytes": 999
+        },
+        "transformer/diffusion_pytorch_model.safetensors": {
+          "sha256": "cef148dda6860f07a7ffd83b47fb4feec4980c9bc5067f3087fb933a9778ba3b",
+          "bytes": 1999511936
+        },
+        "vae/config.json": {
+          "sha256": "5d89c61a16d600b369ccdd476cca97abf276143d9311d0584e6c16704daef136",
+          "bytes": 952
+        },
+        "vae/diffusion_pytorch_model.safetensors": {
+          "sha256": "ca70d2202afe6415bdbcb8793ba8cd99fd159cfe6192381504d6c4d3036e0f04",
+          "bytes": 168120878
+        }
+      }
+    },
+    "segformer_b0_cityscapes": {
+      "provenance": {
+        "repo": "nvidia/segformer-b0-finetuned-cityscapes-1024-1024",
+        "revision": "21b3847fae21ddee674abd31129307b6a1235bd9",
+        "sha256": {
+          "config.json": "649ba4afbaa11ee730b14ad5e31bd50f2e2d5be661a291e31a91512510dba8d9",
+          "preprocessor_config.json": "d96ab2cb112985c19d5ea32f1d1f2369104fc78b1379f5ce26e33ca8646202a7",
+          "pytorch_model.bin": "027ed78d8ff9c535df5a66361c92b9673cca3cb923cbeb8c5802385b6b93194c"
+        }
+      },
+      "files": {
+        "config.json": {
+          "sha256": "649ba4afbaa11ee730b14ad5e31bd50f2e2d5be661a291e31a91512510dba8d9",
+          "bytes": 1680
+        },
+        "preprocessor_config.json": {
+          "sha256": "d96ab2cb112985c19d5ea32f1d1f2369104fc78b1379f5ce26e33ca8646202a7",
+          "bytes": 272
+        },
+        "pytorch_model.bin": {
+          "sha256": "027ed78d8ff9c535df5a66361c92b9673cca3cb923cbeb8c5802385b6b93194c",
+          "bytes": 14957601
+        }
+      }
+    }
+  }
+}

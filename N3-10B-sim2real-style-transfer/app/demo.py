@@ -1,4 +1,4 @@
-"""Run: streamlit run app/demo.py. Uses paired saved evidence, no model loading."""
+"""Run: streamlit run app/demo.py. Saved comparisons plus local colour-only upload inference."""
 
 from __future__ import annotations
 
@@ -10,15 +10,20 @@ from html import escape
 from pathlib import Path
 
 import streamlit as st
+from PIL import ImageDraw
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from app.structure_data import structure_catalog
+from app.structure_demo import render as render_structure
 from app.demo_data import (
+    Asset,
     LABELS,
     METHODS,
     ROOT,
     catalog,
     evidence,
     image,
+    klein_catalog,
     load_gt,
     luong2_gallery,
     metric_rows,
@@ -71,6 +76,9 @@ def wipe(before, after, before_label, after_label):
       img{{width:100%;height:100%;object-fit:contain;display:block}}
       .top{{position:absolute;inset:0;clip-path:inset(0 50% 0 0)}}
       .line{{position:absolute;top:0;bottom:0;left:50%;border-left:2px solid white}}
+      .line::after{{content:'↔';position:absolute;top:50%;left:-21px;width:40px;height:40px;
+        display:grid;place-items:center;background:white;color:#0f172a;border-radius:50%;
+        box-shadow:0 2px 12px #0006;font-size:24px}}
       .label{{position:absolute;top:12px;background:#0f172add;color:white;
         padding:7px 10px;border-radius:5px;font-size:12px}}
       label{{display:block;margin-top:10px}}input{{display:block;width:100%;margin:0;min-height:44px;accent-color:#2563eb}}
@@ -91,6 +99,165 @@ def wipe(before, after, before_label, after_label):
     """,
         height="content",
     )
+
+
+def local_comparison(metadata, paths, labels=None, namespace="local"):
+    def key(name):
+        return name if namespace == "local" else f"{namespace}_{name}"
+
+    labels = labels or {
+        "original": "Sim gốc",
+        "baseline": "ControlNet baseline",
+        "prompt_only": "ControlNet · đổi prompt",
+        "strength_055": "ControlNet · strength 0.55",
+        "controlnet_065": "ControlNet · scale 0.65",
+    }
+    if not metadata.get("hide_header"):
+        st.title(metadata.get("title", "So sánh ảnh"))
+    split_name = metadata.get("split", "chưa rõ")
+    st.info(f"{split_name.upper()} · " + ("Chưa đánh giá" if split_name == "ảnh tải lên" else "Kết quả thử nghiệm"))
+    st.caption(metadata['source_image'])
+    choices = list(paths)
+    cols = st.columns(2)
+    left_key = cols[0].selectbox(
+        "Trước", choices, format_func=labels.get, key=key("local_left")
+    )
+    right_key = cols[1].selectbox(
+        "Sau", choices, index=len(choices) - 1,
+        format_func=labels.get, key=key("local_right"),
+    )
+    settings = {"baseline": metadata.get("baseline_settings", {})}
+    settings.update({v["variant"]: v.get("settings", {}) for v in metadata.get("variants", [])})
+    if left_key == right_key:
+        st.warning("Hai bên đang là cùng một kết quả. Chọn hai ảnh khác nhau để đối chiếu.")
+    before, after = image(Asset(paths[left_key])), image(Asset(paths[right_key]))
+    mode = st.radio(
+        "Cách xem", ["Kéo đối chiếu", "Song song"], horizontal=True, key=key("local_mode"),
+        label_visibility="collapsed",
+    )
+    if mode == "Kéo đối chiếu":
+        wipe(before, after, labels[left_key], labels[right_key])
+    else:
+        for col, im, method in zip(st.columns(2), (before, after), (left_key, right_key)):
+            col.image(im, caption=labels[method], width="stretch")
+
+    if right_key in {"klein", "guided", "hybrid"}:
+        st.caption("Thử nghiệm · cần kiểm tra lại vật thể trong ảnh.")
+    st.download_button(
+        "Tải kết quả", png_bytes(after), f"{Path(metadata['source_image']).stem}_{right_key}.png",
+        "image/png", key=key("local_download"),
+    )
+    with st.expander("Phóng to chi tiết"):
+        if before.size == after.size:
+            controls = st.columns(3)
+            center_x = controls[0].slider("Ngang (%)", 0, 100, 50, key=key("detail_x"))
+            center_y = controls[1].slider("Dọc (%)", 0, 100, 60, key=key("detail_y"))
+            zoom = controls[2].slider("Phóng to", 2, 6, 4, key=key("detail_zoom"))
+            width, height = before.size
+            crop_width, crop_height = max(1, width // zoom), min(height, max(1, width // zoom))
+            x = max(0, min(width - crop_width, round(width * center_x / 100 - crop_width / 2)))
+            y = max(0, min(height - crop_height, round(height * center_y / 100 - crop_height / 2)))
+            box = (x, y, x + crop_width, y + crop_height)
+            overview = before.copy()
+            ImageDraw.Draw(overview).rectangle(box, outline="#2563eb", width=4)
+            st.image(overview, width="stretch")
+            for col, im, method in zip(st.columns(2), (before, after), (left_key, right_key)):
+                col.image(im.crop(box), caption=labels[method], width="stretch")
+        else:
+            st.warning("Hai ảnh khác kích thước; chưa thể phóng to cùng tọa độ.")
+    with st.expander("Thông tin & giới hạn"):
+        st.write(metadata.get("evaluation_note", "Chưa kiểm định bảo toàn nhãn."))
+        if metadata.get("quality_note"):
+            st.write(metadata["quality_note"])
+        for col, method in zip(st.columns(2), (left_key, right_key)):
+            col.markdown(f"**{labels[method]}**")
+            config = settings.get(method)
+            if config:
+                col.json(config)
+            else:
+                col.caption({"original": "Ảnh đầu vào", "colour_only": "Chuyển màu theo vùng, giữ tọa độ gốc.",
+                             "hybrid": "Chỉnh màu + ghép nền cây/trời.", "guided": "Klein · ảnh AI đã lưu."}.get(method, "Kết quả đã lưu"))
+
+
+local_root = ROOT / "outputs/local_prompt_comparison"
+local_metadata = read_json(local_root / "comparison_metadata.json", {})
+local_name = local_metadata.get("source_image")
+local_paths = {}
+if local_name and Path(local_name).name == local_name:
+    local_paths = {
+        key: local_root / key / local_name
+        for key in ("original", "baseline", "prompt_only", "strength_055", "controlnet_065")
+        if (local_root / key / local_name).is_file()
+    }
+klein_records = klein_catalog(ROOT)
+klein_test_records = klein_catalog(ROOT, split="test")
+screens = []
+if klein_records or klein_test_records:
+    screens.append("Klein · Sim → ảnh thực")
+if (structure_catalog(ROOT, "test") or structure_catalog(ROOT)
+        or (ROOT / "weights/flux2_klein_4b_nf4/model_index.json").is_file()):
+    screens.append("Giữ cấu trúc · thử nghiệm")
+if len(local_paths) >= 2:
+    screens.append("So ảnh thử local")
+screens.append("Kết quả Hybrid / LoRA")
+if len(screens) > 1:
+    screen = st.sidebar.radio(
+        "Bạn muốn xem gì?", screens, key="demo_screen",
+        format_func=lambda value: {"Giữ cấu trúc · thử nghiệm": "Giữ cấu trúc", "Klein · Sim → ảnh thực": "Ảnh AI",
+                                   "So ảnh thử local": "Thử cấu hình", "Kết quả Hybrid / LoRA": "Báo cáo & thí nghiệm"}.get(value, value),
+        index=(screens.index("Giữ cấu trúc · thử nghiệm")
+               if "Giữ cấu trúc · thử nghiệm" in screens else 0),
+    )
+    if screen == "Giữ cấu trúc · thử nghiệm":
+        render_structure(ROOT, local_comparison)
+        st.stop()
+    if screen == "Klein · Sim → ảnh thực":
+        st.sidebar.caption("Klein 4B NF4 · Kết quả sinh sẵn · Không fine-tune")
+        datasets = {}
+        if klein_test_records:
+            datasets["test"] = klein_test_records
+        if klein_records:
+            datasets["val"] = klein_records
+        klein_split = st.sidebar.radio("Tập ảnh Klein", list(datasets),
+            format_func=lambda value: f"{value.upper()} · {len(datasets[value])} ảnh", key="klein_split")
+        records_by_name = {row["name"]: row for row in datasets[klein_split]}
+        chosen_name = st.selectbox(f"Chọn ảnh {klein_split}", list(records_by_name), key="klein_image")
+        chosen = records_by_name[chosen_name]
+        protocol = chosen["protocol"]
+        if klein_split == "test":
+            evaluation = read_json(ROOT / "outputs/klein_realism_pilot/test_frozen/evaluation.json", {})
+            with st.expander("Điểm đánh giá trên toàn bộ tập test"):
+                rows = []
+                for method, result in evaluation.get("methods", {}).items():
+                    metrics = result["metrics"]
+                    counts = result["counts"]
+                    rows.append({"Phương pháp": "Sim gốc" if method == "raw_sim" else "Klein",
+                        "Số ảnh test": evaluation["num_images"], "mAP50:95 (%)": metrics["mAP_50_95"],
+                        **{name: sum(row[name] for row in counts) for name in ("TP", "FP", "FN")}})
+                if rows:
+                    st.dataframe(rows, hide_index=True, width="stretch")
+                    st.caption("YOLOv8m cố định · conf ≥ 0.40, IoU ≥ 0.50 cho TP/FP/FN. mAP dùng dự đoán conf ≥ 0.001. Điểm detector không đo độ chân thực.")
+                    st.download_button("Tải đánh giá test JSON", json.dumps(evaluation, ensure_ascii=False, indent=2),
+                        "klein_test_evaluation.json", "application/json", key="klein_test_report")
+        metadata = {
+            "title": "Sim → phong cách ảnh thực · Klein 4B",
+            "source_image": chosen["name"], "split": klein_split,
+            "evaluation_note": ("Giữ nguyên cấu hình đã chọn từ val; hiển thị toàn bộ tập test đã chạy."
+                                if klein_split == "test" else "Hai ảnh dùng thử cấu hình; chưa phải kết quả test cuối."),
+            "quality_note": "Ảnh sinh có thể thêm biển báo hoặc đổi vạch đường. Cần rà lại nhãn trước khi dùng GT nguồn.",
+            "variants": [
+                {"variant": "klein", "settings": {"model": "Klein 4B · NF4", "steps": protocol.get("steps"),
+                    "seed": protocol.get("seed"), "prompt": protocol.get("prompt"), "seconds": chosen["seconds"]}},
+                {"variant": "previous", "settings": chosen["previous_protocol"]},
+            ],
+        }
+        local_comparison(metadata, chosen["paths"], labels={"original": "Sim gốc", "previous": "Realistic Vision · bản cũ",
+                         "klein": "Klein 4B · bản mới"}, namespace="klein")
+        st.stop()
+    if screen == "So ảnh thử local":
+        st.sidebar.caption("So sánh trực quan các ảnh đã sinh. Không chạy model khi xem.")
+        local_comparison(local_metadata, local_paths)
+        st.stop()
 
 
 with st.sidebar:

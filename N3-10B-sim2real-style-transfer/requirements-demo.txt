@@ -1,0 +1,5 @@
+# Lightweight saved-image demo; no CUDA or model loading required.
+streamlit==1.57.0
+numpy>=1.26,<3
+Pillow>=10,<13
+PyYAML>=6,<7

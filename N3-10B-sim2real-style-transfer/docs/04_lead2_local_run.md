@@ -100,3 +100,106 @@ Lượt thử giữ prompt, seed 42, strength 0.40, ControlNet scale 0.85 và 20
 `--sd-revision` và `--vae-revision` để khóa bản tải khi chạy lại.
 
 SD1.5 vẫn là model mặc định; notebook Kaggle SDXL độc lập với thử nghiệm này.
+
+## Điều chỉnh suy luận, không huấn luyện thêm
+
+Runner hỗ trợ `--guidance-scale` (mặc định `7.5`) và
+`--control-guidance-end` (mặc định `1.0`). Tham số đầu điều chỉnh độ bám prompt;
+tham số sau là tỷ lệ tiến trình khử nhiễu còn áp dụng ControlNet.
+Giá trị `0.8` ngừng điều khiển ở phần cuối, không có nghĩa giảm scale xuống `0.8`.
+Cả hai được ghi trong `run_metadata.json`. Các mặc định giữ hành vi cũ.
+
+Khi thử cấu hình, dùng ảnh val, giữ seed và đầu vào cố định, lưu mỗi lượt vào
+thư mục rỗng riêng. Chỉ dùng ảnh test sau khi chốt cấu hình.
+Tăng số bước hoặc đổi checkpoint không tự chứng minh chất lượng tốt hơn;
+cần xem ảnh và kiểm tra vật thể trước khi chọn. Không trộn kết quả này với LoRA.
+
+## Pilot SDXL với ảnh thực tham chiếu, không fine-tune
+
+`src/style_transfer/pretrained_sdxl.py` chạy RealVisXL V5.0 + Canny SDXL nhỏ,
+đối chiếu tắt/bật IP-Adapter pretrained với cùng ảnh Sim và seed.
+Chỉ nhận ảnh `val` có SHA-256 khớp manifest; ảnh tham chiếu phải nằm trong
+pool `train`. Không có bước huấn luyện hoặc nạp LoRA của nhóm.
+
+Encoder văn bản và encoder ảnh tham chiếu chạy trước rồi được giải phóng.
+Denoiser dùng sequential CPU offload để giảm VRAM, chậm hơn cách giữ toàn bộ
+model trên GPU. Ảnh được đổi kích thước cùng tỷ lệ, đệm cạnh, rồi cắt bỏ phần
+đệm trước khi trả về kích thước gốc. Chế độ IP-Adapter chỉ bật block gắn với
+phong cách; không bảo đảm mọi vật thể được giữ đúng, nên vẫn cần kiểm tra ảnh.
+
+Trọng số local đặt tại `weights/realvisxl_v50`,
+`weights/controlnet_canny_sdxl_small`, `weights/ip_adapter_sdxl` và
+`weights/sdxl_vae_fp16_fix`. Mỗi thư mục có `download_provenance.json` ghi
+revision và SHA-256; không commit trọng số.
+
+```powershell
+.\.venv\Scripts\python.exe -m src.style_transfer.pretrained_sdxl --input outputs/pretrained_realism_val_pilot/input_val/Scene18_clone_Camera_0_rgb_00239.jpg --reference data/raw/bdd100k_lora_pilot/images/train/019539db-fe9960ba.jpg data/raw/bdd100k_lora_pilot/images/train/01746216-721df8d4.jpg --out-dir outputs/sdxl_reference_pilot/run_01
+```
+
+Đầu ra gồm PNG tách thư mục `sdxl_control` / `sdxl_reference` và `protocol.json`
+ghi nguồn ảnh, cấu hình, thời gian và VRAM thực đo. Đây là pilot, không phải
+kết quả test cuối. API tham khảo: [IP-Adapter](https://huggingface.co/docs/diffusers/using-diffusers/ip_adapter)
+và [giảm bộ nhớ](https://huggingface.co/docs/diffusers/optimization/memory).
+
+## Klein 4B: chỉnh sửa Sim thành ảnh chụp bằng model có sẵn
+
+Runner `src/style_transfer/pretrained_klein.py` dùng FLUX.2 Klein 4B,
+bản NF4 pretrained (lượng tử hóa 4-bit), với model CPU offload trên GPU 6 GB.
+Không huấn luyện, không nạp LoRA của nhóm. Phụ thuộc tùy chọn được khóa ở
+`requirements-klein.txt`; môi trường local dùng `uv pip`:
+
+```powershell
+uv pip install --python .venv/Scripts/python.exe --no-deps bitsandbytes==0.50.2
+.\.venv\Scripts\python.exe -m src.style_transfer.pretrained_klein --input outputs/pretrained_realism_val_pilot/input_val/Scene18_clone_Camera_0_rgb_00239.jpg outputs/pretrained_realism_val_pilot/input_val/Scene18_clone_Camera_0_rgb_00331.jpg --out-dir outputs/klein_realism_pilot/new_run --seed 42 --steps 4
+```
+
+Trọng số đặt ở `weights/flux2_klein_4b_nf4`; provenance ghi repo, revision và
+SHA-256 từng safetensors. Tokenizer được đọc bằng backend tương thích và kiểm
+tra mã token trùng tokenizer.json gốc. Ảnh nguồn được đệm phải/dưới lên bội 32,
+không đổi tỷ lệ; sau khi sinh ảnh, cắt phần đệm về đúng kích thước nguồn.
+Đầu vào lớn hơn một megapixel bị từ chối để tránh tự động resize trong pipeline.
+
+`protocol.json` lưu prompt đầy đủ, seed, phiên bản thư viện, thời gian và bộ nhớ
+thực đo từng ảnh. Mặc định nhận ảnh val có SHA-256 khớp manifest trong pilot này.
+Ảnh đẹp hơn không xác nhận nhãn còn đúng: model chỉnh sửa có thể thêm biển báo,
+đổi vạch đường hoặc bỏ vật thể. Kiểm tra cả ảnh và các bbox trước khi dùng GT cũ.
+
+Nguồn: [FLUX.2 Klein 4B](https://huggingface.co/black-forest-labs/FLUX.2-klein-4B),
+[bản NF4](https://huggingface.co/hlhc/FLUX.2-klein-4B-bnb-4bit).
+
+### Klein cho ảnh upload trong demo
+
+Mở `http://localhost:8501/?view=structure`, chọn **Tải ảnh của bạn** →
+**Klein · ảnh AI** → **Xử lý ảnh**. Demo gọi worker
+`src.style_transfer.upload_klein` bằng Python trong `.venv`, dùng checkpoint NF4
+đã tải tại `weights/flux2_klein_4b_nf4` (không tải mạng khi xử lý).
+Giữ cấu hình 4 bước, seed 42, guidance 1.0 và prompt bảo toàn bố cục.
+Ảnh được pad lên bội số 32 rồi crop về kích thước gốc; từ chối ảnh vượt
+1 megapixel sau padding, không tự co ảnh. Ảnh upload không cần nằm trong manifest.
+
+Mỗi yêu cầu Klein nạp model trong worker riêng rồi giải phóng khi hoàn tất.
+Thời gian trên giao diện tính cả nạp model; chỉ một yêu cầu Klein chạy tại một
+thời điểm trong server demo. Lưu ảnh đầu vào, kết quả và metadata/hash trong
+`outputs/demo_uploads/<request-id>/` (Git bỏ qua). Có thể chọn lại **Chỉnh màu · nhanh**.
+Klein không có depth/semantic thật cho upload, vẫn có thể thêm/xóa/thay đổi vật thể.
+
+### Chạy test sau khi chốt cấu hình
+
+Klein mặc định vẫn nhận ảnh val. Để đánh giá test, thêm `--split test` và
+`--locked-protocol outputs/klein_realism_pilot/edit_02/protocol.json`.
+Runner đối chiếu prompt, model/revision/hash, số bước, seed và guidance với
+protocol val; cấu hình lệch bị từ chối. SHA-256 protocol val được ghi vào
+protocol test. Không chỉnh cấu hình dựa trên kết quả test này.
+
+Lượt test cố định nằm trong `outputs/klein_realism_pilot/test_frozen/`:
+`test_lock.json` ghi đủ 8 frame Scene20 từ manifest, `run/` chứa ảnh và
+protocol, `evaluation.json` ghi đánh giá trước/sau bằng cùng YOLOv8m.
+Demo hiển thị TEST và VAL riêng, chỉ mở bộ test sau khi đủ ảnh và có đánh giá.
+Điểm detector trên test không thay thế đánh giá độ chân thực, và GT của bộ
+này chỉ phủ các lớp thực sự được gán nhãn.
+
+Kết quả lượt đã khóa: đủ 8/8 ảnh, 189 GT boxes sau chuẩn hóa. YOLOv8m
+mAP50:95 từ `51.22%` (Sim gốc) xuống `47.42%` (Klein), chênh `-3.80` điểm
+phần trăm. Tại conf 0.40 / IoU 0.50, TP/FP/FN là `48/6/141` trước và
+`52/13/137` sau. Đây là kết quả detector trên một scene test, không xác nhận
+cải thiện chất lượng nhãn hoặc chứng minh độ chân thực; xem JSON và từng ảnh.

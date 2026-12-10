@@ -1,0 +1,103 @@
+# Chạy demo trên máy khác
+
+Code nằm trong Git. Model và ảnh demo không đưa vào Git: tải model bằng script,
+chuyển ảnh bằng gói `sim2real_demo_assets.zip` riêng. Không chép `.venv` giữa hai máy.
+
+## 1. Cài môi trường xem demo (không cần GPU)
+
+Từ thư mục `N3-10B-sim2real-style-transfer`, dùng Python 3.11:
+
+```text
+python -m venv .venv
+```
+
+Windows PowerShell:
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r requirements-demo.txt
+```
+
+Linux:
+
+```bash
+.venv/bin/python -m pip install -r requirements-demo.txt
+```
+
+Các lệnh `python` bên dưới cần dùng Python trong `.venv` vừa tạo (kích hoạt môi
+trường hoặc thay `python` bằng đường dẫn trên). `requirements-demo.txt` là bộ cài
+nhẹ riêng; không cần cài toàn bộ `requirements.txt` cho luồng này.
+
+## 2. Chuyển gói ảnh TEST/VAL
+
+Gói đã tạo trên máy nguồn: `outputs/archives/sim2real_demo_assets.zip` (~22 MiB),
+kèm `sim2real_demo_assets.zip.sha256`. Chuyển hai file sang máy mới qua kênh chia sẻ
+file của nhóm; chúng không được tự đưa lên Git hoặc upload lên dịch vụ nào.
+
+Nhập gói, thay `<SHA256>` bằng mã trong file `.sha256` nhận từ máy nguồn:
+
+```text
+python tools/demo_setup.py import --archive /path/to/sim2real_demo_assets.zip --sha256 <SHA256>
+python tools/demo_setup.py doctor
+python tools/run_demo.py
+```
+
+Mở `http://localhost:8501/?view=structure`. Có 8 ảnh TEST và 2 ảnh VAL, thanh so
+sánh, phóng to và tải kết quả. Bản TEST chưa có ghép nền. Các bảng thí nghiệm cũ
+ngoài Klein/giữ cấu trúc không nằm trong gói này, có thể báo thiếu dữ liệu.
+
+Không sửa protocol để thay đường dẫn máy cũ: bộ đọc tự tìm ảnh nguồn trong
+`outputs/demo_assets/sources/`, rồi kiểm tra SHA-256. Metadata, lock và kết quả
+gốc giữ nguyên byte. Import từ chối ZIP sai hash, đường dẫn vượt thư mục, file
+không khai báo hoặc ghi đè dữ liệu local khác nội dung.
+
+## 3. Bật xử lý ảnh mới
+
+Chỉ xem ảnh đã sinh thì không cần model. Để upload và chạy suy luận, cài PyTorch
+trước, chọn bản Windows/Linux và CUDA phù hợp GPU/driver theo
+[hướng dẫn PyTorch](https://pytorch.org/get-started/locally/), sau đó:
+
+```text
+python -m pip install -r requirements-klein.txt
+python tools/demo_setup.py models --which all
+python tools/demo_setup.py doctor --inference
+python tools/run_demo.py
+```
+
+Script dùng `hf_hub_download` với commit cố định, tải đúng 15 file trong
+`configs/demo_models.json` và kiểm tra kích thước/SHA-256, không dùng `main` trôi.
+Các bản hiện dùng:
+
+| Chức năng | Model | Revision |
+|---|---|---|
+| Sinh ảnh AI | `hlhc/FLUX.2-klein-4B-bnb-4bit` | `199c1411ab9dc4111e9fe7e8e3dc3fc4e63c2648` |
+| Mask để chỉnh màu | `nvidia/segformer-b0-finetuned-cityscapes-1024-1024` | `21b3847fae21ddee674abd31129307b6a1235bd9` |
+
+Model Klein khoảng 4.5 GiB trên đĩa, cần GPU NVIDIA/CUDA. Máy hiện tại đã chạy
+được với RTX 4050 6 GiB và RAM 16 GiB; quá trình nạp có thể dùng nhiều RAM/swap.
+Đây là cấu hình đã thử, không phải cam kết tương thích mọi GPU 6 GiB. SegFormer
+chỉnh màu chạy CPU; riêng màu dùng `models --which colour` nhưng vẫn cần PyTorch,
+Transformers, OpenCV và gói ảnh tham chiếu. Klein có thể thêm/xóa/đổi vật thể.
+
+Môi trường suy luận đã thử tại máy nguồn: Python 3.11,
+Torch `2.15.0+cu132`, Diffusers `0.39.0`, Transformers `4.57.6`,
+Accelerate `1.16.0`, bitsandbytes `0.50.2`. Không tự chọn CUDA cho máy mới;
+`doctor --inference` kiểm tra việc nạp thư viện, model và CUDA, nhưng không thay
+thế một lần chạy ảnh thật trên GPU mới. Linux có đường dẫn và launcher tương ứng,
+chưa được kiểm chứng bằng suy luận trên một máy Linux trong phiên này.
+
+Nếu tách môi trường Streamlit và GPU, đặt `SIM2REAL_PYTHON` trỏ đến Python của
+môi trường GPU trước khi khởi động demo. Nếu không đặt, demo tìm
+`.venv/Scripts/python.exe` (Windows), `.venv/bin/python` (Linux), rồi Python đang chạy.
+
+## Xuất lại gói trên máy nguồn
+
+```text
+python tools/demo_setup.py export --archive outputs/archives/demo_assets_new.zip
+python tools/demo_setup.py models --verify-only
+```
+
+Export không ghi đè ZIP cũ. Không đóng gói model, lịch sử upload, `.venv`, cache
+hay script thí nghiệm. Gói ảnh là bằng chứng demo đã chạy, không phải benchmark
+độc lập mới. Nếu chia sẻ dữ liệu ra ngoài nhóm, kiểm tra điều kiện sử dụng bộ dữ
+liệu và model tương ứng. Tài liệu API tải model:
+[Hugging Face Hub](https://huggingface.co/docs/huggingface_hub/guides/download).

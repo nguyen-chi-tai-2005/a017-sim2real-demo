@@ -3,12 +3,14 @@
 from __future__ import annotations
 
 import io
+import hashlib
 import json
 from dataclasses import dataclass
 from pathlib import Path
 from zipfile import ZipFile
 
 from PIL import Image, ImageDraw
+from app.runtime import resolve_source
 
 from src.evaluation.gt_normalization import normalize_coco_gt
 from src.qa.matching import match_tp_fp_fn
@@ -190,3 +192,50 @@ def luong2_gallery(root: Path) -> list[Path]:
     """List curated Real BDD100K Luồng 2 visual comparison panels shipped in Git."""
     folder = root / "docs/qa_samples_luong2"
     return sorted(folder.glob("*.jpg")) if folder.is_dir() else []
+
+
+def klein_catalog(root: Path, split: str = "val") -> list[dict]:
+    """Expose only the explicitly selected, verified Klein run with its paired Sim source."""
+    folder = root / "outputs/klein_realism_pilot"
+    if split not in {"val", "test"}:
+        raise ValueError("Klein demo split must be val or test")
+    if split == "test":
+        folder = folder / "test_frozen"
+    assessment = read_json(folder / "assessment.json", {})
+    run_name = assessment.get("selected_run")
+    if not run_name or Path(run_name).name != run_name:
+        return []
+    selected = folder / run_name
+    protocol = read_json(selected / "protocol.json", {})
+    if protocol.get("training") is not False or protocol.get("split") != split:
+        return []
+    if split == "test":
+        lock = read_json(folder / "test_lock.json", {})
+        if (not lock.get("sha256") or protocol.get("locked_validation_protocol_sha256") != lock["sha256"]
+                or len(protocol.get("runs", [])) != lock.get("test_count")):
+            return []
+    sources = {row["id"]: row for row in protocol.get("sources", [])}
+    previous = root / "outputs/pretrained_realism_val_pilot/realistic_vision_preserve"
+    previous_protocol = read_json(previous / "run_metadata.json", {})
+    result = []
+    for row in protocol.get("runs", []):
+        source = sources.get(row["image_id"])
+        if source is None or source.get("split") != split:
+            continue
+        original = resolve_source(root, source)
+        output = selected / f"{Path(source['file_name']).stem}.png"
+        if not original.is_relative_to(root.resolve()) or not original.is_file() or not output.is_file():
+            continue
+        if hashlib.sha256(original.read_bytes()).hexdigest() != source.get("sha256"):
+            continue
+        if hashlib.sha256(output.read_bytes()).hexdigest() != row.get("output_sha256"):
+            continue
+        paths = {"original": original}
+        prior = previous / Path(source["file_name"]).name
+        if prior.is_file():
+            paths["previous"] = prior
+        paths["klein"] = output
+        result.append({"id": source["id"], "name": Path(source["file_name"]).name,
+                       "paths": paths, "protocol": protocol, "previous_protocol": previous_protocol,
+                       "seconds": row.get("seconds")})
+    return result

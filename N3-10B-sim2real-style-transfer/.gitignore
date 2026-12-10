@@ -38,7 +38,17 @@ outputs/qa_vis/*
 outputs/cvat/*
 !outputs/cvat/.gitkeep
 runs/
+outputs/demo_uploads/
+outputs/demo_assets/
+# Local generated demo assets and experiment evidence (not source code)
+outputs/klein_realism_pilot/
+outputs/klein_structure_pilot/
+outputs/pretrained_realism_val_pilot/
+outputs/structure_math_pilot/
+outputs/structure_math_test/
+outputs/sdxl_reference_pilot/
 outputs/archives/*.zip
+outputs/archives/*.zip.sha256
 outputs/archives/manifest.json
 outputs/lead2_*/
 wandb/

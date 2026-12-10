@@ -90,7 +90,6 @@ def wipe(before, after, before_label, after_label):
       document.getElementById('line').style.left=this.value+'%'">
     """,
         height="content",
-        alt="Đối chiếu cùng ảnh trước và sau chuyển phong cách",
     )
 
 

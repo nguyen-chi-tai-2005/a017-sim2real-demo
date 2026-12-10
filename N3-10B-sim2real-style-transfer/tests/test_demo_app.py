@@ -27,7 +27,7 @@ def demo_root(tmp_path, monkeypatch):
 def test_clone_without_images_shows_setup_and_keeps_navigation(demo_root):
     app = AppTest.from_file(str(SCRIPT), default_timeout=20).run()
     assert not app.exception
-    assert len(app.tabs) == 4
+    assert len(app.tabs) == 5
     assert any("manifest" in note.value for note in app.info)
     app.sidebar.selectbox[0].select("lora").run()
     assert not app.exception

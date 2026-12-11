@@ -141,7 +141,7 @@ def local_comparison(metadata, paths, labels=None, namespace="local"):
         for col, im, method in zip(st.columns(2), (before, after), (left_key, right_key)):
             col.image(im, caption=labels[method], width="stretch")
 
-    if right_key == "klein_harmonized":
+    if right_key in {"klein_harmonized", "klein_harmonized_vivid"}:
         st.caption("Harmonized (Guided Filter + Laplacian + Edge Gate) · khóa hình học vật thể, trộn nền sạch.")
     elif right_key in {"klein", "guided", "hybrid", "klein_guarded", "klein_candidate"}:
         st.caption("Thử nghiệm · cần kiểm tra lại vật thể trong ảnh.")

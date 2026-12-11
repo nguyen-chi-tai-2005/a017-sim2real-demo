@@ -16,6 +16,14 @@ ASSET_ROOTS = (
     "outputs/structure_math_pilot", "outputs/structure_math_test",
     "outputs/pretrained_realism_val_pilot/realistic_vision_preserve",
     "outputs/demo_assets/sources",
+    "outputs/demo_uploads/test8_harmonized", "outputs/demo_uploads/val8_harmonized",
+)
+# Files of a TEST 8 / VAL 8 Klein Harmonized bundle that the Studio page reads. Seed candidates
+# (seeds/), seed-42 backups (_seed42/, _pre_smooth/) and comparison JPEGs stay on the source machine.
+BUNDLE_FILES = (
+    "original.png", "klein_candidate.png", "klein_guarded.png", "soft_fda_isp.png",
+    "klein_harmonized_prev.png", "klein_harmonized.png", "klein_harmonized_vivid.png",
+    "ai_blend_mask.png", "ai_blend_mask_harmonized.png", "metadata.json", "metadata_harmonized.json",
 )
 
 
@@ -46,6 +54,16 @@ def export_assets(root, archive):
                     and not any(part in {"frames", "__pycache__", "yolo_settings", "baseline_guarded"}
                                 for part in path.relative_to(folder).parts)):
                 files[path.relative_to(root).as_posix()] = path
+    for prefix in ASSET_ROOTS[6:]:
+        folder = root / prefix
+        if not folder.is_dir():
+            continue
+        for path in folder.glob("*.json"):
+            files[path.relative_to(root).as_posix()] = path
+        for item in sorted(p for p in folder.iterdir() if p.is_dir() and p.name.isdigit()):
+            for name in BUNDLE_FILES:
+                if (item / name).is_file():
+                    files[(item / name).relative_to(root).as_posix()] = item / name
     previous = root / ASSET_ROOTS[4]
     for path in previous.glob("*"):
         if path.suffix in {".jpg", ".json"}:

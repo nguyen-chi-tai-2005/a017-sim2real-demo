@@ -1,0 +1,89 @@
+{
+  "min_consistency_iou": 0.5,
+  "require_same_class": true,
+  "total_sim_gt": 2975,
+  "kept_sim_gt": 1289,
+  "dropped_hallucinated_gt": 1686,
+  "label_preservation_rate_pct": 43.33,
+  "per_class": {
+    "pedestrian": {
+      "total_gt": 122,
+      "preserved_gt": 10,
+      "corrupted_gt": 112,
+      "preservation_rate_pct": 8.2
+    },
+    "rider": {
+      "total_gt": 0,
+      "preserved_gt": 0,
+      "corrupted_gt": 0,
+      "preservation_rate_pct": "N/A"
+    },
+    "car": {
+      "total_gt": 2633,
+      "preserved_gt": 1210,
+      "corrupted_gt": 1423,
+      "preservation_rate_pct": 45.96
+    },
+    "truck": {
+      "total_gt": 112,
+      "preserved_gt": 52,
+      "corrupted_gt": 60,
+      "preservation_rate_pct": 46.43
+    },
+    "bus": {
+      "total_gt": 22,
+      "preserved_gt": 0,
+      "corrupted_gt": 22,
+      "preservation_rate_pct": 0.0
+    },
+    "train": {
+      "total_gt": 0,
+      "preserved_gt": 0,
+      "corrupted_gt": 0,
+      "preservation_rate_pct": "N/A"
+    },
+    "motorcycle": {
+      "total_gt": 79,
+      "preserved_gt": 15,
+      "corrupted_gt": 64,
+      "preservation_rate_pct": 18.99
+    },
+    "bicycle": {
+      "total_gt": 7,
+      "preserved_gt": 2,
+      "corrupted_gt": 5,
+      "preservation_rate_pct": 28.57
+    },
+    "traffic light": {
+      "total_gt": 0,
+      "preserved_gt": 0,
+      "corrupted_gt": 0,
+      "preservation_rate_pct": "N/A"
+    },
+    "traffic sign": {
+      "total_gt": 0,
+      "preserved_gt": 0,
+      "corrupted_gt": 0,
+      "preservation_rate_pct": "N/A"
+    }
+  },
+  "gt_normalization": {
+    "split_filter": "all",
+    "detected_1_indexed_categories": false,
+    "van_policy": "car",
+    "min_box_side_px": 4.0,
+    "num_images_kept": 260,
+    "zero_gt_image_ids_kept": [
+      109,
+      115,
+      121,
+      127,
+      133,
+      139
+    ],
+    "raw_annotations_in_split": 2975,
+    "remapped_van_annotations": 0,
+    "filtered_sub_min_side_annotations": 0,
+    "final_annotations_evaluated": 2975
+  }
+}

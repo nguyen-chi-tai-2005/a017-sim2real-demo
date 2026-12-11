@@ -1,0 +1,8 @@
+Method,Beta,Number of Images,FID,Processing Time/Image,Failed Images,Notes
+Original Synthetic,N/A,329,168.62650857557043,N/A,N/A,Computed
+FDA 0.005,0.005,N/A,N/A,N/A,N/A,Not Run
+FDA 0.01,0.01,N/A,N/A,N/A,N/A,Not Run
+FDA 0.03,0.03,N/A,N/A,N/A,N/A,Not Run
+CycleGAN,N/A,N/A,N/A,N/A,N/A,Not Run
+FDA_Cond,N/A,329,217.60012755429068,N/A,N/A,Computed
+Soft_FDA_ISP,N/A,329,175.2234702002763,N/A,N/A,Computed

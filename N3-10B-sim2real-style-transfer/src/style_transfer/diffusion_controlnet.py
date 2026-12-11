@@ -384,9 +384,10 @@ def run_controlnet_img2img_batch(
                 if raw_img.size != img.size:
                     raise ValueError(f"Raw Sim dimensions differ for {rel_name}")
     is_cuda = torch.device(device).type == "cuda"
+    is_mps = torch.device(device).type == "mps"
     if is_cuda and not torch.cuda.is_available():
         raise RuntimeError("CUDA is unavailable in this Python environment")
-    dtype = torch.float16 if is_cuda else torch.float32
+    dtype = torch.float16 if (is_cuda or is_mps) else torch.float32
     controlnet = ControlNetModel.from_pretrained(resolved_controlnet_id, torch_dtype=dtype)
     depth_estimator = None
     if ctype == "depth" and condition_dir is None:
@@ -421,6 +422,10 @@ def run_controlnet_img2img_batch(
         pipe.vae.enable_slicing()
     else:
         pipe.to(device)
+        if is_mps:
+            pipe.enable_attention_slicing(1)
+            pipe.vae.enable_slicing()
+            pipe.vae.enable_tiling()
 
     out_path = Path(out_dir)
     out_path.mkdir(parents=True, exist_ok=True)

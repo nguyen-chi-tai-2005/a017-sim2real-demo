@@ -90,29 +90,70 @@ def structure_catalog(root, split="val"):
     return records
 
 
-def run_upload(root: Path, payload: bytes, method="colour_only"):
+def val8_harmonized_catalog(root: Path):
+    """Load the full 8-frame VAL benchmark bundle if generated locally."""
+    folder = root / "outputs/demo_uploads/val8_harmonized"
+    summary_path = folder / "assessment_val8.json"
+    if not summary_path.is_file():
+        return [], None
+    summary = read(summary_path)
+    records = []
+    for item in sorted(folder.iterdir()):
+        if not item.is_dir() or not item.name.isdigit():
+            continue
+        orig = item / "original.png"
+        harm = item / "klein_harmonized.png"
+        if not (orig.is_file() and harm.is_file()):
+            continue
+        paths = {"original": orig}
+        for key, fname in (
+            ("klein_candidate", "klein_candidate.png"),
+            ("klein_guarded", "klein_guarded.png"),
+            ("soft_fda_isp", "soft_fda_isp.png"),
+            ("klein_harmonized", "klein_harmonized.png"),
+        ):
+            candidate_file = item / fname
+            if candidate_file.is_file():
+                paths[key] = candidate_file
+        mask_file = item / "ai_blend_mask_harmonized.png"
+        records.append({
+            "id": int(item.name),
+            "name": f"val_{item.name}.png",
+            "paths": paths,
+            "mask_path": mask_file if mask_file.is_file() else None,
+        })
+    return records, summary
+
+
+def run_upload(root: Path, payload: bytes, method="klein_harmonized"):
     started = time.perf_counter()
-    if method not in {"colour_only", "klein"}:
+    if method not in {"colour_only", "klein", "klein_guarded", "klein_harmonized"}:
         raise ValueError("Phương pháp xử lý không hợp lệ.")
+    uses_klein = method in {"klein", "klein_guarded", "klein_harmonized"}
     if len(payload) > 15 * 1024 * 1024:
         raise ValueError("Ảnh tối đa 15 MB.")
     with Image.open(io.BytesIO(payload)) as opened:
         if opened.width * opened.height > 2_000_000 or min(opened.size) < 32:
             raise ValueError("Dùng ảnh từ 32 px mỗi chiều, tối đa 2 triệu pixel.")
         original = ImageOps.exif_transpose(opened).convert("RGB")
-    if method == "klein" and ((original.width + 31) // 32 * 32) * ((original.height + 31) // 32 * 32) > 1024 * 1024:
+    if uses_klein and ((original.width + 31) // 32 * 32) * ((original.height + 31) // 32 * 32) > 1024 * 1024:
         raise ValueError("Klein hỗ trợ ảnh tối đa khoảng 1 triệu pixel sau padding. Hãy giảm kích thước ảnh rồi thử lại.")
     folder = root / "outputs/demo_uploads" / uuid.uuid4().hex
     folder.mkdir(parents=True)
     original.save(folder / "original.png")
     interpreter = inference_python(root)
-    acquired = method == "klein" and _KLEIN_SLOT.acquire(blocking=False)
-    if method == "klein" and not acquired:
+    acquired = uses_klein and _KLEIN_SLOT.acquire(blocking=False)
+    if uses_klein and not acquired:
         raise ValueError("Klein đang xử lý ảnh khác. Vui lòng thử lại khi ảnh đó hoàn tất.")
     try:
-        result = subprocess.run([str(interpreter), "-m", f"src.style_transfer.upload_{'klein' if method == 'klein' else 'colour'}",
-                                 "--folder", str(folder)], cwd=root, capture_output=True,
-                                text=True, encoding="utf-8", errors="replace", timeout=900 if method == "klein" else 180,
+        command = [str(interpreter), "-m", f"src.style_transfer.upload_{'klein' if uses_klein else 'colour'}"]
+        if method == "klein_guarded":
+            command.append("--protect-objects")
+        elif method == "klein_harmonized":
+            command.extend(["--protect-mode", "harmonized"])
+        command.extend(["--folder", str(folder)])
+        result = subprocess.run(command, cwd=root, capture_output=True,
+                                text=True, encoding="utf-8", errors="replace", timeout=900 if uses_klein else 180,
                                 creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
     except subprocess.TimeoutExpired as error:
         raise RuntimeError("Xử lý quá thời gian chờ. Vui lòng thử lại.") from error
@@ -128,10 +169,19 @@ def run_upload(root: Path, payload: bytes, method="colour_only"):
     metadata = read(folder / "metadata.json")
     if metadata.get("method") != method or metadata.get("training") is not False:
         raise RuntimeError("Thông tin kết quả không khớp phương pháp đã chọn.")
-    if method == "klein" and (metadata.get("output_sha256") != sha(output)
+    if uses_klein and (metadata.get("output_sha256") != sha(output)
                                or metadata.get("source_sha256") != sha(folder / "original.png")):
         raise RuntimeError("Mã băm ảnh kết quả không khớp.")
+    paths = {"original": folder / "original.png"}
+    if method in {"klein_guarded", "klein_harmonized"}:
+        mask_name = "ai_blend_mask_harmonized.png" if method == "klein_harmonized" else "ai_blend_mask.png"
+        for filename, key in (("klein_candidate.png", "candidate_sha256"), (mask_name, "blend_mask_sha256")):
+            path = folder / filename
+            if not path.is_file() or metadata.get(key) != sha(path):
+                raise RuntimeError("Ảnh trung gian hoặc mask không khớp mã băm.")
+        paths["klein_candidate"] = folder / "klein_candidate.png"
+    paths[method] = output
     metadata["seconds_total"] = round(time.perf_counter() - started, 2)
     (folder / "metadata.json").write_text(json.dumps(metadata, indent=2), encoding="utf-8")
-    return {"paths": {"original": folder / "original.png", method: output},
+    return {"paths": paths,
             "metadata": metadata}

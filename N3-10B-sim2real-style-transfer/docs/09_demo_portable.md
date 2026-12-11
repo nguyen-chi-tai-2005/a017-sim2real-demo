@@ -70,7 +70,23 @@ Các bản hiện dùng:
 | Chức năng | Model | Revision |
 |---|---|---|
 | Sinh ảnh AI | `hlhc/FLUX.2-klein-4B-bnb-4bit` | `199c1411ab9dc4111e9fe7e8e3dc3fc4e63c2648` |
-| Mask để chỉnh màu | `nvidia/segformer-b0-finetuned-cityscapes-1024-1024` | `21b3847fae21ddee674abd31129307b6a1235bd9` |
+| Mask để chỉnh màu / bảo vệ | `nvidia/segformer-b0-finetuned-cityscapes-1024-1024` | `21b3847fae21ddee674abd31129307b6a1235bd9` |
+
+Upload có thêm **Klein + bảo vệ**: dùng prompt ảnh dashcam trung tính, rồi chạy
+SegFormer trên ảnh nguồn và ảnh sinh. Chỉ pha tối đa 55% ảnh AI vào phần trong
+vùng cây/trời đồng thuận; đường và vùng vật thể bị chặn dùng ảnh gốc. Đây là
+composition sau sinh, không phải ràng buộc cứng trong Klein. Có thể xem ảnh AI
+trước bảo vệ, kết quả sau bảo vệ và mask trong demo; không cần chạy diffusion
+lần thứ hai. Chế độ này cần cả hai model (`models --which all`), không cần
+gói tham chiếu màu hay nhãn GT cho ảnh upload. Kiểm tra model SegFormer trước
+khi nạp Klein để không tốn lượt sinh nếu thiếu checker.
+
+Klein upload thường cũng dùng prompt trung tính mới. Kết quả TEST/VAL đã lưu
+trước đó giữ nguyên prompt/protocol cũ; chưa chạy TEST với cấu hình mới.
+Thử phát triển trên 2 ảnh VAL cho kết quả đếm xe của prompt mới là 9 TP / 0 FP /
+1 FN, còn sau bảo vệ là 8 TP / 0 FP / 2 FN (YOLOv8m, conf 0.4, IoU 0.5).
+Giữ nhiều pixel nguồn không bảo đảm detector tốt hơn; xe và đường còn vẻ CGI.
+Đây không phải kết luận tổng quát hoặc điểm đánh giá mọi vật thể.
 
 Model Klein khoảng 4.5 GiB trên đĩa, cần GPU NVIDIA/CUDA. Máy hiện tại đã chạy
 được với RTX 4050 6 GiB và RAM 16 GiB; quá trình nạp có thể dùng nhiều RAM/swap.

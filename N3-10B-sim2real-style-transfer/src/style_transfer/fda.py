@@ -14,6 +14,7 @@ from PIL import Image, ImageDraw
 from scipy import fft
 
 from src.data.condition_matching import load_pairs_mapping
+from src.style_transfer.dashcam_isp import apply_dashcam_isp, soft_fda_np
 from src.style_transfer.images import check_output, image_paths, read_rgb, save_image, write_json
 
 BETAS = (0.005, 0.01, 0.03)
@@ -110,6 +111,10 @@ def run_fda_batch(
     sim_dir: Path, real_dir: Path, outputs: dict[float, Path], seed: int = 42,
     gallery: Path | None = None, samples: int = 12,
     pairs_manifest: Path | None = None,
+    soft_window: str | None = None,
+    dashcam_isp: bool = False,
+    luma_weight: float = 0.65,
+    chroma_weight: float = 1.0,
 ) -> dict:
     """Process one stable pairing per source and record per-method successes and failures."""
     if not outputs or samples < 0:
@@ -164,7 +169,16 @@ def run_fda_batch(
             try:
                 if common_error is not None:
                     raise ValueError(common_error)
-                stylized = Image.fromarray(fda_source_to_target_np(src, trg, beta))
+                if soft_window is not None:
+                    stylized_np = soft_fda_np(
+                        src, trg, beta, window=soft_window, lab_mode=True,
+                        luma_weight=luma_weight, chroma_weight=chroma_weight,
+                    )
+                else:
+                    stylized_np = fda_source_to_target_np(src, trg, beta)
+                if dashcam_isp:
+                    stylized_np = apply_dashcam_isp(stylized_np, seed=seed)
+                stylized = Image.fromarray(stylized_np)
                 output = folder / name
                 save_image(stylized, output)
                 row.update(status="ok", width=stylized.width, height=stylized.height)
@@ -233,6 +247,19 @@ def main() -> None:
     parser.add_argument("--report", type=Path)
     parser.add_argument("--gallery-dir", type=Path)
     parser.add_argument("--samples", type=int, default=12)
+    parser.add_argument(
+        "--soft-window",
+        choices=("gaussian", "cosine"),
+        default=None,
+        help="Optional ringing-free Soft-Window Lab FDA instead of hard square mask.",
+    )
+    parser.add_argument(
+        "--dashcam-isp",
+        action="store_true",
+        help="Apply lightweight geometry-preserving dashcam ISP after FDA.",
+    )
+    parser.add_argument("--luma-weight", type=float, default=0.65)
+    parser.add_argument("--chroma-weight", type=float, default=1.0)
     args = parser.parse_args()
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
     if args.report:
@@ -250,6 +277,10 @@ def main() -> None:
         args.gallery_dir,
         args.samples,
         pairs_manifest=args.pairs_manifest,
+        soft_window=args.soft_window,
+        dashcam_isp=args.dashcam_isp,
+        luma_weight=args.luma_weight,
+        chroma_weight=args.chroma_weight,
     )
     if args.report:
         write_json(args.report, report)

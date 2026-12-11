@@ -5,7 +5,7 @@ from pathlib import Path
 
 import streamlit as st
 
-from app.structure_data import run_upload, structure_catalog, val8_harmonized_catalog
+from app.structure_data import harmonized_bundle_catalog, run_upload, structure_catalog
 
 
 LABELS = {
@@ -29,34 +29,34 @@ METHOD_TABLE_LABELS = {
 }
 
 
-def _render_kpi_strip(val8_summary: dict | None) -> None:
+def _render_kpi_strip(summary: dict | None, split_tag: str = "VAL") -> None:
     """Show three headline metrics so any viewer understands the impact in 5 seconds."""
-    if not val8_summary:
+    if not summary:
         return
-    methods = val8_summary.get("methods", {})
+    methods = summary.get("methods", {})
     harm = methods.get("klein_harmonized_new")
     raw_ai = methods.get("klein_raw")
     if not harm or not raw_ai:
         return
     delta_map = round(harm["mAP_50_95"] - raw_ai["mAP_50_95"], 2)
+    fp_diff = raw_ai["totals"]["FP"] - harm["totals"]["FP"]
     tp = harm["totals"]["TP"]
-    total_gt = val8_summary.get("num_gt_boxes", 35)
-    delta_tp = tp - raw_ai["totals"]["TP"]
+    total_gt = summary.get("num_gt_boxes", 35)
     c1, c2, c3 = st.columns(3)
     c1.metric(
-        "mAP@[50:95] (8 ảnh VAL)",
+        f"mAP@[50:95] (8 ảnh {split_tag})",
         f"{harm['mAP_50_95']:.2f}",
         f"+{delta_map:.2f} vs Klein thô ({raw_ai['mAP_50_95']:.2f})",
     )
     c2.metric(
-        "Bảo toàn vật thể (TP)",
-        f"{tp} / {total_gt} ({harm['recall_at_04']:.1f}%)",
-        f"+{delta_tp} xe so với Klein thô · ngang Sim gốc",
+        f"Precision / Giảm đồ thừa ({split_tag})",
+        f"{harm['precision_at_04']:.1f}% ({tp}/{total_gt} TP)",
+        f"Giảm {fp_diff} FP thừa so với Klein thô" if fp_diff > 0 else f"+{tp - raw_ai['totals']['TP']} TP vs Klein thô",
     )
     c3.metric(
         "Chi phí & Tốc độ",
         "0đ fine-tune",
-        f"~6.9s GPU · {val8_summary.get('soft_fda_isp_sec_per_img', 0.3):.2f}s (0 GPU)",
+        f"~6.9s GPU · {summary.get('soft_fda_isp_sec_per_img', 0.3):.2f}s (0 GPU)",
     )
 
 
@@ -79,8 +79,8 @@ def render(root, comparison):
     st.markdown('<div class="eyebrow">SIM2REAL STUDIO</div>', unsafe_allow_html=True)
     st.title("Từ mô phỏng đến ảnh thực")
 
-    val8_records, val8_summary = val8_harmonized_catalog(root)
-    _render_kpi_strip(val8_summary)
+    val8_records, val8_summary = harmonized_bundle_catalog(root, "val")
+    test8_records, test8_summary = harmonized_bundle_catalog(root, "test")
 
     mode = st.radio(
         "Nguồn ảnh",
@@ -93,6 +93,8 @@ def render(root, comparison):
 
     if mode == "Ảnh mẫu VAL":
         datasets = {}
+        if test8_records:
+            datasets["test8"] = test8_records
         if val8_records:
             datasets["val8"] = val8_records
         for split in ("test", "val"):
@@ -112,6 +114,7 @@ def render(root, comparison):
             return
 
         split_labels = {
+            "test8": "TEST 8 ảnh · Harmonized (Mới)",
             "val8": "VAL 8 ảnh · Harmonized (Mới)",
             "test": "TEST 8 ảnh (cũ)",
             "val": "VAL 2 ảnh (cũ)",
@@ -122,6 +125,11 @@ def render(root, comparison):
             format_func=lambda key: split_labels.get(key, key.upper()),
             key="structure_split",
         )
+        if split == "test8":
+            _render_kpi_strip(test8_summary, "TEST")
+        else:
+            _render_kpi_strip(val8_summary, "VAL")
+
         records = datasets[split]
         names = {row["name"]: row for row in records}
         name = st.sidebar.selectbox(
@@ -134,31 +142,34 @@ def render(root, comparison):
         st.sidebar.image(str(selected["paths"]["original"]), width="stretch")
         st.sidebar.caption(f"{len(records)} ảnh · {split_labels.get(split, split.upper())}")
 
-        if split == "val8":
+        if split in {"val8", "test8"}:
+            active_summary = test8_summary if split == "test8" else val8_summary
+            tag = "TEST" if split == "test8" else "VAL"
+            n_gt = active_summary.get("num_gt_boxes", 0) if active_summary else 0
             metadata = {
                 "hide_header": True,
                 "source_image": name,
-                "split": "val (8 frames)",
+                "split": f"{tag.lower()} (8 frames)",
                 "evaluation_note": (
-                    "Đánh giá đầy đủ 8/8 ảnh tập VAL (35 GT boxes, YOLOv8m khóa SHA-256). "
-                    "Mặc định đang chọn Sim gốc ⟷ Klein Harmonized (Mới); có thể đổi cột Sau sang Klein thô để đối chứng hallucination."
+                    f"Đánh giá đầy đủ 8/8 ảnh tập {tag} ({n_gt} GT boxes, YOLOv8m khóa SHA-256). "
+                    "Mặc định đang chọn Sim gốc ⟷ Klein Harmonized (Mới); đổi cột Sau sang Klein thô để đối chứng hallucination."
                 ),
                 "quality_note": (
                     "Klein Harmonized kết hợp pretrained Klein 4B + Guided Filter + Laplacian Pyramid 4 tầng + "
                     "SegFormer/Edge Gate + hạt nhựa đường trung tần (0đ fine-tune)."
                 ),
             }
-            comparison(metadata, selected["paths"], labels=LABELS, namespace="val8")
+            comparison(metadata, selected["paths"], labels=LABELS, namespace=split)
             _render_mechanism_expander(
                 selected["paths"].get("klein_candidate"),
                 selected.get("mask_path"),
                 selected["paths"].get("klein_harmonized"),
             )
-            if val8_summary:
-                with st.expander("Bảng điểm đối chứng đầy đủ 5 phương pháp (8 ảnh VAL · 35 GT)"):
+            if active_summary:
+                with st.expander(f"Bảng điểm đối chứng đầy đủ 5 phương pháp (8 ảnh {tag} · {n_gt} GT)"):
                     rows = []
-                    for key, vals in val8_summary["methods"].items():
-                        rows.append({
+                    for key, vals in active_summary["methods"].items():
+                        row = {
                             "Phương pháp": METHOD_TABLE_LABELS.get(key, key),
                             "TP": vals["totals"]["TP"],
                             "FP": vals["totals"]["FP"],
@@ -167,9 +178,12 @@ def render(root, comparison):
                             "Rec@0.4 (%)": vals["recall_at_04"],
                             "mAP@50": vals["mAP_50"],
                             "mAP@[50:95]": vals["mAP_50_95"],
-                        })
+                        }
+                        if "AP_small" in vals:
+                            row["AP_small"] = vals["AP_small"]
+                        rows.append(row)
                     st.dataframe(rows, hide_index=True, use_container_width=True)
-                    st.caption("YOLOv8m (khóa SHA-256), conf=0.40, IoU=0.50. Không chạm tập TEST trong quá trình tinh chỉnh.")
+                    st.caption("YOLOv8m (khóa SHA-256), conf=0.40, IoU=0.50.")
             return
 
         metadata = {

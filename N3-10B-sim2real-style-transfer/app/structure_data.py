@@ -90,10 +90,12 @@ def structure_catalog(root, split="val"):
     return records
 
 
-def val8_harmonized_catalog(root: Path):
-    """Load the full 8-frame VAL benchmark bundle if generated locally."""
-    folder = root / "outputs/demo_uploads/val8_harmonized"
-    summary_path = folder / "assessment_val8.json"
+def harmonized_bundle_catalog(root: Path, split: str = "val"):
+    """Load the full 8-frame VAL or TEST harmonized benchmark bundle if generated locally."""
+    if split not in {"val", "test"}:
+        raise ValueError("Bundle split must be 'val' or 'test'")
+    folder = root / f"outputs/demo_uploads/{split}8_harmonized"
+    summary_path = folder / f"assessment_{split}8.json"
     if not summary_path.is_file():
         return [], None
     summary = read(summary_path)
@@ -118,11 +120,15 @@ def val8_harmonized_catalog(root: Path):
         mask_file = item / "ai_blend_mask_harmonized.png"
         records.append({
             "id": int(item.name),
-            "name": f"val_{item.name}.png",
+            "name": f"{split}_{item.name}.png",
             "paths": paths,
             "mask_path": mask_file if mask_file.is_file() else None,
         })
     return records, summary
+
+
+def val8_harmonized_catalog(root: Path):
+    return harmonized_bundle_catalog(root, "val")
 
 
 def run_upload(root: Path, payload: bytes, method="klein_harmonized"):

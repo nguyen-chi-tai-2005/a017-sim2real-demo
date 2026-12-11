@@ -1,16 +1,17 @@
-"""Conservative and harmonized-hybrid post-generation composition for Klein edits.
+"""Conservative and Klein-First harmonized post-generation composition for Klein edits.
 
 Modes:
-- ``conservative`` (legacy default): only agreeing vegetation/sky interiors receive
-  generated pixels; all other regions stay exact raw source pixels.
-- ``harmonized`` (upgraded Tier 1 + Tier 2, 100% training-free math):
-    1. Per-material CIE Lab colour transfer from Klein onto source (0 spatial copy).
-    2. Edge-aware Guided-Filter frequency separation (Klein lighting + Sim edges,
-       with luminance-edge lock around foreground objects).
-    3. SegFormer + Edge-Difference Anti-Hallucination Gate + Multi-band Laplacian
-       Pyramid Blending for seamless clean background textures.
-    4. Mid-frequency road asphalt texture injection (excluding lane markings & objects).
-    5. Optional lightweight Dashcam ISP.
+- ``conservative`` (legacy): starts from raw CGI source and blends Klein only into
+  agreeing sky/vegetation interiors.
+- ``harmonized`` (upgraded Klein-First + Neutral Dashcam Lab Calibration):
+    1. Calibrates Klein's oversaturated DSLR colors into neutral dashcam tones in CIE Lab
+       (removes blue-tinted asphalt and neon green grass while preserving 100% Klein texture).
+    2. Builds a geometry-exact, colour-matched fallback image via per-material Lab transfer
+       + edge-aware Guided-Filter shading.
+    3. Detects ONLY hallucinated additions (extra vehicles/signs/poles/guardrails) and
+       distorted/missing source objects using SegFormer diff + Edge-Difference Gate.
+    4. Selectively rolls back ONLY flagged error regions via 4-level Laplacian Pyramid
+       Blending, keeping ~85-95% of the natural, calibrated Klein photograph intact.
 """
 from __future__ import annotations
 
@@ -34,7 +35,7 @@ RETOUCH_PROMPT = (
     "size, silhouette and orientation, and all road markings. Do not add objects."
 )
 
-HARMONIZED_BG_GROUPS = ("vegetation", "sky", "terrain", "building")
+HALLUCINATION_WATCH_NAMES = OBJECT_NAMES | {"fence", "wall"}
 
 
 def _build_source_semantic(source: np.ndarray, source_labels: np.ndarray, names: dict[int, str]) -> np.ndarray:
@@ -71,11 +72,7 @@ def guided_filter_gray(
     radius: int = 16,
     eps: float = 0.02,
 ) -> np.ndarray:
-    """Edge-preserving Guided Filter (He et al., 2013) on 2D float32 arrays.
-
-    ``guide`` should be normalized to [0, 1]; ``src`` can be any float32 scale.
-    Prevents low-frequency lighting from bleeding across object/sky silhouettes.
-    """
+    """Edge-preserving Guided Filter (He et al., 2013) on 2D float32 arrays."""
     k = max(3, 2 * int(radius) + 1)
     ksize = (k, k)
     mean_i = cv2.boxFilter(guide, cv2.CV_32F, ksize)
@@ -100,7 +97,7 @@ def laplacian_pyramid_blend(
     *,
     levels: int = 4,
 ) -> np.ndarray:
-    """Multi-band Laplacian Pyramid Blending for seamless foreground/background transitions."""
+    """Multi-band Laplacian Pyramid Blending for seamless transitions."""
     if not np.any(mask > 0):
         return base_rgb.copy()
     h, w = base_rgb.shape[:2]
@@ -131,75 +128,64 @@ def laplacian_pyramid_blend(
     return np.rint(np.clip(blended_pyr[-1], 0.0, 255.0)).astype(np.uint8)
 
 
-def _inject_road_asphalt_texture(
-    result_rgb: np.ndarray,
-    candidate_rgb: np.ndarray,
-    source_rgb: np.ndarray,
-    semantic: np.ndarray,
-    candidate_labels: np.ndarray,
-    names: dict[int, str],
-    blocked: np.ndarray,
+def neutralize_dashcam_color(
+    rgb: np.ndarray,
+    labels: np.ndarray,
+    id2label: dict[int, str],
     *,
-    strength: float = 0.35,
-) -> tuple[np.ndarray, int]:
-    """Transfer mid-frequency asphalt grain from Klein to clean road interior only.
+    road_chroma_scale: float = 0.28,
+    foliage_chroma_scale: float = 0.68,
+    global_chroma_scale: float = 0.86,
+) -> np.ndarray:
+    """Remove Klein's oversaturated DSLR color cast (blue asphalt, neon grass) in CIE Lab.
 
-    Excludes bright road markings (lane lines) and blocked object/hallucination regions.
+    Preserves 100% of Klein's luminance texture, shadows, and sharpness while bringing
+    road asphalt to neutral gray and calming blown-out foliage to realistic dashcam tones.
     """
-    if strength <= 0.0:
-        return result_rgb, 0
-    road_colors, road_names = GROUPS["road"]
-    road_ids = [key for key, name in names.items() if name in road_names]
-    road_clean = (
-        palette_mask(semantic, road_colors)
-        & np.isin(candidate_labels, road_ids)
-        & (blocked == 0)
-    )
-    if not np.any(road_clean):
-        return result_rgb, 0
+    lab = cv2.cvtColor(rgb, cv2.COLOR_RGB2LAB).astype(np.float32)
+    a_dev = lab[..., 1] - 128.0
+    b_dev = lab[..., 2] - 128.0
 
-    src_l = cv2.cvtColor(source_rgb, cv2.COLOR_RGB2LAB)[..., 0].astype(np.float32)
-    src_l_smooth = cv2.GaussianBlur(src_l, (0, 0), sigmaX=5.0, sigmaY=5.0)
-    # Bright local ridges on road are lane markings; exclude them with a small margin.
-    lane_markings = ((src_l - src_l_smooth) > 12.0).astype(np.uint8)
-    lane_markings = cv2.dilate(lane_markings, np.ones((5, 5), np.uint8)).astype(bool)
-    road_allowed = (road_clean & (~lane_markings)).astype(np.uint8)
-    if not np.any(road_allowed):
-        return result_rgb, 0
+    road_ids = [k for k, v in id2label.items() if v in {"road", "sidewalk"}]
+    foliage_ids = [k for k, v in id2label.items() if v in {"vegetation", "terrain"}]
+    sign_ids = [k for k, v in id2label.items() if v in {"traffic sign", "traffic light"}]
 
-    dist = cv2.distanceTransform(np.pad(road_allowed, 1), cv2.DIST_L2, 5)[1:-1, 1:-1]
-    road_weight = np.clip((dist - 2.0) / 10.0, 0.0, 1.0) * float(strength)
-    road_weight = cv2.GaussianBlur(road_weight, (0, 0), sigmaX=2.0, sigmaY=2.0)
-    road_weight[road_allowed == 0] = 0.0
+    road_mask = cv2.GaussianBlur(np.isin(labels, road_ids).astype(np.float32), (0, 0), sigmaX=4.0, sigmaY=4.0)
+    foliage_mask = cv2.GaussianBlur(np.isin(labels, foliage_ids).astype(np.float32), (0, 0), sigmaX=4.0, sigmaY=4.0)
+    sign_mask = cv2.GaussianBlur(np.isin(labels, sign_ids).astype(np.float32), (0, 0), sigmaX=2.0, sigmaY=2.0)
 
-    cand_l = cv2.cvtColor(candidate_rgb, cv2.COLOR_RGB2LAB)[..., 0].astype(np.float32)
-    cand_detail = np.clip(cand_l - cv2.GaussianBlur(cand_l, (0, 0), sigmaX=4.0, sigmaY=4.0), -14.0, 14.0)
+    # Per-pixel chroma damping factor: neutral asphalt on road, calmer greens on foliage, untouched signs.
+    scale = np.full(labels.shape, float(global_chroma_scale), dtype=np.float32)
+    scale = scale * (1.0 - foliage_mask) + float(foliage_chroma_scale) * foliage_mask
+    scale = scale * (1.0 - road_mask) + float(road_chroma_scale) * road_mask
+    scale = scale * (1.0 - sign_mask) + 1.0 * sign_mask
 
-    out_lab = cv2.cvtColor(result_rgb, cv2.COLOR_RGB2LAB).astype(np.float32)
-    out_lab[..., 0] = np.clip(out_lab[..., 0] + road_weight * cand_detail, 0.0, 255.0)
-    out_rgb = cv2.cvtColor(np.rint(out_lab).astype(np.uint8), cv2.COLOR_LAB2RGB)
-    return out_rgb, int(np.count_nonzero(road_weight > 0.01))
+    new_a = 128.0 + a_dev * scale
+    new_b = 128.0 + b_dev * scale
+
+    # Gently tame blown-out yellow-green foliage highlights (VKITTI2 trees).
+    yellow_excess = np.clip(new_b - 144.0, 0.0, None)
+    new_b = new_b - 0.35 * foliage_mask * yellow_excess
+
+    lab[..., 1] = np.clip(new_a, 0.0, 255.0)
+    lab[..., 2] = np.clip(new_b, 0.0, 255.0)
+    return cv2.cvtColor(np.rint(lab).astype(np.uint8), cv2.COLOR_LAB2RGB)
 
 
 def frequency_harmonize(
     base_rgb: np.ndarray,
     reference_rgb: np.ndarray,
     *,
-    shade_strength: float = 0.35,
+    shade_strength: float = 0.45,
     radius: int = 16,
     eps: float = 0.02,
-    max_delta_l: float = 20.0,
-    max_delta_ab: float = 12.0,
+    max_delta_l: float = 22.0,
+    max_delta_ab: float = 14.0,
     object_mask: np.ndarray | None = None,
     source_rgb: np.ndarray | None = None,
-    object_luma_strength: float = 0.05,
+    object_luma_strength: float = 0.15,
 ) -> np.ndarray:
-    """Edge-aware low-frequency illumination/colour transfer guided by source structure.
-
-    Uses Guided Filtering instead of Gaussian blur so sky/road lighting never bleeds
-    across vehicle silhouettes. When ``object_mask`` and ``source_rgb`` are provided,
-    luminance contrast inside foreground objects stays anchored to ``source_rgb``.
-    """
+    """Edge-aware low-frequency illumination/colour transfer guided by source structure."""
     if shade_strength <= 0.0 and object_mask is None:
         return base_rgb.copy()
     if not 0.0 <= shade_strength <= 1.0:
@@ -226,7 +212,7 @@ def frequency_harmonize(
     if object_mask is not None and source_rgb is not None:
         src_lab = cv2.cvtColor(source_rgb, cv2.COLOR_RGB2LAB).astype(np.float32)
         low_src_l = guided_filter_gray(guide, src_lab[..., 0], radius=radius, eps=eps)
-        obj_delta_l = np.clip(low_ref[..., 0] - low_src_l, -10.0, 10.0)
+        obj_delta_l = np.clip(low_ref[..., 0] - low_src_l, -12.0, 12.0)
         obj_l = src_lab[..., 0] + object_luma_strength * obj_delta_l
         mask_f = np.clip(object_mask.astype(np.float32), 0.0, 1.0)
         out_lab[..., 0] = (1.0 - mask_f) * out_lab[..., 0] + mask_f * obj_l
@@ -239,16 +225,16 @@ def _edge_hallucination_mask(
     source_rgb: np.ndarray,
     candidate_rgb: np.ndarray,
     *,
-    excess_threshold: float = 0.12,
-    window: int = 15,
+    excess_threshold: float = 0.14,
+    window: int = 17,
 ) -> np.ndarray:
     """Flag compact regions where Klein injects strong new edges absent in source."""
     src_gray = cv2.cvtColor(source_rgb, cv2.COLOR_RGB2GRAY)
     cand_gray = cv2.cvtColor(candidate_rgb, cv2.COLOR_RGB2GRAY)
-    src_edges = (cv2.Canny(src_gray, 70, 160) > 0).astype(np.float32)
-    cand_edges = (cv2.Canny(cand_gray, 70, 160) > 0).astype(np.float32)
+    src_edges = (cv2.Canny(src_gray, 75, 165) > 0).astype(np.float32)
+    cand_edges = (cv2.Canny(cand_gray, 75, 165) > 0).astype(np.float32)
 
-    src_near = cv2.dilate(src_edges, np.ones((5, 5), np.uint8))
+    src_near = cv2.dilate(src_edges, np.ones((7, 7), np.uint8))
     novel_edges = np.clip(cand_edges - src_near, 0.0, 1.0)
     k = max(3, window | 1)
     novel_density = cv2.boxFilter(novel_edges, ddepth=-1, ksize=(k, k), normalize=True)
@@ -265,23 +251,25 @@ def compose_harmonized_hybrid(
     candidate_labels: np.ndarray,
     id2label: dict,
     *,
-    colour_strength: float = 0.60,
-    shade_strength: float = 0.35,
-    bg_amount: float = 0.70,
-    road_texture_strength: float = 0.35,
-    margin: int = 14,
+    colour_strength: float = 0.75,
+    shade_strength: float = 0.45,
+    tolerance_px: int = 6,
+    outside_fraction: float = 0.35,
+    missing_coverage: float = 0.55,
     edge_gate: bool = True,
+    neutralize_color: bool = True,
     apply_isp: bool = False,
     isp_seed: int = 42,
 ):
-    """Structure-locked Tier 1 + Tier 2 hybrid composition for Klein edits.
+    """Klein-First Selective Rollback + Neutral Dashcam Color Calibration.
 
-    1. Grades the entire source image using Klein's per-material Lab distributions.
-    2. Injects edge-aware Guided-Filter Klein lighting with object luminance-edge lock.
-    3. Composites clean Klein background textures via Multi-band Laplacian Pyramid
-       Blending, gated by SegFormer agreement + Edge-Difference hallucination rejection.
-    4. Injects mid-frequency asphalt grain into clean road interior (preserving lane lines).
-    5. Optionally applies lightweight Dashcam ISP.
+    Starts from the full photorealistic Klein output (calibrated to neutral dashcam
+    colors in CIE Lab), then detects and seamlessly rolls back ONLY hallucinated
+    additions (extra cars, signs, poles, guardrails) and distorted/missing source
+    objects using a colour-matched, geometry-exact fallback image.
+
+    Returns ``(result_rgb, klein_weight_mask, audit)`` where ``klein_weight_mask`` is
+    1.0 where calibrated Klein is kept and 0.0 where hallucinations were rolled back.
     """
     names = {int(key): value for key, value in id2label.items()}
     if source_labels.shape != source.shape[:2] or candidate_labels.shape != source.shape[:2]:
@@ -291,85 +279,115 @@ def compose_harmonized_hybrid(
     semantic = _build_source_semantic(source, source_labels, names)
     validate(source, candidate, semantic, candidate_labels, names)
 
-    # Step 1: Self-referenced per-material Lab grading (zero spatial pixel copying).
-    graded_base, colour_audit = colour_transfer(
-        source, candidate, semantic, candidate_labels, names, strength=colour_strength,
+    # Step 1: Neutralize Klein's oversaturated DSLR cast (blue asphalt, neon grass).
+    klein_cal = (
+        neutralize_dashcam_color(candidate, candidate_labels, names)
+        if neutralize_color
+        else candidate.copy()
     )
 
-    # Step 2: Edge-aware Guided-Filter shading transfer with object luminance-edge lock.
+    # Step 2: Build geometry-exact fallback graded to match calibrated Klein seamlessly.
+    graded_fallback, colour_audit = colour_transfer(
+        source, klein_cal, semantic, candidate_labels, names, strength=colour_strength,
+    )
     obj_raw = palette_mask(semantic, VEHICLE_COLORS + ROADSIDE_COLORS).astype(np.uint8)
     obj_soft = cv2.GaussianBlur(
-        cv2.dilate(obj_raw, np.ones((17, 17), np.uint8)).astype(np.float32),
+        cv2.dilate(obj_raw, np.ones((11, 11), np.uint8)).astype(np.float32),
         (0, 0),
-        sigmaX=4.0,
-        sigmaY=4.0,
+        sigmaX=3.0,
+        sigmaY=3.0,
     )
-    harmonized_base = frequency_harmonize(
-        graded_base,
-        candidate,
+    fallback_base = frequency_harmonize(
+        graded_fallback,
+        klein_cal,
         shade_strength=shade_strength,
         object_mask=obj_soft,
         source_rgb=source,
-        object_luma_strength=0.05,
+        object_luma_strength=0.15,
     )
 
-    # Step 3: Anti-hallucination background gating (SegFormer + Edge-Difference gate).
+    # Step 3: Detect ONLY hallucinated additions & distorted/missing source objects.
     height, width = candidate_labels.shape
-    blocked = palette_mask(semantic, VEHICLE_COLORS + ROADSIDE_COLORS).astype(np.uint8)
-    blocked = cv2.dilate(blocked, np.ones((2 * margin + 1,) * 2, np.uint8))
+    rollback_core = np.zeros((height, width), dtype=np.uint8)
+    tol_kernel = np.ones((2 * tolerance_px + 1,) * 2, np.uint8)
 
-    detected_obj = np.isin(
-        candidate_labels, [key for key, name in names.items() if name in OBJECT_NAMES],
-    )
-    _, _, stats, _ = cv2.connectedComponentsWithStats(detected_obj.astype(np.uint8), connectivity=8)
-    for x, y, w, h, area in stats[1:]:
-        if area >= 4:
-            blocked[
-                max(0, y - margin):min(height, y + h + margin),
-                max(0, x - margin):min(width, x + w + margin),
-            ] = 1
+    # 3a. Hallucinated additions: objects or fences/walls/guardrails in Klein absent in source.
+    hallucinated_components = 0
+    for watch_name in sorted(HALLUCINATION_WATCH_NAMES):
+        watch_ids = [k for k, v in names.items() if v == watch_name]
+        if not watch_ids:
+            continue
+        src_present = np.isin(source_labels, watch_ids)
+        # Vehicles may shift class slightly (car<->truck/bus), so allow any vehicle in source.
+        if watch_name in {"car", "truck", "bus"}:
+            veh_ids = [k for k, v in names.items() if v in {"car", "truck", "bus"}]
+            src_allowed = cv2.dilate(np.isin(source_labels, veh_ids).astype(np.uint8), tol_kernel).astype(bool)
+        else:
+            src_allowed = cv2.dilate(src_present.astype(np.uint8), tol_kernel).astype(bool)
 
+        cand_mask = np.isin(candidate_labels, watch_ids).astype(np.uint8)
+        count, comps, stats, _ = cv2.connectedComponentsWithStats(cand_mask, connectivity=8)
+        for idx in range(1, count):
+            area = int(stats[idx, cv2.CC_STAT_AREA])
+            if area < 12:
+                continue
+            region = comps == idx
+            out_frac = float(np.mean(~src_allowed[region]))
+            if out_frac > outside_fraction:
+                rollback_core[region] = 1
+                hallucinated_components += 1
+
+    # 3b. Missing / heavily distorted source objects: restore from geometry-exact fallback.
+    missing_components = 0
+    veh_ids = [k for k, v in names.items() if v in {"car", "truck", "bus", "person", "rider", "motorcycle", "bicycle"}]
+    cand_veh_dil = cv2.dilate(np.isin(candidate_labels, veh_ids).astype(np.uint8), tol_kernel).astype(bool)
+    src_veh = np.isin(source_labels, veh_ids).astype(np.uint8)
+    count, comps, stats, _ = cv2.connectedComponentsWithStats(src_veh, connectivity=8)
+    for idx in range(1, count):
+        area = int(stats[idx, cv2.CC_STAT_AREA])
+        if area < 16:
+            continue
+        region = comps == idx
+        coverage = float(np.mean(cand_veh_dil[region]))
+        if coverage < missing_coverage:
+            rollback_core[region] = 1
+            missing_components += 1
+
+    # 3c. Edge-Difference Hallucination Gate on non-vegetation background (catches unlabelled guardrails/signs).
     edge_blocked_pixels = 0
     if edge_gate:
-        edge_hallucinations = _edge_hallucination_mask(source, candidate)
-        edge_blocked_pixels = int(np.count_nonzero(edge_hallucinations))
-        blocked = np.maximum(blocked, edge_hallucinations.astype(np.uint8))
+        edge_hall = _edge_hallucination_mask(source, candidate)
+        # Ignore dense foliage texture where Klein naturally adds realistic leaf detail.
+        foliage_ids = [k for k, v in names.items() if v == "vegetation"]
+        non_foliage = ~np.isin(source_labels, foliage_ids)
+        edge_hall = edge_hall & non_foliage
+        edge_blocked_pixels = int(np.count_nonzero(edge_hall))
+        rollback_core = np.maximum(rollback_core, edge_hall.astype(np.uint8))
 
-    weight = np.zeros((height, width), dtype=np.float32)
-    for group in HARMONIZED_BG_GROUPS:
-        colors, ref_names = GROUPS[group]
-        allowed = (
-            palette_mask(semantic, colors)
-            & np.isin(candidate_labels, [key for key, name in names.items() if name in ref_names])
-            & (blocked == 0)
-        ).astype(np.uint8)
-        if not np.any(allowed):
-            continue
-        distance = cv2.distanceTransform(np.pad(allowed, 1), cv2.DIST_L2, 5)[1:-1, 1:-1]
-        group_cap = bg_amount if group in ("vegetation", "sky") else bg_amount * 0.75
-        weight = np.maximum(weight, np.clip((distance - 4.0) / 18.0, 0.0, 1.0) * group_cap)
+    # Dilate rollback core slightly and build smooth Klein retention mask (1 = keep Klein, 0 = rollback).
+    if np.any(rollback_core > 0):
+        rollback_dil = cv2.dilate(rollback_core, np.ones((9, 9), np.uint8)).astype(np.float32)
+        rollback_weight = np.maximum(
+            rollback_core.astype(np.float32),
+            cv2.GaussianBlur(rollback_dil, (0, 0), sigmaX=4.0, sigmaY=4.0),
+        )
+        rollback_weight = np.clip(rollback_weight, 0.0, 1.0)
+    else:
+        rollback_weight = np.zeros((height, width), dtype=np.float32)
 
-    if np.any(weight > 0):
-        weight = cv2.GaussianBlur(weight, (0, 0), sigmaX=2.5, sigmaY=2.5)
-        weight[blocked > 0] = 0.0
+    klein_weight = 1.0 - rollback_weight
 
-    # Multi-band Laplacian Pyramid Blending eliminates linear-blend seams.
-    result = laplacian_pyramid_blend(harmonized_base, candidate, weight, levels=4)
-    # Keep blocked foreground strictly equal to harmonized_base (zero pyramid bleed).
-    if np.any(blocked > 0):
-        result[blocked > 0] = harmonized_base[blocked > 0]
+    # Step 4: Multi-band Laplacian Pyramid Blending (keeps calibrated Klein everywhere except rolled-back errors).
+    result = laplacian_pyramid_blend(fallback_base, klein_cal, klein_weight, levels=4)
+    if np.any(rollback_core > 0):
+        # Guarantee zero hallucination bleed inside hard rollback cores.
+        core_bool = rollback_core > 0
+        result[core_bool] = fallback_base[core_bool]
 
-    # Step 4: Mid-frequency asphalt grain on clean road interior (preserving lane markings).
-    result, road_tex_pixels = _inject_road_asphalt_texture(
-        result, candidate, source, semantic, candidate_labels, names, blocked,
-        strength=road_texture_strength,
-    )
-
-    # Step 5: Optional unified Dashcam ISP (zero-blur to keep tight IoU box edges).
     if apply_isp:
         result = apply_dashcam_isp(
             result,
-            s_curve_strength=0.10,
+            s_curve_strength=0.08,
             blur_sigma=0.0,
             noise_std=1.2,
             vignette_strength=0.04,
@@ -378,25 +396,20 @@ def compose_harmonized_hybrid(
         )
 
     audit = {
-        "mode": "harmonized_hybrid",
-        "colour_strength": colour_strength,
-        "shade_strength": shade_strength,
-        "bg_amount": bg_amount,
-        "road_texture_strength": road_texture_strength,
-        "road_texture_pixels": road_tex_pixels,
+        "mode": "klein_first_selective_rollback",
+        "neutralize_color": neutralize_color,
+        "klein_retained_fraction": round(float(np.mean(klein_weight)), 4),
+        "rollback_fraction": round(float(np.mean(rollback_weight)), 4),
+        "hallucinated_components_removed": hallucinated_components,
+        "missing_source_objects_restored": missing_components,
+        "edge_blocked_pixels": edge_blocked_pixels,
         "blending": "laplacian_pyramid_4lvl",
         "low_freq_filter": "guided_filter",
-        "object_margin_px": margin,
-        "edge_gate_enabled": edge_gate,
-        "edge_blocked_pixels": edge_blocked_pixels,
         "dashcam_isp_enabled": apply_isp,
-        "allowed_reference_regions": list(HARMONIZED_BG_GROUPS),
-        "bg_texture_pixels": int(np.count_nonzero(weight)),
-        "max_reference_weight": float(weight.max()),
         "colour_groups": colour_audit["groups"],
-        "mask_kind": "SegFormer agreement + Edge-Difference hallucination gate",
+        "mask_kind": "Klein-First selective rollback (SegFormer diff + Edge Gate; bright=Klein kept, dark=rolled back)",
     }
-    return result, weight, audit
+    return result, klein_weight, audit
 
 
 def checker_provenance(root):

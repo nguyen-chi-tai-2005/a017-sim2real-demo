@@ -9,6 +9,7 @@ from src.style_transfer.klein_protection import (
     frequency_harmonize,
     guided_filter_gray,
     laplacian_pyramid_blend,
+    neutralize_dashcam_color,
 )
 
 
@@ -114,8 +115,19 @@ def test_compose_harmonized_hybrid_blocks_hallucinated_objects_in_background() -
         apply_isp=False,
     )
     assert result.shape == source.shape and result.dtype == np.uint8
-    # Hallucinated traffic sign region and source car region must have zero Klein texture weight.
+    # Hallucinated traffic sign region in sky must be rolled back (Klein weight == 0.0).
     assert float(weight[10:26, 20:36].max()) == 0.0
-    assert float(weight[60:85, 50:90].max()) == 0.0
-    assert audit["mode"] == "harmonized_hybrid"
-    assert audit["edge_gate_enabled"] is True
+    # Valid sky & matching source/candidate car keep Klein photorealism.
+    assert float(weight[65:80, 55:85].mean()) > 0.5
+    assert audit["mode"] == "klein_first_selective_rollback"
+    assert audit["hallucinated_components_removed"] >= 1
+
+
+def test_neutralize_dashcam_color_removes_blue_asphalt_cast() -> None:
+    # Strong blue-tinted road (R=60, G=90, B=160)
+    rgb = np.zeros((32, 32, 3), dtype=np.uint8)
+    rgb[..., 0], rgb[..., 1], rgb[..., 2] = 60, 90, 160
+    labels = np.zeros((32, 32), dtype=np.int32)  # 0 = road
+    out = neutralize_dashcam_color(rgb, labels, _dummy_id2label())
+    # Blue excess (B - R) must drop substantially while keeping brightness.
+    assert (int(out[..., 2].mean()) - int(out[..., 0].mean())) < 40

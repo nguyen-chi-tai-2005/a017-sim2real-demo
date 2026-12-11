@@ -4,12 +4,17 @@ from __future__ import annotations
 import numpy as np
 
 from src.style_transfer.dashcam_isp import apply_dashcam_isp, soft_fda_np
+import cv2
+
 from src.style_transfer.klein_protection import (
+    _edge_hallucination_mask,
     compose_harmonized_hybrid,
     frequency_harmonize,
     guided_filter_gray,
     laplacian_pyramid_blend,
+    match_rollback_colour,
     neutralize_dashcam_color,
+    smooth_chroma,
 )
 
 
@@ -123,6 +128,63 @@ def test_compose_harmonized_hybrid_blocks_hallucinated_objects_in_background() -
     assert audit["hallucinated_components_removed"] >= 1
 
 
+def test_compose_restores_car_erased_from_overlapping_cluster() -> None:
+    h, w = 96, 160
+    source = np.full((h, w, 3), 100, dtype=np.uint8)
+    source[50:80, 30:80] = 40   # big car
+    source[45:65, 75:105] = 220  # small white car overlapping the big one (one merged SegFormer blob)
+    candidate = np.full((h, w, 3), 120, dtype=np.uint8)
+    candidate[50:80, 30:80] = 50  # Klein keeps the big car but erases the white one
+    source_labels = np.zeros((h, w), dtype=np.int32)  # road
+    source_labels[:30, :] = 10  # sky
+    source_labels[50:80, 30:80] = 13
+    source_labels[45:65, 75:105] = 13
+    cand_labels = np.zeros((h, w), dtype=np.int32)
+    cand_labels[:30, :] = 10
+    cand_labels[50:80, 30:80] = 13
+    result, weight, audit = compose_harmonized_hybrid(source, candidate, source_labels, cand_labels, _dummy_id2label())
+    assert audit["missing_source_objects_restored"] >= 1
+    assert float(weight[50:62, 88:102].max()) == 0.0  # erased white car rolled back to source geometry
+    assert float(result[50:62, 88:102].mean()) > 180.0
+    assert float(weight[60:75, 35:60].mean()) > 0.5  # surviving big car stays Klein
+
+
+def test_klein_exact_keeps_untouched_klein_pixels() -> None:
+    h, w = 96, 128
+    rng = np.random.default_rng(5)
+    source = np.full((h, w, 3), 110, dtype=np.uint8)
+    candidate = rng.integers(60, 200, size=(h, w, 3), dtype=np.uint8)
+    candidate[10:26, 20:36] = 250
+    source_labels = np.full((h, w), 10, dtype=np.int32)
+    source_labels[50:, :] = 0
+    cand_labels = source_labels.copy()
+    cand_labels[10:26, 20:36] = 7  # hallucinated sign
+    result, weight, _ = compose_harmonized_hybrid(
+        source, candidate, source_labels, cand_labels, _dummy_id2label(),
+        neutralize_color=False, klein_exact=True, edge_gate=False,
+    )
+    keep = weight >= 0.999
+    assert keep.mean() > 0.5
+    assert np.array_equal(result[keep], candidate[keep])
+    assert float(weight[10:26, 20:36].max()) == 0.0
+
+
+def test_marking_change_ignores_asphalt_grain_but_catches_moved_marking() -> None:
+    from src.style_transfer.klein_protection import _marking_change_mask
+    h, w = 120, 200
+    rng = np.random.default_rng(7)
+    source = np.full((h, w, 3), 70, dtype=np.uint8)
+    cv2.rectangle(source, (20, 90), (90, 96), (235, 235, 235), -1)  # lane marking
+    candidate = source.copy()
+    grain = rng.random((h, w)) > 0.985  # bright 1-px asphalt grain/glints added by Klein
+    candidate[grain] = 230
+    cv2.rectangle(candidate, (120, 40), (190, 46), (235, 235, 235), -1)  # extra marking Klein invented
+    changed = _marking_change_mask(source, candidate)
+    assert changed[40:47, 125:185].any()
+    assert not changed[90:97, 25:85].any()  # unchanged marking kept
+    assert changed[60:85, :].mean() < 0.01  # grain alone is never flagged
+
+
 def test_neutralize_dashcam_color_removes_blue_asphalt_cast() -> None:
     # Strong blue-tinted road (R=60, G=90, B=160)
     rgb = np.zeros((32, 32, 3), dtype=np.uint8)
@@ -131,3 +193,56 @@ def test_neutralize_dashcam_color_removes_blue_asphalt_cast() -> None:
     out = neutralize_dashcam_color(rgb, labels, _dummy_id2label())
     # Blue excess (B - R) must drop substantially while keeping brightness.
     assert (int(out[..., 2].mean()) - int(out[..., 0].mean())) < 40
+    edge_aware = neutralize_dashcam_color(rgb, labels, _dummy_id2label(), edge_aware=True)
+    assert (int(edge_aware[..., 2].mean()) - int(edge_aware[..., 0].mean())) < 40
+
+
+def test_match_rollback_colour_takes_surrounding_klein_tone() -> None:
+    fallback = np.full((64, 64, 3), (60, 90, 60), dtype=np.uint8)  # dark flat CGI grass
+    klein = np.full((64, 64, 3), (120, 170, 110), dtype=np.uint8)  # brighter Klein grass
+    klein[24:40, 24:40] = (250, 20, 20)  # hallucinated content inside the hole must not leak
+    rollback = np.zeros((64, 64), dtype=np.float32)
+    rollback[20:44, 20:44] = 1.0
+    out = match_rollback_colour(fallback, klein, rollback)
+    hole = out[28:36, 28:36].reshape(-1, 3).astype(int).mean(axis=0)
+    assert np.all(np.abs(hole - np.array([120, 170, 110])) < 12)
+
+
+def test_smooth_chroma_keeps_luminance() -> None:
+    rng = np.random.default_rng(2)
+    img = rng.integers(40, 220, size=(48, 48, 3), dtype=np.uint8)
+    out = smooth_chroma(img, radius=3)
+    l_in = cv2.cvtColor(img, cv2.COLOR_RGB2LAB)[..., 0].astype(int)
+    l_out = cv2.cvtColor(out, cv2.COLOR_RGB2LAB)[..., 0].astype(int)
+    assert out.shape == img.shape and out.dtype == np.uint8
+    assert float(np.abs(l_in - l_out).mean()) < 6.0
+
+
+def test_edge_gate_texture_filter_ignores_grass_but_keeps_long_structures() -> None:
+    h, w = 96, 160
+    source = np.full((h, w, 3), 90, dtype=np.uint8)
+    candidate = source.copy()
+    for y in range(6, h - 10, 9):  # dense but disconnected short grass-blade strokes on the left half
+        for x in range(6, 66, 6):
+            cv2.line(candidate, (x, y), (x + 1, y + 4), (230, 230, 230), 1)
+    for y in (40, 46, 52):  # a long hallucinated guardrail on the right half
+        cv2.line(candidate, (95, y), (155, y), (240, 240, 240), 2)
+    terrain = np.ones((h, w), dtype=bool)
+    plain = _edge_hallucination_mask(source, candidate)
+    textured = _edge_hallucination_mask(source, candidate, texture_mask=terrain)
+    assert plain[:, :70].any()
+    assert not textured[20:80, 15:60].any()
+    assert textured[40:53, 100:150].any()
+
+
+def test_seed_policy_prefers_no_lost_box_then_no_new_box_then_low_rollback():
+    from src.style_transfer.seed_policy import passes, pick
+
+    scores = {
+        31337: {"lost_sim_boxes": 0, "extra_boxes": 1, "rollback_fraction": 0.01},
+        2024: {"lost_sim_boxes": 1, "extra_boxes": 0, "rollback_fraction": 0.005},
+        7: {"lost_sim_boxes": 0, "extra_boxes": 0, "rollback_fraction": 0.20},
+    }
+    assert not any(passes(v) for v in scores.values())
+    assert pick(scores) == 7  # never lose a SIM box; a new box is worse than a large rollback
+    assert passes({"lost_sim_boxes": 0, "extra_boxes": 0, "rollback_fraction": 0.03})

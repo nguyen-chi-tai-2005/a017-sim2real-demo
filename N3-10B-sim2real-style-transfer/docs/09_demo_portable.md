@@ -29,7 +29,7 @@ nhẹ riêng; không cần cài toàn bộ `requirements.txt` cho luồng này.
 
 ## 2. Chuyển gói ảnh TEST/VAL
 
-Gói đã tạo trên máy nguồn: `outputs/archives/sim2real_demo_assets.zip` (~22 MiB),
+Gói đã tạo trên máy nguồn: `outputs/archives/sim2real_demo_assets.zip` (~106 MiB, 239 file),
 kèm `sim2real_demo_assets.zip.sha256`. Chuyển hai file sang máy mới qua kênh chia sẻ
 file của nhóm; chúng không được tự đưa lên Git hoặc upload lên dịch vụ nào.
 
@@ -41,8 +41,9 @@ python tools/demo_setup.py doctor
 python tools/run_demo.py
 ```
 
-Mở `http://localhost:8501/?view=structure`. Có 8 ảnh TEST và 2 ảnh VAL, thanh so
-sánh, phóng to và tải kết quả. Bản TEST chưa có ghép nền. Các bảng thí nghiệm cũ
+Mở `http://localhost:8501/?view=structure`. Trang Sim2Real Studio có bộ Klein Harmonized
+8 ảnh TEST + 8 ảnh VAL (7 phiên bản mỗi ảnh, mặc định bản ★ màu Klein), thanh so
+sánh, phóng to và tải kết quả; chi tiết ở [18_lead2_klein_harmonized_handoff.md](18_lead2_klein_harmonized_handoff.md). Bản TEST chưa có ghép nền. Các bảng thí nghiệm cũ
 ngoài Klein/giữ cấu trúc không nằm trong gói này, có thể báo thiếu dữ liệu.
 
 Không sửa protocol để thay đường dẫn máy cũ: bộ đọc tự tìm ảnh nguồn trong

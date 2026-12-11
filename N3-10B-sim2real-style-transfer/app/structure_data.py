@@ -112,7 +112,9 @@ def harmonized_bundle_catalog(root: Path, split: str = "val"):
             ("klein_candidate", "klein_candidate.png"),
             ("klein_guarded", "klein_guarded.png"),
             ("soft_fda_isp", "soft_fda_isp.png"),
+            ("klein_harmonized_prev", "klein_harmonized_prev.png"),
             ("klein_harmonized", "klein_harmonized.png"),
+            ("klein_harmonized_vivid", "klein_harmonized_vivid.png"),  # last = default "Sau" (★)
         ):
             candidate_file = item / fname
             if candidate_file.is_file():
@@ -187,6 +189,9 @@ def run_upload(root: Path, payload: bytes, method="klein_harmonized"):
                 raise RuntimeError("Ảnh trung gian hoặc mask không khớp mã băm.")
         paths["klein_candidate"] = folder / "klein_candidate.png"
     paths[method] = output
+    vivid = folder / "klein_harmonized_vivid.png"
+    if method == "klein_harmonized" and vivid.is_file() and metadata.get("vivid_sha256") == sha(vivid):
+        paths["klein_harmonized_vivid"] = vivid  # last = default "Sau" (★ Klein colour)
     metadata["seconds_total"] = round(time.perf_counter() - started, 2)
     (folder / "metadata.json").write_text(json.dumps(metadata, indent=2), encoding="utf-8")
     return {"paths": paths,

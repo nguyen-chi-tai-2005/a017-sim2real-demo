@@ -1,4 +1,4 @@
-"""Streamlit view for Sim2Real Harmonized comparisons and live local uploads."""
+"""Clean unified Sim2Real Studio view with embedded Klein Harmonized upgrade."""
 import hashlib
 import json
 from pathlib import Path
@@ -9,28 +9,27 @@ from app.structure_data import harmonized_bundle_catalog, run_upload, structure_
 
 
 LABELS = {
-    "original": "Sim gốc (CGI)",
-    "guided": "Ảnh AI",
-    "colour_only": "Chỉnh màu nhanh (0 GPU)",
-    "soft_fda_isp": "Soft-FDA + ISP (0 GPU)",
+    "original": "Sim gốc",
+    "guided": "Klein AI",
+    "colour_only": "Chỉnh màu (0 GPU)",
+    "soft_fda_isp": "Soft-FDA (0 GPU)",
     "hybrid": "Ghép nền",
-    "klein": "Klein thô (AI)",
-    "klein_candidate": "Klein thô (chưa lọc)",
-    "klein_guarded": "Klein + Guard cũ",
-    "klein_harmonized": "Klein Harmonized (Mới · Khuyên dùng)",
+    "klein": "Klein thô",
+    "klein_candidate": "Klein thô",
+    "klein_guarded": "Guard cũ",
+    "klein_harmonized": "Klein Harmonized ★",
 }
 
 METHOD_TABLE_LABELS = {
-    "original": "Sim gốc (CGI)",
-    "klein_raw": "Klein thô (AI)",
-    "klein_guarded_old": "Klein + Guard cũ",
-    "soft_fda_isp_tier1": "Soft-FDA + ISP (0 GPU)",
-    "klein_harmonized_new": "Klein Harmonized (Mới)",
+    "original": "Sim gốc",
+    "klein_raw": "Klein thô",
+    "klein_guarded_old": "Guard cũ",
+    "soft_fda_isp_tier1": "Soft-FDA (0 GPU)",
+    "klein_harmonized_new": "Klein Harmonized ★",
 }
 
 
-def _render_kpi_strip(summary: dict | None, split_tag: str = "VAL") -> None:
-    """Show three headline metrics so any viewer understands the impact in 5 seconds."""
+def _render_kpi_strip(summary: dict | None, split_tag: str) -> None:
     if not summary:
         return
     methods = summary.get("methods", {})
@@ -41,17 +40,17 @@ def _render_kpi_strip(summary: dict | None, split_tag: str = "VAL") -> None:
     delta_map = round(harm["mAP_50_95"] - raw_ai["mAP_50_95"], 2)
     fp_diff = raw_ai["totals"]["FP"] - harm["totals"]["FP"]
     tp = harm["totals"]["TP"]
-    total_gt = summary.get("num_gt_boxes", 35)
+    total_gt = summary.get("num_gt_boxes", 0)
     c1, c2, c3 = st.columns(3)
     c1.metric(
-        f"mAP@[50:95] (8 ảnh {split_tag})",
+        f"mAP@[50:95] · {split_tag}",
         f"{harm['mAP_50_95']:.2f}",
-        f"+{delta_map:.2f} vs Klein thô ({raw_ai['mAP_50_95']:.2f})",
+        f"+{delta_map:.2f} vs Klein thô",
     )
     c2.metric(
-        f"Precision / Giảm đồ thừa ({split_tag})",
+        f"Precision · {split_tag}",
         f"{harm['precision_at_04']:.1f}% ({tp}/{total_gt} TP)",
-        f"Giảm {fp_diff} FP thừa so với Klein thô" if fp_diff > 0 else f"+{tp - raw_ai['totals']['TP']} TP vs Klein thô",
+        f"Giảm {fp_diff} FP thừa" if fp_diff > 0 else f"+{tp - raw_ai['totals']['TP']} TP vs Klein thô",
     )
     c3.metric(
         "Chi phí & Tốc độ",
@@ -63,73 +62,53 @@ def _render_kpi_strip(summary: dict | None, split_tag: str = "VAL") -> None:
 def _render_mechanism_expander(cand_path: Path | None, mask_path: Path | None, final_path: Path | None) -> None:
     if not (cand_path and mask_path and final_path and cand_path.is_file() and mask_path.is_file() and final_path.is_file()):
         return
-    with st.expander("Xem cơ chế chặn đồ dư thừa (Klein thô → Mask lọc → Kết quả cuối)"):
+    with st.expander("Cơ chế chặn đồ dư thừa (3 bước)"):
         cols = st.columns(3)
-        cols[0].image(str(cand_path), caption="1. Klein thô (có thể vẽ thêm vật lạ)", width="stretch")
-        cols[1].image(str(mask_path), caption="2. Mask lọc (Đen: khóa hình học · Sáng: nền sạch)", width="stretch")
-        cols[2].image(str(final_path), caption="3. Harmonized cuối (Guided Filter + Laplacian + Nhựa đường)", width="stretch")
-        st.caption(
-            "Vùng đen giữ nguyên cấu trúc & độ tương phản biên của xe/biển báo/vạch đường từ Sim nhưng vẫn hòa tông màu "
-            "theo Klein; chỉ vùng nền sạch đồng thuận giữa SegFormer và Edge Gate mới nhận texture AI."
-        )
+        cols[0].image(str(cand_path), caption="1. Klein thô", width="stretch")
+        cols[1].image(str(mask_path), caption="2. Mask lọc (Đen: khóa hình học)", width="stretch")
+        cols[2].image(str(final_path), caption="3. Klein Harmonized ★", width="stretch")
 
 
 def render(root, comparison):
-    st.sidebar.caption("Demo v3 · Klein Harmonized (Training-free)")
     st.markdown('<div class="eyebrow">SIM2REAL STUDIO</div>', unsafe_allow_html=True)
     st.title("Từ mô phỏng đến ảnh thực")
-
-    val8_records, val8_summary = harmonized_bundle_catalog(root, "val")
-    test8_records, test8_summary = harmonized_bundle_catalog(root, "test")
 
     mode = st.radio(
         "Nguồn ảnh",
         ["Ảnh mẫu VAL", "Tải ảnh SIM khác"],
         horizontal=True,
         key="structure_source",
-        format_func=lambda value: "Ảnh mẫu" if value == "Ảnh mẫu VAL" else "Tải ảnh của bạn",
+        format_func=lambda value: "Ảnh mẫu (TEST / VAL)" if value == "Ảnh mẫu VAL" else "Tải ảnh của bạn",
         label_visibility="collapsed",
     )
 
     if mode == "Ảnh mẫu VAL":
+        # Cleanly merge: exactly 2 splits (TEST and VAL), preferring the upgraded Harmonized bundles.
         datasets = {}
-        if test8_records:
-            datasets["test8"] = test8_records
-        if val8_records:
-            datasets["val8"] = val8_records
+        summaries = {}
+        is_harmonized_bundle = {}
         for split in ("test", "val"):
-            if rows := structure_catalog(root, split):
-                datasets[split] = rows
+            h_rows, h_summary = harmonized_bundle_catalog(root, split)
+            if h_rows:
+                datasets[split] = h_rows
+                summaries[split] = h_summary
+                is_harmonized_bundle[split] = True
+            elif legacy_rows := structure_catalog(root, split):
+                datasets[split] = legacy_rows
+                summaries[split] = None
+                is_harmonized_bundle[split] = False
 
         if not datasets:
-            st.info("Giao diện mới đã sẵn sàng. Máy này chưa có gói ảnh TEST/VAL.")
-            st.write("Nhập gói `sim2real_demo_assets.zip` từ máy nguồn để xem ảnh mẫu; hoặc chọn **Tải ảnh của bạn** sau khi cài model.")
-            with st.expander("Thiết lập máy mới", expanded=True):
-                st.code(
-                    "python tools/demo_setup.py import --archive /path/to/sim2real_demo_assets.zip --sha256 <SHA256>\n"
-                    "python tools/demo_setup.py doctor",
-                    language="bash",
-                )
-                st.markdown("[Hướng dẫn cài đặt](https://github.com/AI20K-Build-Phase-Cohort-5/A-017/blob/main/N3-10B-sim2real-style-transfer/docs/09_demo_portable.md)")
+            st.info("Giao diện đã sẵn sàng. Máy này chưa có gói ảnh TEST/VAL.")
+            st.write("Nhập gói `sim2real_demo_assets.zip` để xem ảnh mẫu, hoặc chuyển sang **Tải ảnh của bạn**.")
             return
 
-        split_labels = {
-            "test8": "TEST 8 ảnh · Harmonized (Mới)",
-            "val8": "VAL 8 ảnh · Harmonized (Mới)",
-            "test": "TEST 8 ảnh (cũ)",
-            "val": "VAL 2 ảnh (cũ)",
-        }
         split = st.sidebar.radio(
-            "Bộ ảnh mẫu",
+            "Tập ảnh",
             list(datasets),
-            format_func=lambda key: split_labels.get(key, key.upper()),
+            format_func=lambda key: f"{key.upper()} ({len(datasets[key])} ảnh)",
             key="structure_split",
         )
-        if split == "test8":
-            _render_kpi_strip(test8_summary, "TEST")
-        else:
-            _render_kpi_strip(val8_summary, "VAL")
-
         records = datasets[split]
         names = {row["name"]: row for row in records}
         name = st.sidebar.selectbox(
@@ -140,71 +119,60 @@ def render(root, comparison):
         )
         selected = names[name]
         st.sidebar.image(str(selected["paths"]["original"]), width="stretch")
-        st.sidebar.caption(f"{len(records)} ảnh · {split_labels.get(split, split.upper())}")
 
-        if split in {"val8", "test8"}:
-            active_summary = test8_summary if split == "test8" else val8_summary
-            tag = "TEST" if split == "test8" else "VAL"
-            n_gt = active_summary.get("num_gt_boxes", 0) if active_summary else 0
+        summary = summaries[split]
+        _render_kpi_strip(summary, split.upper())
+
+        if is_harmonized_bundle[split]:
+            n_gt = summary.get("num_gt_boxes", 0) if summary else 0
             metadata = {
                 "hide_header": True,
                 "source_image": name,
-                "split": f"{tag.lower()} (8 frames)",
-                "evaluation_note": (
-                    f"Đánh giá đầy đủ 8/8 ảnh tập {tag} ({n_gt} GT boxes, YOLOv8m khóa SHA-256). "
-                    "Mặc định đang chọn Sim gốc ⟷ Klein Harmonized (Mới); đổi cột Sau sang Klein thô để đối chứng hallucination."
-                ),
-                "quality_note": (
-                    "Klein Harmonized kết hợp pretrained Klein 4B + Guided Filter + Laplacian Pyramid 4 tầng + "
-                    "SegFormer/Edge Gate + hạt nhựa đường trung tần (0đ fine-tune)."
-                ),
+                "split": f"{split} ({len(records)} ảnh)",
+                "evaluation_note": f"Đánh giá {len(records)} ảnh {split.upper()} ({n_gt} GT boxes, YOLOv8m khóa SHA-256).",
+                "quality_note": "Klein Harmonized ★: Pretrained Klein 4B + Guided Filter + Laplacian 4 tầng + Edge Gate + hạt nhựa đường.",
             }
-            comparison(metadata, selected["paths"], labels=LABELS, namespace=split)
+            comparison(metadata, selected["paths"], labels=LABELS, namespace=f"studio_{split}")
             _render_mechanism_expander(
                 selected["paths"].get("klein_candidate"),
                 selected.get("mask_path"),
                 selected["paths"].get("klein_harmonized"),
             )
-            if active_summary:
-                with st.expander(f"Bảng điểm đối chứng đầy đủ 5 phương pháp (8 ảnh {tag} · {n_gt} GT)"):
+            if summary:
+                with st.expander(f"Bảng điểm đối chứng ({split.upper()} · {n_gt} GT)"):
                     rows = []
-                    for key, vals in active_summary["methods"].items():
+                    for key, vals in summary["methods"].items():
                         row = {
                             "Phương pháp": METHOD_TABLE_LABELS.get(key, key),
                             "TP": vals["totals"]["TP"],
                             "FP": vals["totals"]["FP"],
                             "FN": vals["totals"]["FN"],
-                            "Prec@0.4 (%)": vals["precision_at_04"],
-                            "Rec@0.4 (%)": vals["recall_at_04"],
+                            "Prec (%)": vals["precision_at_04"],
                             "mAP@50": vals["mAP_50"],
                             "mAP@[50:95]": vals["mAP_50_95"],
                         }
                         if "AP_small" in vals:
                             row["AP_small"] = vals["AP_small"]
                         rows.append(row)
-                    st.dataframe(rows, hide_index=True, use_container_width=True)
-                    st.caption("YOLOv8m (khóa SHA-256), conf=0.40, IoU=0.50.")
+                    st.dataframe(rows, hide_index=True, width="stretch")
             return
 
         metadata = {
             "hide_header": True,
             "source_image": name,
             "split": split,
-            "evaluation_note": (
-                "8 ảnh TEST · chỉnh màu dùng mask ước lượng. Ảnh AI là kết quả Klein TEST đã lưu."
-                if split == "test" else "Hai ảnh phát triển cấu hình cũ; xem bộ VAL 8 ảnh ở sidebar để có số liệu đầy đủ hơn."
-            ),
-            "quality_note": "Chỉnh màu vẫn còn vẻ CGI. Ảnh Klein thô có thể thay đổi hoặc sinh thêm vật thể.",
+            "evaluation_note": f"Tập {split.upper()} (dữ liệu đã lưu).",
         }
         comparison(metadata, selected["paths"], labels=LABELS, namespace="structure")
         if split == "val":
-            with st.expander("Đánh giá · 2 ảnh VAL (cũ)"):
-                path = root / "outputs/structure_math_pilot/assessment.json"
-                if path.is_file():
+            path = root / "outputs/structure_math_pilot/assessment.json"
+            if path.is_file():
+                with st.expander("Bảng điểm đánh giá"):
                     report = json.loads(path.read_text())
                     st.dataframe(
                         [{"Phương pháp": LABELS.get(key, key), **value} for key, value in report["methods"].items()],
                         hide_index=True,
+                        width="stretch",
                     )
         return
 
@@ -218,10 +186,10 @@ def render(root, comparison):
         format_func=LABELS.get,
     )
     descriptions = {
-        "klein_harmonized": "Khuyên dùng · Klein 4B (nạp 2 pha nhẹ RAM) + Guided Filter + Laplacian Blending + chặn đồ dư thừa.",
-        "colour_only": "Siêu nhanh (0 GPU) · chuyển màu theo vật liệu, giữ nguyên 100% bố cục.",
-        "klein": "Đối chứng · Klein 4B thô chưa lọc, có thể sinh thêm hoặc biến dạng vật thể.",
-        "klein_guarded": "Đối chứng cũ · giữ xe/đường CGI thô, chỉ pha AI ở cây/trời.",
+        "klein_harmonized": "Khuyên dùng · Klein 4B (nạp 2 pha nhẹ RAM) + Guided Filter + Laplacian + chặn đồ dư thừa.",
+        "colour_only": "Siêu nhanh (0 GPU) · chuyển màu theo vật liệu, giữ 100% bố cục.",
+        "klein": "Đối chứng · Klein thô chưa lọc (có thể vẽ thêm vật lạ).",
+        "klein_guarded": "Đối chứng · Guard cũ (xe & đường giữ nguyên CGI).",
     }
     st.caption(descriptions[backend])
 
@@ -229,24 +197,17 @@ def render(root, comparison):
         "Chọn ảnh SIM",
         type=["png", "jpg", "jpeg"],
         key="structure_upload",
-        help="PNG/JPG · tối đa 15 MB. Klein hỗ trợ ~1 triệu pixel; chỉnh màu 0 GPU tối đa 2 triệu pixel.",
+        help="PNG/JPG · tối đa 15 MB.",
     )
     if uploaded is None:
-        st.caption("PNG / JPG · 15 MB · Klein ≤ khoảng 1 triệu pixel")
         return
 
     payload = uploaded.getvalue()
     digest = hashlib.sha256(payload).hexdigest()
     if st.button("Xử lý ảnh", type="primary", key="structure_process"):
         st.session_state.pop("structure_upload_result", None)
-        spinner_msg = {
-            "klein_harmonized": "Đang chạy Klein 4B (2 pha nhẹ RAM) + lọc Harmonized…",
-            "klein_guarded": "Đang sinh ảnh Klein và tạo mask bảo vệ cũ…",
-            "klein": "Đang nạp Klein và sinh ảnh trên GPU…",
-            "colour_only": "Đang chuyển màu (0 GPU)…",
-        }[backend]
         try:
-            with st.spinner(spinner_msg):
+            with st.spinner("Đang xử lý ảnh…"):
                 result = run_upload(root, payload, method=backend)
             st.session_state["structure_upload_result"] = {"digest": digest, "method": backend, "result": result}
         except (ValueError, RuntimeError, OSError, TimeoutError) as error:
@@ -263,7 +224,7 @@ def render(root, comparison):
             "hide_header": True,
             "source_image": "uploaded_sim.png",
             "split": "ảnh tải lên",
-            "evaluation_note": "Chưa có nhãn GT để chấm điểm tự động ảnh tải lên.",
+            "evaluation_note": "Ảnh tải lên chưa có nhãn GT.",
             "quality_note": descriptions[backend],
             "variants": [{"variant": backend, "settings": result["metadata"]}],
         }
@@ -275,6 +236,5 @@ def render(root, comparison):
                 result["paths"][backend],
             )
         elif backend == "klein_guarded":
-            with st.expander("Xem vùng pha ảnh AI (Guard cũ)"):
+            with st.expander("Xem mask bảo vệ (Guard cũ)"):
                 st.image(str(result["paths"][backend].parent / "ai_blend_mask.png"), width="stretch")
-                st.caption("Đen: giữ ảnh gốc. Vùng sáng: pha một phần ảnh AI; tối đa 55%.")

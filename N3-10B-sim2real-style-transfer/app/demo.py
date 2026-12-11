@@ -204,12 +204,18 @@ if len(local_paths) >= 2:
     screens.append("So ảnh thử local")
 screens.append("Kết quả Hybrid / LoRA")
 if len(screens) > 1:
+    has_studio = "Giữ cấu trúc · thử nghiệm" in screens
+    show_legacy = False
+    if has_studio:
+        show_legacy = st.sidebar.toggle("Xem báo cáo cũ (Tuần 1–2)", value=False, key="demo_show_legacy")
+    if has_studio and not show_legacy:
+        render_structure(ROOT, local_comparison)
+        st.stop()
     screen = st.sidebar.radio(
-        "Bạn muốn xem gì?", screens, key="demo_screen",
-        format_func=lambda value: {"Giữ cấu trúc · thử nghiệm": "Giữ cấu trúc", "Klein · Sim → ảnh thực": "Ảnh AI",
-                                   "So ảnh thử local": "Thử cấu hình", "Kết quả Hybrid / LoRA": "Báo cáo & thí nghiệm"}.get(value, value),
-        index=(screens.index("Giữ cấu trúc · thử nghiệm")
-               if "Giữ cấu trúc · thử nghiệm" in screens else 0),
+        "Mục xem", screens, key="demo_screen",
+        format_func=lambda value: {"Giữ cấu trúc · thử nghiệm": "Sim2Real Studio", "Klein · Sim → ảnh thực": "Klein Pilot cũ",
+                                   "So ảnh thử local": "So ảnh local", "Kết quả Hybrid / LoRA": "Báo cáo Tuần 1–2"}.get(value, value),
+        index=(screens.index("Giữ cấu trúc · thử nghiệm") if has_studio else 0),
     )
     if screen == "Giữ cấu trúc · thử nghiệm":
         render_structure(ROOT, local_comparison)

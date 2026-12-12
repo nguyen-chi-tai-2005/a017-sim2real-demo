@@ -1,0 +1,13 @@
+{
+  "scope": "W2 Balanced TEST (52 Sim frames vs 150 Real BDD100K Val frames)",
+  "num_sim_test": 52,
+  "num_real_val": 150,
+  "clean_fid": {
+    "Sim_Raw": 210.51,
+    "FDA_001": 263.21,
+    "Soft_FDA_ISP": 214.05,
+    "Hybrid_ControlNet": 246.98,
+    "Klein_Dashcam": 204.5,
+    "Klein_Vivid_Star": 205.96
+  }
+}

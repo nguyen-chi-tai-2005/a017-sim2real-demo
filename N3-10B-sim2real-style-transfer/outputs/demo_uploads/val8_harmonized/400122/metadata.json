@@ -1,0 +1,45 @@
+{
+  "training": false,
+  "split": "user_upload",
+  "method": "klein_guarded",
+  "reused_candidate": true,
+  "prompt": "Make this exact driving frame look like a neutral, unedited dashcam photograph. Change only surface materials and lighting. Preserve every object's count, position, size, silhouette and orientation, and all road markings. Do not add objects.",
+  "source_size": [
+    1242,
+    375
+  ],
+  "source_sha256": "da74eb37cf156ff35cbe535a699e251a20eb85029becf5147fbf45974d750865",
+  "candidate_sha256": "ae8ccdc4e5bc67c908295a449c164a5447529ad852b0a5410c47a650ecf95d70",
+  "protection": {
+    "amount": 0.55,
+    "object_margin_px": 16,
+    "changed_pixels": 237616,
+    "max_reference_weight": 0.550000011920929,
+    "note": "Experimental background replacement; checker misses remain possible.",
+    "mask_kind": "estimated on source and generated image with SegFormer",
+    "allowed_reference_regions": [
+      "vegetation",
+      "sky"
+    ],
+    "source_fraction_exactly_retained": 0.48982071926999465,
+    "scope": "Post-generation composition, not hard-constrained generation",
+    "limitation": "Source objects remain CGI; missed semantic objects may still change in allowed regions.",
+    "checker": {
+      "repo": "nvidia/segformer-b0-finetuned-cityscapes-1024-1024",
+      "revision": "21b3847fae21ddee674abd31129307b6a1235bd9",
+      "sha256": {
+        "config.json": "649ba4afbaa11ee730b14ad5e31bd50f2e2d5be661a291e31a91512510dba8d9",
+        "preprocessor_config.json": "d96ab2cb112985c19d5ea32f1d1f2369104fc78b1379f5ce26e33ca8646202a7",
+        "pytorch_model.bin": "027ed78d8ff9c535df5a66361c92b9673cca3cb923cbeb8c5802385b6b93194c"
+      }
+    }
+  },
+  "blend_mask_sha256": "20a74f3bde5a67efdfa29cf22baf14090286bb5914e00e4dd0ec7f0fb9b66f91",
+  "output_sha256": "b78eb837023f756b40a38dd92b808af0c5c2ef1e609973b5db94fee485947ef0",
+  "seconds": 7.78,
+  "rebuilt_from_selected_seed": true,
+  "harmonized_prev": {
+    "algorithm": "klein_protection.py @ b41e6a0 (frozen copy)",
+    "klein_retained_fraction": 0.9882
+  }
+}

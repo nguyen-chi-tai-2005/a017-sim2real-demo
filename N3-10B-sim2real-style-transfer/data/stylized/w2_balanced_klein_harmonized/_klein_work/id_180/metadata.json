@@ -1,0 +1,112 @@
+{
+  "training": false,
+  "split": "user_upload",
+  "method": "klein_harmonized",
+  "model": {
+    "repo": "hlhc/FLUX.2-klein-4B-bnb-4bit",
+    "revision": "199c1411ab9dc4111e9fe7e8e3dc3fc4e63c2648",
+    "sha256": {
+      "text_encoder/model.safetensors": "343a6e1fa77194b4fcc9e8a336ea18159c73c54cd223c35d50090c05f827a135",
+      "transformer/diffusion_pytorch_model.safetensors": "cef148dda6860f07a7ffd83b47fb4feec4980c9bc5067f3087fb933a9778ba3b",
+      "vae/diffusion_pytorch_model.safetensors": "ca70d2202afe6415bdbcb8793ba8cd99fd159cfe6192381504d6c4d3036e0f04"
+    }
+  },
+  "quantization": "NF4; BF16 compute",
+  "prompt": "Make this exact driving frame look like a neutral, unedited dashcam photograph. Change only surface materials and lighting. Preserve every object's count, position, size, silhouette and orientation, and all road markings. Do not add objects.",
+  "prompt_embeds_cached": true,
+  "steps": 4,
+  "seed": 31337,
+  "guidance_scale": 1.0,
+  "seed_policy": {
+    "tried": [
+      31337
+    ],
+    "scores": {
+      "31337": {
+        "lost_sim_boxes": 0,
+        "extra_boxes": 0,
+        "rollback_fraction": 0.0207
+      }
+    },
+    "rule": "first seed with 0 lost SIM boxes, 0 new boxes, rollback<=5%; else min (lost, new, rollback)"
+  },
+  "source_size": [
+    1242,
+    375
+  ],
+  "canvas_size": [
+    1248,
+    384
+  ],
+  "source_sha256": "fdb1de11becb19f984db66ef82ab26fb867c709f7597811aed6df5a44f29347c",
+  "inference_seconds": 12.39,
+  "peak_allocated_vram_mib": 2827.8,
+  "runtime": {
+    "torch": "2.15.0+cu132",
+    "diffusers": "0.39.0",
+    "transformers": "4.57.6",
+    "bitsandbytes": "0.50.2"
+  },
+  "limitation": "Instruction-based editing may add/remove/change objects. Source GT reuse is not guaranteed.",
+  "vivid_sha256": "4991b2c202bdcdb4fb901b91d033141813711e111e740ed8eecd4e059d9a5a7b",
+  "protection": {
+    "mode": "klein_first_selective_rollback",
+    "neutralize_color": true,
+    "smooth_colour": true,
+    "klein_exact": false,
+    "klein_retained_fraction": 0.971,
+    "rollback_fraction": 0.029,
+    "hallucinated_components_removed": 3,
+    "missing_source_objects_restored": 2,
+    "edge_blocked_pixels": 2901,
+    "blending": "laplacian_pyramid_4lvl",
+    "low_freq_filter": "guided_filter",
+    "dashcam_isp_enabled": false,
+    "colour_groups": [
+      {
+        "name": "vegetation",
+        "source_pixels": 46115,
+        "reference_pixels": 46162
+      },
+      {
+        "name": "terrain",
+        "source_pixels": 143,
+        "reference_pixels": 10346
+      },
+      {
+        "name": "road",
+        "source_pixels": 203145,
+        "reference_pixels": 192500
+      },
+      {
+        "name": "sky",
+        "source_pixels": 63477,
+        "reference_pixels": 64919
+      },
+      {
+        "name": "building",
+        "source_pixels": 3417,
+        "reference_pixels": 1636
+      },
+      {
+        "name": "vehicle",
+        "source_pixels": 146996,
+        "reference_pixels": 146874
+      }
+    ],
+    "mask_kind": "Klein-First selective rollback (SegFormer diff + Edge Gate; bright=Klein kept, dark=rolled back)",
+    "checker": {
+      "repo": "nvidia/segformer-b0-finetuned-cityscapes-1024-1024",
+      "revision": "21b3847fae21ddee674abd31129307b6a1235bd9",
+      "sha256": {
+        "config.json": "649ba4afbaa11ee730b14ad5e31bd50f2e2d5be661a291e31a91512510dba8d9",
+        "preprocessor_config.json": "d96ab2cb112985c19d5ea32f1d1f2369104fc78b1379f5ce26e33ca8646202a7",
+        "pytorch_model.bin": "027ed78d8ff9c535df5a66361c92b9673cca3cb923cbeb8c5802385b6b93194c"
+      }
+    }
+  },
+  "candidate_sha256": "ea6363ac5e0ca98faeeff11db6dadf5f7a47f0e5c1567947fd38b8ea4b80234e",
+  "blend_mask_sha256": "6dc2db7ad522c5e37656c02f60943a0344b2e88e7288c6964c669eccfb492a3f",
+  "output_sha256": "afa46619f0d3abcbfa703c426c4293289da44828b653b0a66b329ced8c48b5f8",
+  "seconds": 1567.7
+}

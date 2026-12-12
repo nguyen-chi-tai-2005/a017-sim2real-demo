@@ -1,0 +1,73 @@
+{
+  "training": false,
+  "split": "user_upload",
+  "method": "klein_harmonized",
+  "reused_candidate": true,
+  "prompt": "Make this exact driving frame look like a neutral, unedited dashcam photograph. Change only surface materials and lighting. Preserve every object's count, position, size, silhouette and orientation, and all road markings. Do not add objects.",
+  "source_size": [
+    1242,
+    375
+  ],
+  "source_sha256": "7392d18e7ed67738991f0ce0b0c4db92b66eb56943a9b29e04d40e1e1bb95c15",
+  "candidate_sha256": "9294090afd3ca2eef33c04ec2c5464fbdb48378aa53cceb65796ce8d947cb786",
+  "protection": {
+    "mode": "klein_first_selective_rollback",
+    "neutralize_color": true,
+    "smooth_colour": true,
+    "klein_exact": false,
+    "klein_retained_fraction": 0.9144,
+    "rollback_fraction": 0.0856,
+    "hallucinated_components_removed": 0,
+    "missing_source_objects_restored": 2,
+    "edge_blocked_pixels": 29785,
+    "blending": "laplacian_pyramid_4lvl",
+    "low_freq_filter": "guided_filter",
+    "dashcam_isp_enabled": false,
+    "colour_groups": [
+      {
+        "name": "vegetation",
+        "source_pixels": 231783,
+        "reference_pixels": 233752
+      },
+      {
+        "name": "terrain",
+        "source_pixels": 3805,
+        "reference_pixels": 4645
+      },
+      {
+        "name": "road",
+        "source_pixels": 118123,
+        "reference_pixels": 115811
+      },
+      {
+        "name": "sky",
+        "source_pixels": 29423,
+        "reference_pixels": 30686
+      },
+      {
+        "name": "building",
+        "source_pixels": 1164,
+        "reference_pixels": 3186
+      },
+      {
+        "name": "vehicle",
+        "source_pixels": 68773,
+        "reference_pixels": 69586
+      }
+    ],
+    "mask_kind": "Klein-First selective rollback (SegFormer diff + Edge Gate; bright=Klein kept, dark=rolled back)",
+    "checker": {
+      "repo": "nvidia/segformer-b0-finetuned-cityscapes-1024-1024",
+      "revision": "21b3847fae21ddee674abd31129307b6a1235bd9",
+      "sha256": {
+        "config.json": "649ba4afbaa11ee730b14ad5e31bd50f2e2d5be661a291e31a91512510dba8d9",
+        "preprocessor_config.json": "d96ab2cb112985c19d5ea32f1d1f2369104fc78b1379f5ce26e33ca8646202a7",
+        "pytorch_model.bin": "027ed78d8ff9c535df5a66361c92b9673cca3cb923cbeb8c5802385b6b93194c"
+      }
+    }
+  },
+  "blend_mask_sha256": "8efb44f143b1b9d8dcbec742f29daaac1eec05918f3966617564f11c067e36ad",
+  "output_sha256": "0ad8776150ab8f0ccebc76bf63f46cf59149b256880d31b537dc10ed74ee7405",
+  "seconds": 3.2,
+  "vivid_sha256": "c0d678d1a2a26513963c6ec0c34d4008de69c5b8a308cd4a01a087312c4e139a"
+}

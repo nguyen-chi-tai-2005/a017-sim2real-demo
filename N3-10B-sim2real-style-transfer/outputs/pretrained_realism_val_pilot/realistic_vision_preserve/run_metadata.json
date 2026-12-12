@@ -1,0 +1,117 @@
+{
+  "sim_dir": "D:\\A-017\\N3-10B-sim2real-style-transfer\\outputs\\pretrained_realism_val_pilot\\input_val",
+  "coco_gt_path": null,
+  "sd_model_id": "weights/realistic_vision_v51",
+  "controlnet_id": "lllyasviel/sd-controlnet-canny",
+  "condition_type": "canny",
+  "condition_dir": null,
+  "raw_sim_dir": null,
+  "lora_weights": null,
+  "lora_weight_name": null,
+  "lora_sha256": null,
+  "prompt": "RAW unedited dashboard camera photograph of the same road scene, natural daylight, neutral exposure, realistic asphalt texture, natural materials, realistic camera colors, documentary photography",
+  "negative_prompt": "cartoon, CGI, video game, 3d render, blurry, deformed cars, distorted traffic signs, artifacts",
+  "seed": 42,
+  "strength": 0.25,
+  "controlnet_scale": 1.0,
+  "guidance_scale": 4.5,
+  "control_guidance_end": 1.0,
+  "steps": 40,
+  "protect_small": false,
+  "protection_method": "smoothstep",
+  "geometry_mode": "pad",
+  "gt_normalization": null,
+  "save_unprotected_dir": null,
+  "low_vram": true,
+  "torch_version": "2.15.0+cu132",
+  "device": "cuda",
+  "library_versions": {
+    "diffusers": "0.39.0",
+    "transformers": "4.57.6",
+    "accelerate": "1.16.0",
+    "Pillow": "12.3.0"
+  },
+  "sd_variant": null,
+  "sd_revision": null,
+  "vae_model_id": "stabilityai/sd-vae-ft-mse",
+  "vae_revision": "31f26fdeee1355a5c34592e401dd41e45d25a493",
+  "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU",
+  "gpu_total_vram_mib": 6140.5,
+  "images": [
+    {
+      "file_name": "Scene18_clone_Camera_0_rgb_00008.jpg",
+      "input_sha256": "85feafca4b61e578439cbd94f8b9334e0faff81a3e5a01761680713fb534f945",
+      "blend_source_sha256": "85feafca4b61e578439cbd94f8b9334e0faff81a3e5a01761680713fb534f945",
+      "size": [
+        1242,
+        375
+      ],
+      "geometry_mode": "pad",
+      "inference_input_size": [
+        1248,
+        376
+      ],
+      "generated_size_before_restore": [
+        1248,
+        376
+      ],
+      "seed": 42,
+      "seconds": 7.353,
+      "inference_seconds": 7.3466,
+      "blend_seconds": 0.0,
+      "protection": null,
+      "unprotected_png": null,
+      "peak_allocated_vram_mib": 2816.8
+    },
+    {
+      "file_name": "Scene18_clone_Camera_0_rgb_00239.jpg",
+      "input_sha256": "9f3b95faa0947917d4a59060e612a9999f05e6764e34bcb0b17dd5dd2e1f62df",
+      "blend_source_sha256": "9f3b95faa0947917d4a59060e612a9999f05e6764e34bcb0b17dd5dd2e1f62df",
+      "size": [
+        1242,
+        375
+      ],
+      "geometry_mode": "pad",
+      "inference_input_size": [
+        1248,
+        376
+      ],
+      "generated_size_before_restore": [
+        1248,
+        376
+      ],
+      "seed": 42,
+      "seconds": 5.783,
+      "inference_seconds": 5.7793,
+      "blend_seconds": 0.0,
+      "protection": null,
+      "unprotected_png": null,
+      "peak_allocated_vram_mib": 2817.6
+    },
+    {
+      "file_name": "Scene18_clone_Camera_0_rgb_00331.jpg",
+      "input_sha256": "6a2e620472b647a4418273337476f92af202c93677938a5eae48bb92fe27ec47",
+      "blend_source_sha256": "6a2e620472b647a4418273337476f92af202c93677938a5eae48bb92fe27ec47",
+      "size": [
+        1242,
+        375
+      ],
+      "geometry_mode": "pad",
+      "inference_input_size": [
+        1248,
+        376
+      ],
+      "generated_size_before_restore": [
+        1248,
+        376
+      ],
+      "seed": 42,
+      "seconds": 5.966,
+      "inference_seconds": 5.9596,
+      "blend_seconds": 0.0,
+      "protection": null,
+      "unprotected_png": null,
+      "peak_allocated_vram_mib": 2816.5
+    }
+  ]
+}

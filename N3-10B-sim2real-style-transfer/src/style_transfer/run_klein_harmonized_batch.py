@@ -144,35 +144,21 @@ def run_batch(
                     "split": im.get("split"),
                 })
 
-    (out_dir / "output_manifest.json").write_text(
-        json.dumps(
-            {
-                "method": f"klein_{protect_mode}_vivid" if protect_mode == "harmonized" else f"klein_{protect_mode}",
-                "coco_gt": str(coco_gt),
-                "split": split,
-                "num_images": len(manifest_records),
-                "images": manifest_records,
-            },
-            indent=2,
-            ensure_ascii=False,
-        ),
-        encoding="utf-8",
-    )
+    # output_manifest.json must be the list format read by run_prelabeler.load_output_manifest
+    # (and sim2real_downstream): `file_name` is the output path relative to the folder.
+    def _write_manifest(folder: Path, records: list[dict], method: str) -> None:
+        rows = [{"image_id": r["image_id"], "file_name": r["output_file"], "source_file": r["file_name"],
+                 "split": r.get("split")} for r in records]
+        (folder / "output_manifest.json").write_text(
+            json.dumps(rows, indent=2, ensure_ascii=False), encoding="utf-8")
+        (folder / "run_summary.json").write_text(
+            json.dumps({"method": method, "coco_gt": str(coco_gt), "split": split, "num_images": len(rows)},
+                       indent=2, ensure_ascii=False), encoding="utf-8")
+
+    _write_manifest(out_dir, manifest_records,
+                    f"klein_{protect_mode}_vivid" if protect_mode == "harmonized" else f"klein_{protect_mode}")
     if dashcam_dir is not None and dashcam_records:
-        (dashcam_dir / "output_manifest.json").write_text(
-            json.dumps(
-                {
-                    "method": "klein_harmonized_dashcam",
-                    "coco_gt": str(coco_gt),
-                    "split": split,
-                    "num_images": len(dashcam_records),
-                    "images": dashcam_records,
-                },
-                indent=2,
-                ensure_ascii=False,
-            ),
-            encoding="utf-8",
-        )
+        _write_manifest(dashcam_dir, dashcam_records, "klein_harmonized_dashcam")
     print(f"Done! Saved {len(manifest_records)} vivid (★) images to {out_dir}")
     if dashcam_dir is not None:
         print(f"Also saved {len(dashcam_records)} dashcam-calibrated images to {dashcam_dir}")

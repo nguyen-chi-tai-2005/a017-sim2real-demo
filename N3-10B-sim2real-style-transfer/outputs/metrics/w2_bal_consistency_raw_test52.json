@@ -1,0 +1,82 @@
+{
+  "min_consistency_iou": 0.5,
+  "require_same_class": true,
+  "total_sim_gt": 1222,
+  "kept_sim_gt": 373,
+  "dropped_hallucinated_gt": 849,
+  "label_preservation_rate_pct": 30.52,
+  "per_class": {
+    "pedestrian": {
+      "total_gt": 4,
+      "preserved_gt": 0,
+      "corrupted_gt": 4,
+      "preservation_rate_pct": 0.0
+    },
+    "rider": {
+      "total_gt": 0,
+      "preserved_gt": 0,
+      "corrupted_gt": 0,
+      "preservation_rate_pct": "N/A"
+    },
+    "car": {
+      "total_gt": 1155,
+      "preserved_gt": 358,
+      "corrupted_gt": 797,
+      "preservation_rate_pct": 31.0
+    },
+    "truck": {
+      "total_gt": 39,
+      "preserved_gt": 15,
+      "corrupted_gt": 24,
+      "preservation_rate_pct": 38.46
+    },
+    "bus": {
+      "total_gt": 13,
+      "preserved_gt": 0,
+      "corrupted_gt": 13,
+      "preservation_rate_pct": 0.0
+    },
+    "train": {
+      "total_gt": 0,
+      "preserved_gt": 0,
+      "corrupted_gt": 0,
+      "preservation_rate_pct": "N/A"
+    },
+    "motorcycle": {
+      "total_gt": 8,
+      "preserved_gt": 0,
+      "corrupted_gt": 8,
+      "preservation_rate_pct": 0.0
+    },
+    "bicycle": {
+      "total_gt": 3,
+      "preserved_gt": 0,
+      "corrupted_gt": 3,
+      "preservation_rate_pct": 0.0
+    },
+    "traffic light": {
+      "total_gt": 0,
+      "preserved_gt": 0,
+      "corrupted_gt": 0,
+      "preservation_rate_pct": "N/A"
+    },
+    "traffic sign": {
+      "total_gt": 0,
+      "preserved_gt": 0,
+      "corrupted_gt": 0,
+      "preservation_rate_pct": "N/A"
+    }
+  },
+  "gt_normalization": {
+    "split_filter": "all",
+    "detected_1_indexed_categories": false,
+    "van_policy": "car",
+    "min_box_side_px": 4.0,
+    "num_images_kept": 52,
+    "zero_gt_image_ids_kept": [],
+    "raw_annotations_in_split": 1222,
+    "remapped_van_annotations": 0,
+    "filtered_sub_min_side_annotations": 0,
+    "final_annotations_evaluated": 1222
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "training": false,
+  "split": "val",
+  "sources": [
+    {
+      "id": 400239,
+      "file_name": "images/Scene18_clone_Camera_0_rgb_00239.jpg",
+      "width": 1242,
+      "height": 375,
+      "scene": "Scene18",
+      "condition": "clone",
+      "camera": 0,
+      "frame": 239,
+      "split": "val",
+      "source_path": "Scene18/clone/frames/rgb/Camera_0/rgb_00239.jpg",
+      "sha256": "9f3b95faa0947917d4a59060e612a9999f05e6764e34bcb0b17dd5dd2e1f62df",
+      "gt_rows": 6,
+      "local_path": "outputs\\pretrained_realism_val_pilot\\input_val\\Scene18_clone_Camera_0_rgb_00239.jpg"
+    },
+    {
+      "id": 400331,
+      "file_name": "images/Scene18_clone_Camera_0_rgb_00331.jpg",
+      "width": 1242,
+      "height": 375,
+      "scene": "Scene18",
+      "condition": "clone",
+      "camera": 0,
+      "frame": 331,
+      "split": "val",
+      "source_path": "Scene18/clone/frames/rgb/Camera_0/rgb_00331.jpg",
+      "sha256": "6a2e620472b647a4418273337476f92af202c93677938a5eae48bb92fe27ec47",
+      "gt_rows": 4,
+      "local_path": "outputs\\pretrained_realism_val_pilot\\input_val\\Scene18_clone_Camera_0_rgb_00331.jpg"
+    }
+  ],
+  "model": {
+    "repo": "hlhc/FLUX.2-klein-4B-bnb-4bit",
+    "revision": "199c1411ab9dc4111e9fe7e8e3dc3fc4e63c2648",
+    "sha256": {
+      "text_encoder/model.safetensors": "343a6e1fa77194b4fcc9e8a336ea18159c73c54cd223c35d50090c05f827a135",
+      "transformer/diffusion_pytorch_model.safetensors": "cef148dda6860f07a7ffd83b47fb4feec4980c9bc5067f3087fb933a9778ba3b",
+      "vae/diffusion_pytorch_model.safetensors": "ca70d2202afe6415bdbcb8793ba8cd99fd159cfe6192381504d6c4d3036e0f04"
+    }
+  },
+  "quantization": "prequantized bitsandbytes NF4, BF16 compute",
+  "prompt": "Convert this exact simulated driving frame into a realistic, unedited dashcam photograph. Preserve the camera viewpoint, road layout, every vehicle's position, orientation, size and silhouette, the road markings and traffic signs. Replace CGI materials and foliage with natural photographic textures, realistic daylight, physically plausible reflections, neutral white balance and camera exposure. Do not add, remove, move or rotate vehicles or objects. Keep the original composition and aspect ratio.",
+  "steps": 4,
+  "guidance_scale": 1.0,
+  "seed": 42,
+  "runtime": {
+    "torch": "2.15.0+cu132",
+    "diffusers": "0.39.0",
+    "transformers": "4.57.6",
+    "bitsandbytes": "0.50.2"
+  },
+  "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU",
+  "offload": "model CPU",
+  "runs": [
+    {
+      "image_id": 400239,
+      "source": "Scene18_clone_Camera_0_rgb_00239.jpg",
+      "output": "outputs\\klein_realism_pilot\\edit_02\\Scene18_clone_Camera_0_rgb_00239.png",
+      "size": [
+        1242,
+        375
+      ],
+      "canvas_size": [
+        1248,
+        384
+      ],
+      "seconds": 15.422,
+      "peak_allocated_vram_mib": 3206.3,
+      "output_sha256": "c01785bee2d3efab794f30d4f66956d60474940555667a4475a7b599f22ec5d9"
+    },
+    {
+      "image_id": 400331,
+      "source": "Scene18_clone_Camera_0_rgb_00331.jpg",
+      "output": "outputs\\klein_realism_pilot\\edit_02\\Scene18_clone_Camera_0_rgb_00331.png",
+      "size": [
+        1242,
+        375
+      ],
+      "canvas_size": [
+        1248,
+        384
+      ],
+      "seconds": 15.471,
+      "peak_allocated_vram_mib": 3205.8,
+      "output_sha256": "c0c4ef52f6b7f2bcb7d3f58b3e312cf4b726c58a4c2cca30d1bd83a984c49822"
+    }
+  ],
+  "note": "Instruction requests preservation; alignment and object identity still require visual verification."
+}

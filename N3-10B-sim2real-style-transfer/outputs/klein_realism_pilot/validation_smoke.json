@@ -1,0 +1,663 @@
+{
+  "split": "val",
+  "num_images": 2,
+  "image_ids": [
+    400239,
+    400331
+  ],
+  "training": false,
+  "confidence": 0.4,
+  "IoU": 0.5,
+  "checkpoint_sha256": "5d4a90cdc7a21786cc59cd19778e9eafff836df9e2da32524737c7ee6efe4fe5",
+  "gt_normalization": {
+    "split_filter": "all",
+    "detected_1_indexed_categories": true,
+    "van_policy": "car",
+    "min_box_side_px": 4,
+    "num_images_kept": 2,
+    "zero_gt_image_ids_kept": [],
+    "raw_annotations_in_split": 10,
+    "remapped_van_annotations": 0,
+    "filtered_sub_min_side_annotations": 0,
+    "final_annotations_evaluated": 10
+  },
+  "methods": {
+    "raw_sim": {
+      "counts": [
+        {
+          "image_id": 400239,
+          "GT": 6,
+          "TP": 5,
+          "FP": 0,
+          "FN": 1
+        },
+        {
+          "image_id": 400331,
+          "GT": 4,
+          "TP": 4,
+          "FP": 0,
+          "FN": 0
+        }
+      ],
+      "outside_annotated_classes": 0,
+      "metrics": {
+        "num_images": 2,
+        "num_gt": 10,
+        "num_predictions_total": 51,
+        "num_predictions_above_conf": 9,
+        "active_gt_classes": [
+          "car"
+        ],
+        "missing_gt_classes": [
+          "pedestrian",
+          "rider",
+          "truck",
+          "bus",
+          "train",
+          "motorcycle",
+          "bicycle",
+          "traffic light",
+          "traffic sign"
+        ],
+        "gt_counts_by_area": {
+          "small": 1,
+          "medium": 5,
+          "large": 4
+        },
+        "mAP_50": 90.1,
+        "mAP_50_95": 54.2,
+        "mAP_50_detector_supported": 90.1,
+        "mAP_50_95_detector_supported": 54.2,
+        "detector_excluded_gt_classes": [],
+        "AP_small": 0.0,
+        "AP_medium": 58.81,
+        "AP_large": 65.77,
+        "per_class_AP50": {
+          "car": 90.1
+        },
+        "per_class_10_bdd100k": {
+          "pedestrian": {
+            "category_id": 0,
+            "num_gt": 0,
+            "num_preds": 0,
+            "AP50": "N/A",
+            "AP50_95": "N/A"
+          },
+          "rider": {
+            "category_id": 1,
+            "num_gt": 0,
+            "num_preds": 0,
+            "AP50": "N/A",
+            "AP50_95": "N/A"
+          },
+          "car": {
+            "category_id": 2,
+            "num_gt": 10,
+            "num_preds": 51,
+            "AP50": 90.1,
+            "AP50_95": 54.2
+          },
+          "truck": {
+            "category_id": 3,
+            "num_gt": 0,
+            "num_preds": 0,
+            "AP50": "N/A",
+            "AP50_95": "N/A"
+          },
+          "bus": {
+            "category_id": 4,
+            "num_gt": 0,
+            "num_preds": 0,
+            "AP50": "N/A",
+            "AP50_95": "N/A"
+          },
+          "train": {
+            "category_id": 5,
+            "num_gt": 0,
+            "num_preds": 0,
+            "AP50": "N/A",
+            "AP50_95": "N/A"
+          },
+          "motorcycle": {
+            "category_id": 6,
+            "num_gt": 0,
+            "num_preds": 0,
+            "AP50": "N/A",
+            "AP50_95": "N/A"
+          },
+          "bicycle": {
+            "category_id": 7,
+            "num_gt": 0,
+            "num_preds": 0,
+            "AP50": "N/A",
+            "AP50_95": "N/A"
+          },
+          "traffic light": {
+            "category_id": 8,
+            "num_gt": 0,
+            "num_preds": 0,
+            "AP50": "N/A",
+            "AP50_95": "N/A"
+          },
+          "traffic sign": {
+            "category_id": 9,
+            "num_gt": 0,
+            "num_preds": 0,
+            "AP50": "N/A",
+            "AP50_95": "N/A"
+          }
+        },
+        "retention": {
+          "iou_50": {
+            "conf_threshold": 0.4,
+            "iou_threshold": 0.5,
+            "retained_count": 9,
+            "false_positive_above_conf": 0,
+            "missed_gt_count": 1,
+            "total_prelabels_above_conf": 9,
+            "total_prelabels_above_conf_all10": 9,
+            "unannotated_class_preds_above_conf": 0,
+            "total_gt": 10,
+            "precision_pct": 100.0,
+            "retention_rate_pct": 100.0,
+            "recall_pct": 90.0,
+            "retained_gt_recall_pct": 90.0
+          },
+          "iou_75": {
+            "conf_threshold": 0.4,
+            "iou_threshold": 0.75,
+            "retained_count": 7,
+            "false_positive_above_conf": 2,
+            "missed_gt_count": 3,
+            "total_prelabels_above_conf": 9,
+            "total_prelabels_above_conf_all10": 9,
+            "unannotated_class_preds_above_conf": 0,
+            "total_gt": 10,
+            "precision_pct": 77.78,
+            "retention_rate_pct": 77.78,
+            "recall_pct": 70.0,
+            "retained_gt_recall_pct": 70.0
+          }
+        }
+      }
+    },
+    "previous_realistic_vision": {
+      "counts": [
+        {
+          "image_id": 400239,
+          "GT": 6,
+          "TP": 5,
+          "FP": 0,
+          "FN": 1
+        },
+        {
+          "image_id": 400331,
+          "GT": 4,
+          "TP": 4,
+          "FP": 0,
+          "FN": 0
+        }
+      ],
+      "outside_annotated_classes": 0,
+      "metrics": {
+        "num_images": 2,
+        "num_gt": 10,
+        "num_predictions_total": 45,
+        "num_predictions_above_conf": 9,
+        "active_gt_classes": [
+          "car"
+        ],
+        "missing_gt_classes": [
+          "pedestrian",
+          "rider",
+          "truck",
+          "bus",
+          "train",
+          "motorcycle",
+          "bicycle",
+          "traffic light",
+          "traffic sign"
+        ],
+        "gt_counts_by_area": {
+          "small": 1,
+          "medium": 5,
+          "large": 4
+        },
+        "mAP_50": 90.1,
+        "mAP_50_95": 46.81,
+        "mAP_50_detector_supported": 90.1,
+        "mAP_50_95_detector_supported": 46.81,
+        "detector_excluded_gt_classes": [],
+        "AP_small": 0.0,
+        "AP_medium": 50.21,
+        "AP_large": 55.77,
+        "per_class_AP50": {
+          "car": 90.1
+        },
+        "per_class_10_bdd100k": {
+          "pedestrian": {
+            "category_id": 0,
+            "num_gt": 0,
+            "num_preds": 0,
+            "AP50": "N/A",
+            "AP50_95": "N/A"
+          },
+          "rider": {
+            "category_id": 1,
+            "num_gt": 0,
+            "num_preds": 0,
+            "AP50": "N/A",
+            "AP50_95": "N/A"
+          },
+          "car": {
+            "category_id": 2,
+            "num_gt": 10,
+            "num_preds": 45,
+            "AP50": 90.1,
+            "AP50_95": 46.81
+          },
+          "truck": {
+            "category_id": 3,
+            "num_gt": 0,
+            "num_preds": 0,
+            "AP50": "N/A",
+            "AP50_95": "N/A"
+          },
+          "bus": {
+            "category_id": 4,
+            "num_gt": 0,
+            "num_preds": 0,
+            "AP50": "N/A",
+            "AP50_95": "N/A"
+          },
+          "train": {
+            "category_id": 5,
+            "num_gt": 0,
+            "num_preds": 0,
+            "AP50": "N/A",
+            "AP50_95": "N/A"
+          },
+          "motorcycle": {
+            "category_id": 6,
+            "num_gt": 0,
+            "num_preds": 0,
+            "AP50": "N/A",
+            "AP50_95": "N/A"
+          },
+          "bicycle": {
+            "category_id": 7,
+            "num_gt": 0,
+            "num_preds": 0,
+            "AP50": "N/A",
+            "AP50_95": "N/A"
+          },
+          "traffic light": {
+            "category_id": 8,
+            "num_gt": 0,
+            "num_preds": 0,
+            "AP50": "N/A",
+            "AP50_95": "N/A"
+          },
+          "traffic sign": {
+            "category_id": 9,
+            "num_gt": 0,
+            "num_preds": 0,
+            "AP50": "N/A",
+            "AP50_95": "N/A"
+          }
+        },
+        "retention": {
+          "iou_50": {
+            "conf_threshold": 0.4,
+            "iou_threshold": 0.5,
+            "retained_count": 9,
+            "false_positive_above_conf": 0,
+            "missed_gt_count": 1,
+            "total_prelabels_above_conf": 9,
+            "total_prelabels_above_conf_all10": 9,
+            "unannotated_class_preds_above_conf": 0,
+            "total_gt": 10,
+            "precision_pct": 100.0,
+            "retention_rate_pct": 100.0,
+            "recall_pct": 90.0,
+            "retained_gt_recall_pct": 90.0
+          },
+          "iou_75": {
+            "conf_threshold": 0.4,
+            "iou_threshold": 0.75,
+            "retained_count": 6,
+            "false_positive_above_conf": 3,
+            "missed_gt_count": 4,
+            "total_prelabels_above_conf": 9,
+            "total_prelabels_above_conf_all10": 9,
+            "unannotated_class_preds_above_conf": 0,
+            "total_gt": 10,
+            "precision_pct": 66.67,
+            "retention_rate_pct": 66.67,
+            "recall_pct": 60.0,
+            "retained_gt_recall_pct": 60.0
+          }
+        }
+      }
+    },
+    "klein_default": {
+      "counts": [
+        {
+          "image_id": 400239,
+          "GT": 6,
+          "TP": 5,
+          "FP": 0,
+          "FN": 1
+        },
+        {
+          "image_id": 400331,
+          "GT": 4,
+          "TP": 3,
+          "FP": 2,
+          "FN": 1
+        }
+      ],
+      "outside_annotated_classes": 0,
+      "metrics": {
+        "num_images": 2,
+        "num_gt": 10,
+        "num_predictions_total": 49,
+        "num_predictions_above_conf": 10,
+        "active_gt_classes": [
+          "car"
+        ],
+        "missing_gt_classes": [
+          "pedestrian",
+          "rider",
+          "truck",
+          "bus",
+          "train",
+          "motorcycle",
+          "bicycle",
+          "traffic light",
+          "traffic sign"
+        ],
+        "gt_counts_by_area": {
+          "small": 1,
+          "medium": 5,
+          "large": 4
+        },
+        "mAP_50": 80.2,
+        "mAP_50_95": 50.07,
+        "mAP_50_detector_supported": 80.2,
+        "mAP_50_95_detector_supported": 50.07,
+        "detector_excluded_gt_classes": [],
+        "AP_small": 0.0,
+        "AP_medium": 50.15,
+        "AP_large": 63.86,
+        "per_class_AP50": {
+          "car": 80.2
+        },
+        "per_class_10_bdd100k": {
+          "pedestrian": {
+            "category_id": 0,
+            "num_gt": 0,
+            "num_preds": 0,
+            "AP50": "N/A",
+            "AP50_95": "N/A"
+          },
+          "rider": {
+            "category_id": 1,
+            "num_gt": 0,
+            "num_preds": 0,
+            "AP50": "N/A",
+            "AP50_95": "N/A"
+          },
+          "car": {
+            "category_id": 2,
+            "num_gt": 10,
+            "num_preds": 49,
+            "AP50": 80.2,
+            "AP50_95": 50.07
+          },
+          "truck": {
+            "category_id": 3,
+            "num_gt": 0,
+            "num_preds": 0,
+            "AP50": "N/A",
+            "AP50_95": "N/A"
+          },
+          "bus": {
+            "category_id": 4,
+            "num_gt": 0,
+            "num_preds": 0,
+            "AP50": "N/A",
+            "AP50_95": "N/A"
+          },
+          "train": {
+            "category_id": 5,
+            "num_gt": 0,
+            "num_preds": 0,
+            "AP50": "N/A",
+            "AP50_95": "N/A"
+          },
+          "motorcycle": {
+            "category_id": 6,
+            "num_gt": 0,
+            "num_preds": 0,
+            "AP50": "N/A",
+            "AP50_95": "N/A"
+          },
+          "bicycle": {
+            "category_id": 7,
+            "num_gt": 0,
+            "num_preds": 0,
+            "AP50": "N/A",
+            "AP50_95": "N/A"
+          },
+          "traffic light": {
+            "category_id": 8,
+            "num_gt": 0,
+            "num_preds": 0,
+            "AP50": "N/A",
+            "AP50_95": "N/A"
+          },
+          "traffic sign": {
+            "category_id": 9,
+            "num_gt": 0,
+            "num_preds": 0,
+            "AP50": "N/A",
+            "AP50_95": "N/A"
+          }
+        },
+        "retention": {
+          "iou_50": {
+            "conf_threshold": 0.4,
+            "iou_threshold": 0.5,
+            "retained_count": 8,
+            "false_positive_above_conf": 2,
+            "missed_gt_count": 2,
+            "total_prelabels_above_conf": 10,
+            "total_prelabels_above_conf_all10": 10,
+            "unannotated_class_preds_above_conf": 0,
+            "total_gt": 10,
+            "precision_pct": 80.0,
+            "retention_rate_pct": 80.0,
+            "recall_pct": 80.0,
+            "retained_gt_recall_pct": 80.0
+          },
+          "iou_75": {
+            "conf_threshold": 0.4,
+            "iou_threshold": 0.75,
+            "retained_count": 7,
+            "false_positive_above_conf": 3,
+            "missed_gt_count": 3,
+            "total_prelabels_above_conf": 10,
+            "total_prelabels_above_conf_all10": 10,
+            "unannotated_class_preds_above_conf": 0,
+            "total_gt": 10,
+            "precision_pct": 70.0,
+            "retention_rate_pct": 70.0,
+            "recall_pct": 70.0,
+            "retained_gt_recall_pct": 70.0
+          }
+        }
+      }
+    },
+    "klein_strict_rejected": {
+      "counts": [
+        {
+          "image_id": 400239,
+          "GT": 6,
+          "TP": 4,
+          "FP": 0,
+          "FN": 2
+        },
+        {
+          "image_id": 400331,
+          "GT": 4,
+          "TP": 2,
+          "FP": 0,
+          "FN": 2
+        }
+      ],
+      "outside_annotated_classes": 0,
+      "metrics": {
+        "num_images": 2,
+        "num_gt": 10,
+        "num_predictions_total": 29,
+        "num_predictions_above_conf": 6,
+        "active_gt_classes": [
+          "car"
+        ],
+        "missing_gt_classes": [
+          "pedestrian",
+          "rider",
+          "truck",
+          "bus",
+          "train",
+          "motorcycle",
+          "bicycle",
+          "traffic light",
+          "traffic sign"
+        ],
+        "gt_counts_by_area": {
+          "small": 1,
+          "medium": 5,
+          "large": 4
+        },
+        "mAP_50": 60.4,
+        "mAP_50_95": 39.9,
+        "mAP_50_detector_supported": 60.4,
+        "mAP_50_95_detector_supported": 39.9,
+        "detector_excluded_gt_classes": [],
+        "AP_small": 0.0,
+        "AP_medium": 28.42,
+        "AP_large": 65.15,
+        "per_class_AP50": {
+          "car": 60.4
+        },
+        "per_class_10_bdd100k": {
+          "pedestrian": {
+            "category_id": 0,
+            "num_gt": 0,
+            "num_preds": 0,
+            "AP50": "N/A",
+            "AP50_95": "N/A"
+          },
+          "rider": {
+            "category_id": 1,
+            "num_gt": 0,
+            "num_preds": 0,
+            "AP50": "N/A",
+            "AP50_95": "N/A"
+          },
+          "car": {
+            "category_id": 2,
+            "num_gt": 10,
+            "num_preds": 29,
+            "AP50": 60.4,
+            "AP50_95": 39.9
+          },
+          "truck": {
+            "category_id": 3,
+            "num_gt": 0,
+            "num_preds": 0,
+            "AP50": "N/A",
+            "AP50_95": "N/A"
+          },
+          "bus": {
+            "category_id": 4,
+            "num_gt": 0,
+            "num_preds": 0,
+            "AP50": "N/A",
+            "AP50_95": "N/A"
+          },
+          "train": {
+            "category_id": 5,
+            "num_gt": 0,
+            "num_preds": 0,
+            "AP50": "N/A",
+            "AP50_95": "N/A"
+          },
+          "motorcycle": {
+            "category_id": 6,
+            "num_gt": 0,
+            "num_preds": 0,
+            "AP50": "N/A",
+            "AP50_95": "N/A"
+          },
+          "bicycle": {
+            "category_id": 7,
+            "num_gt": 0,
+            "num_preds": 0,
+            "AP50": "N/A",
+            "AP50_95": "N/A"
+          },
+          "traffic light": {
+            "category_id": 8,
+            "num_gt": 0,
+            "num_preds": 0,
+            "AP50": "N/A",
+            "AP50_95": "N/A"
+          },
+          "traffic sign": {
+            "category_id": 9,
+            "num_gt": 0,
+            "num_preds": 0,
+            "AP50": "N/A",
+            "AP50_95": "N/A"
+          }
+        },
+        "retention": {
+          "iou_50": {
+            "conf_threshold": 0.4,
+            "iou_threshold": 0.5,
+            "retained_count": 6,
+            "false_positive_above_conf": 0,
+            "missed_gt_count": 4,
+            "total_prelabels_above_conf": 6,
+            "total_prelabels_above_conf_all10": 6,
+            "unannotated_class_preds_above_conf": 0,
+            "total_gt": 10,
+            "precision_pct": 100.0,
+            "retention_rate_pct": 100.0,
+            "recall_pct": 60.0,
+            "retained_gt_recall_pct": 60.0
+          },
+          "iou_75": {
+            "conf_threshold": 0.4,
+            "iou_threshold": 0.75,
+            "retained_count": 5,
+            "false_positive_above_conf": 1,
+            "missed_gt_count": 5,
+            "total_prelabels_above_conf": 6,
+            "total_prelabels_above_conf_all10": 6,
+            "unannotated_class_preds_above_conf": 0,
+            "total_gt": 10,
+            "precision_pct": 83.33,
+            "retention_rate_pct": 83.33,
+            "recall_pct": 50.0,
+            "retained_gt_recall_pct": 50.0
+          }
+        }
+      }
+    }
+  },
+  "limitation": "Two validation frames from one scene. A detector proxy, not a realism score or proof of complete label preservation. Predictions outside annotated classes are counted separately."
+}

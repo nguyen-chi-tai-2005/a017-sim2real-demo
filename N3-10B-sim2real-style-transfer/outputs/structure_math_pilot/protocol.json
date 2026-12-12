@@ -1,0 +1,126 @@
+{
+  "split": "val",
+  "training": false,
+  "reference_kind": "AI-generated guided Klein, not a real ground-truth photo",
+  "reference_protocol_sha256": "15ff61a3e6b8c3b372bda39333cf3993cf7dc1e85350bea1a9dbe10a4e31a4bd",
+  "source_maps_sha256": "ce8e514a80e5c2f2af7801c7c5541a00dd43b34f87fd918e5f16f0d3e2537960",
+  "checker": {
+    "repo": "nvidia/segformer-b0-finetuned-cityscapes-1024-1024",
+    "revision": "21b3847fae21ddee674abd31129307b6a1235bd9",
+    "sha256": {
+      "config.json": "649ba4afbaa11ee730b14ad5e31bd50f2e2d5be661a291e31a91512510dba8d9",
+      "preprocessor_config.json": "d96ab2cb112985c19d5ea32f1d1f2369104fc78b1379f5ce26e33ca8646202a7",
+      "pytorch_model.bin": "027ed78d8ff9c535df5a66361c92b9673cca3cb923cbeb8c5802385b6b93194c"
+    }
+  },
+  "settings": {
+    "colour_strength": 0.8,
+    "hybrid_amount": 0.65,
+    "object_margin_px": 16
+  },
+  "runs": [
+    {
+      "image_id": 400239,
+      "source_sha256": "9f3b95faa0947917d4a59060e612a9999f05e6764e34bcb0b17dd5dd2e1f62df",
+      "reference_sha256": "34a3781852d8d07348d7798c63faaa66b6eeb3a901012a4b4b8049fa5be20ea6",
+      "checker_labels_sha256": "ee03907d0224599a0751e9a0e0e4559e2ecddfab6c53821e152ccb9f684955c5",
+      "outputs_sha256": {
+        "colour_only": "cf294dc7648fffa467d4d7815d49cd79d0b675b46e2dd6073cecf16a6a3ce588",
+        "hybrid": "f62dc4bba9ecffc737be2bb60784b588e836bd5c159a5fcece1f1c71e9e451a9"
+      },
+      "colour_audit": {
+        "strength": 0.8,
+        "global_L_shift": -17.0,
+        "groups": [
+          {
+            "name": "vegetation",
+            "source_pixels": 229954,
+            "reference_pixels": 239182
+          },
+          {
+            "name": "terrain",
+            "source_pixels": 83174,
+            "reference_pixels": 69677
+          },
+          {
+            "name": "road",
+            "source_pixels": 65637,
+            "reference_pixels": 64892
+          },
+          {
+            "name": "sky",
+            "source_pixels": 35366,
+            "reference_pixels": 31511
+          },
+          {
+            "name": "vehicle",
+            "source_pixels": 50095,
+            "reference_pixels": 47257
+          }
+        ],
+        "reference_spatial_pixels_copied": false
+      },
+      "hybrid_audit": {
+        "amount": 0.65,
+        "object_margin_px": 16,
+        "changed_pixels": 201922,
+        "max_reference_weight": 0.6499999761581421,
+        "note": "Experimental background replacement; checker misses remain possible."
+      }
+    },
+    {
+      "image_id": 400331,
+      "source_sha256": "6a2e620472b647a4418273337476f92af202c93677938a5eae48bb92fe27ec47",
+      "reference_sha256": "69910e37f1866fe5eab74b1a885be1dc6b2c375da1fb68c4b4ba0c68b0ebbacd",
+      "checker_labels_sha256": "865c9772df4dadb7eda4af06d8069efd6ce596e5b22a6f4fae59077eccbd7ae1",
+      "outputs_sha256": {
+        "colour_only": "0445ace2bd0f674bb9237decd6a0d4bc05d8bc8fc7fe428179588cb6ee197d34",
+        "hybrid": "737e8b0b78f183ccd825922f215f6e889df5d05504b1141c87d8e9e52eb19fc7"
+      },
+      "colour_audit": {
+        "strength": 0.8,
+        "global_L_shift": 0.0,
+        "groups": [
+          {
+            "name": "vegetation",
+            "source_pixels": 241585,
+            "reference_pixels": 248251
+          },
+          {
+            "name": "terrain",
+            "source_pixels": 78959,
+            "reference_pixels": 73107
+          },
+          {
+            "name": "road",
+            "source_pixels": 78057,
+            "reference_pixels": 75698
+          },
+          {
+            "name": "sky",
+            "source_pixels": 26824,
+            "reference_pixels": 23050
+          },
+          {
+            "name": "vehicle",
+            "source_pixels": 39963,
+            "reference_pixels": 42340
+          }
+        ],
+        "reference_spatial_pixels_copied": false
+      },
+      "hybrid_audit": {
+        "amount": 0.65,
+        "object_margin_px": 16,
+        "changed_pixels": 208161,
+        "max_reference_weight": 0.6499999761581421,
+        "note": "Experimental background replacement; checker misses remain possible."
+      }
+    }
+  ],
+  "limitations": [
+    "Colour-only preserves source spatial layout but cannot replace CGI geometry or textures.",
+    "Hybrid depends on imperfect predicted semantic masks; it may still import artifacts.",
+    "Validation development only; no new TEST evaluation or default demo replacement."
+  ]
+}

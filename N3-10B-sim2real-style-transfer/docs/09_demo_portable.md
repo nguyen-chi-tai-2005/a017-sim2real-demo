@@ -1,7 +1,7 @@
 # Chạy demo trên máy khác
 
-Code nằm trong Git. Model và ảnh demo không đưa vào Git: tải model bằng script,
-chuyển ảnh bằng gói `sim2real_demo_assets.zip` riêng. Không chép `.venv` giữa hai máy.
+Code và ảnh demo (555 file, ~257 MiB, repo private) nằm trong Git: `git pull` là có đủ ảnh.
+Model không đưa vào Git, tải bằng script. Không chép `.venv` giữa hai máy.
 
 ## 1. Cài môi trường xem demo (không cần GPU)
 
@@ -27,22 +27,24 @@ Các lệnh `python` bên dưới cần dùng Python trong `.venv` vừa tạo (
 trường hoặc thay `python` bằng đường dẫn trên). `requirements-demo.txt` là bộ cài
 nhẹ riêng; không cần cài toàn bộ `requirements.txt` cho luồng này.
 
-## 2. Chuyển gói ảnh TEST/VAL
+## 2. Ảnh TEST/VAL/W2
 
-Gói đã tạo trên máy nguồn: `outputs/archives/sim2real_demo_assets.zip` (~106 MiB, 239 file),
-kèm `sim2real_demo_assets.zip.sha256`. Chuyển hai file sang máy mới qua kênh chia sẻ
-file của nhóm; chúng không được tự đưa lên Git hoặc upload lên dịch vụ nào.
-
-Nhập gói, thay `<SHA256>` bằng mã trong file `.sha256` nhận từ máy nguồn:
+Ảnh demo đã có trong Git (thư mục `outputs/demo_uploads/{test8,val8}_harmonized`,
+`data/stylized/w2_balanced_klein_harmonized*`, `outputs/klein_*_pilot`, ...). Danh sách đầy đủ:
+`python tools/demo_setup.py list`. Sau `git pull`:
 
 ```text
-python tools/demo_setup.py import --archive /path/to/sim2real_demo_assets.zip --sha256 <SHA256>
 python tools/demo_setup.py doctor
 python tools/run_demo.py
 ```
 
+Gói zip vẫn dùng được khi không có Git (`export` / `import --archive ... --sha256 ...`); zip và Git
+chứa cùng một danh sách file. Các thư mục này nằm trong `.gitignore`: khi thêm ảnh demo mới, chạy
+`python tools/demo_setup.py list --materialize` rồi `git add -f` đúng các đường dẫn được in ra.
+
 Mở `http://localhost:8501/?view=structure`. Trang Sim2Real Studio có bộ Klein Harmonized
-8 ảnh TEST + 8 ảnh VAL (7 phiên bản mỗi ảnh, mặc định bản ★ màu Klein), thanh so
+8 ảnh TEST + 8 ảnh VAL (7 phiên bản mỗi ảnh, mặc định bản ★ màu Klein), mục W2 TEST 52 ảnh
+(Sim / Klein thô / Klein dashcam / Klein ★ + bảng Luồng 1 và gate 6 phương pháp), thanh so
 sánh, phóng to và tải kết quả; chi tiết ở [18_lead2_klein_harmonized_handoff.md](18_lead2_klein_harmonized_handoff.md). Bản TEST chưa có ghép nền. Các bảng thí nghiệm cũ
 ngoài Klein/giữ cấu trúc không nằm trong gói này, có thể báo thiếu dữ liệu.
 

@@ -15,24 +15,16 @@
 
 ## Chạy demo trên máy khác
 
-Làm theo [09_demo_portable.md](09_demo_portable.md). Gói ảnh mới:
+Làm theo [09_demo_portable.md](09_demo_portable.md). Ảnh demo (555 file, ~257 MiB: bundle Harmonized
+TEST 8 / VAL 8 + W2 TEST 52 + ảnh pilot cũ) đã được commit vào Git, nên chỉ cần `git pull` rồi
+`python tools/run_demo.py`. Không cần gói zip. Danh sách file: `python tools/demo_setup.py list`.
 
-| File | Giá trị |
-| --- | --- |
-| `outputs/archives/sim2real_demo_assets.zip` | 239 file, ~106 MiB (đã thêm bundle Harmonized TEST 8 / VAL 8) |
-| SHA-256 | `c7be35cbd6878db4ee555a25771199fe9a8c56e1d2629a8d7c802cfb4349ed26` |
-
-```text
-python tools/demo_setup.py import --archive /path/to/sim2real_demo_assets.zip --sha256 <SHA256>
-python tools/run_demo.py
-```
-
-Gói không chứa model, `seeds/`, `_seed42/`, `_pre_smooth/` hay ảnh so sánh JPEG. Gói cũ
-(10/12, chưa có bundle Harmonized) được giữ lại với tên `sim2real_demo_assets_20261210.zip`.
+Gói zip vẫn tạo được bằng `export` nếu cần chuyển máy không có Git; `import` giờ nhận tối đa 1000 file
+mỗi gói (trước đây là 500). Không commit `seeds/`, `_seed42/`, `_pre_smooth/`, ảnh so sánh JPEG hay model.
 
 ### Giao diện (trang Sim2Real Studio)
 
-- **Thanh bên:** chọn tập TEST/VAL (8 ảnh mỗi tập) và khung hình. Công tắc "Xem báo cáo cũ"
+- **Thanh bên:** chọn tập TEST/VAL (8 ảnh mỗi tập) hoặc W2 TEST (52 ảnh) và khung hình. Công tắc "Xem báo cáo cũ"
   dùng để mở các trang Tuần 1–2.
 - **Dải chỉ số:** mAP@[50:95], Precision, chi phí và tốc độ của bản ★.
 - **Khung đối chiếu Trước/Sau:** chọn 2 trong 7 phiên bản: SIM gốc, Klein thô, Guard cũ, Soft-FDA,
@@ -126,6 +118,39 @@ mAP tính từ conf 0.001.
 TEST có 189 box GT (187 car, 2 truck). Recall thấp ở mọi phiên bản (~25%) vì nhiều xe ở xa
 rất nhỏ; con số này không phản ánh riêng phương pháp. Kết quả chi tiết nằm trong
 `outputs/demo_uploads/{test,val}8_harmonized/assessment_{test,val}8.json`.
+
+## W2 Balanced TEST (52 ảnh, 1222 GT, 6 lớp)
+
+Lead 1 yêu cầu sinh 52 ảnh TEST bằng `src.style_transfer.run_klein_harmonized_batch` (lưu cả bản ★ và bản dashcam)
+và chấm Luồng 1 (YOLOv8m, imgsz 1280, `--infer-coco-rider`). Trên demo, chọn **W2 TEST (52 ảnh)** ở thanh bên.
+
+| Phương pháp | mAP@[50:95] | mAP@50 | Prec@0.4 | Recall@0.4 | Gate giữ nhãn |
+| --- | --- | --- | --- | --- | --- |
+| Sim thô | 7.07 | 10.29 | 87.12 | 26.02 | 30.52% |
+| FDA 0.01 | **7.19** | **10.46** | 86.70 | 25.61 | 28.81% |
+| Soft-FDA ISP | 6.70 | 9.94 | 87.39 | 24.96 | 28.89% |
+| Hybrid ControlNet | 4.72 | 7.60 | 85.33 | 20.95 | 22.91% |
+| Klein Harmonized · màu dashcam | 6.42 | 9.59 | 83.11 | 25.37 | 28.48% |
+| **Klein Harmonized ★** | 6.77 | 9.71 | 83.25 | 26.02 | **29.21%** |
+
+- Gate là tỷ lệ box GT của Sim mà YOLO vẫn tìm lại được trên ảnh đã chuyển phong cách (IoU ≥ 0.5, cùng lớp),
+  tính trên cùng 52 ảnh cho mọi phương pháp. Gate của Sim, FDA và Soft-FDA trên 52 ảnh là file mới
+  (`w2_bal_consistency_{raw,fda001,soft_fda_isp}_test52.json`); các file gate chính thức của Lead 1 tính trên 2975 box.
+  File GT `sim_week2_balanced_test52_bdd10.json` được tạo lại bằng cách lọc `split == test`; chạy lại gate
+  Hybrid ra đúng 22.91% như kết quả của Lead 1.
+- Sim, FDA, Soft-FDA và Hybrid được chấm trên Mac (mps), Klein trên CUDA. Chấm lại Sim trên CUDA được 7.10,
+  so với 7.07 (lệch +0.03).
+- Meta của file dự đoán Klein ghi `num_missing_images: 208`, vì bộ chấm duyệt cả 260 ảnh trong GT nhưng Klein
+  chỉ sinh cho TEST. Khi tính điểm với `--split test` thì chỉ dùng đúng 52 ảnh này.
+- **Lỗi đã sửa:** `run_klein_harmonized_batch.py` ghi `output_manifest.json` dạng `{"images": [...]}`, trong khi
+  `run_prelabeler` đọc dạng danh sách. Hậu quả là lần chấm đầu cho 0 dự đoán. Script giờ ghi dạng danh sách
+  (`file_name` = ảnh đầu ra) và ghi thêm `run_summary.json`.
+- **Chọn seed trên tập này tốn hơn nhiều:** trung bình 2.65 lần sinh/ảnh (so với 1.7 trên 16 ảnh demo), khoảng
+  44 s GPU/ảnh. Chỉ 7/52 ảnh đạt kiểm tra ngay seed đầu, và 32/52 ảnh phải sửa trên 5%. Seed 31337 và
+  ngưỡng 5% được chọn trên 16 ảnh demo nên không tổng quát tốt. Nên nới ngưỡng `MAX_ROLLBACK` hoặc
+  giảm số seed dự phòng nếu cần tiết kiệm.
+- **Chưa chạy cho Klein:** FID (máy này không có 150 ảnh thật BDD100K val) và Luồng 2 (cần sinh Klein
+  thêm 156 ảnh train). Lead 1 không yêu cầu hai phần này.
 
 ## Giới hạn đã biết
 

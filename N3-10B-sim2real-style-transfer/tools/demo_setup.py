@@ -17,7 +17,11 @@ ASSET_ROOTS = (
     "outputs/pretrained_realism_val_pilot/realistic_vision_preserve",
     "outputs/demo_assets/sources",
     "outputs/demo_uploads/test8_harmonized", "outputs/demo_uploads/val8_harmonized",
+    # Week 2 balanced TEST 52 (Klein ★ / dashcam / raw candidate + Sim source frames).
+    "data/stylized/w2_balanced_klein_harmonized", "data/stylized/w2_balanced_klein_harmonized_dashcam",
+    "data/processed/sim_week2_merged/images",
 )
+W2_WORK_FILES = ("klein_candidate.png", "ai_blend_mask_harmonized.png", "metadata.json")
 # Files of a TEST 8 / VAL 8 Klein Harmonized bundle that the Studio page reads. Seed candidates
 # (seeds/), seed-42 backups (_seed42/, _pre_smooth/) and comparison JPEGs stay on the source machine.
 BUNDLE_FILES = (
@@ -43,7 +47,8 @@ def safe_target(root, name):
     return target
 
 
-def export_assets(root, archive):
+def collect_assets(root):
+    """Return {served relative path: local file} for every demo asset (zip export and git share this list)."""
     from app.runtime import resolve_source
     files = {}
     # Only runtime evidence, never download scripts, upload history or models.
@@ -54,7 +59,7 @@ def export_assets(root, archive):
                     and not any(part in {"frames", "__pycache__", "yolo_settings", "baseline_guarded"}
                                 for part in path.relative_to(folder).parts)):
                 files[path.relative_to(root).as_posix()] = path
-    for prefix in ASSET_ROOTS[6:]:
+    for prefix in ASSET_ROOTS[6:8]:
         folder = root / prefix
         if not folder.is_dir():
             continue
@@ -64,6 +69,19 @@ def export_assets(root, archive):
             for name in BUNDLE_FILES:
                 if (item / name).is_file():
                     files[(item / name).relative_to(root).as_posix()] = item / name
+    vivid_dir, dashcam_dir, sim_images = (root / prefix for prefix in ASSET_ROOTS[8:11])
+    if (vivid_dir / "output_manifest.json").is_file():
+        for folder in (vivid_dir, dashcam_dir):
+            for name in ("output_manifest.json", "run_summary.json"):
+                if (folder / name).is_file():
+                    files[(folder / name).relative_to(root).as_posix()] = folder / name
+        for row in json.loads((vivid_dir / "output_manifest.json").read_text(encoding="utf-8")):
+            work = vivid_dir / "_klein_work" / f"id_{row['image_id']}"
+            source = sim_images.parent / row["source_file"]
+            for path in (vivid_dir / row["file_name"], dashcam_dir / row["file_name"], source,
+                         *(work / name for name in W2_WORK_FILES)):
+                if path.is_file() and path.resolve().is_relative_to(root.resolve()):
+                    files[path.relative_to(root).as_posix()] = path
     previous = root / ASSET_ROOTS[4]
     for path in previous.glob("*"):
         if path.suffix in {".jpg", ".json"}:
@@ -77,6 +95,25 @@ def export_assets(root, archive):
             if sha(path) != source["sha256"]:
                 raise ValueError("Source checksum mismatch before export")
             files[f"outputs/demo_assets/sources/{path.name}"] = path
+    return files
+
+
+def list_assets(root, materialize):
+    """Print the demo asset list; with materialize, copy files that live elsewhere to their served path."""
+    import shutil
+    for name, path in sorted(collect_assets(root).items()):
+        target = safe_target(root, name)
+        if materialize and target != path.resolve():
+            if target.exists() and sha(target) != sha(path):
+                raise ValueError(f"Refusing to overwrite different local evidence: {name}")
+            if not target.exists():
+                target.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copy2(path, target)
+        print(name)
+
+
+def export_assets(root, archive):
+    files = collect_assets(root)
     manifest = {"schema": 1, "description": "Saved TEST/VAL demo evidence; no models or user uploads",
                 "files": {name: {"sha256": sha(path), "bytes": path.stat().st_size}
                           for name, path in sorted(files.items())}}
@@ -96,7 +133,7 @@ def import_assets(root, archive, expected):
         raise ValueError("Bundle SHA256 mismatch")
     with zipfile.ZipFile(archive) as bundle:
         entries = bundle.infolist()
-        if len(entries) > 500 or len({entry.filename for entry in entries}) != len(entries):
+        if len(entries) > 1000 or len({entry.filename for entry in entries}) != len(entries):
             raise ValueError("Too many or duplicate ZIP entries")
         manifest_info = bundle.getinfo("demo_manifest.json")
         if manifest_info.file_size > 2_000_000:
@@ -188,6 +225,9 @@ def main():
     commands = parser.add_subparsers(dest="command", required=True)
     export = commands.add_parser("export")
     export.add_argument("--archive", type=Path, required=True)
+    listing = commands.add_parser("list", help="Print demo asset paths (what export zips / what is committed).")
+    listing.add_argument("--materialize", action="store_true",
+                         help="Copy assets stored elsewhere (Sim sources) to their served path first.")
     unpack = commands.add_parser("import")
     unpack.add_argument("--archive", type=Path, required=True)
     unpack.add_argument("--sha256", required=True)
@@ -200,6 +240,8 @@ def main():
     root = args.root.resolve()
     if args.command == "export":
         export_assets(root, args.archive.resolve())
+    elif args.command == "list":
+        list_assets(root, args.materialize)
     elif args.command == "import":
         import_assets(root, args.archive.resolve(), args.sha256)
     elif args.command == "models":

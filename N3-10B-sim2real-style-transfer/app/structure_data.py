@@ -133,6 +133,90 @@ def val8_harmonized_catalog(root: Path):
     return harmonized_bundle_catalog(root, "val")
 
 
+W2_VIVID_DIR = "data/stylized/w2_balanced_klein_harmonized"
+W2_DASHCAM_DIR = "data/stylized/w2_balanced_klein_harmonized_dashcam"
+W2_SIM_DIR = "data/processed/sim_week2_merged"
+# (label, Luồng 1 metrics file, test-52 consistency-gate file); None = take "before" (Sim raw).
+W2_METHODS = (
+    ("Sim thô", None, "w2_bal_consistency_raw_test52.json"),
+    ("FDA 0.01", "w2_bal_fda001_test.json", "w2_bal_consistency_fda001_test52.json"),
+    ("Soft-FDA ISP (0 GPU)", "w2_bal_soft_fda_isp_test.json", "w2_bal_consistency_soft_fda_isp_test52.json"),
+    ("Hybrid ControlNet", "w2_bal_hybrid_cn_test.json", "w2_bal_consistency_hybrid_cn_test52.json"),
+    ("Klein Harmonized · màu dashcam", "w2_bal_klein_dashcam_test.json", "w2_bal_consistency_klein_dashcam_test52.json"),
+    ("Klein Harmonized ★ (màu Klein)", "w2_bal_klein_vivid_test.json", "w2_bal_consistency_klein_vivid_test52.json"),
+)
+
+
+def w2_catalog(root: Path):
+    """Week 2 balanced TEST (52 frames): Sim, Klein raw, Klein dashcam and Klein ★ per frame."""
+    vivid_dir, dashcam_dir = root / W2_VIVID_DIR, root / W2_DASHCAM_DIR
+    manifest_path = vivid_dir / "output_manifest.json"
+    if not manifest_path.is_file():
+        return []
+    manifest = read(manifest_path)
+    if not isinstance(manifest, list):
+        return []
+    records = []
+    for row in sorted(manifest, key=lambda r: r["file_name"]):
+        work = vivid_dir / "_klein_work" / f"id_{row['image_id']}"
+        source = root / W2_SIM_DIR / row.get("source_file", "")
+        original = source if source.is_file() else work / "original.png"
+        vivid = vivid_dir / row["file_name"]
+        if not (original.is_file() and vivid.is_file()):
+            continue
+        paths = {"original": original}
+        for key, path in (("klein_candidate", work / "klein_candidate.png"),
+                          ("klein_harmonized", dashcam_dir / row["file_name"]),
+                          ("klein_harmonized_vivid", vivid)):  # last = default "Sau" (★)
+            if path.is_file():
+                paths[key] = path
+        seed = None
+        if (work / "metadata.json").is_file():
+            meta = read(work / "metadata.json")
+            policy = meta.get("seed_policy") or {}
+            seed = {"seed": meta.get("seed"), "tried": policy.get("tried"),
+                    "score": (policy.get("scores") or {}).get(str(meta.get("seed"))),
+                    "seconds": meta.get("inference_seconds")}
+        mask = work / "ai_blend_mask_harmonized.png"
+        records.append({
+            "id": row["image_id"],
+            "name": f"w2_{row['image_id']}.png",
+            "label": Path(row.get("source_file") or row["file_name"]).with_suffix("").as_posix().removeprefix("images/"),
+            "paths": paths,
+            "mask_path": mask if mask.is_file() else None,
+            "seed": seed,
+        })
+    return records
+
+
+def w2_summary(root: Path):
+    """Luồng 1 (YOLOv8m, imgsz 1280) + test-52 label-preservation gate for every W2 method on file."""
+    folder = root / "outputs/metrics"
+    rows, scope = [], None
+    for label, luong1, gate in W2_METHODS:
+        reference = folder / (luong1 or "w2_bal_klein_vivid_test.json")
+        if not reference.is_file():
+            continue
+        report = read(reference)
+        side = report["before"] if luong1 is None else report["after"]
+        scope = scope or {"num_images": side.get("num_images"), "num_gt": side.get("num_gt")}
+        retention = side.get("retention", {}).get("iou_50", {})
+        gate_path = folder / gate
+        gate_pct = read(gate_path).get("label_preservation_rate_pct") if gate_path.is_file() else None
+        rows.append({
+            "Phương pháp": label,
+            "mAP@[50:95]": side.get("mAP_50_95"),
+            "mAP@50": side.get("mAP_50"),
+            "AP_small": side.get("AP_small"),
+            "AP_medium": side.get("AP_medium"),
+            "AP_large": side.get("AP_large"),
+            "Prec@0.4 (%)": retention.get("precision_pct"),
+            "Recall@0.4 (%)": retention.get("recall_pct"),
+            "Gate giữ nhãn (%)": gate_pct,
+        })
+    return rows, scope
+
+
 def run_upload(root: Path, payload: bytes, method="klein_harmonized"):
     started = time.perf_counter()
     if method not in {"colour_only", "klein", "klein_guarded", "klein_harmonized"}:

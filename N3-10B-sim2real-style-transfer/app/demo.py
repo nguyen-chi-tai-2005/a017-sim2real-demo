@@ -13,13 +13,11 @@ import streamlit as st
 from PIL import ImageDraw
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from app.structure_data import structure_catalog
-from app.structure_demo import render as render_structure
 from app.demo_data import (
-    Asset,
     LABELS,
     METHODS,
     ROOT,
+    Asset,
     catalog,
     evidence,
     image,
@@ -34,6 +32,9 @@ from app.demo_data import (
     tv5_qa_summary,
     week2_summary,
 )
+from app.mentor_showcase import render_mentor_showcase
+from app.structure_data import structure_catalog
+from app.structure_demo import render as render_structure
 
 st.set_page_config(page_title="Sim2Real Studio", page_icon="◈", layout="wide")
 st.markdown((ROOT / "app/style.html").read_text(encoding="utf-8"), unsafe_allow_html=True)
@@ -207,9 +208,9 @@ if len(screens) > 1:
     has_studio = "Giữ cấu trúc · thử nghiệm" in screens
     show_legacy = False
     if has_studio:
-        show_legacy = st.sidebar.toggle("Xem báo cáo cũ (Tuần 1–2)", value=False, key="demo_show_legacy")
+        show_legacy = st.sidebar.toggle("Mở chế độ chi tiết (Klein riêng / Tuần 1–2)", value=False, key="demo_show_legacy")
     if has_studio and not show_legacy:
-        render_structure(ROOT, local_comparison)
+        render_mentor_showcase(ROOT, local_comparison)
         st.stop()
     screen = st.sidebar.radio(
         "Mục xem", screens, key="demo_screen",

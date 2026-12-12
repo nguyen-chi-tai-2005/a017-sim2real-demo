@@ -1,0 +1,139 @@
+{
+  "training": false,
+  "split": "val",
+  "sources": [
+    {
+      "id": 400239,
+      "file_name": "images/Scene18_clone_Camera_0_rgb_00239.jpg",
+      "width": 1242,
+      "height": 375,
+      "scene": "Scene18",
+      "condition": "clone",
+      "camera": 0,
+      "frame": 239,
+      "split": "val",
+      "source_path": "Scene18/clone/frames/rgb/Camera_0/rgb_00239.jpg",
+      "sha256": "9f3b95faa0947917d4a59060e612a9999f05e6764e34bcb0b17dd5dd2e1f62df",
+      "gt_rows": 6,
+      "local_path": "outputs\\pretrained_realism_val_pilot\\input_val\\Scene18_clone_Camera_0_rgb_00239.jpg"
+    },
+    {
+      "id": 400331,
+      "file_name": "images/Scene18_clone_Camera_0_rgb_00331.jpg",
+      "width": 1242,
+      "height": 375,
+      "scene": "Scene18",
+      "condition": "clone",
+      "camera": 0,
+      "frame": 331,
+      "split": "val",
+      "source_path": "Scene18/clone/frames/rgb/Camera_0/rgb_00331.jpg",
+      "sha256": "6a2e620472b647a4418273337476f92af202c93677938a5eae48bb92fe27ec47",
+      "gt_rows": 4,
+      "local_path": "outputs\\pretrained_realism_val_pilot\\input_val\\Scene18_clone_Camera_0_rgb_00331.jpg"
+    }
+  ],
+  "locked_validation_protocol_sha256": null,
+  "structure_manifest_sha256": "ce8e514a80e5c2f2af7801c7c5541a00dd43b34f87fd918e5f16f0d3e2537960",
+  "model": {
+    "repo": "hlhc/FLUX.2-klein-4B-bnb-4bit",
+    "revision": "199c1411ab9dc4111e9fe7e8e3dc3fc4e63c2648",
+    "sha256": {
+      "text_encoder/model.safetensors": "343a6e1fa77194b4fcc9e8a336ea18159c73c54cd223c35d50090c05f827a135",
+      "transformer/diffusion_pytorch_model.safetensors": "cef148dda6860f07a7ffd83b47fb4feec4980c9bc5067f3087fb933a9778ba3b",
+      "vae/diffusion_pytorch_model.safetensors": "ca70d2202afe6415bdbcb8793ba8cd99fd159cfe6192381504d6c4d3036e0f04"
+    }
+  },
+  "quantization": "prequantized bitsandbytes NF4, BF16 compute",
+  "prompt": "Convert image 1, the simulated driving frame, into a realistic unedited dashcam photograph. Preserve its exact camera viewpoint, road layout, every vehicle's position, size, silhouette and facing direction. Only change surface materials, natural foliage texture, reflections, exposure and color.\n\nImage 2 is inverse depth from the simulator: near surfaces are bright and far surfaces are dark. Use it only to retain scene geometry and object placement. Image 3 is the simulator semantic map, showing the same regions and objects. Orange/cyan/brown vehicle regions, yellow traffic-sign regions, purple road and green vegetation define the original layout. Use this map only for spatial structure, never as photographic colors.\n\nGenerate a photograph of image 1 only. Existing road markings stay white and keep their shapes and positions. Existing signs and cones stay in place. Keep empty regions empty; do not add or remove vehicles, signs, poles or other objects. Do not render either guide as an extra panel or overlay.",
+  "steps": 4,
+  "guidance_scale": 1.0,
+  "seed": 42,
+  "runtime": {
+    "torch": "2.15.0+cu132",
+    "diffusers": "0.39.0",
+    "transformers": "4.57.6",
+    "bitsandbytes": "0.50.2"
+  },
+  "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU",
+  "offload": "model CPU",
+  "runs": [
+    {
+      "image_id": 400239,
+      "source": "Scene18_clone_Camera_0_rgb_00239.jpg",
+      "output": "outputs\\klein_structure_pilot\\guided\\Scene18_clone_Camera_0_rgb_00239.png",
+      "structure_maps": [
+        {
+          "image_id": 400239,
+          "kind": "depth",
+          "member": "Scene18/clone/frames/depth/Camera_0/depth_00239.png",
+          "archive": "vkitti_2.0.3_depth.tar",
+          "header_offset": 4004083200,
+          "sha256": "ae632fd32b2186f5251827da8da3b8d88ee39ec521b7692b8b0d8ef44f7fa1be",
+          "bytes": 301177,
+          "local_path": "D:\\A-017\\N3-10B-sim2real-style-transfer\\data\\raw\\vkitti2_structure_val\\Scene18_clone_Camera_0_depth_00239.png"
+        },
+        {
+          "image_id": 400239,
+          "kind": "semantic",
+          "member": "Scene18/clone/frames/classSegmentation/Camera_0/classgt_00239.png",
+          "archive": "vkitti_2.0.3_classSegmentation.tar",
+          "header_offset": 561829888,
+          "sha256": "b00905598190800431c8ececdc887a7db193f55c3f8b1b49d9df293465271ddd",
+          "bytes": 20959,
+          "local_path": "D:\\A-017\\N3-10B-sim2real-style-transfer\\data\\raw\\vkitti2_structure_val\\Scene18_clone_Camera_0_classgt_00239.png"
+        }
+      ],
+      "size": [
+        1242,
+        375
+      ],
+      "canvas_size": [
+        1248,
+        384
+      ],
+      "seconds": 28.296,
+      "peak_allocated_vram_mib": 3207.2,
+      "output_sha256": "34a3781852d8d07348d7798c63faaa66b6eeb3a901012a4b4b8049fa5be20ea6"
+    },
+    {
+      "image_id": 400331,
+      "source": "Scene18_clone_Camera_0_rgb_00331.jpg",
+      "output": "outputs\\klein_structure_pilot\\guided\\Scene18_clone_Camera_0_rgb_00331.png",
+      "structure_maps": [
+        {
+          "image_id": 400331,
+          "kind": "depth",
+          "member": "Scene18/clone/frames/depth/Camera_0/depth_00331.png",
+          "archive": "vkitti_2.0.3_depth.tar",
+          "header_offset": 4031358976,
+          "sha256": "6a2b3b7ae8078f34d8ccaa6c0c8a1192c134b006f57034796a72feeea9496861",
+          "bytes": 308234,
+          "local_path": "D:\\A-017\\N3-10B-sim2real-style-transfer\\data\\raw\\vkitti2_structure_val\\Scene18_clone_Camera_0_depth_00331.png"
+        },
+        {
+          "image_id": 400331,
+          "kind": "semantic",
+          "member": "Scene18/clone/frames/classSegmentation/Camera_0/classgt_00331.png",
+          "archive": "vkitti_2.0.3_classSegmentation.tar",
+          "header_offset": 563801088,
+          "sha256": "0150af4b71d22cc2da1bd6dc90cf4961fc7ca7e9c458b1278fce54f6731d12e1",
+          "bytes": 21282,
+          "local_path": "D:\\A-017\\N3-10B-sim2real-style-transfer\\data\\raw\\vkitti2_structure_val\\Scene18_clone_Camera_0_classgt_00331.png"
+        }
+      ],
+      "size": [
+        1242,
+        375
+      ],
+      "canvas_size": [
+        1248,
+        384
+      ],
+      "seconds": 25.579,
+      "peak_allocated_vram_mib": 3206.7,
+      "output_sha256": "69910e37f1866fe5eab74b1a885be1dc6b2c375da1fb68c4b4ba0c68b0ebbacd"
+    }
+  ],
+  "note": "Instruction requests preservation; alignment and object identity still require visual verification."
+}

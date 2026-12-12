@@ -1,0 +1,7 @@
+{
+  "selected_run": "run",
+  "status": "frozen test evaluation",
+  "num_images": 8,
+  "tuning_on_test": false,
+  "evaluation": "evaluation.json"
+}

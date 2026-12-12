@@ -1,0 +1,68 @@
+{
+  "dataset": "nhatchung/Virtual_KITTI2",
+  "revision": "22bd74514d35e2df2f40d1f52c42ade62e0f3297",
+  "split": "val",
+  "rgb_matches_frozen_source": true,
+  "records": [
+    {
+      "image_id": 400239,
+      "kind": "depth",
+      "member": "Scene18/clone/frames/depth/Camera_0/depth_00239.png",
+      "archive": "vkitti_2.0.3_depth.tar",
+      "header_offset": 4004083200,
+      "sha256": "ae632fd32b2186f5251827da8da3b8d88ee39ec521b7692b8b0d8ef44f7fa1be",
+      "bytes": 301177,
+      "local_path": "D:\\A-017\\N3-10B-sim2real-style-transfer\\data\\raw\\vkitti2_structure_val\\Scene18_clone_Camera_0_depth_00239.png"
+    },
+    {
+      "image_id": 400331,
+      "kind": "depth",
+      "member": "Scene18/clone/frames/depth/Camera_0/depth_00331.png",
+      "archive": "vkitti_2.0.3_depth.tar",
+      "header_offset": 4031358976,
+      "sha256": "6a2b3b7ae8078f34d8ccaa6c0c8a1192c134b006f57034796a72feeea9496861",
+      "bytes": 308234,
+      "local_path": "D:\\A-017\\N3-10B-sim2real-style-transfer\\data\\raw\\vkitti2_structure_val\\Scene18_clone_Camera_0_depth_00331.png"
+    },
+    {
+      "image_id": 400239,
+      "kind": "semantic",
+      "member": "Scene18/clone/frames/classSegmentation/Camera_0/classgt_00239.png",
+      "archive": "vkitti_2.0.3_classSegmentation.tar",
+      "header_offset": 561829888,
+      "sha256": "b00905598190800431c8ececdc887a7db193f55c3f8b1b49d9df293465271ddd",
+      "bytes": 20959,
+      "local_path": "D:\\A-017\\N3-10B-sim2real-style-transfer\\data\\raw\\vkitti2_structure_val\\Scene18_clone_Camera_0_classgt_00239.png"
+    },
+    {
+      "image_id": 400331,
+      "kind": "semantic",
+      "member": "Scene18/clone/frames/classSegmentation/Camera_0/classgt_00331.png",
+      "archive": "vkitti_2.0.3_classSegmentation.tar",
+      "header_offset": 563801088,
+      "sha256": "0150af4b71d22cc2da1bd6dc90cf4961fc7ca7e9c458b1278fce54f6731d12e1",
+      "bytes": 21282,
+      "local_path": "D:\\A-017\\N3-10B-sim2real-style-transfer\\data\\raw\\vkitti2_structure_val\\Scene18_clone_Camera_0_classgt_00331.png"
+    },
+    {
+      "image_id": 400239,
+      "kind": "rgb",
+      "member": "Scene18/clone/frames/rgb/Camera_0/rgb_00239.jpg",
+      "archive": "vkitti_2.0.3_rgb.tar",
+      "header_offset": 4007480320,
+      "sha256": "9f3b95faa0947917d4a59060e612a9999f05e6764e34bcb0b17dd5dd2e1f62df",
+      "bytes": 292059,
+      "local_path": null
+    },
+    {
+      "image_id": 400331,
+      "kind": "rgb",
+      "member": "Scene18/clone/frames/rgb/Camera_0/rgb_00331.jpg",
+      "archive": "vkitti_2.0.3_rgb.tar",
+      "header_offset": 4033695744,
+      "sha256": "6a2e620472b647a4418273337476f92af202c93677938a5eae48bb92fe27ec47",
+      "bytes": 286505,
+      "local_path": null
+    }
+  ]
+}

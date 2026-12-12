@@ -1,0 +1,6 @@
+{
+  "method": "klein_harmonized_dashcam",
+  "coco_gt": "data\\processed\\sim_week2_merged\\sim_week2_balanced_core_bdd10.json",
+  "split": "test",
+  "num_images": 52
+}

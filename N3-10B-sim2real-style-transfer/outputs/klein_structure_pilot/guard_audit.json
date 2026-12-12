@@ -1,0 +1,574 @@
+{
+  "split": "val",
+  "training": false,
+  "checker": {
+    "repo": "nvidia/segformer-b0-finetuned-cityscapes-1024-1024",
+    "revision": "21b3847fae21ddee674abd31129307b6a1235bd9",
+    "sha256": {
+      "config.json": "649ba4afbaa11ee730b14ad5e31bd50f2e2d5be661a291e31a91512510dba8d9",
+      "preprocessor_config.json": "d96ab2cb112985c19d5ea32f1d1f2369104fc78b1379f5ce26e33ca8646202a7",
+      "pytorch_model.bin": "027ed78d8ff9c535df5a66361c92b9673cca3cb923cbeb8c5802385b6b93194c"
+    }
+  },
+  "source_maps_sha256": "ce8e514a80e5c2f2af7801c7c5541a00dd43b34f87fd918e5f16f0d3e2537960",
+  "runs": [
+    {
+      "variant": "baseline",
+      "image_id": 400239,
+      "audit": {
+        "flagged_components": [
+          {
+            "group": "roadside",
+            "pixels": 12,
+            "outside_fraction": 1.0,
+            "xywh": [
+              599,
+              164,
+              2,
+              11
+            ]
+          },
+          {
+            "group": "roadside",
+            "pixels": 302,
+            "outside_fraction": 1.0,
+            "xywh": [
+              636,
+              185,
+              24,
+              20
+            ]
+          }
+        ],
+        "missing_vehicle_boxes": [],
+        "thresholds": {
+          "outside_fraction": 0.35,
+          "missing_coverage": 0.35,
+          "tolerance_px": 4,
+          "min_component_pixels": 4
+        },
+        "restored_core_pixels": 574,
+        "feather_pixels": 510,
+        "restored_core_fraction": 0.0012324208266237251
+      },
+      "input_sha256": "c01785bee2d3efab794f30d4f66956d60474940555667a4475a7b599f22ec5d9",
+      "output_sha256": "4c081d8bd31b3404dd62f89f17a5c8a430c78a5266bc2e513133b5b0de6b70d5",
+      "output": "outputs\\klein_structure_pilot\\baseline_guarded\\Scene18_clone_Camera_0_rgb_00239.png"
+    },
+    {
+      "variant": "guided",
+      "image_id": 400239,
+      "audit": {
+        "flagged_components": [
+          {
+            "group": "roadside",
+            "pixels": 4,
+            "outside_fraction": 1.0,
+            "xywh": [
+              599,
+              171,
+              1,
+              4
+            ]
+          },
+          {
+            "group": "roadside",
+            "pixels": 190,
+            "outside_fraction": 1.0,
+            "xywh": [
+              638,
+              188,
+              21,
+              15
+            ]
+          }
+        ],
+        "missing_vehicle_boxes": [],
+        "thresholds": {
+          "outside_fraction": 0.35,
+          "missing_coverage": 0.35,
+          "tolerance_px": 4,
+          "min_component_pixels": 4
+        },
+        "restored_core_pixels": 394,
+        "feather_pixels": 418,
+        "restored_core_fraction": 0.0008459473966720343
+      },
+      "input_sha256": "34a3781852d8d07348d7798c63faaa66b6eeb3a901012a4b4b8049fa5be20ea6",
+      "output_sha256": "2909cb08ab6dd173d5b3813696a9617615938969eeeeea4be22a9e644fff9689",
+      "output": "outputs\\klein_structure_pilot\\guided_guarded\\Scene18_clone_Camera_0_rgb_00239.png"
+    },
+    {
+      "variant": "baseline",
+      "image_id": 400331,
+      "audit": {
+        "flagged_components": [
+          {
+            "group": "vehicle_or_person",
+            "pixels": 9,
+            "outside_fraction": 1.0,
+            "xywh": [
+              673,
+              191,
+              4,
+              3
+            ]
+          },
+          {
+            "group": "vehicle_or_person",
+            "pixels": 14,
+            "outside_fraction": 1.0,
+            "xywh": [
+              793,
+              202,
+              9,
+              2
+            ]
+          },
+          {
+            "group": "vehicle_or_person",
+            "pixels": 4,
+            "outside_fraction": 1.0,
+            "xywh": [
+              829,
+              203,
+              4,
+              1
+            ]
+          },
+          {
+            "group": "roadside",
+            "pixels": 15,
+            "outside_fraction": 1.0,
+            "xywh": [
+              347,
+              3,
+              3,
+              6
+            ]
+          },
+          {
+            "group": "roadside",
+            "pixels": 10,
+            "outside_fraction": 1.0,
+            "xywh": [
+              350,
+              47,
+              2,
+              6
+            ]
+          },
+          {
+            "group": "roadside",
+            "pixels": 132,
+            "outside_fraction": 1.0,
+            "xywh": [
+              348,
+              55,
+              6,
+              42
+            ]
+          },
+          {
+            "group": "roadside",
+            "pixels": 6,
+            "outside_fraction": 1.0,
+            "xywh": [
+              185,
+              76,
+              1,
+              6
+            ]
+          },
+          {
+            "group": "roadside",
+            "pixels": 22,
+            "outside_fraction": 1.0,
+            "xywh": [
+              517,
+              87,
+              3,
+              11
+            ]
+          },
+          {
+            "group": "roadside",
+            "pixels": 7,
+            "outside_fraction": 1.0,
+            "xywh": [
+              185,
+              90,
+              1,
+              7
+            ]
+          },
+          {
+            "group": "roadside",
+            "pixels": 61,
+            "outside_fraction": 1.0,
+            "xywh": [
+              518,
+              103,
+              4,
+              28
+            ]
+          },
+          {
+            "group": "roadside",
+            "pixels": 333,
+            "outside_fraction": 1.0,
+            "xywh": [
+              550,
+              104,
+              7,
+              89
+            ]
+          },
+          {
+            "group": "roadside",
+            "pixels": 23,
+            "outside_fraction": 1.0,
+            "xywh": [
+              519,
+              137,
+              4,
+              9
+            ]
+          },
+          {
+            "group": "roadside",
+            "pixels": 38,
+            "outside_fraction": 1.0,
+            "xywh": [
+              391,
+              142,
+              3,
+              23
+            ]
+          },
+          {
+            "group": "roadside",
+            "pixels": 10,
+            "outside_fraction": 1.0,
+            "xywh": [
+              680,
+              142,
+              2,
+              5
+            ]
+          },
+          {
+            "group": "roadside",
+            "pixels": 314,
+            "outside_fraction": 1.0,
+            "xywh": [
+              557,
+              151,
+              21,
+              19
+            ]
+          },
+          {
+            "group": "roadside",
+            "pixels": 23,
+            "outside_fraction": 1.0,
+            "xywh": [
+              641,
+              158,
+              5,
+              7
+            ]
+          },
+          {
+            "group": "roadside",
+            "pixels": 6,
+            "outside_fraction": 1.0,
+            "xywh": [
+              580,
+              164,
+              1,
+              6
+            ]
+          },
+          {
+            "group": "roadside",
+            "pixels": 49,
+            "outside_fraction": 1.0,
+            "xywh": [
+              642,
+              166,
+              4,
+              19
+            ]
+          },
+          {
+            "group": "roadside",
+            "pixels": 65,
+            "outside_fraction": 1.0,
+            "xywh": [
+              564,
+              171,
+              5,
+              22
+            ]
+          },
+          {
+            "group": "roadside",
+            "pixels": 13,
+            "outside_fraction": 1.0,
+            "xywh": [
+              392,
+              172,
+              3,
+              6
+            ]
+          },
+          {
+            "group": "roadside",
+            "pixels": 698,
+            "outside_fraction": 1.0,
+            "xywh": [
+              703,
+              176,
+              24,
+              54
+            ]
+          },
+          {
+            "group": "roadside",
+            "pixels": 23,
+            "outside_fraction": 1.0,
+            "xywh": [
+              650,
+              181,
+              7,
+              5
+            ]
+          },
+          {
+            "group": "roadside",
+            "pixels": 243,
+            "outside_fraction": 1.0,
+            "xywh": [
+              662,
+              182,
+              20,
+              25
+            ]
+          },
+          {
+            "group": "roadside",
+            "pixels": 15,
+            "outside_fraction": 1.0,
+            "xywh": [
+              575,
+              184,
+              4,
+              6
+            ]
+          },
+          {
+            "group": "roadside",
+            "pixels": 9,
+            "outside_fraction": 1.0,
+            "xywh": [
+              695,
+              186,
+              3,
+              6
+            ]
+          },
+          {
+            "group": "roadside",
+            "pixels": 4,
+            "outside_fraction": 1.0,
+            "xywh": [
+              457,
+              197,
+              1,
+              4
+            ]
+          },
+          {
+            "group": "roadside",
+            "pixels": 38,
+            "outside_fraction": 1.0,
+            "xywh": [
+              748,
+              197,
+              6,
+              8
+            ]
+          },
+          {
+            "group": "roadside",
+            "pixels": 124,
+            "outside_fraction": 1.0,
+            "xywh": [
+              841,
+              201,
+              8,
+              21
+            ]
+          },
+          {
+            "group": "roadside",
+            "pixels": 21,
+            "outside_fraction": 1.0,
+            "xywh": [
+              785,
+              204,
+              4,
+              7
+            ]
+          },
+          {
+            "group": "roadside",
+            "pixels": 12,
+            "outside_fraction": 1.0,
+            "xywh": [
+              706,
+              218,
+              2,
+              6
+            ]
+          }
+        ],
+        "missing_vehicle_boxes": [],
+        "thresholds": {
+          "outside_fraction": 0.35,
+          "missing_coverage": 0.35,
+          "tolerance_px": 4,
+          "min_component_pixels": 4
+        },
+        "restored_core_pixels": 5299,
+        "feather_pixels": 5021,
+        "restored_core_fraction": 0.011377348362855609
+      },
+      "input_sha256": "c0c4ef52f6b7f2bcb7d3f58b3e312cf4b726c58a4c2cca30d1bd83a984c49822",
+      "output_sha256": "232d0693b8585c087e960568e8cd9f0984e32fd22f5630548b82351c19b36aea",
+      "output": "outputs\\klein_structure_pilot\\baseline_guarded\\Scene18_clone_Camera_0_rgb_00331.png"
+    },
+    {
+      "variant": "guided",
+      "image_id": 400331,
+      "audit": {
+        "flagged_components": [
+          {
+            "group": "vehicle_or_person",
+            "pixels": 4,
+            "outside_fraction": 1.0,
+            "xywh": [
+              334,
+              373,
+              2,
+              2
+            ]
+          },
+          {
+            "group": "roadside",
+            "pixels": 8,
+            "outside_fraction": 1.0,
+            "xywh": [
+              347,
+              3,
+              2,
+              6
+            ]
+          },
+          {
+            "group": "roadside",
+            "pixels": 70,
+            "outside_fraction": 1.0,
+            "xywh": [
+              349,
+              61,
+              4,
+              27
+            ]
+          },
+          {
+            "group": "roadside",
+            "pixels": 10,
+            "outside_fraction": 1.0,
+            "xywh": [
+              519,
+              109,
+              1,
+              10
+            ]
+          },
+          {
+            "group": "roadside",
+            "pixels": 12,
+            "outside_fraction": 1.0,
+            "xywh": [
+              392,
+              150,
+              2,
+              9
+            ]
+          },
+          {
+            "group": "roadside",
+            "pixels": 6,
+            "outside_fraction": 1.0,
+            "xywh": [
+              392,
+              174,
+              2,
+              4
+            ]
+          },
+          {
+            "group": "roadside",
+            "pixels": 290,
+            "outside_fraction": 1.0,
+            "xywh": [
+              651,
+              182,
+              32,
+              17
+            ]
+          },
+          {
+            "group": "roadside",
+            "pixels": 5,
+            "outside_fraction": 1.0,
+            "xywh": [
+              693,
+              185,
+              3,
+              3
+            ]
+          },
+          {
+            "group": "roadside",
+            "pixels": 406,
+            "outside_fraction": 1.0,
+            "xywh": [
+              704,
+              191,
+              19,
+              32
+            ]
+          }
+        ],
+        "missing_vehicle_boxes": [],
+        "thresholds": {
+          "outside_fraction": 0.35,
+          "missing_coverage": 0.35,
+          "tolerance_px": 4,
+          "min_component_pixels": 4
+        },
+        "restored_core_pixels": 1674,
+        "feather_pixels": 1744,
+        "restored_core_fraction": 0.0035942028985507246
+      },
+      "input_sha256": "69910e37f1866fe5eab74b1a885be1dc6b2c375da1fb68c4b4ba0c68b0ebbacd",
+      "output_sha256": "8e42ff576381b0f19853b380513f29136c0c66c4e1815a8632e088109de7314a",
+      "output": "outputs\\klein_structure_pilot\\guided_guarded\\Scene18_clone_Camera_0_rgb_00331.png"
+    }
+  ],
+  "limitation": "Experimental GT-assisted rollback on two validation images. Segmentation may miss objects or restore legitimate changes. Not proof of zero hallucinations. Depth/semantic reference images are not a trained ControlNet."
+}

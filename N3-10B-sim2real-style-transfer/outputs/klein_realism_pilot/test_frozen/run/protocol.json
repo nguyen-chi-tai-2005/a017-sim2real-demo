@@ -1,0 +1,280 @@
+{
+  "training": false,
+  "split": "test",
+  "sources": [
+    {
+      "id": 500008,
+      "file_name": "images/Scene20_clone_Camera_0_rgb_00008.jpg",
+      "width": 1242,
+      "height": 375,
+      "scene": "Scene20",
+      "condition": "clone",
+      "camera": 0,
+      "frame": 8,
+      "split": "test",
+      "source_path": "Scene20/clone/frames/rgb/Camera_0/rgb_00008.jpg",
+      "sha256": "9485e0d9cf67d989ac7a9dffa98e4d6b9ccffc9f18b88493477539fedeb3fe7e",
+      "gt_rows": 45,
+      "local_path": "D:\\A-017\\N3-10B-sim2real-style-transfer\\data\\raw\\TV3_delivery\\data\\processed\\demo40\\images\\Scene20_clone_Camera_0_rgb_00008.jpg"
+    },
+    {
+      "id": 500119,
+      "file_name": "images/Scene20_clone_Camera_0_rgb_00119.jpg",
+      "width": 1242,
+      "height": 375,
+      "scene": "Scene20",
+      "condition": "clone",
+      "camera": 0,
+      "frame": 119,
+      "split": "test",
+      "source_path": "Scene20/clone/frames/rgb/Camera_0/rgb_00119.jpg",
+      "sha256": "1cdf1e55b6011209838065d90738ec92d11582244fc642348b93029f537dfc6a",
+      "gt_rows": 45,
+      "local_path": "D:\\A-017\\N3-10B-sim2real-style-transfer\\data\\raw\\TV3_delivery\\data\\processed\\demo40\\images\\Scene20_clone_Camera_0_rgb_00119.jpg"
+    },
+    {
+      "id": 500122,
+      "file_name": "images/Scene20_clone_Camera_0_rgb_00122.jpg",
+      "width": 1242,
+      "height": 375,
+      "scene": "Scene20",
+      "condition": "clone",
+      "camera": 0,
+      "frame": 122,
+      "split": "test",
+      "source_path": "Scene20/clone/frames/rgb/Camera_0/rgb_00122.jpg",
+      "sha256": "6907e591d1cc661b1cf3b9b8d1e0b1faeeefdfad2fde7a9542c303ae10dd3d5e",
+      "gt_rows": 46,
+      "local_path": "D:\\A-017\\N3-10B-sim2real-style-transfer\\data\\raw\\TV3_delivery\\data\\processed\\demo40\\images\\Scene20_clone_Camera_0_rgb_00122.jpg"
+    },
+    {
+      "id": 500178,
+      "file_name": "images/Scene20_clone_Camera_0_rgb_00178.jpg",
+      "width": 1242,
+      "height": 375,
+      "scene": "Scene20",
+      "condition": "clone",
+      "camera": 0,
+      "frame": 178,
+      "split": "test",
+      "source_path": "Scene20/clone/frames/rgb/Camera_0/rgb_00178.jpg",
+      "sha256": "a96c45e277f46e9894822e260207a81e36251d70b4bba43ac79124608db9835d",
+      "gt_rows": 36,
+      "local_path": "D:\\A-017\\N3-10B-sim2real-style-transfer\\data\\raw\\TV3_delivery\\data\\processed\\demo40\\images\\Scene20_clone_Camera_0_rgb_00178.jpg"
+    },
+    {
+      "id": 500259,
+      "file_name": "images/Scene20_clone_Camera_0_rgb_00259.jpg",
+      "width": 1242,
+      "height": 375,
+      "scene": "Scene20",
+      "condition": "clone",
+      "camera": 0,
+      "frame": 259,
+      "split": "test",
+      "source_path": "Scene20/clone/frames/rgb/Camera_0/rgb_00259.jpg",
+      "sha256": "a4b45fbec0339b98f7cd26ca2375242b51c22923efe826df2b911fe5c3af87ca",
+      "gt_rows": 12,
+      "local_path": "D:\\A-017\\N3-10B-sim2real-style-transfer\\data\\raw\\TV3_delivery\\data\\processed\\demo40\\images\\Scene20_clone_Camera_0_rgb_00259.jpg"
+    },
+    {
+      "id": 500331,
+      "file_name": "images/Scene20_clone_Camera_0_rgb_00331.jpg",
+      "width": 1242,
+      "height": 375,
+      "scene": "Scene20",
+      "condition": "clone",
+      "camera": 0,
+      "frame": 331,
+      "split": "test",
+      "source_path": "Scene20/clone/frames/rgb/Camera_0/rgb_00331.jpg",
+      "sha256": "66cae573ecf1cd4353efbda58c1b1a92167807981e5b4d8bab94c16e2b189bda",
+      "gt_rows": 16,
+      "local_path": "D:\\A-017\\N3-10B-sim2real-style-transfer\\data\\raw\\TV3_delivery\\data\\processed\\demo40\\images\\Scene20_clone_Camera_0_rgb_00331.jpg"
+    },
+    {
+      "id": 500711,
+      "file_name": "images/Scene20_clone_Camera_0_rgb_00711.jpg",
+      "width": 1242,
+      "height": 375,
+      "scene": "Scene20",
+      "condition": "clone",
+      "camera": 0,
+      "frame": 711,
+      "split": "test",
+      "source_path": "Scene20/clone/frames/rgb/Camera_0/rgb_00711.jpg",
+      "sha256": "9a4969f6f98ae14dc370487eb88e0991c1d38370c87b32e2570336b25dc6d5b7",
+      "gt_rows": 3,
+      "local_path": "D:\\A-017\\N3-10B-sim2real-style-transfer\\data\\raw\\TV3_delivery\\data\\processed\\demo40\\images\\Scene20_clone_Camera_0_rgb_00711.jpg"
+    },
+    {
+      "id": 500790,
+      "file_name": "images/Scene20_clone_Camera_0_rgb_00790.jpg",
+      "width": 1242,
+      "height": 375,
+      "scene": "Scene20",
+      "condition": "clone",
+      "camera": 0,
+      "frame": 790,
+      "split": "test",
+      "source_path": "Scene20/clone/frames/rgb/Camera_0/rgb_00790.jpg",
+      "sha256": "4f9534a1118ae933fc423e0940b2cb40ba98fb59396d2979a118bca1085e7764",
+      "gt_rows": 3,
+      "local_path": "D:\\A-017\\N3-10B-sim2real-style-transfer\\data\\raw\\TV3_delivery\\data\\processed\\demo40\\images\\Scene20_clone_Camera_0_rgb_00790.jpg"
+    }
+  ],
+  "locked_validation_protocol_sha256": "20a8760304b522be77e30100cb7eb8d08642d565037810512350f3d157e5aaf4",
+  "model": {
+    "repo": "hlhc/FLUX.2-klein-4B-bnb-4bit",
+    "revision": "199c1411ab9dc4111e9fe7e8e3dc3fc4e63c2648",
+    "sha256": {
+      "text_encoder/model.safetensors": "343a6e1fa77194b4fcc9e8a336ea18159c73c54cd223c35d50090c05f827a135",
+      "transformer/diffusion_pytorch_model.safetensors": "cef148dda6860f07a7ffd83b47fb4feec4980c9bc5067f3087fb933a9778ba3b",
+      "vae/diffusion_pytorch_model.safetensors": "ca70d2202afe6415bdbcb8793ba8cd99fd159cfe6192381504d6c4d3036e0f04"
+    }
+  },
+  "quantization": "prequantized bitsandbytes NF4, BF16 compute",
+  "prompt": "Convert this exact simulated driving frame into a realistic, unedited dashcam photograph. Preserve the camera viewpoint, road layout, every vehicle's position, orientation, size and silhouette, the road markings and traffic signs. Replace CGI materials and foliage with natural photographic textures, realistic daylight, physically plausible reflections, neutral white balance and camera exposure. Do not add, remove, move or rotate vehicles or objects. Keep the original composition and aspect ratio.",
+  "steps": 4,
+  "guidance_scale": 1.0,
+  "seed": 42,
+  "runtime": {
+    "torch": "2.15.0+cu132",
+    "diffusers": "0.39.0",
+    "transformers": "4.57.6",
+    "bitsandbytes": "0.50.2"
+  },
+  "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU",
+  "offload": "model CPU",
+  "runs": [
+    {
+      "image_id": 500008,
+      "source": "Scene20_clone_Camera_0_rgb_00008.jpg",
+      "output": "D:\\A-017\\N3-10B-sim2real-style-transfer\\outputs\\klein_realism_pilot\\test_frozen\\run\\Scene20_clone_Camera_0_rgb_00008.png",
+      "size": [
+        1242,
+        375
+      ],
+      "canvas_size": [
+        1248,
+        384
+      ],
+      "seconds": 31.218,
+      "peak_allocated_vram_mib": 3206.3,
+      "output_sha256": "9390791ddea275230dc6ba2e7b816a6ad0c9f56b377cd78b0a71aff1eec8134d"
+    },
+    {
+      "image_id": 500119,
+      "source": "Scene20_clone_Camera_0_rgb_00119.jpg",
+      "output": "D:\\A-017\\N3-10B-sim2real-style-transfer\\outputs\\klein_realism_pilot\\test_frozen\\run\\Scene20_clone_Camera_0_rgb_00119.png",
+      "size": [
+        1242,
+        375
+      ],
+      "canvas_size": [
+        1248,
+        384
+      ],
+      "seconds": 13.072,
+      "peak_allocated_vram_mib": 3205.8,
+      "output_sha256": "bc58f6bd09f8d91f607b09e135863141256bc20f0c3af9fe8322726e7612ced8"
+    },
+    {
+      "image_id": 500122,
+      "source": "Scene20_clone_Camera_0_rgb_00122.jpg",
+      "output": "D:\\A-017\\N3-10B-sim2real-style-transfer\\outputs\\klein_realism_pilot\\test_frozen\\run\\Scene20_clone_Camera_0_rgb_00122.png",
+      "size": [
+        1242,
+        375
+      ],
+      "canvas_size": [
+        1248,
+        384
+      ],
+      "seconds": 14.965,
+      "peak_allocated_vram_mib": 3205.8,
+      "output_sha256": "2ef440acfbac7e89abae96798f6a64246db791b229d3c191c690e8f29320c776"
+    },
+    {
+      "image_id": 500178,
+      "source": "Scene20_clone_Camera_0_rgb_00178.jpg",
+      "output": "D:\\A-017\\N3-10B-sim2real-style-transfer\\outputs\\klein_realism_pilot\\test_frozen\\run\\Scene20_clone_Camera_0_rgb_00178.png",
+      "size": [
+        1242,
+        375
+      ],
+      "canvas_size": [
+        1248,
+        384
+      ],
+      "seconds": 15.192,
+      "peak_allocated_vram_mib": 3205.8,
+      "output_sha256": "406dc2055fb6214509b5e72e0d31de2ccd713c76def4dccf116575a982a41db6"
+    },
+    {
+      "image_id": 500259,
+      "source": "Scene20_clone_Camera_0_rgb_00259.jpg",
+      "output": "D:\\A-017\\N3-10B-sim2real-style-transfer\\outputs\\klein_realism_pilot\\test_frozen\\run\\Scene20_clone_Camera_0_rgb_00259.png",
+      "size": [
+        1242,
+        375
+      ],
+      "canvas_size": [
+        1248,
+        384
+      ],
+      "seconds": 15.308,
+      "peak_allocated_vram_mib": 3205.8,
+      "output_sha256": "166e8b7f34d885d1e6b04866659abab15f12f4ddf040f4260d5bcbc7700a983e"
+    },
+    {
+      "image_id": 500331,
+      "source": "Scene20_clone_Camera_0_rgb_00331.jpg",
+      "output": "D:\\A-017\\N3-10B-sim2real-style-transfer\\outputs\\klein_realism_pilot\\test_frozen\\run\\Scene20_clone_Camera_0_rgb_00331.png",
+      "size": [
+        1242,
+        375
+      ],
+      "canvas_size": [
+        1248,
+        384
+      ],
+      "seconds": 15.292,
+      "peak_allocated_vram_mib": 3205.8,
+      "output_sha256": "51e362f80156718eea029cd6dc0eb220c1117b4c5888212a484284cd8864cff1"
+    },
+    {
+      "image_id": 500711,
+      "source": "Scene20_clone_Camera_0_rgb_00711.jpg",
+      "output": "D:\\A-017\\N3-10B-sim2real-style-transfer\\outputs\\klein_realism_pilot\\test_frozen\\run\\Scene20_clone_Camera_0_rgb_00711.png",
+      "size": [
+        1242,
+        375
+      ],
+      "canvas_size": [
+        1248,
+        384
+      ],
+      "seconds": 14.31,
+      "peak_allocated_vram_mib": 3205.8,
+      "output_sha256": "5b23a61989073bb36521cc5b55f2c70da0f4d9fb206b66900e878a0ced508e9b"
+    },
+    {
+      "image_id": 500790,
+      "source": "Scene20_clone_Camera_0_rgb_00790.jpg",
+      "output": "D:\\A-017\\N3-10B-sim2real-style-transfer\\outputs\\klein_realism_pilot\\test_frozen\\run\\Scene20_clone_Camera_0_rgb_00790.png",
+      "size": [
+        1242,
+        375
+      ],
+      "canvas_size": [
+        1248,
+        384
+      ],
+      "seconds": 15.656,
+      "peak_allocated_vram_mib": 3205.8,
+      "output_sha256": "c25e02b912b28dfa836487a599419506f94fa59322b2c5f90e76e8bc35c06a57"
+    }
+  ],
+  "note": "Instruction requests preservation; alignment and object identity still require visual verification."
+}

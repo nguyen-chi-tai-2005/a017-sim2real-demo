@@ -1,0 +1,52 @@
+{
+  "split": "val",
+  "image_ids": [
+    400239,
+    400331
+  ],
+  "training": false,
+  "test_evaluated_with_new_method": false,
+  "checker_hashes_verified": true,
+  "methods": {
+    "raw_sim": {
+      "TP": 9,
+      "FP": 0,
+      "FN": 1,
+      "mAP_50_95": 54.2
+    },
+    "klein_default": {
+      "TP": 8,
+      "FP": 2,
+      "FN": 2,
+      "mAP_50_95": 50.07
+    },
+    "baseline_guarded": {
+      "TP": 8,
+      "FP": 2,
+      "FN": 2,
+      "mAP_50_95": 50.07
+    },
+    "structure_guided": {
+      "TP": 9,
+      "FP": 0,
+      "FN": 1,
+      "mAP_50_95": 55.65
+    },
+    "guided_guarded": {
+      "TP": 9,
+      "FP": 0,
+      "FN": 1,
+      "mAP_50_95": 53.62
+    }
+  },
+  "decision": "Keep as experimental; do not replace the demo default yet.",
+  "observations": [
+    "Depth + semantic images are soft reference guidance, not a trained ControlNet constraint.",
+    "The guided candidate has fewer detector false positives on these two frames.",
+    "It still invents or changes roadside sign shapes and vehicle details.",
+    "Rollback removes detected sign pixels but leaves visible brown/dark patches and may miss parts of objects.",
+    "Flagged semantic components are checker hypotheses, not manually verified hallucination counts.",
+    "Detector vehicle metrics do not measure sign preservation or photographic realism.",
+    "Two frames from one validation scene cannot establish performance on unseen data."
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "selected_run": "edit_02",
+  "status": "visual candidate; not approved for automatic GT reuse",
+  "training_performed": false,
+  "split": "val",
+  "source_images": 2,
+  "source_scene": "Scene18",
+  "test_used": false,
+  "visual_observations": [
+    "Default Klein outputs have more natural green foliage, textured grass, and clearer photographic car reflections than the previous Realistic Vision outputs on the reviewed samples.",
+    "The oncoming car remains front-facing in frame 239.",
+    "Frame 331 contains newly generated roadside signs; lane-marking color changes can occur."
+  ],
+  "rejected_runs": {
+    "edit_strict": "Removed distant vehicles; the detector smoke check also has more false negatives.",
+    "sdxl_reference_pilot": "Grainy outputs and limited realism improvement in the reviewed sample.",
+    "camera_color": "Strong purple color cast."
+  },
+  "detector_smoke_counts": {
+    "raw_sim": {
+      "GT": 10,
+      "TP": 9,
+      "FP": 0,
+      "FN": 1
+    },
+    "previous_realistic_vision": {
+      "GT": 10,
+      "TP": 9,
+      "FP": 0,
+      "FN": 1
+    },
+    "klein_default": {
+      "GT": 10,
+      "TP": 8,
+      "FP": 2,
+      "FN": 2
+    },
+    "klein_strict_rejected": {
+      "GT": 10,
+      "TP": 6,
+      "FP": 0,
+      "FN": 4
+    }
+  },
+  "detector_smoke_note": "Two validation frames from one scene. A detector proxy, not a realism score or proof of complete label preservation. Predictions outside annotated classes are counted separately.",
+  "comparisons": [
+    "Scene18_clone_Camera_0_rgb_00239_comparison.jpg",
+    "Scene18_clone_Camera_0_rgb_00331_comparison.jpg"
+  ],
+  "details": "validation_smoke.json"
+}

@@ -1,0 +1,58 @@
+{
+  "split": "val",
+  "image_count": 2,
+  "training": false,
+  "existing_test_artifacts_modified": false,
+  "new_method_evaluated_on_test": false,
+  "methods": {
+    "raw_sim": {
+      "TP": 9,
+      "FP": 0,
+      "FN": 1,
+      "mAP_50_95": 54.2
+    },
+    "klein_default": {
+      "TP": 8,
+      "FP": 2,
+      "FN": 2,
+      "mAP_50_95": 50.07
+    },
+    "structure_guided": {
+      "TP": 9,
+      "FP": 0,
+      "FN": 1,
+      "mAP_50_95": 55.65
+    },
+    "colour_only": {
+      "TP": 9,
+      "FP": 0,
+      "FN": 1,
+      "mAP_50_95": 52.48
+    },
+    "hybrid": {
+      "TP": 9,
+      "FP": 0,
+      "FN": 1,
+      "mAP_50_95": 52.57
+    }
+  },
+  "decision": "Colour-only is the conservative structure-preserving candidate. Hybrid remains an optional experiment. No default demo replacement.",
+  "observations": [
+    "Both candidates retain 9/10 annotated vehicles with zero detector false positives at conf .4 and IoU .5.",
+    "These counts match raw SIM on the two validation frames; localization mAP remains below raw SIM.",
+    "Colour-only copies no spatial reference pixels. Reference colour/label joint permutation leaves its output unchanged (tested).",
+    "Hybrid excludes source road, vehicles, signs, poles and expanded checker object boxes from reference blending.",
+    "Visual inspection found no extra roadside sign or brown rollback patch on these two new outputs.",
+    "The source vehicles and much of the scene still look synthetic; photographic realism has not been solved.",
+    "Hybrid may import errors missed by the checker. No general zero-hallucination claim is justified.",
+    "The reference is AI-generated, not a real paired ground-truth photograph.",
+    "Two development frames from one scene are not an unseen benchmark."
+  ],
+  "references": [
+    {
+      "title": "Color Transfer between Images (Reinhard et al., 2001)",
+      "url": "https://pages.cs.wisc.edu/~dyer/cs534/papers/color-transfer-cga2001.pdf",
+      "role": "Conceptual basis for distribution-based colour transfer; this implementation uses bounded per-material CIE Lab curves, not an exact reproduction."
+    }
+  ]
+}

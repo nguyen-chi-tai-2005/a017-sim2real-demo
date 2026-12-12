@@ -1,0 +1,5 @@
+{
+  "split": "test",
+  "num_images": 8,
+  "note": "All eight frames shown. Colour-only detector metrics not yet computed; no claim of improved realism or accuracy. Hybrid only available on VAL."
+}

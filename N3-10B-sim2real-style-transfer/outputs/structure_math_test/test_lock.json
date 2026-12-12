@@ -1,0 +1,13 @@
+{
+  "created_utc": "2026-12-10T08:43:51.546084+00:00",
+  "split": "test",
+  "training": false,
+  "expected_count": 8,
+  "source_protocol_sha256": "a26d9066840c0c68d8ebf9be4e03c817f0edb90943c6fa6a3378cff11997a798",
+  "code_sha256": {
+    "src/style_transfer/upload_colour.py": "f51c047304b75776d7bed6a14aba56ea4b706c59cebc244b15aef845403febb8",
+    "src/style_transfer/structure_preserving.py": "83cec230fbe4256189b61b4e37c99ee76ed1f57682b5d13e95cbd9d5b2f41e70"
+  },
+  "reference_protocol_sha256": "fb75f1041044c69fe18bd46b939ad4c50f6f6d3b91e6250f60cc992cd8e7c603",
+  "note": "Configuration fixed before this run. Existing Scene20 TEST results were already inspected in earlier experiments; this is not a fresh independent holdout."
+}

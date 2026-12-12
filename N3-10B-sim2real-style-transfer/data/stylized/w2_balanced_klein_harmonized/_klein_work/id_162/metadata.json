@@ -1,0 +1,119 @@
+{
+  "training": false,
+  "split": "user_upload",
+  "method": "klein_harmonized",
+  "model": {
+    "repo": "hlhc/FLUX.2-klein-4B-bnb-4bit",
+    "revision": "199c1411ab9dc4111e9fe7e8e3dc3fc4e63c2648",
+    "sha256": {
+      "text_encoder/model.safetensors": "343a6e1fa77194b4fcc9e8a336ea18159c73c54cd223c35d50090c05f827a135",
+      "transformer/diffusion_pytorch_model.safetensors": "cef148dda6860f07a7ffd83b47fb4feec4980c9bc5067f3087fb933a9778ba3b",
+      "vae/diffusion_pytorch_model.safetensors": "ca70d2202afe6415bdbcb8793ba8cd99fd159cfe6192381504d6c4d3036e0f04"
+    }
+  },
+  "quantization": "NF4; BF16 compute",
+  "prompt": "Make this exact driving frame look like a neutral, unedited dashcam photograph. Change only surface materials and lighting. Preserve every object's count, position, size, silhouette and orientation, and all road markings. Do not add objects.",
+  "prompt_embeds_cached": true,
+  "steps": 4,
+  "seed": 7,
+  "guidance_scale": 1.0,
+  "seed_policy": {
+    "tried": [
+      31337,
+      2024,
+      7
+    ],
+    "scores": {
+      "31337": {
+        "lost_sim_boxes": 0,
+        "extra_boxes": 1,
+        "rollback_fraction": 0.323
+      },
+      "2024": {
+        "lost_sim_boxes": 1,
+        "extra_boxes": 1,
+        "rollback_fraction": 0.0343
+      },
+      "7": {
+        "lost_sim_boxes": 0,
+        "extra_boxes": 1,
+        "rollback_fraction": 0.101
+      }
+    },
+    "rule": "first seed with 0 lost SIM boxes, 0 new boxes, rollback<=5%; else min (lost, new, rollback)"
+  },
+  "source_size": [
+    1242,
+    375
+  ],
+  "canvas_size": [
+    1248,
+    384
+  ],
+  "source_sha256": "fdd5449b80b69822f4adb6fa1fb549385553933f07232c303c1916e96b408a54",
+  "inference_seconds": 36.68,
+  "peak_allocated_vram_mib": 2827.8,
+  "runtime": {
+    "torch": "2.15.0+cu132",
+    "diffusers": "0.39.0",
+    "transformers": "4.57.6",
+    "bitsandbytes": "0.50.2"
+  },
+  "limitation": "Instruction-based editing may add/remove/change objects. Source GT reuse is not guaranteed.",
+  "vivid_sha256": "e31622a7ba376feebb34716514cb296bf56aa94c84ba708d3aa98eea6a1314e4",
+  "protection": {
+    "mode": "klein_first_selective_rollback",
+    "neutralize_color": true,
+    "smooth_colour": true,
+    "klein_exact": false,
+    "klein_retained_fraction": 0.8582,
+    "rollback_fraction": 0.1418,
+    "hallucinated_components_removed": 2,
+    "missing_source_objects_restored": 0,
+    "edge_blocked_pixels": 48603,
+    "blending": "laplacian_pyramid_4lvl",
+    "low_freq_filter": "guided_filter",
+    "dashcam_isp_enabled": false,
+    "colour_groups": [
+      {
+        "name": "vegetation",
+        "source_pixels": 55789,
+        "reference_pixels": 84461
+      },
+      {
+        "name": "terrain",
+        "source_pixels": 64926,
+        "reference_pixels": 22879
+      },
+      {
+        "name": "road",
+        "source_pixels": 139496,
+        "reference_pixels": 146424
+      },
+      {
+        "name": "sky",
+        "source_pixels": 66237,
+        "reference_pixels": 66285
+      },
+      {
+        "name": "vehicle",
+        "source_pixels": 124469,
+        "reference_pixels": 143628
+      }
+    ],
+    "mask_kind": "Klein-First selective rollback (SegFormer diff + Edge Gate; bright=Klein kept, dark=rolled back)",
+    "checker": {
+      "repo": "nvidia/segformer-b0-finetuned-cityscapes-1024-1024",
+      "revision": "21b3847fae21ddee674abd31129307b6a1235bd9",
+      "sha256": {
+        "config.json": "649ba4afbaa11ee730b14ad5e31bd50f2e2d5be661a291e31a91512510dba8d9",
+        "preprocessor_config.json": "d96ab2cb112985c19d5ea32f1d1f2369104fc78b1379f5ce26e33ca8646202a7",
+        "pytorch_model.bin": "027ed78d8ff9c535df5a66361c92b9673cca3cb923cbeb8c5802385b6b93194c"
+      }
+    }
+  },
+  "candidate_sha256": "f462e4833c9f7e29fd977edcbcc70094cecbce62b8fa267d895f034dcf7be0b7",
+  "blend_mask_sha256": "5969dd20f74ee450537d0363972bf6aa4df2674a11f33cc8011c4f70c0ad8cd6",
+  "output_sha256": "e455e8fb032703445a0d0c17ccc93ade796ece94dd2808b3cf01297319e0507d",
+  "seconds": 961.12
+}

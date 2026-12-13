@@ -308,7 +308,7 @@ def _render_hero_banner() -> None:
     <strong>Condition-Matched FDA & Soft-FDA ISP</strong>) và cổng lọc nhất quán (<strong>Consistency Gate</strong>).
   </p>
   <div class="s2r-pill-row">
-    <span class="s2r-pill"><strong>Luồng 2 (150 ảnh BDD100K thật):</strong> +0.46 pp mAP (+9.5%) · +15.28 pp Retention · −1,618 box rác</span>
+    <span class="s2r-pill"><strong>Luồng 2 (150 ảnh BDD100K thật):</strong> +0.46 pp mAP (+9.5%) · +15.28 pp Retention · −1,522 FP</span>
     <span class="s2r-pill"><strong>FLUX.2 Klein Harmonized ★:</strong> Clean-FID 204.50 (−6.01 vs Sim) · Gate 29.21% (Top 1) · TEST 8 +2.92 pp mAP</span>
     <span class="s2r-pill"><strong>FDA & Soft-FDA ISP (0 GPU):</strong> Luồng 1 +0.12 pp mAP · Khử −49.16 điểm nhiễu FID</span>
   </div>
@@ -649,7 +649,7 @@ def _render_tab_luong2(root: Path) -> None:
     k1.metric("mAP@[50:95] trên BDD100K thật", "5.29%", "+0.46 pp (+9.5% vs Sim gốc)")
     k2.metric("mAP@50 trên BDD100K thật", "8.76%", "+0.75 pp (FDA + Gate)")
     k3.metric("Pre-label Retention @IoU≥0.5", "40.92%", "+15.28 pp (Soft-FDA ISP + Gate)")
-    k4.metric("Triệt tiêu nhãn rác (FP)", "−1,618 box", "3,705 → 2,087 box (−43.7% nhiễu)")
+    k4.metric("Giảm nhãn rác (FP @≥0.4)", "−1,522 FP", "2,755 → 1,233 FP (tổng 3,705 → 2,087 box)")
 
     if fda_l2 and isp_l2:
         raw_m = fda_l2["before"]
@@ -665,9 +665,11 @@ def _render_tab_luong2(root: Path) -> None:
                 "mAP@[50:95]": raw_m["mAP_50_95"],
                 "ΔmAP (pp)": 0.00,
                 "mAP@50": raw_m["mAP_50"],
+                "AP_small": raw_m["AP_small"],
                 "AP_med": raw_m["AP_medium"],
                 "AP_large": raw_m["AP_large"],
-                "Retention (%)": raw_ret["retention_rate_pct"],
+                "Precision / Retention (%)": raw_ret["retention_rate_pct"],
+                "Recall @0.4 (%)": raw_ret["recall_pct"],
                 "TP giữ lại": raw_ret["retained_count"],
                 "Nhãn rác (FP)": raw_ret["false_positive_above_conf"],
                 "Tổng box (≥0.4)": raw_ret["total_prelabels_above_conf"],
@@ -677,9 +679,11 @@ def _render_tab_luong2(root: Path) -> None:
                 "mAP@[50:95]": fda_m["mAP_50_95"],
                 "ΔmAP (pp)": round(fda_m["mAP_50_95"] - raw_m["mAP_50_95"], 2),
                 "mAP@50": fda_m["mAP_50"],
+                "AP_small": fda_m["AP_small"],
                 "AP_med": fda_m["AP_medium"],
                 "AP_large": fda_m["AP_large"],
-                "Retention (%)": fda_ret["retention_rate_pct"],
+                "Precision / Retention (%)": fda_ret["retention_rate_pct"],
+                "Recall @0.4 (%)": fda_ret["recall_pct"],
                 "TP giữ lại": fda_ret["retained_count"],
                 "Nhãn rác (FP)": fda_ret["false_positive_above_conf"],
                 "Tổng box (≥0.4)": fda_ret["total_prelabels_above_conf"],
@@ -689,9 +693,11 @@ def _render_tab_luong2(root: Path) -> None:
                 "mAP@[50:95]": isp_m["mAP_50_95"],
                 "ΔmAP (pp)": round(isp_m["mAP_50_95"] - raw_m["mAP_50_95"], 2),
                 "mAP@50": isp_m["mAP_50"],
+                "AP_small": isp_m["AP_small"],
                 "AP_med": isp_m["AP_medium"],
                 "AP_large": isp_m["AP_large"],
-                "Retention (%)": isp_ret["retention_rate_pct"],
+                "Precision / Retention (%)": isp_ret["retention_rate_pct"],
+                "Recall @0.4 (%)": isp_ret["recall_pct"],
                 "TP giữ lại": isp_ret["retained_count"],
                 "Nhãn rác (FP)": isp_ret["false_positive_above_conf"],
                 "Tổng box (≥0.4)": isp_ret["total_prelabels_above_conf"],
@@ -699,6 +705,11 @@ def _render_tab_luong2(root: Path) -> None:
         ]
         st.markdown("#### Bảng đối chứng định lượng Luồng 2 — 150 ảnh BDD100K thật (3,524 GT)")
         st.dataframe(table_rows, hide_index=True, width="stretch")
+        st.caption(
+            "Lưu ý giao thức (đồng bộ docs/19_final_report.md): FDA + Gate tăng mAP (+0.46 pp) và Soft-FDA ISP + Gate tăng Precision/Retention "
+            "(+15.28 pp, giảm 1,522 FP), đi kèm trade-off giảm nhẹ Recall (26.96% → 24.55% / 24.23%) và AP_small (0.57% → 0.53% / 0.52%). "
+            "Tập BDD100K Real Val (150 ảnh) cũng được dùng làm validation chọn checkpoint best.pt."
+        )
 
         ch1, ch2 = st.columns(2)
         with ch1:
@@ -1014,7 +1025,7 @@ def _render_tab_architecture(root: Path) -> None:
         "  YOLOv8m khóa SHA-256 (imgsz=1280, Test-52)  Lọc nhãn bằng Consistency Gate (IoU≥0.5)\n"
         "  • FDA: +0.12 pp mAP (7.19%)                 → Train YOLOv8n (156 ảnh cân bằng 6 lớp)\n"
         "  • Klein ★: Clean-FID 204.50 (−6.01 vs Sim), → Chấm trên 150 ảnh BDD100K THẬT (10 lớp)\n"
-        "    Gate 29.21% (Top 1), 318/318 TP, +2.92 pp • +0.46 pp mAP · +15.28 pp Retention · −1,618 FP",
+        "    Gate 29.21% (Top 1), 318/318 TP, +2.92 pp • +0.46 pp mAP · +15.28 pp Retention · −1,522 FP",
         language="text",
     )
 
@@ -1045,7 +1056,7 @@ def render_mentor_showcase(root: Path, local_comparison_fn=None) -> None:
             "- **Luồng 2 (`150` ảnh thật):** `+0.46 pp` mAP, `+15.28 pp` Retention\n"
             "- **FLUX Klein ★ (`Test-52`):** Clean-FID `204.50` (`−6.01`), Gate `29.21%` (Top 1)\n"
             "- **FLUX Klein ★ (`TEST 8`):** `54.14%` mAP (`+2.92 pp`)\n"
-            "- **FDA / Soft-FDA (`0` GPU):** `+0.12 pp` mAP, `−1,618` box rác"
+            "- **FDA / Soft-FDA (`0` GPU):** `+0.12 pp` mAP, `−1,522` FP"
         )
         if st.button("↻ Làm mới bộ nhớ đệm", width="stretch", key="showcase_refresh_btn"):
             st.cache_data.clear()

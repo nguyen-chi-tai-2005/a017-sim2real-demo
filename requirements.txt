@@ -1,0 +1,7 @@
+# Minimal 0-GPU runtime for Streamlit Community Cloud (app path: N3-10B-sim2real-style-transfer/app/demo.py)
+streamlit>=1.50.0,<2
+Pillow>=10,<14
+PyYAML>=6,<7
+numpy>=1.26,<3
+pandas>=2,<4
+altair>=5,<7

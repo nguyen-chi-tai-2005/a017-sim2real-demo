@@ -2,7 +2,14 @@
 
 **Chủ đề 10 · Sim2Real:** Thu hẹp khoảng cách miền từ dữ liệu mô phỏng (**Virtual KITTI 2 / SHIFT**) sang dữ liệu thực tế (**BDD100K**) bằng **Style Transfer** (`FDA`, `CycleGAN/CUT`, `ControlNet + Diffusion img2img`) và đánh giá sự cải thiện chất lượng gán nhãn tự động (**Pre-labeling**).
 
-## Kế hoạch hiện hành: Tuần 2 — Nộp MVP Demo Day & Hoàn thiện Đề tài
+## Trạng thái Cuối kỳ (13/12/2026 — Đã hoàn tất & hợp nhất trên `main`)
+
+- **Báo cáo tổng kết chính thức:** Xem **[`docs/19_final_report.md`](docs/19_final_report.md)** (kiến trúc, giao thức dữ liệu `W2 Balanced Core` 260 ảnh + `BDD100K Real Val` 150 ảnh, kết quả Luồng 1 & Luồng 2 và các hạn chế thực nghiệm).
+- **Tài liệu kiểm thử (`78/78` pytest PASS):** Xem **[`docs/20_testing.md`](docs/20_testing.md)**.
+- **Tổng quan dự án, Video Demo (`≤ 3 phút`) & Thumbnail:** Xem **[`../README.md`](../README.md)** ở thư mục gốc repository.
+- **Mở nhanh giao diện trình diễn `Sim2Real Studio` (0-GPU):** `streamlit run app/demo.py` (hoặc `python tools/run_demo.py`).
+
+### Lịch sử kế hoạch Tuần 1–2 (Tham khảo)
 
 - Xem **[Kế hoạch Tuần 2 & Phân luồng Sprint 2 Ngày MVP Demo Day](docs/09_week2_mvp_and_completion_plan.md)** và [kế hoạch tổng thể 21 ngày](docs/02_week1_team_plan.md) để nắm tiến độ hiện tại, đầu việc từng thành viên và tiêu chí nghiệm thu.
 - **Trạng thái tích hợp (08/12/2026 — Đã merge đủ `5/5` nhánh thành viên lên `main`):**

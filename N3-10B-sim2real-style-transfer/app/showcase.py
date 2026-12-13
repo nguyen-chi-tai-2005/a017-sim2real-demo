@@ -360,7 +360,7 @@ def render_results(root, real, sim):
     with st.expander("Phạm vi và nguồn số liệu"):
         st.write("Bộ W2 TEST và BDD100K Val có giao thức riêng. Repo chưa có kết quả Luồng 2 cho Klein "
                  "hoặc bảng CVAT đã chấm tay.")
-        st.link_button("Báo cáo và nguồn số liệu", "https://github.com/AI20K-Build-Phase-Cohort-5/A-017/pull/5")
+        st.link_button("Báo cáo cuối kỳ (19_final_report.md)", "https://github.com/AI20K-Build-Phase-Cohort-5/A-017/blob/main/N3-10B-sim2real-style-transfer/docs/19_final_report.md")
         st.button("Mở màn hình kỹ thuật", on_click=legacy)
 
 

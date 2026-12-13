@@ -1,4 +1,7 @@
-# Minimal offline demo; no torch, CUDA or model download.
-streamlit>=1.68,<2
-Pillow>=10
-PyYAML>=6
+# Minimal 0-GPU runtime for Sim2Real Studio (Streamlit Community Cloud / HF Spaces)
+streamlit>=1.50.0,<2
+Pillow>=10,<14
+PyYAML>=6,<7
+numpy>=1.26,<3
+pandas>=2,<4
+altair>=5,<7

@@ -129,8 +129,8 @@ pip install -r requirements.txt
 streamlit run N3-10B-sim2real-style-transfer/app/demo.py
 ```
 
-- **Giao diện mặc định (`Showcase`):** Gồm 3 trang tinh gọn `Overview`, `Live Demo` (kéo thanh trượt Trước/Sau, bật/tắt hộp `TP/FP/FN` & `GT`) và `Results`.
-- **Chế độ Phân tích Kỹ thuật Chuyên sâu (`Mentor Showcase`):** Bấm nút **"Mở màn hình kỹ thuật"** ở cuối mục `Results` (hoặc truy cập `?view=legacy`) để xem kính lúp soi vật thể nhỏ `2×–6×`, triptych cơ chế rollback 3 bước của `FLUX.2 Klein ★` và biểu đồ phân rã theo lớp.
+- **Giao diện mặc định (`Sim2Real Studio` — 4 tab đầy đủ):** Gồm *Studio Đối Chiếu Trực Quan* (kéo thanh trượt Trước/Sau, chấm `TP/FP/FN` & `GT`, kính lúp soi vật thể nhỏ `2×–6×`, triptych rollback 3 bước của `FLUX.2 Klein`), *Luồng 2 · Ảnh Thật BDD100K*, *Bảng Xếp Hạng Luồng 1 & FLUX Klein* và *Kiến Trúc & Toàn Vẹn Thực Nghiệm*.
+- **Chế độ trình chiếu gọn (3 trang):** Bấm nút **"Chế độ trình chiếu gọn (3 trang)"** ở thanh bên trái (hoặc mở `?view=compact`) để chuyển sang giao diện tối giản `Overview / Live Demo / Results`.
 
 ### 4.2. Chạy Bộ Kiểm thử Tự động (`78` Test Cases)
 

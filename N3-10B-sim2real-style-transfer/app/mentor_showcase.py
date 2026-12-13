@@ -1061,6 +1061,14 @@ def render_mentor_showcase(root: Path, local_comparison_fn=None) -> None:
         if st.button("↻ Làm mới bộ nhớ đệm", width="stretch", key="showcase_refresh_btn"):
             st.cache_data.clear()
             st.rerun()
+        if st.button("◫ Chế độ trình chiếu gọn (3 trang)", width="stretch", key="open_compact_showcase_btn"):
+            st.query_params["view"] = "compact"
+            st.rerun()
+        st.link_button(
+            "📄 Báo cáo cuối kỳ (11_final_report.md)",
+            "https://github.com/AI20K-Build-Phase-Cohort-5/A-017/blob/main/N3-10B-sim2real-style-transfer/docs/11_final_report.md",
+            width="stretch",
+        )
 
     _render_hero_banner()
 

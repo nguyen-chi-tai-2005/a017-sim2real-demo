@@ -50,11 +50,11 @@ def go(page):
 
 
 def legacy():
-    st.query_params["view"] = "legacy"
+    st.query_params.pop("view", None)
 
 
 def back_to_showcase():
-    st.query_params.pop("view", None)
+    st.query_params["view"] = "compact"
 
 
 def load_results(root):
@@ -361,7 +361,7 @@ def render_results(root, real, sim):
         st.write("Bộ W2 TEST và BDD100K Val có giao thức riêng. Repo chưa có kết quả Luồng 2 cho Klein "
                  "hoặc bảng CVAT đã chấm tay.")
         st.link_button("Báo cáo cuối kỳ (11_final_report.md)", "https://github.com/AI20K-Build-Phase-Cohort-5/A-017/blob/main/N3-10B-sim2real-style-transfer/docs/11_final_report.md")
-        st.button("Mở màn hình kỹ thuật", on_click=legacy)
+        st.button("Về Sim2Real Studio đầy đủ (4 tab)", on_click=legacy)
 
 
 def open_case(image_id):

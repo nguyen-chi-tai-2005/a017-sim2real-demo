@@ -54,7 +54,7 @@ flowchart TD
 - **FDA** thay biên độ tần số thấp của ảnh Sim bằng thống kê từ ảnh thật tham chiếu, giữ pha của ảnh nguồn trong phép biến đổi. Nhóm đối chứng ghép ngẫu nhiên và ghép theo điều kiện ở cùng `β=0.01`. **Soft-FDA ISP** là biến thể dùng cho đối chứng mở rộng.
 - **CycleGAN** học dịch ảnh giữa hai miền từ dữ liệu không ghép cặp. TV4 đã chạy 20 epoch và đo riêng trên tập Sim test 36 ảnh.
 - **Hybrid ControlNet** kết hợp FDA với chỉnh sửa ảnh có điều kiện. Nhóm cũng khảo sát bảo vệ đối tượng nhỏ và chỉ chỉnh nền trong các pilot.
-- **Klein Harmonized** dùng FLUX.2 Klein 4B NF4 pretrained, sinh ảnh trong 4 bước. Hậu xử lý khôi phục vùng mà mô hình có dấu hiệu thêm vật thể hoặc làm mất xe, sau đó hòa màu với vùng xung quanh. Chính sách thử seed dùng box YOLO trên Sim gốc và tỷ lệ diện tích cần sửa. Nhánh này đã có kết quả Luồng 1. [FDA và CycleGAN](16_tv4_week2_handoff.md) · [Hybrid](11_lead2_hybrid_fda.md) · [Klein Harmonized](18_lead2_klein_harmonized_handoff.md)
+- **Klein Harmonized** dùng FLUX.2 Klein 4B NF4 pretrained, sinh ảnh trong 4 bước. Hậu xử lý khôi phục vùng mà mô hình có dấu hiệu thêm vật thể hoặc làm mất xe, sau đó hòa màu với vùng xung quanh. Chính sách thử seed dùng box YOLO trên Sim gốc và tỷ lệ diện tích cần sửa. Nhánh này đã có kết quả Luồng 1. [FDA và CycleGAN](07_tv4_week2_handoff.md) · [Hybrid](06_lead2_hybrid_fda.md) · [Klein Harmonized](10_lead2_klein_harmonized_handoff.md)
 
 ## 4. Dữ liệu và giao thức đánh giá
 
@@ -66,7 +66,7 @@ flowchart TD
 | BDD100K tham chiếu | 240 ảnh trong pool bàn giao Tuần 2 | Ghép theo điều kiện cho FDA và lấy mẫu train CycleGAN. |
 | BDD100K Real Val | 150 ảnh, 3.524 GT sau chuẩn hóa, 10 lớp có GT | Đánh giá detector Luồng 2 và làm đối chiếu phân bố ảnh cho Clean-FID. |
 
-Pipeline dùng cùng ID ảnh trong từng phép so sánh. GT được chuẩn hóa về taxonomy dự án, gộp `van` vào `car` và loại hộp có cạnh dưới 4 px theo giao thức đánh giá. Bộ BDD100K tham chiếu dùng để chuyển phong cách được tách khỏi Real Val. [Bàn giao TV3](TV3_week2_delivery.md) · [GT W2 Balanced Core](../data/processed/sim_week2_merged/sim_week2_balanced_core_bdd10.json) · [Kiểm toán dữ liệu và checkpoint](../outputs/metrics/week2_consolidated_summary.md)
+Pipeline dùng cùng ID ảnh trong từng phép so sánh. GT được chuẩn hóa về taxonomy dự án, gộp `van` vào `car` và loại hộp có cạnh dưới 4 px theo giao thức đánh giá. Bộ BDD100K tham chiếu dùng để chuyển phong cách được tách khỏi Real Val. [Bàn giao TV3](05_tv3_week2_delivery.md) · [GT W2 Balanced Core](../data/processed/sim_week2_merged/sim_week2_balanced_core_bdd10.json) · [Kiểm toán dữ liệu và checkpoint](../outputs/metrics/week2_consolidated_summary.md)
 
 **Cách đọc số liệu.** mAP@[.50:.95] lấy trung bình AP trên các ngưỡng IoU từ 0,50 đến 0,95. AP_small đo riêng hộp có diện tích dưới 32² px. Ở điểm vận hành conf ≥ 0,40 và IoU ≥ 0,50, **precision** chia số box khớp GT cho số box dự đoán vượt ngưỡng, còn **recall** chia số box khớp cho số box GT. **Gate giữ nhãn** đo tỷ lệ hộp Sim gốc được detector tìm lại ở cùng lớp và IoU ≥ 0,50 theo cấu hình Gate. Clean-FID đo khoảng cách phân bố ảnh, càng thấp càng gần tập BDD100K dùng để đối chiếu. Edge Recall đo phần biên ảnh gốc còn được tìm thấy trong vùng lân cận ở ảnh đã chuyển. [Mã đánh giá pre-label](../src/evaluation/evaluate_prelabel.py) · [Mã Consistency Gate](../src/evaluation/consistency_gate.py)
 
@@ -85,13 +85,13 @@ Detector YOLOv8m, `imgsz=1280`, dùng tùy chọn `--infer-coco-rider` theo báo
 | Klein Harmonized · màu dashcam | 6,42 | 9,59 | 83,11 | 25,37 | 28,48 | **204,50** |
 | Klein Harmonized ★ · màu Klein | 6,77 | 9,71 | 83,25 | 26,02 | 29,21 | 205,96 |
 
-FDA β=0.01 cho mAP tốt nhất trong bảng, với chênh lệch nhỏ so với Sim gốc. Klein ★ giữ recall bằng Sim gốc ở ngưỡng đã chọn và có Clean-FID thấp hơn, đồng thời mAP và Gate giữ nhãn đều giảm. Kết quả này hỗ trợ trình diễn quy trình cân bằng giữa phong cách ảnh và bảo toàn nhãn. Độ chênh nhỏ cần được đọc trong bối cảnh một tập test hẹp và phép chấm chạy trên cả MPS lẫn CUDA. Phép kiểm tra lại riêng Sim gốc cho mAP **7,10% trên CUDA** so với **7,07% trên MPS**. Các số FID dùng cùng 150 ảnh BDD100K Real Val. [Luồng 1 và cấu hình Klein](18_lead2_klein_harmonized_handoff.md) · [Clean-FID của cả sáu cấu hình](../outputs/metrics/w2_bal_test52_all6_clean_fid.json)
+FDA β=0.01 cho mAP tốt nhất trong bảng, với chênh lệch nhỏ so với Sim gốc. Klein ★ giữ recall bằng Sim gốc ở ngưỡng đã chọn và có Clean-FID thấp hơn, đồng thời mAP và Gate giữ nhãn đều giảm. Kết quả này hỗ trợ trình diễn quy trình cân bằng giữa phong cách ảnh và bảo toàn nhãn. Độ chênh nhỏ cần được đọc trong bối cảnh một tập test hẹp và phép chấm chạy trên cả MPS lẫn CUDA. Phép kiểm tra lại riêng Sim gốc cho mAP **7,10% trên CUDA** so với **7,07% trên MPS**. Các số FID dùng cùng 150 ảnh BDD100K Real Val. [Luồng 1 và cấu hình Klein](10_lead2_klein_harmonized_handoff.md) · [Clean-FID của cả sáu cấu hình](../outputs/metrics/w2_bal_test52_all6_clean_fid.json)
 
 ### 5.2. Đối chứng demo40 và pilot Klein
 
 Trên toàn bộ `demo40`, mAP lần lượt là **20,58%** với Sim gốc, **20,86%** với FDA β=0.01 và **17,12%** với SD1.5 + ControlNet Canny ở strength 0.40. Trong phân tích 242 hộp nhỏ, Sim gốc bỏ sót 219 hộp, FDA β=0.01 bỏ sót 221 hộp và cấu hình ControlNet kể trên bỏ sót 224 hộp tại ngưỡng vận hành. Một ảnh có thể cải thiện dù số lỗi toàn tập tăng.
 
-Ở pilot Klein 8 TEST + 8 VAL, Klein ★ đạt **54,14%** trên TEST 8 so với **51,22%** của Sim gốc, và **52,69%** trên VAL 8 so với **53,58%** của Sim gốc. Chính sách seed được chọn từ các ảnh pilot này, nên đây là kết quả phát triển cấu hình. Bảng W2 Balanced TEST 52 ở trên là đối chứng mở rộng. [Bảng demo40](../outputs/metrics/week2_consolidated_summary.md) · [Phân tích lỗi TV5](17_tv5_week2_qa_cvat_demo_report.md) · [Pilot Klein](18_lead2_klein_harmonized_handoff.md)
+Ở pilot Klein 8 TEST + 8 VAL, Klein ★ đạt **54,14%** trên TEST 8 so với **51,22%** của Sim gốc, và **52,69%** trên VAL 8 so với **53,58%** của Sim gốc. Chính sách seed được chọn từ các ảnh pilot này, nên đây là kết quả phát triển cấu hình. Bảng W2 Balanced TEST 52 ở trên là đối chứng mở rộng. [Bảng demo40](../outputs/metrics/week2_consolidated_summary.md) · [Phân tích lỗi TV5](09_tv5_week2_qa_cvat_demo_report.md) · [Pilot Klein](10_lead2_klein_harmonized_handoff.md)
 
 ### 5.3. Đối chứng TV4 — FDA và CycleGAN trên 36 ảnh Sim test
 
@@ -104,7 +104,7 @@ TV4 chạy hai cấu hình FDA trên cùng 329 ảnh, cùng `β=0.01` và seed 4
 | FDA ghép điều kiện | 278,235 | **95,98%** | **2** |
 | CycleGAN, 20 epoch | 253,262 | 83,12% | 23 |
 
-Ghép điều kiện cải thiện cả ba chỉ số so với ghép ngẫu nhiên trong lượt này. CycleGAN có FID thấp hơn hai biến thể FDA nhưng có nhiều cảnh báo biên hơn. Đây là đánh giá thăm dò trên 36 ảnh của `Scene20` với hai lớp có GT. Cờ biên khoanh vùng ảnh cần xem lại. [Báo cáo và lệnh tái lập của TV4](16_tv4_week2_handoff.md)
+Ghép điều kiện cải thiện cả ba chỉ số so với ghép ngẫu nhiên trong lượt này. CycleGAN có FID thấp hơn hai biến thể FDA nhưng có nhiều cảnh báo biên hơn. Đây là đánh giá thăm dò trên 36 ảnh của `Scene20` với hai lớp có GT. Cờ biên khoanh vùng ảnh cần xem lại. [Báo cáo và lệnh tái lập của TV4](07_tv4_week2_handoff.md)
 
 ## 6. Kết quả Luồng 2 — Huấn luyện detector và chấm trên ảnh thật
 
@@ -122,7 +122,7 @@ Tập ảnh thật có GT cho 10 lớp, trong khi Sim train chỉ có sáu lớp
 
 ## 7. Demo và CVAT
 
-Streamlit hiển thị ảnh trước/sau, box dự đoán, ca TP/FP/FN và bảng chỉ số từ kết quả lưu sẵn. Từ thư mục dự án, chạy `python tools/run_demo.py` theo hướng dẫn thiết lập môi trường để mở demo. Luồng CVAT dùng ảnh và pre-label COCO 1.0, với taxonomy 10 lớp và tên tệp tương ứng giữa ảnh và nhãn. Nhóm đã có gói minh họa trên 40 ảnh BDD100K thật chứa **431 box dự đoán trên 7 lớp**. Đây là khối lượng pre-label để rà soát. [Hướng dẫn demo](09_demo_portable.md) · [Báo cáo QA và CVAT](17_tv5_week2_qa_cvat_demo_report.md)
+Streamlit hiển thị ảnh trước/sau, box dự đoán, ca TP/FP/FN và bảng chỉ số từ kết quả lưu sẵn. Từ thư mục dự án, chạy `python tools/run_demo.py` theo hướng dẫn thiết lập môi trường để mở demo. Luồng CVAT dùng ảnh và pre-label COCO 1.0, với taxonomy 10 lớp và tên tệp tương ứng giữa ảnh và nhãn. Nhóm đã có gói minh họa trên 40 ảnh BDD100K thật chứa **431 box dự đoán trên 7 lớp**. Đây là khối lượng pre-label để rà soát. [Hướng dẫn demo](04_demo_portable.md) · [Báo cáo QA và CVAT](09_tv5_week2_qa_cvat_demo_report.md)
 
 ## 8. Hạng mục chưa có kết quả xác nhận
 
@@ -135,7 +135,7 @@ Streamlit hiển thị ảnh trước/sau, box dự đoán, ca TP/FP/FN và bả
 | **Đánh giá độc lập và độ ổn định** | Chưa có bài chấm Luồng 2 trên tập BDD100K thật độc lập với tập chọn checkpoint, hoặc nhiều seed train để ước lượng biến thiên. |
 | **Tự động gán nhãn từ giao diện CVAT và Klein chạy trực tiếp** | Repo có luồng nhập COCO. Chưa có xác nhận detector riêng đã đăng ký trong CVAT. Bàn giao Klein ghi nhận nhánh upload với chế độ `harmonized` chưa được xác nhận chạy trọn đầu-cuối trên GPU. |
 
-[Trạng thái Klein](18_lead2_klein_harmonized_handoff.md) · [Bảng chấm tay CVAT](../outputs/metrics/cvat_audit_sheet.csv) · [QA TV4](16_tv4_week2_handoff.md)
+[Trạng thái Klein](10_lead2_klein_harmonized_handoff.md) · [Bảng chấm tay CVAT](../outputs/metrics/cvat_audit_sheet.csv) · [QA TV4](07_tv4_week2_handoff.md)
 
 ## 9. Kết luận
 

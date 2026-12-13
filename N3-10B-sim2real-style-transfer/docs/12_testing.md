@@ -51,7 +51,7 @@ Bên cạnh `78` bài kiểm thử đơn vị và tích hợp, hệ thống tự
   - Bộ chuẩn `W2 Balanced Core` (`260` ảnh `VKITTI2 + SHIFT`: `156 train / 52 val / 52 test`) tách biệt hoàn toàn theo `Scene / Video ID` (`0` chuỗi video hay mã băm SHA-256 trùng giữa `train`, `val` và `test`).
   - Bộ tham chiếu phong cách `BDD100K Style Ref` (`240` ảnh) tách biệt 100% `Video ID` và `SHA-256` với bộ đánh giá đích `BDD100K Real Val` (`150` ảnh, `3,524` GT đủ 10/10 lớp).
 - **Kiểm chứng nhất quán liên phần cứng (`MPS` vs `CUDA`):**
-  - Đối chiếu chéo phép chấm `YOLOv8m (imgsz=1280)` trên cùng `52` ảnh `W2 Balanced TEST` giữa Apple Silicon `MPS` (máy Lead 1) và NVIDIA `CUDA` RTX 4050 (máy Lead 2): `mAP@[50:95]` của `Sim gốc` đạt **`7.07%` trên MPS** và **`7.10%` trên CUDA** (độ lệch số học dấu phẩy động chỉ `0.03 pp`), được ghi nhận minh bạch trong [Báo cáo cuối kỳ (`docs/19_final_report.md`)](19_final_report.md).
+  - Đối chiếu chéo phép chấm `YOLOv8m (imgsz=1280)` trên cùng `52` ảnh `W2 Balanced TEST` giữa Apple Silicon `MPS` (máy Lead 1) và NVIDIA `CUDA` RTX 4050 (máy Lead 2): `mAP@[50:95]` của `Sim gốc` đạt **`7.07%` trên MPS** và **`7.10%` trên CUDA** (độ lệch số học dấu phẩy động chỉ `0.03 pp`), được ghi nhận minh bạch trong [Báo cáo cuối kỳ (`docs/11_final_report.md`)](11_final_report.md).
 - **Kiểm thử Smoke-Test Giao diện Web (`Showcase` & `Mentor Showcase`):**
   - Đã kiểm chứng cả màn hình trình diễn mặc định (`app/showcase.py` — `Overview / Live Demo / Results`) lẫn màn hình kỹ thuật chuyên sâu (`?view=legacy` → `app/mentor_showcase.py`) chạy ổn định với bộ thư viện nhẹ CPU-only (`streamlit`, `Pillow`, `PyYAML`, `numpy`, `pandas`, `altair`), không phát sinh lỗi `exception` hay lỗi đường dẫn ảnh qua proxy.
 
@@ -85,7 +85,7 @@ Kết quả chuẩn khi chạy trên nhánh `main`:
 
 ## 5. Phạm vi Chưa Phủ & Hạn chế Kiểm thử (Known Testing Boundaries)
 
-Theo đúng nguyên tắc trung thực thực nghiệm trong [`docs/19_final_report.md`](19_final_report.md):
+Theo đúng nguyên tắc trung thực thực nghiệm trong [`docs/11_final_report.md`](11_final_report.md):
 
 1. **Kiểm định thủ công trên CVAT (`Human Audit`):** Pipeline xuất gói `COCO 1.0` (`431` box trên `40` ảnh `BDD100K` thật) và hàm tổng hợp `compute_human_cvat_summary` đã có đầy đủ unit test (`tests/test_tv5_qa_week2.py`), nhưng bảng [`outputs/metrics/cvat_audit_sheet.csv`](../outputs/metrics/cvat_audit_sheet.csv) hiện chưa có số đếm chấm tay thực tế cho 4 cột *giữ / sửa / xóa / vẽ thêm* và thời gian thao tác của annotator.
 2. **Suy luận trực tiếp FLUX.2 Klein cho ảnh tải lên trên Cloud:** Môi trường Live MVP trên Cloud chạy ở chế độ CPU-only để hiển thị các kết quả đã tính sẵn (`W2 TEST-52`, `Klein TEST 8 / VAL 8`, `BDD100K Real Val 150 ảnh`). Chế độ tải ảnh mới lên suy luận trực tiếp với `FLUX.2-klein-4B-nf4` yêu cầu máy local có GPU CUDA và đã tải trọng số qua `python tools/demo_setup.py models`.

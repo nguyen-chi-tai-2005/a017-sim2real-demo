@@ -109,7 +109,7 @@ Hai lựa chọn dưới đây là đề xuất, chưa phải kết quả đã �
 
 ## 8. Checklist nghiệm thu bản bắt buộc (Cập nhật tiến độ ngày 08/12/2026)
 
-> Xem kế hoạch chi tiết tiếp theo tại **[Kế hoạch Tuần 2 & Sprint MVP Demo Day](09_week2_mvp_and_completion_plan.md)**.
+> Xem kế hoạch chi tiết tiếp theo tại **[Kế hoạch Tuần 2 & Sprint MVP Demo Day](03_week2_mvp_and_completion_plan.md)**.
 
 - [x] Đã chốt chuẩn đánh giá thống nhất: **2D BBox 10 lớp `BDD100K`** (`configs/taxonomy_bdd100k.yaml`).
 - [x] Ảnh và GT 2D BBox đọc đúng; schema 10 lớp `BDD100K` nhất quán (`gt_normalization.py`), có thống kê lớp hỗ trợ/thiếu và mở rộng chế độ 10 lớp (`--bdd10-weights` theo tên lớp, `--yolo-world`, `--infer-coco-rider`).
@@ -135,4 +135,4 @@ Trạng thái dưới đây là quan sát từ mã nguồn khi lập kế hoạc
 | `src/qa/` | Trực quan hóa box 3 cột | Thêm phân biệt TP/FP/FN và demo đọc kết quả |
 | `cyclegan_runner.py` | Chuẩn bị dữ liệu CycleGAN | Chưa có train/inference CycleGAN; thuộc phạm vi mở rộng/nâng cao |
 
-Kế hoạch này là nguồn điều phối cho 3 tuần. [Báo cáo nghiên cứu](01_research_report.md) cung cấp hướng tham khảo, không phải toàn bộ việc bắt buộc. Quy tắc bàn giao nằm trong [quy trình Git](03_git_workflow_5_members.md).
+Kế hoạch này là nguồn điều phối cho 3 tuần. [Báo cáo nghiên cứu](01_research_report.md) cung cấp hướng tham khảo, không phải toàn bộ việc bắt buộc. Quy tắc bàn giao nằm trong [quy trình Git](archive/03_git_workflow_5_members.md).

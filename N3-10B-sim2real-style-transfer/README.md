@@ -4,14 +4,14 @@
 
 ## Trạng thái Cuối kỳ (13/12/2026 — Đã hoàn tất & hợp nhất trên `main`)
 
-- **Báo cáo tổng kết chính thức:** Xem **[`docs/19_final_report.md`](docs/19_final_report.md)** (kiến trúc, giao thức dữ liệu `W2 Balanced Core` 260 ảnh + `BDD100K Real Val` 150 ảnh, kết quả Luồng 1 & Luồng 2 và các hạn chế thực nghiệm).
-- **Tài liệu kiểm thử (`78/78` pytest PASS):** Xem **[`docs/20_testing.md`](docs/20_testing.md)**.
+- **Báo cáo tổng kết chính thức:** Xem **[`docs/11_final_report.md`](docs/11_final_report.md)** (kiến trúc, giao thức dữ liệu `W2 Balanced Core` 260 ảnh + `BDD100K Real Val` 150 ảnh, kết quả Luồng 1 & Luồng 2 và các hạn chế thực nghiệm).
+- **Tài liệu kiểm thử (`78/78` pytest PASS):** Xem **[`docs/12_testing.md`](docs/12_testing.md)**.
 - **Tổng quan dự án, Video Demo (`≤ 3 phút`) & Thumbnail:** Xem **[`../README.md`](../README.md)** ở thư mục gốc repository.
 - **Mở nhanh giao diện trình diễn `Sim2Real Studio` (0-GPU):** `streamlit run app/demo.py` (hoặc `python tools/run_demo.py`).
 
 ### Lịch sử kế hoạch Tuần 1–2 (Tham khảo)
 
-- Xem **[Kế hoạch Tuần 2 & Phân luồng Sprint 2 Ngày MVP Demo Day](docs/09_week2_mvp_and_completion_plan.md)** và [kế hoạch tổng thể 21 ngày](docs/02_week1_team_plan.md) để nắm tiến độ hiện tại, đầu việc từng thành viên và tiêu chí nghiệm thu.
+- Xem **[Kế hoạch Tuần 2 & Phân luồng Sprint 2 Ngày MVP Demo Day](docs/03_week2_mvp_and_completion_plan.md)** và [kế hoạch tổng thể 21 ngày](docs/02_week1_team_plan.md) để nắm tiến độ hiện tại, đầu việc từng thành viên và tiêu chí nghiệm thu.
 - **Trạng thái tích hợp (08/12/2026 — Đã merge đủ `5/5` nhánh thành viên lên `main`):**
   - **Dữ liệu (TV3):** Đã khóa gói `demo40` (`VKITTI2` tách theo scene + SHA-256) và manifest `40` ảnh thực `BDD100K` ([`docs/archive/TV3_DATA_PIPELINE.md`](docs/archive/TV3_DATA_PIPELINE.md)).
   - **Style Transfer (TV4 & Lead 2):** Hoàn thành baseline **`FDA`** đạt cải thiện dương `ΔmAP@[50:95] = +0.28%`, `ΔmAP@50 = +1.20%`, giảm `Clean-FID` `-19.54` điểm ([`docs/archive/07_tv4_fda_integration.md`](docs/archive/07_tv4_fda_integration.md)) và baseline **`SD1.5 + ControlNet Canny`** chứng minh thực nghiệm quy luật *Realism–Faithfulness Trade-off* trên vật thể nhỏ ([`docs/archive/05_lead2_week1_handoff_week2_plan.md`](docs/archive/05_lead2_week1_handoff_week2_plan.md)), mở sẵn cổng G-buffer `Depth / Segmentation`.
@@ -60,7 +60,7 @@ sim2real-style-transfer/
 
 ## 3. Hướng dẫn Chạy Nhanh (Quickstart)
 
-**Demo trên máy khác:** làm theo [hướng dẫn cài demo](docs/09_demo_portable.md).
+**Demo trên máy khác:** làm theo [hướng dẫn cài demo](docs/04_demo_portable.md).
 Gồm bộ cài nhẹ để xem TEST/VAL, script tải model đúng phiên bản và gói dữ liệu
 demo riêng; không đưa model hoặc ảnh sinh tự động vào Git.
 

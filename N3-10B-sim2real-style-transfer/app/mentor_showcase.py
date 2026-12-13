@@ -706,7 +706,7 @@ def _render_tab_luong2(root: Path) -> None:
         st.markdown("#### Bảng đối chứng định lượng Luồng 2 — 150 ảnh BDD100K thật (3,524 GT)")
         st.dataframe(table_rows, hide_index=True, width="stretch")
         st.caption(
-            "Lưu ý giao thức (đồng bộ docs/19_final_report.md): FDA + Gate tăng mAP (+0.46 pp) và Soft-FDA ISP + Gate tăng Precision/Retention "
+            "Lưu ý giao thức (đồng bộ docs/11_final_report.md): FDA + Gate tăng mAP (+0.46 pp) và Soft-FDA ISP + Gate tăng Precision/Retention "
             "(+15.28 pp, giảm 1,522 FP), đi kèm trade-off giảm nhẹ Recall (26.96% → 24.55% / 24.23%) và AP_small (0.57% → 0.53% / 0.52%). "
             "Tập BDD100K Real Val (150 ảnh) cũng được dùng làm validation chọn checkpoint best.pt."
         )

@@ -17,9 +17,9 @@
 | **2. Live MVP / Web Demo (`Sim2Real Studio`)** | Điểm vào Cloud 0-GPU: [`N3-10B-sim2real-style-transfer/app/demo.py`](N3-10B-sim2real-style-transfer/app/demo.py) · [Hướng dẫn chạy & deploy](#4-hướng-dẫn-chạy-demo--tái-lập-nhanh) |
 | **3. Video Demo (`≤ 3 phút`)** | [`sim2real_studio_promo_demo.mp4`](N3-10B-sim2real-style-transfer/docs/demo/sim2real_studio_promo_demo.mp4) |
 | **4. Ảnh đại diện (Thumbnail Demo Day)** | [`thumbnail_final.jpg`](N3-10B-sim2real-style-transfer/deliverables/thumbnail/thumbnail_final.jpg) · [`thumbnail_final.png`](N3-10B-sim2real-style-transfer/deliverables/thumbnail/thumbnail_final.png) |
-| **5. Sơ đồ kiến trúc hệ thống** | [Mục 2 bên dưới](#2-kiến-trúc-hệ-thống-end-to-end) & [Mục 3 Báo cáo cuối kỳ](N3-10B-sim2real-style-transfer/docs/19_final_report.md#3-kiến-trúc-end-to-end) |
-| **6. Báo cáo cuối kỳ & Tài liệu đặc tả / thiết kế** | **[`docs/19_final_report.md`](N3-10B-sim2real-style-transfer/docs/19_final_report.md)** · [Danh mục đầy đủ 20 tài liệu thiết kế](#5-danh-mục-tài-liệu-đặc-tả-thiết-kế-kiểm-thử--nhật-ký-tuần) |
-| **7. Tài liệu kiểm thử (`78/78` Pytest PASS)** | **[`docs/20_testing.md`](N3-10B-sim2real-style-transfer/docs/20_testing.md)** · [`tests/`](N3-10B-sim2real-style-transfer/tests/) |
+| **5. Sơ đồ kiến trúc hệ thống** | [Mục 2 bên dưới](#2-kiến-trúc-hệ-thống-end-to-end) & [Mục 3 Báo cáo cuối kỳ](N3-10B-sim2real-style-transfer/docs/11_final_report.md#3-kiến-trúc-end-to-end) |
+| **6. Báo cáo cuối kỳ & Tài liệu đặc tả / thiết kế** | **[`docs/11_final_report.md`](N3-10B-sim2real-style-transfer/docs/11_final_report.md)** · [Danh mục đầy đủ 20 tài liệu thiết kế](#5-danh-mục-tài-liệu-đặc-tả-thiết-kế-kiểm-thử--nhật-ký-tuần) |
+| **7. Tài liệu kiểm thử (`78/78` Pytest PASS)** | **[`docs/12_testing.md`](N3-10B-sim2real-style-transfer/docs/12_testing.md)** · [`tests/`](N3-10B-sim2real-style-transfer/tests/) |
 | **8. Nhật ký tuần (`Tuần 01 → Tuần 05`)** | [Tuần 01](nhat-ky-tuan/tuan-01.md) · [Tuần 02](nhat-ky-tuan/tuan-02.md) · [Tuần 03](nhat-ky-tuan/tuan-03.md) · [Tuần 04](nhat-ky-tuan/tuan-04.md) · **[Tuần 05](nhat-ky-tuan/tuan-05.md)** |
 
 ---
@@ -80,7 +80,7 @@ flowchart TD
 
 ## 3. Kết quả Thực nghiệm Chính & Giới hạn Minh bạch
 
-Toàn bộ số liệu dưới đây được trích xuất trực tiếp từ các tệp JSON đã lưu trong [`N3-10B-sim2real-style-transfer/outputs/metrics/`](N3-10B-sim2real-style-transfer/outputs/metrics/) và đồng bộ 100% với **[Báo cáo cuối kỳ (`docs/19_final_report.md`)](N3-10B-sim2real-style-transfer/docs/19_final_report.md)**.
+Toàn bộ số liệu dưới đây được trích xuất trực tiếp từ các tệp JSON đã lưu trong [`N3-10B-sim2real-style-transfer/outputs/metrics/`](N3-10B-sim2real-style-transfer/outputs/metrics/) và đồng bộ 100% với **[Báo cáo cuối kỳ (`docs/11_final_report.md`)](N3-10B-sim2real-style-transfer/docs/11_final_report.md)**.
 
 ### 3.1. Luồng 1 — Giữ cố định Detector trên `W2 Balanced TEST` (`52` ảnh, `1,222` GT, `6` lớp)
 
@@ -140,26 +140,26 @@ pytest -q
 # Kết quả mong đợi: 78 passed
 ```
 
-*(Nếu muốn chạy lại toàn bộ pipeline sinh ảnh `FDA`, `ControlNet`, `FLUX.2 Klein` hoặc train `YOLOv8n` trên GPU, cài đầy đủ `pip install -r N3-10B-sim2real-style-transfer/requirements.txt` và xem hướng dẫn chi tiết tại [`N3-10B-sim2real-style-transfer/README.md`](N3-10B-sim2real-style-transfer/README.md) và [`docs/09_demo_portable.md`](N3-10B-sim2real-style-transfer/docs/09_demo_portable.md)).*
+*(Nếu muốn chạy lại toàn bộ pipeline sinh ảnh `FDA`, `ControlNet`, `FLUX.2 Klein` hoặc train `YOLOv8n` trên GPU, cài đầy đủ `pip install -r N3-10B-sim2real-style-transfer/requirements.txt` và xem hướng dẫn chi tiết tại [`N3-10B-sim2real-style-transfer/README.md`](N3-10B-sim2real-style-transfer/README.md) và [`docs/04_demo_portable.md`](N3-10B-sim2real-style-transfer/docs/04_demo_portable.md)).*
 
 ---
 
 ## 5. Danh mục Tài liệu Đặc tả, Thiết kế, Kiểm thử & Nhật ký Tuần
 
 ### A. Báo cáo Tổng kết, Đặc tả Kiến trúc & Kiểm thử (`N3-10B-sim2real-style-transfer/docs/`)
-- **Báo cáo cuối kỳ (Tổng hợp toàn dự án):** [`docs/19_final_report.md`](N3-10B-sim2real-style-transfer/docs/19_final_report.md)
-- **Tài liệu kiểm thử & QA (`78/78` pytest):** [`docs/20_testing.md`](N3-10B-sim2real-style-transfer/docs/20_testing.md)
+- **Báo cáo cuối kỳ (Tổng hợp toàn dự án):** [`docs/11_final_report.md`](N3-10B-sim2real-style-transfer/docs/11_final_report.md)
+- **Tài liệu kiểm thử & QA (`78/78` pytest):** [`docs/12_testing.md`](N3-10B-sim2real-style-transfer/docs/12_testing.md)
 - **Nghiên cứu nền tảng & Kế hoạch thiết kế:**
   - [`docs/01_research_report.md`](N3-10B-sim2real-style-transfer/docs/01_research_report.md) — Tổng quan nghiên cứu Sim2Real & đề xuất cải tiến
   - [`docs/02_week1_team_plan.md`](N3-10B-sim2real-style-transfer/docs/02_week1_team_plan.md) — Kế hoạch kỹ thuật 3 tuần cho 5 thành viên
-  - [`docs/09_week2_mvp_and_completion_plan.md`](N3-10B-sim2real-style-transfer/docs/09_week2_mvp_and_completion_plan.md) — Đặc tả mở rộng dữ liệu 10 lớp & đánh giá Luồng 2
-  - [`docs/09_demo_portable.md`](N3-10B-sim2real-style-transfer/docs/09_demo_portable.md) — Thiết kế đóng gói Portable Demo & khóa mã băm trọng số
+  - [`docs/03_week2_mvp_and_completion_plan.md`](N3-10B-sim2real-style-transfer/docs/03_week2_mvp_and_completion_plan.md) — Đặc tả mở rộng dữ liệu 10 lớp & đánh giá Luồng 2
+  - [`docs/04_demo_portable.md`](N3-10B-sim2real-style-transfer/docs/04_demo_portable.md) — Thiết kế đóng gói Portable Demo & khóa mã băm trọng số
 - **Báo cáo bàn giao kỹ thuật theo phân hệ (Tuần 2):**
-  - *Dữ liệu (TV3):* [`docs/TV3_week2_delivery.md`](N3-10B-sim2real-style-transfer/docs/TV3_week2_delivery.md) · [`configs/taxonomy_bdd100k.yaml`](N3-10B-sim2real-style-transfer/configs/taxonomy_bdd100k.yaml)
-  - *Diffusion & FLUX.2 Klein Harmonized (Lead 2):* [`docs/11_lead2_hybrid_fda.md`](N3-10B-sim2real-style-transfer/docs/11_lead2_hybrid_fda.md) · [`docs/18_lead2_klein_harmonized_handoff.md`](N3-10B-sim2real-style-transfer/docs/18_lead2_klein_harmonized_handoff.md)
-  - *FDA & CycleGAN (TV4):* [`docs/16_tv4_week2_handoff.md`](N3-10B-sim2real-style-transfer/docs/16_tv4_week2_handoff.md)
-  - *Pre-labeling & Đánh giá Luồng 1 + Luồng 2 (Lead 1):* [`docs/16_lead1_week2_eval_luong1_luong2_report.md`](N3-10B-sim2real-style-transfer/docs/16_lead1_week2_eval_luong1_luong2_report.md)
-  - *QA `TP/FP/FN`, Vật thể Nhỏ & CVAT (TV5):* [`docs/17_tv5_week2_qa_cvat_demo_report.md`](N3-10B-sim2real-style-transfer/docs/17_tv5_week2_qa_cvat_demo_report.md)
+  - *Dữ liệu (TV3):* [`docs/05_tv3_week2_delivery.md`](N3-10B-sim2real-style-transfer/docs/05_tv3_week2_delivery.md) · [`configs/taxonomy_bdd100k.yaml`](N3-10B-sim2real-style-transfer/configs/taxonomy_bdd100k.yaml)
+  - *Diffusion & FLUX.2 Klein Harmonized (Lead 2):* [`docs/06_lead2_hybrid_fda.md`](N3-10B-sim2real-style-transfer/docs/06_lead2_hybrid_fda.md) · [`docs/10_lead2_klein_harmonized_handoff.md`](N3-10B-sim2real-style-transfer/docs/10_lead2_klein_harmonized_handoff.md)
+  - *FDA & CycleGAN (TV4):* [`docs/07_tv4_week2_handoff.md`](N3-10B-sim2real-style-transfer/docs/07_tv4_week2_handoff.md)
+  - *Pre-labeling & Đánh giá Luồng 1 + Luồng 2 (Lead 1):* [`docs/08_lead1_week2_eval_luong1_luong2_report.md`](N3-10B-sim2real-style-transfer/docs/08_lead1_week2_eval_luong1_luong2_report.md)
+  - *QA `TP/FP/FN`, Vật thể Nhỏ & CVAT (TV5):* [`docs/09_tv5_week2_qa_cvat_demo_report.md`](N3-10B-sim2real-style-transfer/docs/09_tv5_week2_qa_cvat_demo_report.md)
 - **Lưu trữ bàn giao Tuần 1 & các pilot chẩn đoán trung gian:** [`docs/archive/`](N3-10B-sim2real-style-transfer/docs/archive/) (12 tài liệu lịch sử `03`–`08`, `10`, `12`–`15`, `TV3_DATA_PIPELINE.md`).
 
 ### B. Nhật ký Tuần & Hồ sơ Quản lý Dự án từ Tuần 01 đến Tuần 05

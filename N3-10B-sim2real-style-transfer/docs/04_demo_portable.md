@@ -45,7 +45,7 @@ chứa cùng một danh sách file. Các thư mục này nằm trong `.gitignore
 Mở `http://localhost:8501/?view=structure`. Trang Sim2Real Studio có bộ Klein Harmonized
 8 ảnh TEST + 8 ảnh VAL (7 phiên bản mỗi ảnh, mặc định bản ★ màu Klein), mục W2 TEST 52 ảnh
 (Sim / Klein thô / Klein dashcam / Klein ★ + bảng Luồng 1 và gate 6 phương pháp), thanh so
-sánh, phóng to và tải kết quả; chi tiết ở [18_lead2_klein_harmonized_handoff.md](18_lead2_klein_harmonized_handoff.md). Bản TEST chưa có ghép nền. Các bảng thí nghiệm cũ
+sánh, phóng to và tải kết quả; chi tiết ở [10_lead2_klein_harmonized_handoff.md](10_lead2_klein_harmonized_handoff.md). Bản TEST chưa có ghép nền. Các bảng thí nghiệm cũ
 ngoài Klein/giữ cấu trúc không nằm trong gói này, có thể báo thiếu dữ liệu.
 
 Không sửa protocol để thay đường dẫn máy cũ: bộ đọc tự tìm ảnh nguồn trong

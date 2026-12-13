@@ -15,7 +15,7 @@
 
 ## Chạy demo trên máy khác
 
-Làm theo [09_demo_portable.md](09_demo_portable.md). Ảnh demo (555 file, ~257 MiB: bundle Harmonized
+Làm theo [04_demo_portable.md](04_demo_portable.md). Ảnh demo (555 file, ~257 MiB: bundle Harmonized
 TEST 8 / VAL 8 + W2 TEST 52 + ảnh pilot cũ) đã được commit vào Git, nên chỉ cần `git pull` rồi
 `python tools/run_demo.py`. Không cần gói zip. Danh sách file: `python tools/demo_setup.py list`.
 

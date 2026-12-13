@@ -58,7 +58,7 @@ Kiểm toán độc lập trên gói [`outputs/metrics/lead2_week2/`](../outputs
 
 ## 3. Kiểm toán Gói Dữ liệu 10/10 Lớp Tuần 2 của TV3 (VĐ-1)
 
-Từ [`src/evaluation/week2_consolidate.py`](../src/evaluation/week2_consolidate.py) trên gói bàn giao của TV3 ([`docs/TV3_week2_delivery.md`](TV3_week2_delivery.md)):
+Từ [`src/evaluation/week2_consolidate.py`](../src/evaluation/week2_consolidate.py) trên gói bàn giao của TV3 ([`docs/05_tv3_week2_delivery.md`](05_tv3_week2_delivery.md)):
 - **`sim_week2_merged` (`sim_week2_bdd10.json`):** **`329` ảnh**, **`3,576` GT boxes**, phủ đủ **`10/10` lớp `BDD100K`** từ 4 nguồn (`vkitti2: 180`, `shift: 80`, `carla: 40`, `urbansyn: 29`).
 - **`bdd100k_real_val` (`annotations.json`):** **`150` ảnh thực**, **`3,524` GT boxes** sau chuẩn hóa, phủ đủ **`10/10` lớp `BDD100K`** (`car: 1533`, `traffic sign: 646`, `pedestrian: 480`, `traffic light: 474`, `bicycle: 107`, `truck: 91`, `rider: 76`, `bus: 56`, `motorcycle: 46`, `train: 15`).
 - **Ghép cặp Điều kiện (`week2_condition_pairs.json`):** `329/329` cặp khớp `exact_weather_and_timeofday` với `115` ảnh thực tham chiếu độc nhất (`mean_luminance_abs_diff = 20.308`), **`0` rò rỉ dữ liệu** (`num_real_filtered_for_leakage = 0`) so với `bdd100k_real_val`.

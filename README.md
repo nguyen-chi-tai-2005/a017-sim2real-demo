@@ -16,11 +16,12 @@
 | **1. Source Code toàn dự án** | [`N3-10B-sim2real-style-transfer/`](N3-10B-sim2real-style-transfer/) (`src/`, `app/`, `configs/`, `tools/`, `tests/`) |
 | **2. Live MVP / Web Demo (`Sim2Real Studio`)** | Điểm vào Cloud 0-GPU: [`N3-10B-sim2real-style-transfer/app/demo.py`](N3-10B-sim2real-style-transfer/app/demo.py) · [Hướng dẫn chạy & deploy](#4-hướng-dẫn-chạy-demo--tái-lập-nhanh) |
 | **3. Video Demo (`≤ 3 phút`)** | [`sim2real_studio_promo_demo.mp4`](N3-10B-sim2real-style-transfer/docs/demo/sim2real_studio_promo_demo.mp4) |
-| **4. Ảnh đại diện (Thumbnail Demo Day)** | [`thumbnail_final.jpg`](N3-10B-sim2real-style-transfer/deliverables/thumbnail/thumbnail_final.jpg) · [`thumbnail_final.png`](N3-10B-sim2real-style-transfer/deliverables/thumbnail/thumbnail_final.png) |
-| **5. Sơ đồ kiến trúc hệ thống** | [Mục 2 bên dưới](#2-kiến-trúc-hệ-thống-end-to-end) & [Mục 3 Báo cáo cuối kỳ](N3-10B-sim2real-style-transfer/docs/11_final_report.md#3-kiến-trúc-end-to-end) |
-| **6. Báo cáo cuối kỳ & Tài liệu đặc tả / thiết kế** | **[`docs/11_final_report.md`](N3-10B-sim2real-style-transfer/docs/11_final_report.md)** · [Danh mục đầy đủ 20 tài liệu thiết kế](#5-danh-mục-tài-liệu-đặc-tả-thiết-kế-kiểm-thử--nhật-ký-tuần) |
-| **7. Tài liệu kiểm thử (`78/78` Pytest PASS)** | **[`docs/12_testing.md`](N3-10B-sim2real-style-transfer/docs/12_testing.md)** · [`tests/`](N3-10B-sim2real-style-transfer/tests/) |
-| **8. Nhật ký tuần (`Tuần 01 → Tuần 05`)** | [Tuần 01](nhat-ky-tuan/tuan-01.md) · [Tuần 02](nhat-ky-tuan/tuan-02.md) · [Tuần 03](nhat-ky-tuan/tuan-03.md) · [Tuần 04](nhat-ky-tuan/tuan-04.md) · **[Tuần 05](nhat-ky-tuan/tuan-05.md)** |
+| **4. Slides thuyết trình (`34` trang)** | [`Sim2Real_DemoDay_Slides.pdf`](N3-10B-sim2real-style-transfer/deliverables/slides/Sim2Real_DemoDay_Slides.pdf) |
+| **5. Ảnh đại diện (Thumbnail Demo Day)** | [`thumbnail_final.jpg`](N3-10B-sim2real-style-transfer/deliverables/thumbnail/thumbnail_final.jpg) · [`thumbnail_final.png`](N3-10B-sim2real-style-transfer/deliverables/thumbnail/thumbnail_final.png) |
+| **6. Sơ đồ kiến trúc hệ thống** | [Mục 2 bên dưới](#2-kiến-trúc-hệ-thống-end-to-end) & [Mục 3 Báo cáo cuối kỳ](N3-10B-sim2real-style-transfer/docs/11_final_report.md#3-kiến-trúc-end-to-end) |
+| **7. Báo cáo cuối kỳ & Tài liệu đặc tả / thiết kế** | **[`docs/11_final_report.md`](N3-10B-sim2real-style-transfer/docs/11_final_report.md)** · [Danh mục đầy đủ 12 tài liệu chính](#5-danh-mục-tài-liệu-đặc-tả-thiết-kế-kiểm-thử--nhật-ký-tuần) |
+| **8. Tài liệu kiểm thử (`78/78` Pytest PASS)** | **[`docs/12_testing.md`](N3-10B-sim2real-style-transfer/docs/12_testing.md)** · [`tests/`](N3-10B-sim2real-style-transfer/tests/) |
+| **9. Nhật ký tuần (`Tuần 01 → Tuần 05`)** | [Tuần 01](nhat-ky-tuan/tuan-01.md) · [Tuần 02](nhat-ky-tuan/tuan-02.md) · [Tuần 03](nhat-ky-tuan/tuan-03.md) · [Tuần 04](nhat-ky-tuan/tuan-04.md) · **[Tuần 05](nhat-ky-tuan/tuan-05.md)** |
 
 ---
 

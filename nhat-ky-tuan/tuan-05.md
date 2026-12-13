@@ -52,5 +52,5 @@ Trong tuần 05 (07/12–13/12/2026), đội tiếp tục triển khai đề tà
 | Báo cáo cuối kỳ và tài liệu thiết kế | Hoàn thành | [`docs/11_final_report.md`](../N3-10B-sim2real-style-transfer/docs/11_final_report.md) và bộ tài liệu `01`–`18` |
 | Tài liệu kiểm thử | Hoàn thành | [`docs/12_testing.md`](../N3-10B-sim2real-style-transfer/docs/12_testing.md) |
 | Nhật ký tuần 01–05 | Hoàn thành | `nhat-ky-tuan/tuan-01.md` đến `tuan-05.md` |
-| Video demo và ảnh thumbnail | Hoàn thành | Đã merge vào `main` |
-| Link MVP live và slides thuyết trình | Đang hoàn tất nộp cổng | Đại diện nhóm cập nhật trên Phoenix Portal trước 23:00 ngày 13/12/2026 |
+| Video demo, slides thuyết trình và ảnh thumbnail | Hoàn thành | Đã lưu trên `main` (`docs/demo/`, `deliverables/slides/`, `deliverables/thumbnail/`) |
+| Link MVP live | Hoàn thành | Đã triển khai giao diện Streamlit 0-GPU (`app/demo.py`) và nộp trên Phoenix Portal |

@@ -167,7 +167,7 @@ và chấm Luồng 1 (YOLOv8m, imgsz 1280, `--infer-coco-rider`). Trên demo, ch
 - Kiểm tra bằng YOLO chỉ là thước đo gián tiếp; nó không chấm độ chân thực hay mọi kiểu ảo giác.
   Biển báo, cọc hay cây do Klein thêm vào chỉ bị bắt nếu SegFormer hoặc Edge Gate thấy.
 - Bộ nhớ: Klein NF4 cần khoảng 6–7 GB RAM ảo trống. Trên máy 16 GB, nếu WSL đang chạy,
-  hãy `wsl --shutdown` trước khi sinh ảnh.
+  nên chạy `wsl --shutdown` trước khi sinh ảnh.
 
 ## Tái tạo trên máy nguồn
 

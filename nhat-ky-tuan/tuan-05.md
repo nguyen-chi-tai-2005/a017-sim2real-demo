@@ -1,70 +1,56 @@
 # Nhật ký tuần 05 · 07/12–13/12/2026
 
-**Đội:** AI Phượng Hoàng · **Mã repo:** A-017  
-**Báo cáo:** Tổng kết Tuần 05 & Hoàn thiện Hồ sơ Nộp Cuối kỳ Build Phase · **Ngày cập nhật:** 13/12/2026  
+**Đội:** AI Phượng Hoàng · **Mã repo:** A-017
+
+**Báo cáo:** Tổng kết tuần 05 và hoàn thiện sản phẩm cuối kỳ · **Ngày cập nhật:** 13/12/2026
+
 **Nhóm trưởng:** Nguyễn Chí Tài (@nguyen-chi-tai-2005)
 
----
+## Phạm vi công việc tuần 05
 
-## 1. Mục tiêu Tuần 05
+Trong tuần 05 (07/12–13/12/2026), đội tiếp tục triển khai đề tài **Sim2Real Style Transfer & Pre-label Quality Evaluation** từ mốc MVP `demo40` sang tập dữ liệu đa thời tiết và đánh giá trên ảnh thật `BDD100K`. Các đầu việc chính gồm:
 
-Tuần 05 (`07/12 – 13/12/2026`) là tuần nước rút khép kín toàn bộ đề tài **N3-10B — Sim2Real Style Transfer & Pre-label Quality Evaluation** từ bản MVP `demo40` lên quy mô thực nghiệm đa thời tiết & kiểm chứng trực tiếp trên ảnh thật `BDD100K`, đồng thời hoàn thiện bộ hồ sơ nộp cuối kỳ trên **Phoenix Portal** trước hạn chót **23:00 ngày 13/12/2026**.
+- Mở rộng dữ liệu từ 40 ảnh `VKITTI2` (2 lớp) sang bộ dữ liệu đa nguồn `VKITTI2 + SHIFT`, sau đó chia lại bộ lõi cân bằng 6 lớp (`W2 Balanced Core`, 260 ảnh, tách theo scene/video để tránh rò rỉ dữ liệu) cùng 240 ảnh `BDD100K` tham chiếu và 150 ảnh `BDD100K Real Val` có nhãn đủ 10 lớp.
+- Chạy đối chứng các nhánh chuyển phong cách: `Condition-Matched FDA (β=0.01)`, `Soft-FDA + Dashcam ISP`, `CycleGAN (20 epoch)`, `Hybrid FDA → SD1.5 ControlNet + Protect` và `FLUX.2 Klein Harmonized`.
+- Hoàn tất hai luồng đánh giá định lượng: **Luồng 1** giữ cố định `YOLOv8m` (khóa SHA-256) trên 52 ảnh Sim test và đo `Clean-FID` với 150 ảnh `BDD100K` thật; **Luồng 2** huấn luyện `YOLOv8n` trên 156 ảnh Sim train kết hợp `Consistency Gate` và chấm trên 150 ảnh `BDD100K Real Val`.
+- Hoàn thiện giao diện trình diễn Streamlit (`app/demo.py`, `app/showcase.py`, `app/mentor_showcase.py`), video demo dưới 3 phút, ảnh thumbnail, [báo cáo cuối kỳ](../N3-10B-sim2real-style-transfer/docs/19_final_report.md) và [tài liệu kiểm thử](../N3-10B-sim2real-style-transfer/docs/20_testing.md).
 
-Các mục tiêu trọng tâm gồm:
-1. Mở rộng dữ liệu từ gói `demo40` (2 lớp) lên bộ dữ liệu đa nguồn `VKITTI2 + SHIFT` và tách lại bộ lõi cân bằng 6 lớp (`W2 Balanced Core` — `260` ảnh, `0` rò rỉ scene/video) kèm `240` ảnh `BDD100K Style Ref` và `150` ảnh `BDD100K Real Val` (đủ `10/10` lớp).
-2. Thực nghiệm và đối chứng công bằng các họ mô hình chuyển phong cách: **Condition-Matched FDA (`β=0.01`)**, **Soft-FDA + Dashcam ISP (`0` GPU)**, **CycleGAN (20 epochs)**, **Hybrid FDA → SD1.5 ControlNet + Object Protection**, và **FLUX.2 Klein Harmonized ★** (cơ chế `Klein-First Selective Rollback` + `Seed Policy` không dùng GT).
-3. Chạy trọn vẹn hai luồng đánh giá định lượng: **Luồng 1** (giữ cố định pre-labeler `YOLOv8m` khóa `SHA-256` trên `52` ảnh test 6 lớp + đo `Clean-FID` với `150` ảnh thật) và **Luồng 2** (huấn luyện đối chứng `YOLOv8n` trên `156` ảnh Sim train + `Consistency Gate`, chấm trực tiếp trên `150` ảnh `BDD100K Real Val` thật).
-4. Thiết kế lại ứng dụng **Sim2Real Studio** (`app/demo.py`, `app/showcase.py`, `app/mentor_showcase.py`) sẵn sàng deploy Live MVP 0-GPU, dựng video demo `≤ 3 phút`, ảnh thumbnail Demo Day, báo cáo cuối kỳ [`docs/19_final_report.md`](../N3-10B-sim2real-style-transfer/docs/19_final_report.md) và tài liệu kiểm thử [`docs/20_testing.md`](../N3-10B-sim2real-style-transfer/docs/20_testing.md).
+## Phân công và kết quả từng thành viên
 
----
-
-## 2. Phân công và Kết quả Thực hiện theo Thành viên
-
-| Thành viên | Vai trò trong Tuần 05 | Đầu việc đã hoàn thành & Sản phẩm bàn giao trên `main` |
+| Thành viên | Vai trò tuần 05 | Công việc đã thực hiện và sản phẩm trên `main` |
 |---|---|---|
-| **Nguyễn Chí Tài** (`@nguyen-chi-tai-2005`) | Nhóm trưởng · Lead 1 (Evaluation, Rebalancing, Luồng 1 & Luồng 2, Tích hợp `main`) | • Xây dựng script tái cân bằng [`rebalance_week2_splits.py`](../N3-10B-sim2real-style-transfer/src/data/rebalance_week2_splits.py), khóa gói chuẩn **`W2 Balanced Core` (`260` ảnh: `156 train / 52 val / 52 test`, `0` leakage, đủ 6 lớp có GT ở cả train & test).<br>• Chạy đồng bộ benchmark **Luồng 1** (`YOLOv8m imgsz=1280 --infer-coco-rider`, khóa `SHA-256`) và `Clean-FID` cho toàn bộ 6 phương pháp trên `Test-52`.<br>• Huấn luyện và chấm điểm **Luồng 2** (`YOLOv8n`, 25 epochs) trên `150` ảnh `BDD100K Real Val` thật (`3,524` GT, 10 lớp): `FDA + Gate` đạt **`5.29%` mAP (`+0.46 pp`)**, `Soft-FDA ISP + Gate` đạt **`40.92%` Precision/Retention (`+15.28 pp`, giảm `1,522` FP)**.<br>• Nâng cấp `mentor_showcase.py`, đồng bộ báo cáo kiểm thử `20_testing.md`, `README.md` gốc và quản lý merge các nhánh lên `main`. |
-| **Đặng Anh Tuyền** (`@tuyenda2011`) | Lead 2 (Diffusion / ControlNet / FLUX.2 Klein Harmonized ★ & Portable Demo) | • Nghiên cứu chuỗi chẩn đoán hình học VAE, bảo vệ vùng nền (`background hybrid`), pilot LoRA ([`docs/10`..`15`](../N3-10B-sim2real-style-transfer/docs/15_lead2_week2_handoff.md)).<br>• Phát triển nhánh đột phá **FLUX.2 Klein 4B NF4 Harmonized ★** không cần fine-tune: lọc vật thể ảo giác & khôi phục xe bị xóa bằng `SegFormer-B0 + Edge Gate + 4-level Laplacian Pyramid`, cân bằng màu `CIE Lab` và `Seed Policy` không dùng GT ([`docs/18_lead2_klein_harmonized_handoff.md`](../N3-10B-sim2real-style-transfer/docs/18_lead2_klein_harmonized_handoff.md)).<br>• Chạy trọn `52` ảnh `W2 Balanced TEST` trên GPU RTX 4050: đạt **`Clean-FID` thấp nhất bảng (`204.50` ở bản màu dashcam và `205.96` ở bản ★ màu Klein, tốt hơn cả Sim gốc `210.51`)** và đạt `Gate giữ nhãn` cao nhất nhóm stylized (`29.21%`, giữ `318/318` TP); trên pilot `TEST 8` đạt `54.14%` mAP (`+2.92 pp`).<br>• Đóng gói demo assets, giao diện `showcase.py`, video promo demo `≤ 3 phút` và thumbnail Demo Day. |
-| **Phạm Anh Tuấn** (`@AnhTuan2003ml`) | TV3 (Data Engineering & Condition-Matched Manifests) | • Chuẩn hóa gói dữ liệu đa nguồn Tuần 2 (`329` ảnh Sim `VKITTI2` 6 thời tiết + `SHIFT`, `3,576` GT; `240` ảnh tham chiếu `BDD100K`; `150` ảnh `BDD100K Real Val` đủ `10/10` lớp).<br>• Sinh manifest `329` cặp ghép điều kiện thời tiết/ánh sáng Sim–Real (`mean Δluma = 20.308`, `0` trùng lặp hay rò rỉ với tập `Real Val`), bàn giao tài liệu [`docs/TV3_week2_delivery.md`](../N3-10B-sim2real-style-transfer/docs/TV3_week2_delivery.md). |
-| **Nguyễn Cao Ngọc Đức** (`@ducnguyen-ai`) | TV4 (FDA, Condition-Matched FDA, CycleGAN & Image QA) | • Chạy đối chứng **Random FDA** vs **Condition-Matched FDA (`β=0.01`)** trên toàn bộ `329` ảnh Sim và huấn luyện **CycleGAN (`20` epochs)** trên dữ liệu không ghép cặp.<br>• Đo kiểm `Clean-FID` và `Canny Edge Recall` trên `36` ảnh test: chứng minh ghép theo điều kiện nâng `Edge Recall` từ `94.15%` lên **`95.98%`**, giảm `Clean-FID` từ `283.33` xuống `278.24` và giảm cảnh báo biến dạng biên trong box từ `6` xuống **`2` ảnh** (so với `23` ảnh cảnh báo của `CycleGAN`), bàn giao [`docs/16_tv4_week2_handoff.md`](../N3-10B-sim2real-style-transfer/docs/16_tv4_week2_handoff.md). |
-| **Phạm Thị Lương** (`@luw369`) | TV5 (QA `TP/FP/FN`, Phân tích Vật thể Nhỏ, CVAT & Báo cáo) | • Thực hiện phân tích chuyên sâu `242` vật thể nhỏ (`area < 32² px`), xuất bộ ảnh đối chiếu 3 cột `TP/FP/FN` cho Luồng 1 và bộ minh chứng trực quan trên ảnh camera hành trình `BDD100K` thật cho Luồng 2 (`docs/qa_samples_luong2/`).<br>• Lập bảng ưu tiên kiểm định CVAT `40` ảnh (`P1/P2/P3` — [`cvat_audit_sheet.csv`](../N3-10B-sim2real-style-transfer/outputs/metrics/cvat_audit_sheet.csv)), đóng gói `431` pre-label `COCO 1.0` nạp lên CVAT và bàn giao [`docs/17_tv5_week2_qa_cvat_demo_report.md`](../N3-10B-sim2real-style-transfer/docs/17_tv5_week2_qa_cvat_demo_report.md). |
+| Nguyễn Chí Tài (@nguyen-chi-tai-2005) | Nhóm trưởng, Lead 1 (Dữ liệu cân bằng, Luồng 1 & Luồng 2, tích hợp `main`) | Viết [`rebalance_week2_splits.py`](../N3-10B-sim2real-style-transfer/src/data/rebalance_week2_splits.py) tạo bộ `W2 Balanced Core` (260 ảnh: 156 train / 52 val / 52 test, 6 lớp có GT ở train và test). Chạy benchmark Luồng 1 (`YOLOv8m imgsz=1280`, khóa SHA-256) và `Clean-FID` cho 6 cấu hình trên 52 ảnh test. Huấn luyện và chấm Luồng 2 (`YOLOv8n`, 25 epoch) trên 150 ảnh `BDD100K Real Val`: `FDA + Gate` đạt 5,29% mAP (+0,46 đpt), `Soft-FDA ISP + Gate` đạt 40,92% precision (+15,28 đpt, giảm 1.522 FP). Tổng hợp tài liệu kiểm thử, cập nhật `README.md` và merge các nhánh vào `main`. |
+| Đặng Anh Tuyền (@tuyenda2011) | Lead 2 (Diffusion, ControlNet, FLUX.2 Klein Harmonized, giao diện & media) | Thực hiện chuỗi chẩn đoán hình học VAE, thử nghiệm chỉ chỉnh nền và LoRA pilot ([`docs/10`–`15`](../N3-10B-sim2real-style-transfer/docs/15_lead2_week2_handoff.md)). Xây dựng nhánh `FLUX.2 Klein 4B NF4 Harmonized` dùng `SegFormer-B0 + Edge Gate + Laplacian Pyramid`, cân bằng màu `CIE Lab` và chính sách chọn seed không dùng GT ([`docs/18_lead2_klein_harmonized_handoff.md`](../N3-10B-sim2real-style-transfer/docs/18_lead2_klein_harmonized_handoff.md)). Chạy đủ 52 ảnh `W2 Balanced TEST` trên GPU RTX 4050 (đạt Clean-FID 204,50 ở bản màu dashcam và 205,96 ở bản màu Klein; Gate 29,21%). Hoàn thiện `showcase.py`, video demo và ảnh thumbnail. |
+| Phạm Anh Tuấn (@AnhTuan2003ml) | TV3 (Chuẩn hóa dữ liệu đa nguồn & ghép cặp điều kiện) | Chuẩn hóa gói dữ liệu tuần 2 gồm 329 ảnh Sim (`VKITTI2` 6 thời tiết + `SHIFT`, 3.576 GT), 240 ảnh `BDD100K` tham chiếu và 150 ảnh `BDD100K Real Val` (10 lớp). Tạo manifest 329 cặp ghép điều kiện ánh sáng/thời tiết Sim–Real (`mean Δluma = 20,308`, tách biệt với tập `Real Val`), bàn giao tại [`docs/TV3_week2_delivery.md`](../N3-10B-sim2real-style-transfer/docs/TV3_week2_delivery.md). |
+| Nguyễn Cao Ngọc Đức (@ducnguyen-ai) | TV4 (FDA, CycleGAN & QA ảnh) | Chạy đối chứng `Random FDA` và `Condition-Matched FDA (β=0.01)` trên 329 ảnh Sim; huấn luyện `CycleGAN` (20 epoch) và sinh 36 ảnh test. Đo `Clean-FID` và `Canny Edge Recall` trên 36 ảnh test: ghép điều kiện nâng Edge Recall từ 94,15% lên 95,98%, giảm Clean-FID từ 283,33 xuống 278,24 và giảm số ảnh có cờ biến dạng biên từ 6 xuống 2 ảnh (so với 23 ảnh ở CycleGAN). Chi tiết tại [`docs/16_tv4_week2_handoff.md`](../N3-10B-sim2real-style-transfer/docs/16_tv4_week2_handoff.md). |
+| Phạm Thị Lương (@luw369) | TV5 (QA TP/FP/FN, vật thể nhỏ & CVAT) | Phân tích 242 vật thể nhỏ (`< 32² px`), dựng bộ ảnh đối chiếu 3 cột `TP/FP/FN` cho Luồng 1 và ảnh minh họa trên `BDD100K` thật cho Luồng 2 (`docs/qa_samples_luong2/`). Lập bảng ưu tiên kiểm định CVAT 40 ảnh ([`cvat_audit_sheet.csv`](../N3-10B-sim2real-style-transfer/outputs/metrics/cvat_audit_sheet.csv)) và gói 431 pre-label `COCO 1.0`, bàn giao tại [`docs/17_tv5_week2_qa_cvat_demo_report.md`](../N3-10B-sim2real-style-transfer/docs/17_tv5_week2_qa_cvat_demo_report.md). |
 
----
+## Diễn tiến công việc theo mốc thời gian
 
-## 3. Dòng thời gian Tích hợp Kỹ thuật trong Tuần 05
+- **07–09/12/2026:** Merge đủ 5 nhánh thành viên cho mốc MVP `demo40`, khóa mã băm SHA-256 cho `yolov8m.pt` và hoàn thiện các module ghép cặp điều kiện (`condition_matching.py`) cùng pipeline Luồng 2 (`sim2real_downstream.py`).
+- **10–11/12/2026:** Tích hợp gói dữ liệu và kết quả tuần 2 của TV3, TV4, TV5 và Lead 2. Khi kiểm toán tự động bằng `test_week2_consolidate.py`, đội phát hiện bản gộp 329 ảnh ban đầu chỉ có 2 lớp (`car`, `truck`) trong tập `train` và `test`, còn các ảnh đa lớp dồn vào `val`. Lead 1 tách lại thành bộ `W2 Balanced Core` (260 ảnh: 156 train / 52 val / 52 test) để cả `train` và `test` đều có đủ 6 lớp GT mà không rò rỉ scene/video.
+- **12/12/2026:** Lead 2 hoàn thiện `FLUX.2 Klein Harmonized` (PR #3, PR #4) và chạy xong toàn bộ 52 ảnh `W2 Balanced TEST`. Lead 1 chạy xong `Condition-Matched FDA`, `Soft-FDA + Dashcam ISP`, `Hybrid ControlNet + Protect`, đo `Clean-FID` chung cho cả 6 cấu hình và hoàn tất huấn luyện Luồng 2 trên 150 ảnh `BDD100K Real Val`.
+- **13/12/2026:** Hợp nhất báo cáo cuối kỳ (`docs/19_final_report.md`), video demo, ảnh thumbnail, bổ sung tài liệu kiểm thử (`docs/20_testing.md`, 78/78 test đạt), cấu hình chạy demo không cần GPU và cập nhật `README.md` gốc.
 
-- **07–09/12/2026 (Chốt MVP `demo-v1` & Mở cầu nối Tuần 2):**
-  - Hợp nhất đủ 5 nhánh thành viên cho đợt kiểm tra MVP (`demo40`), khóa mã băm `SHA-256` cho `yolov8m.pt` và bổ sung các module ghép cặp điều kiện `condition_matching.py`, `sim2real_downstream.py` (Luồng 2).
-- **10–11/12/2026 (Mở rộng dữ liệu 10 lớp, FDA/CycleGAN/Hybrid & Phát hiện lệch lớp):**
-  - Tích hợp các gói bàn giao Tuần 2 của TV3, TV4, TV5 và chuỗi chẩn đoán bảo vệ hình học / LoRA pilot của Lead 2.
-  - Qua kiểm toán tự động (`test_week2_consolidate.py`), nhóm phát hiện tập `train` và `test` của bản gộp `329` ảnh ban đầu chỉ rơi vào 2 lớp (`car`, `truck`) trong khi `185` ảnh đa lớp dồn vào `val`. Lead 1 viết `rebalance_week2_splits.py` tách lại bộ **`W2 Balanced Core` (`260` ảnh: `156 train / 52 val / 52 test`)** đảm bảo đủ 6 lớp có GT ở cả `train` và `test`, `0` rò rỉ scene/video.
-- **12/12/2026 (Đột phá `FLUX.2 Klein Harmonized ★` & Đồng bộ 6 phương pháp trên `W2 Balanced`):**
-  - Lead 2 hoàn thiện `Klein-First Selective Rollback` + `CIE Lab` + `Seed Policy` không cần GT (`PR #3`, `PR #4`) và chạy xong toàn bộ `52` ảnh `W2 Balanced TEST`.
-  - Lead 1 chạy xong `Condition-Matched FDA`, `Soft-FDA + Dashcam ISP`, `Hybrid ControlNet + Protect` trên `W2 Balanced`, đo `Clean-FID` đồng bộ 6 phương pháp với `150` ảnh `BDD100K Real Val` và hoàn tất huấn luyện đối chứng **Luồng 2** trên ảnh thật.
-- **13/12/2026 (Hoàn thiện Sản phẩm Trình diễn, Kiểm thử `78/78` & Đóng gói Nộp Bài):**
-  - Hoàn thiện giao diện trình diễn **Sim2Real Studio** (`app/showcase.py` + `app/mentor_showcase.py`), chuẩn hóa `requirements.txt` nhẹ 0-GPU để deploy Live MVP.
-  - Hợp nhất báo cáo tổng kết thực nghiệm [`docs/19_final_report.md`](../N3-10B-sim2real-style-transfer/docs/19_final_report.md), video demo `≤ 3 phút` ([`sim2real_studio_promo_demo.mp4`](../N3-10B-sim2real-style-transfer/docs/demo/sim2real_studio_promo_demo.mp4)), ảnh đại diện ([`thumbnail_final.jpg`](../N3-10B-sim2real-style-transfer/deliverables/thumbnail/thumbnail_final.jpg)), tài liệu kiểm thử [`docs/20_testing.md`](../N3-10B-sim2real-style-transfer/docs/20_testing.md) (`78/78` pytest PASS) và cập nhật `README.md` tổng thể.
+## Tóm tắt kết quả thực nghiệm và hạn chế ghi nhận
 
----
+- **Luồng 1 (52 ảnh `W2 Balanced TEST`, 1.222 GT, 6 lớp, `YOLOv8m` cố định):**
+  - `Condition-Matched FDA (β=0.01)` đạt mAP@[.50:.95] cao nhất là **7,19%** (+0,12 đpt so với 7,07% của Sim gốc) và mAP@50 là **10,46%**.
+  - `Soft-FDA + Dashcam ISP` đạt precision cao nhất (**87,39%**) và giảm Clean-FID xuống **214,05** (thấp hơn mức 263,21 của FDA thường).
+  - `FLUX.2 Klein Harmonized` đạt Clean-FID thấp hơn Sim gốc (**204,50** ở bản màu dashcam và **205,96** ở bản màu Klein, so với 210,51 của Sim gốc), giữ recall **26,02%** (318 TP) và Gate **29,21%**, trong khi mAP@[.50:.95] là **6,77%**.
+- **Luồng 2 (`YOLOv8n` huấn luyện trên 156 ảnh Sim, chấm trên 150 ảnh `BDD100K Real Val`, 3.524 GT, 10 lớp):**
+  - `FDA β=0.01 + Gate` tăng mAP@[.50:.95] từ **4,83%** lên **5,29%** (+0,46 đpt) và mAP@50 từ **8,01%** lên **8,76%**.
+  - `Soft-FDA ISP + Gate` tăng precision tại ngưỡng conf ≥ 0,40 từ **25,64%** lên **40,92%** (+15,28 đpt), giảm số box FP từ 2.755 xuống 1.233.
+- **Hạn chế đã ghi nhận:** Ở Luồng 2, recall giảm từ 26,96% xuống 24,55% (`FDA + Gate`) và 24,23% (`Soft-FDA ISP + Gate`), `AP_small` giảm nhẹ từ 0,57% xuống 0,53% và 0,52%. Bốn lớp không có trong Sim train (`pedestrian`, `rider`, `train`, `traffic sign`) đều có AP bằng 0. Tập `BDD100K Real Val` được dùng đồng thời để chọn checkpoint `best.pt` trong lúc huấn luyện và chấm điểm cuối; bảng kiểm định tay CVAT 40 ảnh hiện chưa có số đếm thực tế của annotator.
 
-## 4. Tóm tắt Kết quả Thực nghiệm Chính & Bài học Rút ra
+## Trạng thái hạng mục bàn giao cuối kỳ
 
-1. **Luồng 1 (`W2 Balanced TEST` — 52 ảnh, 1,222 GT, 6 lớp, `YOLOv8m` cố định):**
-   - **Condition-Matched FDA (`β=0.01`)** đạt `mAP@[50:95]` cao nhất (**`7.19%`**, `+0.12 pp` so với Sim gốc `7.07%`) và `mAP@50 = 10.46%` (`+0.17 pp`).
-   - **Soft-FDA + Dashcam ISP (`0` GPU)** đạt `Precision` cao nhất (**`87.39%`**) và khử `-49.16` điểm nhiễu `Clean-FID` so với FDA thường (`214.05` vs `263.21`).
-   - **FLUX.2 Klein Harmonized** là họ mô hình duy nhất kéo **`Clean-FID` thấp hơn cả Sim gốc** (**`204.50`** ở bản màu dashcam và **`205.96`** ở bản ★ màu Klein, so với `210.51` của Sim gốc), đồng thời giữ nguyên `Recall = 26.02%` (`318` TP) và đạt `Gate giữ nhãn` cao nhất nhóm chuyển phong cách (**`29.21%`**), trong khi `mAP@[50:95]` giảm nhẹ xuống `6.77%` (`-0.30 pp`).
-2. **Luồng 2 (`YOLOv8n` train trên 156 ảnh Sim → chấm trên 150 ảnh `BDD100K Real Val` thật, 3,524 GT, 10 lớp):**
-   - **Condition-Matched FDA + Consistency Gate** nâng `mAP@[50:95]` từ `4.83%` lên **`5.29%` (`+0.46 pp`)** và `mAP@50` từ `8.01%` lên **`8.76%` (`+0.75 pp`)**.
-   - **Soft-FDA ISP + Consistency Gate** nâng `Precision / Retention` từ `25.64%` lên **`40.92%` (`+15.28 pp`)**, cắt giảm **`1,522` nhãn rác FP** (`2,755 → 1,233`).
-   - **Nhận diện thẳng thắn giới hạn:** Cả hai cấu hình có `Recall` giảm nhẹ (`26.96% → 24.55% / 24.23%`), 4 lớp thiếu dữ liệu Sim (`pedestrian`, `rider`, `train`, `traffic sign`) vẫn có `AP = 0`, và tập `BDD100K Real Val` hiện vừa dùng chọn checkpoint `best.pt` vừa dùng chấm điểm.
-
----
-
-## 5. Danh mục Sản phẩm Bàn giao Cuối kỳ (Checklist BTC)
-
-- [x] **Mã nguồn đầy đủ trên nhánh `main`** (`78/78` bài kiểm thử tự động `pytest` đạt 100%).
-- [x] **README tổng thể dự án** ([`README.md`](../README.md)) kèm kiến trúc hệ thống, bảng kết quả thật + hạn chế và hướng dẫn chạy nhanh.
-- [x] **Báo cáo cuối kỳ & Tài liệu đặc tả/thiết kế** ([`docs/19_final_report.md`](../N3-10B-sim2real-style-transfer/docs/19_final_report.md) cùng bộ tài liệu `01`..`18`).
-- [x] **Tài liệu kiểm thử** ([`docs/20_testing.md`](../N3-10B-sim2real-style-transfer/docs/20_testing.md)).
-- [x] **Nhật ký tuần đầy đủ** (`tuan-01.md` → `tuan-05.md`).
-- [x] **Video Demo `≤ 3 phút`** ([`sim2real_studio_promo_demo.mp4`](../N3-10B-sim2real-style-transfer/docs/demo/sim2real_studio_promo_demo.mp4)) & **Ảnh Thumbnail** ([`thumbnail_final.jpg`](../N3-10B-sim2real-style-transfer/deliverables/thumbnail/thumbnail_final.jpg)).
-- [ ] **Hoàn tất thao tác nộp trên Phoenix Portal trước 23:00 ngày 13/12/2026:** Dán link Live MVP sau khi bấm deploy Streamlit Cloud và đính kèm link Slides thuyết trình của nhóm.
+| Hạng mục | Trạng thái | Ghi chú |
+|---|---|---|
+| Mã nguồn trên nhánh `main` | Hoàn thành | 78/78 bài kiểm thử `pytest` đạt |
+| `README.md` và sơ đồ kiến trúc | Hoàn thành | Đã cập nhật tại [`README.md`](../README.md) |
+| Báo cáo cuối kỳ và tài liệu thiết kế | Hoàn thành | [`docs/19_final_report.md`](../N3-10B-sim2real-style-transfer/docs/19_final_report.md) và bộ tài liệu `01`–`18` |
+| Tài liệu kiểm thử | Hoàn thành | [`docs/20_testing.md`](../N3-10B-sim2real-style-transfer/docs/20_testing.md) |
+| Nhật ký tuần 01–05 | Hoàn thành | `nhat-ky-tuan/tuan-01.md` đến `tuan-05.md` |
+| Video demo và ảnh thumbnail | Hoàn thành | Đã merge vào `main` |
+| Link MVP live và slides thuyết trình | Đang hoàn tất nộp cổng | Đại diện nhóm cập nhật trên Phoenix Portal trước 23:00 ngày 13/12/2026 |

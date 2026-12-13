@@ -123,7 +123,7 @@ python -m src.evaluation.evaluate_prelabel \
 pytest -v
 ```
 
-> **Dành cho TV5 (`visualize_comparison.py`):** Lưu ý các file `outputs/prelabels/*.json` đã được xuất theo chuẩn ID `0..9` (`car=2, truck=3`). Khi dựng ảnh đối chiếu 3 cột từ `vkitti2_demo40_bdd10.json` của TV3 (vốn đánh ID `1..10`), hãy gọi hàm `normalize_coco_gt` trong `src.evaluation.gt_normalization` để đồng bộ nhãn GT và nối tên file ảnh qua `basename`.
+> **Dành cho TV5 (`visualize_comparison.py`):** Lưu ý các file `outputs/prelabels/*.json` đã được xuất theo chuẩn ID `0..9` (`car=2, truck=3`). Khi dựng ảnh đối chiếu 3 cột từ `vkitti2_demo40_bdd10.json` của TV3 (vốn đánh ID `1..10`), cần gọi hàm `normalize_coco_gt` trong `src.evaluation.gt_normalization` để đồng bộ nhãn GT và nối tên file ảnh qua `basename`.
 
 ---
 

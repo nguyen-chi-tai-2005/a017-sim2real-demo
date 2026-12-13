@@ -4,8 +4,8 @@
 
 ![Sim2Real Studio Thumbnail](N3-10B-sim2real-style-transfer/deliverables/thumbnail/thumbnail_final.jpg)
 
-> **Mô tả ngắn dự án (Phoenix Portal):**  
-> **Sim2Real Studio** là hệ thống chuyển đổi phong cách ảnh giao thông mô phỏng (`Virtual KITTI 2`, `SHIFT`) sang miền camera hành trình thực tế (`BDD100K` — chuẩn 10 lớp 2D Bounding Box), kết hợp cơ chế bảo vệ hình học vật thể (**Condition-Matched FDA**, **Soft-FDA + Dashcam ISP**, **FLUX.2 Klein Harmonized ★**) và cổng lọc nhất quán nhãn (**Consistency Gate**) để nâng chất lượng gán nhãn tự động (**Pre-labeling**) cho quy trình rà soát trên **CVAT**. Dự án kiểm chứng minh bạch trên hai luồng độc lập: **Luồng 1** (giữ cố định detector `YOLOv8m` khóa SHA-256 trên 52 ảnh Sim đa thời tiết) và **Luồng 2** (huấn luyện detector `YOLOv8n` trên Sim và chấm trực tiếp trên 150 ảnh `BDD100K` thật, tăng `+0.46 pp` mAP và `+15.28 pp` Precision/Retention).
+> **Mô tả dự án:**  
+> **Sim2Real Studio** là hệ thống chuyển đổi phong cách ảnh giao thông mô phỏng (`Virtual KITTI 2`, `SHIFT`) sang miền camera hành trình thực tế (`BDD100K` — chuẩn 10 lớp 2D Bounding Box), kết hợp cơ chế bảo vệ hình học vật thể (**Condition-Matched FDA**, **Soft-FDA + Dashcam ISP**, **FLUX.2 Klein Harmonized**) và cổng lọc nhất quán nhãn (**Consistency Gate**) để đánh giá chất lượng gán nhãn tự động (**Pre-labeling**) cho quy trình rà soát trên **CVAT**. Dự án kiểm chứng trên hai luồng độc lập: **Luồng 1** (giữ cố định detector `YOLOv8m` khóa SHA-256 trên 52 ảnh Sim đa thời tiết) và **Luồng 2** (huấn luyện detector `YOLOv8n` trên Sim và chấm trên 150 ảnh `BDD100K` thật, tăng `+0.46 pp` mAP và `+15.28 pp` Precision/Retention, đi kèm giảm nhẹ Recall).
 
 ---
 
@@ -167,7 +167,7 @@ pytest -q
 - **[Nhật ký Tuần 02 (`16–22/11/2026`)](nhat-ky-tuan/tuan-02.md):** Hoàn thành & review `300/300` ảnh (`10/10` job) cho hai bài toán `HumanPose` (Task 371) và `HumanFace` (Task 442).
 - **[Nhật ký Tuần 03 (`23–29/11/2026`)](nhat-ky-tuan/tuan-03.md):** Gán nhãn `CUBOID3D` theo track ID (Task 620 — `200` frame) và rà soát nghiệm thu chất lượng.
 - **[Nhật ký Tuần 04 (`30/11–06/12/2026` & bàn giao MVP `08–09/12`)](nhat-ky-tuan/tuan-04.md):** Nghiên cứu đề tài Sim2Real, lập kế hoạch 3 tuần và hợp nhất thành công MVP `demo40` của cả 5 thành viên.
-- **[Nhật ký Tuần 05 (`07–13/12/2026`)](nhat-ky-tuan/tuan-05.md):** Mở rộng bộ dữ liệu cân bằng `W2 Balanced Core`, đột phá `FLUX.2 Klein Harmonized ★`, hoàn tất benchmark Luồng 1 & Luồng 2 trên ảnh thật `BDD100K`, kiểm thử `78/78` pytest và đóng gói hồ sơ nộp cuối kỳ.
+- **[Nhật ký Tuần 05 (`07–13/12/2026`)](nhat-ky-tuan/tuan-05.md):** Mở rộng bộ dữ liệu cân bằng `W2 Balanced Core`, hoàn thiện `FLUX.2 Klein Harmonized`, chạy benchmark Luồng 1 và Luồng 2 trên ảnh thật `BDD100K`, kiểm thử `78/78` pytest và hoàn thiện tài liệu bàn giao cuối kỳ.
 - **Tài liệu quy trình gán nhãn giai đoạn 1:** [Problem backlog](problem-backlog.md) · [Sổ quyết định](so-quyet-dinh.md) · [Hướng dẫn áp dụng guideline](tai-lieu/huong-dan-ap-dung.md).
 
 ---

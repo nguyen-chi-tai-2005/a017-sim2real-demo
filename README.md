@@ -152,15 +152,15 @@ pytest -q
 - **Nghiên cứu nền tảng & Kế hoạch thiết kế:**
   - [`docs/01_research_report.md`](N3-10B-sim2real-style-transfer/docs/01_research_report.md) — Tổng quan nghiên cứu Sim2Real & đề xuất cải tiến
   - [`docs/02_week1_team_plan.md`](N3-10B-sim2real-style-transfer/docs/02_week1_team_plan.md) — Kế hoạch kỹ thuật 3 tuần cho 5 thành viên
-  - [`docs/03_git_workflow_5_members.md`](N3-10B-sim2real-style-transfer/docs/03_git_workflow_5_members.md) — Quy trình phân nhánh Git chống xung đột
-  - [`docs/09_week2_mvp_and_completion_plan.md`](N3-10B-sim2real-style-transfer/docs/09_week2_mvp_and_completion_plan.md) — Đặc tả kiến trúc mở rộng Tuần 2 & Luồng 2
+  - [`docs/09_week2_mvp_and_completion_plan.md`](N3-10B-sim2real-style-transfer/docs/09_week2_mvp_and_completion_plan.md) — Đặc tả mở rộng dữ liệu 10 lớp & đánh giá Luồng 2
   - [`docs/09_demo_portable.md`](N3-10B-sim2real-style-transfer/docs/09_demo_portable.md) — Thiết kế đóng gói Portable Demo & khóa mã băm trọng số
-- **Tài liệu thiết kế & Bàn giao theo từng phân hệ chuyên môn:**
-  - *Phân hệ Dữ liệu (TV3):* [`docs/TV3_DATA_PIPELINE.md`](N3-10B-sim2real-style-transfer/docs/TV3_DATA_PIPELINE.md) · [`docs/TV3_week2_delivery.md`](N3-10B-sim2real-style-transfer/docs/TV3_week2_delivery.md) · [`configs/taxonomy_bdd100k.yaml`](N3-10B-sim2real-style-transfer/configs/taxonomy_bdd100k.yaml)
-  - *Phân hệ Diffusion & FLUX.2 Klein Harmonized (Lead 2):* [`docs/04`](N3-10B-sim2real-style-transfer/docs/04_lead2_local_run.md) · [`docs/05`](N3-10B-sim2real-style-transfer/docs/05_lead2_week1_handoff_week2_plan.md) · [`docs/10`](N3-10B-sim2real-style-transfer/docs/10_lead2_protection_pilot.md) · [`docs/11`](N3-10B-sim2real-style-transfer/docs/11_lead2_hybrid_fda.md) · [`docs/12`](N3-10B-sim2real-style-transfer/docs/12_lead2_vae_geometry_diagnostics.md) · [`docs/13`](N3-10B-sim2real-style-transfer/docs/13_lead2_background_hybrid.md) · [`docs/14`](N3-10B-sim2real-style-transfer/docs/14_lead2_lora_finetune.md) · [`docs/15`](N3-10B-sim2real-style-transfer/docs/15_lead2_week2_handoff.md) · [`docs/18_lead2_klein_harmonized_handoff.md`](N3-10B-sim2real-style-transfer/docs/18_lead2_klein_harmonized_handoff.md)
-  - *Phân hệ FDA & CycleGAN (TV4):* [`docs/07_tv4_fda_integration.md`](N3-10B-sim2real-style-transfer/docs/07_tv4_fda_integration.md) · [`docs/16_tv4_week2_handoff.md`](N3-10B-sim2real-style-transfer/docs/16_tv4_week2_handoff.md)
-  - *Phân hệ Pre-labeling & Đánh giá Luồng 1 + Luồng 2 (Lead 1):* [`docs/06_lead1_week1_handoff_eval_report.md`](N3-10B-sim2real-style-transfer/docs/06_lead1_week1_handoff_eval_report.md) · [`docs/16_lead1_week2_eval_luong1_luong2_report.md`](N3-10B-sim2real-style-transfer/docs/16_lead1_week2_eval_luong1_luong2_report.md)
-  - *Phân hệ QA `TP/FP/FN`, Vật thể Nhỏ & CVAT (TV5):* [`docs/08_tv5_qa_report.md`](N3-10B-sim2real-style-transfer/docs/08_tv5_qa_report.md) · [`docs/17_tv5_week2_qa_cvat_demo_report.md`](N3-10B-sim2real-style-transfer/docs/17_tv5_week2_qa_cvat_demo_report.md)
+- **Báo cáo bàn giao kỹ thuật theo phân hệ (Tuần 2):**
+  - *Dữ liệu (TV3):* [`docs/TV3_week2_delivery.md`](N3-10B-sim2real-style-transfer/docs/TV3_week2_delivery.md) · [`configs/taxonomy_bdd100k.yaml`](N3-10B-sim2real-style-transfer/configs/taxonomy_bdd100k.yaml)
+  - *Diffusion & FLUX.2 Klein Harmonized (Lead 2):* [`docs/11_lead2_hybrid_fda.md`](N3-10B-sim2real-style-transfer/docs/11_lead2_hybrid_fda.md) · [`docs/18_lead2_klein_harmonized_handoff.md`](N3-10B-sim2real-style-transfer/docs/18_lead2_klein_harmonized_handoff.md)
+  - *FDA & CycleGAN (TV4):* [`docs/16_tv4_week2_handoff.md`](N3-10B-sim2real-style-transfer/docs/16_tv4_week2_handoff.md)
+  - *Pre-labeling & Đánh giá Luồng 1 + Luồng 2 (Lead 1):* [`docs/16_lead1_week2_eval_luong1_luong2_report.md`](N3-10B-sim2real-style-transfer/docs/16_lead1_week2_eval_luong1_luong2_report.md)
+  - *QA `TP/FP/FN`, Vật thể Nhỏ & CVAT (TV5):* [`docs/17_tv5_week2_qa_cvat_demo_report.md`](N3-10B-sim2real-style-transfer/docs/17_tv5_week2_qa_cvat_demo_report.md)
+- **Lưu trữ bàn giao Tuần 1 & các pilot chẩn đoán trung gian:** [`docs/archive/`](N3-10B-sim2real-style-transfer/docs/archive/) (12 tài liệu lịch sử `03`–`08`, `10`, `12`–`15`, `TV3_DATA_PIPELINE.md`).
 
 ### B. Nhật ký Tuần & Hồ sơ Quản lý Dự án từ Tuần 01 đến Tuần 05
 - **[Nhật ký Tuần 01 (`09–15/11/2026`)](nhat-ky-tuan/tuan-01.md):** Gán nhãn & kiểm tra chéo `200/200` ảnh CVAT (`100` SEG Task 196 + `100` BBox/Polygon/Polyline Task 56).

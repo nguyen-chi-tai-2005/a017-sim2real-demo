@@ -13,10 +13,10 @@
 
 - Xem **[Kế hoạch Tuần 2 & Phân luồng Sprint 2 Ngày MVP Demo Day](docs/09_week2_mvp_and_completion_plan.md)** và [kế hoạch tổng thể 21 ngày](docs/02_week1_team_plan.md) để nắm tiến độ hiện tại, đầu việc từng thành viên và tiêu chí nghiệm thu.
 - **Trạng thái tích hợp (08/12/2026 — Đã merge đủ `5/5` nhánh thành viên lên `main`):**
-  - **Dữ liệu (TV3):** Đã khóa gói `demo40` (`VKITTI2` tách theo scene + SHA-256) và manifest `40` ảnh thực `BDD100K` ([`docs/TV3_DATA_PIPELINE.md`](docs/TV3_DATA_PIPELINE.md)).
-  - **Style Transfer (TV4 & Lead 2):** Hoàn thành baseline **`FDA`** đạt cải thiện dương `ΔmAP@[50:95] = +0.28%`, `ΔmAP@50 = +1.20%`, giảm `Clean-FID` `-19.54` điểm ([`docs/07_tv4_fda_integration.md`](docs/07_tv4_fda_integration.md)) và baseline **`SD1.5 + ControlNet Canny`** chứng minh thực nghiệm quy luật *Realism–Faithfulness Trade-off* trên vật thể nhỏ ([`docs/05_lead2_week1_handoff_week2_plan.md`](docs/05_lead2_week1_handoff_week2_plan.md)), mở sẵn cổng G-buffer `Depth / Segmentation`.
-  - **Pre-label & Đánh giá Luồng 1 + Luồng 2 (Lead 1):** Đã hỗ trợ ánh xạ tự động theo `model.names` cho mọi checkpoint `BDD100K`, chế độ 10 lớp `--yolo-world`, tách hình học `--infer-coco-rider`, xuất `COCO 1.0` nạp thẳng CVAT, và khép kín pipeline **Luồng 2 (`src/evaluation/sim2real_downstream.py`)** kiểm chứng trực tiếp trên ảnh thật `BDD100K` ([`docs/06_lead1_week1_handoff_eval_report.md`](docs/06_lead1_week1_handoff_eval_report.md)).
-  - **QA `TP/FP/FN`, Streamlit Demo Offline & CVAT (TV5):** Hoàn thành lưới đối chiếu 3 cột tô màu `TP/FP/FN`, thống kê lỗi vật thể nhỏ, ứng dụng `streamlit run app/demo.py` đọc sẵn cả `FDA` & `ControlNet` không cần GPU, và Project CVAT 10 nhãn `TrafficDet-sim2real` ([`docs/08_tv5_qa_report.md`](docs/08_tv5_qa_report.md)).
+  - **Dữ liệu (TV3):** Đã khóa gói `demo40` (`VKITTI2` tách theo scene + SHA-256) và manifest `40` ảnh thực `BDD100K` ([`docs/archive/TV3_DATA_PIPELINE.md`](docs/archive/TV3_DATA_PIPELINE.md)).
+  - **Style Transfer (TV4 & Lead 2):** Hoàn thành baseline **`FDA`** đạt cải thiện dương `ΔmAP@[50:95] = +0.28%`, `ΔmAP@50 = +1.20%`, giảm `Clean-FID` `-19.54` điểm ([`docs/archive/07_tv4_fda_integration.md`](docs/archive/07_tv4_fda_integration.md)) và baseline **`SD1.5 + ControlNet Canny`** chứng minh thực nghiệm quy luật *Realism–Faithfulness Trade-off* trên vật thể nhỏ ([`docs/archive/05_lead2_week1_handoff_week2_plan.md`](docs/archive/05_lead2_week1_handoff_week2_plan.md)), mở sẵn cổng G-buffer `Depth / Segmentation`.
+  - **Pre-label & Đánh giá Luồng 1 + Luồng 2 (Lead 1):** Đã hỗ trợ ánh xạ tự động theo `model.names` cho mọi checkpoint `BDD100K`, chế độ 10 lớp `--yolo-world`, tách hình học `--infer-coco-rider`, xuất `COCO 1.0` nạp thẳng CVAT, và khép kín pipeline **Luồng 2 (`src/evaluation/sim2real_downstream.py`)** kiểm chứng trực tiếp trên ảnh thật `BDD100K` ([`docs/archive/06_lead1_week1_handoff_eval_report.md`](docs/archive/06_lead1_week1_handoff_eval_report.md)).
+  - **QA `TP/FP/FN`, Streamlit Demo Offline & CVAT (TV5):** Hoàn thành lưới đối chiếu 3 cột tô màu `TP/FP/FN`, thống kê lỗi vật thể nhỏ, ứng dụng `streamlit run app/demo.py` đọc sẵn cả `FDA` & `ControlNet` không cần GPU, và Project CVAT 10 nhãn `TrafficDet-sim2real` ([`docs/archive/08_tv5_qa_report.md`](docs/archive/08_tv5_qa_report.md)).
 - **Trọng tâm Tuần 2 (`08–14/12/2026`):** (1) Nộp **MVP Demo Day (`demo-v1`)** trong 2 ngày `08–09/12`; (2) Mở rộng **Tìm dữ liệu `BDD100K` khớp điều kiện** + đa lớp (`VKITTI2` đa thời tiết / `SHIFT`), nối chuỗi **Hybrid `FDA → ControlNet + --protect-small`** và chạy benchmark Luồng 2 trên tập `BDD100K val` có nhãn thật.
 
 Các phương pháp trong báo cáo nghiên cứu là hướng tham khảo, không phải tất cả đều cần triển khai trong 3 tuần. Kết quả trên ảnh Sim đã chuyển phong cách chưa chứng minh cải thiện trên ảnh thật BDD100K.
@@ -101,7 +101,7 @@ python -m src.data.vkitti2_converter \
 
 ### Bước 3: Chạy Style Transfer từ Sim sang BDD100K (TV4 & Lead 2)
 
-Xem [bàn giao FDA và kết quả demo40 của TV4](docs/07_tv4_fda_integration.md) để chạy cùng COCO GT của TV3 và checkpoint của Lead 1.
+Xem [bàn giao FDA và kết quả demo40 của TV4](docs/archive/07_tv4_fda_integration.md) để chạy cùng COCO GT của TV3 và checkpoint của Lead 1.
 ```bash
 # [TV4] Fast Baseline không cần GPU: Fourier Domain Adaptation (FDA)
 python -m src.style_transfer.fda \

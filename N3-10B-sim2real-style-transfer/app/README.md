@@ -60,3 +60,14 @@ Kassis, T., Agarwal, V., He, Y., Patel, D., & Brueckner, A. M. (2026).
 *Scientific Agent Skills: A Library of Procedural Knowledge for Research Agents*.
 [arXiv:2609.00065](https://doi.org/10.48550/arXiv.2609.00065), kiểm tra bản hiện hành
 v2 ngày 09/12/2026.
+
+## Trình diễn nhanh
+
+Chạy python tools/run_demo.py từ thư mục dự án. Showcase mở ở Overview.
+Chọn Live Demo để so sánh ảnh cùng khung hình và bật box YOLO nếu mẫu có dự đoán.
+Hai nút Ca cải thiện và Ca hạn chế mở mẫu Klein TEST 8. Results đọc bảng điểm
+Luồng 1 và Luồng 2 từ outputs/metrics.
+
+Chế độ trình diễn ưu tiên ảnh mẫu đã tính sẵn. Suy luận trực tiếp xuất ảnh đã
+chuyển phong cách sau khi cài checkpoint theo hướng dẫn demo portable. Mở
+?view=legacy để xem giao diện kỹ thuật cũ.

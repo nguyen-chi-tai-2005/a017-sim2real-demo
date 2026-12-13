@@ -1,0 +1,95 @@
+/* Styles for the presentation route. Streamlit selectors are scoped by its brand. */
+.stApp:has(.showcase-brand) {
+  background: #f8fafc;
+  color: #0f172a;
+}
+.stApp:has(.showcase-brand) [data-testid="stSidebar"],
+.stApp:has(.showcase-brand) [data-testid="stSidebarCollapsedControl"],
+.stApp:has(.showcase-brand) [data-testid="stHeader"] {
+  display: none;
+}
+.stApp:has(.showcase-brand) .block-container {
+  max-width: 1440px;
+  padding: 1.35rem clamp(1rem, 3vw, 3rem) 2rem;
+}
+.stApp:has(.showcase-brand) h1 {
+  font-size: clamp(1.9rem, 3vw, 2.25rem) !important;
+  letter-spacing: -0.035em;
+  padding: 0;
+}
+.showcase-brand {
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  color: #0f172a;
+  font-size: .98rem;
+}
+.showcase-brand > span {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  background: #2563eb;
+  border-radius: 9px;
+  color: white;
+  font-size: 1.15rem;
+}
+.showcase-brand small {
+  color: #64748b;
+  border-left: 1px solid #e2e8f0;
+  padding-left: .6rem;
+  font-size: .76rem;
+}
+h1.showcase-title {
+  line-height: 1.13;
+  margin: .3rem 0 .55rem;
+}
+.showcase-solution {
+  background: #fff;
+  padding: .9rem 1.05rem 1rem;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+}
+.showcase-solution h2 {
+  font-size: 1.25rem;
+  margin: 0 0 .65rem;
+  padding: 0;
+}
+.showcase-pipeline {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.35rem;
+  margin: 0;
+  padding: 0;
+}
+.showcase-pipeline li {
+  position: relative;
+  padding: .62rem .73rem;
+  background: #f8fafc;
+  border-radius: 10px;
+}
+.showcase-pipeline li:not(:last-child)::after {
+  content: "→";
+  position: absolute;
+  color: #64748b;
+  top: 50%;
+  right: -1rem;
+  transform: translateY(-50%);
+}
+.showcase-pipeline strong, .showcase-pipeline span { display: block; }
+.showcase-pipeline strong { font-size: .9rem; }
+.showcase-pipeline span { color: #475569; font-size: .79rem; }
+.showcase-pipeline .showcase-focus {
+  color: #1e40af;
+  background: #eff6ff;
+}
+.st-key-showcase_impact [data-testid="stMetric"] {
+  min-height: 9.9rem;
+  border-color: #e2e8f0;
+  background: #fff;
+}
+@media (max-width: 760px) {
+  .showcase-pipeline { grid-template-columns: 1fr 1fr; gap: .65rem; }
+  .showcase-pipeline li::after { display: none; }
+}

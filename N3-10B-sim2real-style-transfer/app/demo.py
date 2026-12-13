@@ -33,6 +33,7 @@ from app.demo_data import (
     week2_summary,
 )
 from app.mentor_showcase import render_mentor_showcase
+from app.showcase import back_to_showcase, render_showcase
 from app.structure_data import structure_catalog
 from app.structure_demo import render as render_structure
 
@@ -206,6 +207,11 @@ if len(local_paths) >= 2:
 screens.append("Kết quả Hybrid / LoRA")
 if len(screens) > 1:
     has_studio = "Giữ cấu trúc · thử nghiệm" in screens
+    if has_studio and st.query_params.get("view") != "legacy":
+        render_showcase(ROOT)
+        st.stop()
+    if has_studio:
+        st.sidebar.button("Về Showcase", on_click=back_to_showcase)
     show_legacy = False
     if has_studio:
         show_legacy = st.sidebar.toggle("Mở chế độ chi tiết (Klein riêng / Tuần 1–2)", value=False, key="demo_show_legacy")
